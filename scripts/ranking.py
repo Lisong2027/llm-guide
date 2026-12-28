@@ -2,7 +2,7 @@
 """按场景权重复算综合分，输出 data/rankings.json。
 
 读取：data/models.json（每条含六维 scores）、data/scenarios.json（每场景可覆盖权重）
-输出：data/rankings.json（rankings = 各场景综合榜；cost_board = 顶层性价比榜）
+输出：data/rankings.json（rankings = 各场景综合榜；cost_board = 顶层性价比榜；excluded = 因 confidence=low 未上榜的模型）
 
 用法：
   python scripts/ranking.py                  # 全部：所有场景综合榜 + cost_board
@@ -157,6 +157,22 @@ def compute_ranking(
     }
 
 
+def split_excluded(models: list[dict]) -> tuple[list[dict], list[dict]]:
+    """排除规则：confidence=low 的模型不进入任何榜（场景榜与 cost_board），记入 excluded。
+
+    excluded 每项为 {id, reason: "confidence=low", status: 模型自身 status}。
+    返回 (可参与排名的模型, excluded 列表)。
+    """
+    eligible: list[dict] = []
+    excluded: list[dict] = []
+    for m in models:
+        if m.get("confidence") == "low":
+            excluded.append({"id": m["id"], "reason": "confidence=low", "status": m.get("status")})
+        else:
+            eligible.append(m)
+    return eligible, excluded
+
+
 def compute_cost_board(models: list[dict], computed_at: str) -> dict:
     """性价比榜（顶层 cost_board）：等价于权重 {cost: 1.0}，输出紧致结构 {rank, scores}。
 
@@ -200,6 +216,9 @@ def generate(only: list[str] | None = None) -> dict:
     models = models_doc.get("models")
     if not isinstance(models, list) or not models:
         raise ValueError("data/models.json 缺少 models 数组")
+    eligible, excluded = split_excluded(models)
+    if not eligible:
+        raise ValueError("没有可参与排名的模型：所有模型的 confidence 均为 low")
     scenarios = load_scenarios()
 
     computed_at = now_bjt().isoformat()
@@ -218,9 +237,13 @@ def generate(only: list[str] | None = None) -> dict:
         if s["id"] not in wanted:
             continue
         weights = resolve_weights(s["id"], s.get("weights"))
-        rankings.append(compute_ranking(models, s["id"], s.get("name", s["id"]), weights, computed_at))
+        rankings.append(compute_ranking(eligible, s["id"], s.get("name", s["id"]), weights, computed_at))
 
-    doc = {"rankings": rankings, "cost_board": compute_cost_board(models, computed_at)}
+    doc = {
+        "rankings": rankings,
+        "cost_board": compute_cost_board(eligible, computed_at),
+        "excluded": excluded,
+    }
     with RANKINGS_FILE.open("w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -248,7 +271,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[ranking] 失败: {e}", file=sys.stderr)
         return 1
 
-    print(f"[ranking] 写入 {RANKINGS_FILE.relative_to(ROOT)}：{len(doc['rankings'])} 条场景榜 + cost_board")
+    print(
+        f"[ranking] 写入 {RANKINGS_FILE.relative_to(ROOT)}：{len(doc['rankings'])} 条场景榜 + cost_board + excluded {len(doc['excluded'])} 个"
+    )
     for r in doc["rankings"]:
         top_id = next(iter(r["rank"]), None)
         if top_id:
@@ -261,6 +286,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  - cost_board 性价比榜：{len(cb['scores'])} 个模型，第 1 名 {top_id} ({cb['scores'][top_id]['total']})")
     else:
         print("  - cost_board 性价比榜：空")
+    for e in doc["excluded"]:
+        print(f"  - excluded {e['id']}：{e['reason']}（status={e['status']}）")
     return 0
 
 

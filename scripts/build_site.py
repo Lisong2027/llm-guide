@@ -57,6 +57,8 @@ ARCHIVE_TEMPLATE = Template(
     <p>${date} · 生成于 ${now_short}（北京时间）</p>
     <ul>
       <li>模型数：${model_count}</li>
+      <li>上榜模型：${ranked_count}</li>
+      <li>未上榜（excluded）：${excluded_count}</li>
       <li>综合榜首：${top}</li>
       <li>排名榜单数：${ranking_count}</li>
     </ul>
@@ -83,9 +85,17 @@ def validate(document: dict, schema: dict) -> list[str]:
     return [f"{'/'.join(str(p) for p in e.absolute_path) or '<root>'}: {e.message}" for e in errors]
 
 
-def build_archive_html(date_str: str, now_short: str, model_count: int, top: str, ranking_count: int) -> str:
+def build_archive_html(
+    date_str: str, now_short: str, model_count: int, ranked_count: int, excluded_count: int, top: str, ranking_count: int
+) -> str:
     return ARCHIVE_TEMPLATE.substitute(
-        date=date_str, now_short=now_short, model_count=model_count, top=top, ranking_count=ranking_count
+        date=date_str,
+        now_short=now_short,
+        model_count=model_count,
+        ranked_count=ranked_count,
+        excluded_count=excluded_count,
+        top=top,
+        ranking_count=ranking_count,
     )
 
 
@@ -142,8 +152,12 @@ def main() -> int:
 
     ARCHIVE_DIR.mkdir(exist_ok=True)
     archive_file = ARCHIVE_DIR / f"{date_str}.html"
+    excluded_count = len(rankings_doc.get("excluded", []))
+    ranked_count = len(models) - excluded_count
     archive_file.write_text(
-        build_archive_html(date_str, now_short, len(models), top, ranking_count), encoding="utf-8", newline="\n"
+        build_archive_html(date_str, now_short, len(models), ranked_count, excluded_count, top, ranking_count),
+        encoding="utf-8",
+        newline="\n",
     )
     print(f"[build] 归档占位已生成：{archive_file.relative_to(ROOT)}")
 
@@ -157,7 +171,7 @@ def main() -> int:
     INDEX_FILE.write_text(new_html, encoding="utf-8", newline="\n")
     print(f"[build] index.html 最后成功更新时间 -> {now_short} (+08:00)")
 
-    print(f"[build] 完成：{len(models)} 个模型 · {ranking_count} 条榜单 · 归档 {date_str}.html")
+    print(f"[build] 完成：{len(models)} 个模型（上榜 {ranked_count} / 排除 {excluded_count}）· {ranking_count} 条榜单 · 归档 {date_str}.html")
     return 0
 
 

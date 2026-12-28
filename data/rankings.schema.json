@@ -1,17 +1,22 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "大模型使用指南 · data/rankings.json",
-  "description": "榜单数据的契约，由 scripts/ranking.py 产出：rankings = 各场景综合榜，cost_board = 顶层性价比榜（rankings 里不再出现 scenario=cost）。schema 只校验结构、取值范围与嵌套；跨字段一致性（weights 合计=1、weights_hash 与 weights 匹配、rank 键集合与 scores 相同且从 1 连续、total 与 weighted 求和一致、cost_board 按 cost 原始分排序且 total=cost×1.0）以及 model_sources/confidence 是否与 models.json 一致，均由 ranking.py 保证。",
+  "description": "榜单数据的契约，由 scripts/ranking.py 产出：rankings = 各场景综合榜，cost_board = 顶层性价比榜（rankings 里不再出现 scenario=cost），excluded = 因 confidence=low 被排除出所有榜的模型。schema 只校验结构、取值范围与嵌套；跨字段一致性（weights 合计=1、weights_hash 与 weights 匹配、rank 键集合与 scores 相同且从 1 连续、total 与 weighted 求和一致、cost_board 按 cost 原始分排序且 total=cost×1.0、excluded 恰为 confidence=low 的模型）以及 model_sources/confidence 是否与 models.json 一致，均由 ranking.py 保证。",
   "type": "object",
-  "required": ["rankings", "cost_board"],
+  "required": ["rankings", "cost_board", "excluded"],
   "additionalProperties": false,
   "properties": {
     "rankings": {
       "type": "array",
       "items": { "$ref": "#/$defs/ranking" },
-      "description": "各场景综合榜；--only cost 时为空数组"
+      "description": "各场景综合榜（只含未被排除的模型）；--only cost 时为空数组"
     },
-    "cost_board": { "$ref": "#/$defs/cost_board" }
+    "cost_board": { "$ref": "#/$defs/cost_board" },
+    "excluded": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/excluded_item" },
+      "description": "被排除出排名的模型（confidence=low）；无排除时为空数组；id 不重复"
+    }
   },
   "$defs": {
     "datetime": {
@@ -121,6 +126,27 @@
           "propertyNames": { "$ref": "#/$defs/slug" },
           "additionalProperties": { "$ref": "#/$defs/cost_board_score" },
           "description": "模型 id → {cost, total}；键按名次顺序排列"
+        }
+      }
+    },
+    "excluded_item": {
+      "type": "object",
+      "description": "未进入任何榜的模型及原因",
+      "required": ["id", "reason", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug",
+          "description": "模型 id（对应 models.json 的 id）"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "排除原因，如 confidence=low"
+        },
+        "status": {
+          "enum": ["verified", "pending"],
+          "description": "模型自身 status（verified / pending）"
         }
       }
     },

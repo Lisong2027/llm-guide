@@ -197,7 +197,7 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 
   1. 取该榜完整六维权重对象（缺失维度按 0 补），键按字典序、紧凑 JSON（无空格）、ASCII 输出
   2. 对 UTF-8 字节取 SHA-256，加前缀 `sha256:`
-  3. 例（general 原默认权重）待哈希串为 `{"cost":0.3,"ecosystem":0.06,"effect":0.45,"privacy":0.03,"speed":0.08,"stability":0.08}`；2026-12-28 cost 减半后为 `{"cost":0.15,"ecosystem":0.06,"effect":0.6,"privacy":0.03,"speed":0.08,"stability":0.08}`
+  3. 例（general 原默认权重）待哈希串为 `{"cost":0.3,"ecosystem":0.06,"effect":0.45,"privacy":0.03,"speed":0.08,"stability":0.08}` → 旧 `sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7`；2026-12-28 cost 减半后为 `{"cost":0.15,"ecosystem":0.06,"effect":0.6,"privacy":0.03,"speed":0.08,"stability":0.08}` → `sha256:dced374efd77752da589892bf8c0754e8f3c6a81261c44513235ae57a8388110`（当前 `rankings.json` general 榜实际值，见 `data/rankings.json`）
 
   核对：`python -c "import hashlib,json;w=json.load(open('data/rankings.json',encoding='utf-8'))['rankings'][0]['weights'];print('sha256:'+hashlib.sha256(json.dumps(w,sort_keys=True,separators=(',',':')).encode()).hexdigest())"`
 
@@ -259,8 +259,8 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
     {
       "scenario": "general",
       "name": "综合",
-      "weights": { "effect": 0.45, "cost": 0.3, "speed": 0.08, "stability": 0.08, "ecosystem": 0.06, "privacy": 0.03 },
-      "weights_hash": "sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7",
+      "weights": { "effect": 0.6, "cost": 0.15, "speed": 0.08, "stability": 0.08, "ecosystem": 0.06, "privacy": 0.03 },
+      "weights_hash": "sha256:dced374efd77752da589892bf8c0754e8f3c6a81261c44513235ae57a8388110",
       "algorithm_version": "1.4.0",
       "tie_breaker": ["total:desc", "cost:desc", "effect:desc", "id:asc"],
       "dimension_scale": "0-100",
@@ -372,7 +372,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - 顶层字段：`schema_version`（当前 `0.1.0`）/ `updated_at` / `disclaimer`（须写明 AI 草稿待复核）/ `cost_assumptions[]` / `categories[]`（固定 7 类：`routing` 路由分发、`refine` 串联精修、`vote` 并行投票、`judge` 评审模型、`fallback` 失败降级、`budget` 成本控制、`compress` 上下文压缩）/ `guides[]`。
 - `guides[]` 每项 `{scenario, items[]}`：`scenario` 对应 `scenarios.json` 场景 id；`items[]` 每条 `{category, title, fit, models, how, cost}`——`category` ∈ `categories[].id`，`models` 为 1–3 个 `models.json` 里的模型 id（页面显示模型名，`title` 为 id）。
 - 覆盖约束（schema 管不了，由 `build_site.py` 的 `validate_guides_coverage()` 强制，不过退出 1）：11 场景各一条；每场景七类每类 1–3 条；`models` 必须存在于 `models.json`。当前 **11 场景 × 7 类，共 88 条**（每场景 8 条：routing 2 条，其余 6 类各 1 条）。
-- 成本口径：全是**相对基线的倍数估算**，不是报价，页面折叠在「成本估算假设」里。基线 = 当前各场景榜首 `Qwen3.8 Flash`（混合价 1.08 + 3×3.38 ≈ 11.2 元/百万 tokens）单次调用；token 假设 3k 输入 + 1k 输出；档次：便宜档 0.2–1× / 中档 3–8× / 强档 8–20× / 顶配（Opus 5.6 / Gemini Carbon / Neon / GPT-6.3 Astra）30–80×；未计入缓存折扣、批量折扣、重试与人工复核。价格周更后倍数只是量级，需人工复核。
+- 成本口径：全是**相对基线的倍数估算**，不是报价，页面折叠在「成本估算假设」里。基线 = `Qwen3.8 Flash`（混合价 1.08 + 3×3.38 ≈ 11.2 元/百万 tokens，参考量，非当前榜首）单次调用；token 假设 3k 输入 + 1k 输出；档次：便宜档 0.2–1× / 中档 3–8× / 强档 8–20× / 顶配（Opus 5.6 / Gemini Carbon / Neon / GPT-6.3 Astra）30–80×；未计入缓存折扣、批量折扣、重试与人工复核。价格周更后倍数只是量级，需人工复核。
 - 页面渲染：`render_strategy_block()` 按当前面板场景取对应 guides 条目，按 `categories` 顺序分组输出；无条目的类别不渲染；`disclaimer` 做成 `AI 草稿 · 待复核` 徽章 + 正文提示。
 - 维护：改 `guides.json` → `python scripts/build_site.py`（不触碰 ranking）。
 

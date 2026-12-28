@@ -2,37 +2,96 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：仓库骨架。** 只有目录、占位文件、数据契约（JSON Schema）与 3 条 mock 数据，没有业务逻辑。`scripts/fetch_models.py` 与 `scripts/build_site.py` 只做占位/校验。
+> **当前阶段：骨架 + 第 2 步（排名计算）。** 数据仍是 3 条 MOCK 占位，无真实指南内容。`ranking.py` 已能按场景权重复算排名；`build_site.py` 会校验数据、调 ranking、生成归档占位并更新时间戳；`fetch_models.py` 仍是占位。
 
 ## 目录
 
 ```
-index.html                     占位首页（后续由 build_site.py 生成）
+index.html                     占位首页（含 manifest / theme-color / apple-touch-icon 与 SW 注册）
 manifest.json                  PWA 清单
-icons/                         占位图标（icon.svg / icon-192.png / icon-512.png）
-archive/                       历史版本快照，命名 archive/YYYY-MM-DD.html（当前仅 .gitkeep）
+sw.js                          Service Worker 空壳（network-first 占位）
+icons/                         icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png（180×180）
+archive/                       YYYY-MM-DD.html 归档（build_site.py 生成的占位快照）
 data/
-  models.json                  模型数据（3 条 MOCK 占位）
+  models.json                  模型数据（3 条 MOCK，含六维 scores）
   models.schema.json           模型数据契约（JSON Schema draft 2020-12）
-  rankings.json                排名占位（scenario / weights / scores / rank / computed_at / sources）
-  scenarios.json               场景占位（general 默认场景 + 默认权重）
+  scenarios.json               场景 + 权重（general 默认；coding 演示覆盖）
+  rankings.json                ranking.py 产出（每场景综合榜 + 性价比榜）
+  sources.json                 抓取源清单（占位）
 scripts/
-  fetch_models.py              抓取入口（占位；文件头写明 robots.txt / 来源 / 置信度等契约）
-  build_site.py                构建入口（占位；目前只做 schema 校验）
+  ranking.py                   按场景权重复算综合分 → rankings.json
+  build_site.py                校验 → ranking → 归档占位 → 更新时间戳
+  fetch_models.py              抓取入口（占位；文件头写明 robots.txt 等契约）
 .github/workflows/weekly.yml   每周一 04:00 UTC（北京时间 12:00）触发
 ```
 
-## 校验与运行
+## 运行
 
 ```bash
-pip install jsonschema                  # 本地需要（GitHub Actions 里已自动安装）
-python scripts/build_site.py            # 读 schema 校验 models.json，通过则退出 0
-python scripts/fetch_models.py          # 占位：打印跳过，退出 0
+pip install jsonschema                     # 本地需要（Actions 里自动装）
+python scripts/ranking.py                  # 全部榜单：各场景综合榜 + 性价比榜
+python scripts/ranking.py --only cost      # 只生成性价比榜（可逗号/空格分隔多个）
+python scripts/build_site.py               # 校验 → 排名 → 归档占位 → 更新 index 时间戳
+python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 ```
+
+## 评分与排名公式
+
+六维维度：`effect`（效果）、`cost`（性价比）、`speed`（速度）、`stability`（稳定性）、`ecosystem`（生态）、`privacy`（隐私）。原始分 `raw[d]` ∈ [0, 100]，来自 `data/models.json` 的 `scores` 字段（六维必填）。
+
+默认权重（`scripts/ranking.py` 的 `DEFAULT_WEIGHTS`）：
+
+| 维度 d | effect | cost | speed | stability | ecosystem | privacy |
+| --- | --- | --- | --- | --- | --- | --- |
+| 默认权重 w[d] | 0.45 | 0.30 | 0.08 | 0.08 | 0.06 | 0.03 |
+
+对每个场景、每个模型：
+
+1. 加权分 `weighted[d] = round(raw[d] × w[d], 4)`（Decimal 计算，HALF_UP 四舍五入）
+2. 综合分 `total = round(Σ_d weighted[d], 1)`（六维加权分求和后保留 1 位小数）
+3. 排名：按 `total` 降序；并列按模型 `id` 字典序；`rank` 从 1 连续编号
+4. `computed_at`：本次计算时刻（北京时间 ISO 8601）
+
+**场景权重覆盖**：`data/scenarios.json` 里场景的 `weights` 只写要覆盖的维度，未写的维度用默认权重补齐；合并后六维之和必须等于 1（容差 0.0001），否则报错、不写文件。未知维度、负权重同样报错。
+
+**性价比榜**：等价于权重 `{cost: 1.0}`（其余维度 0）的加权榜，按 `cost` 原始分排序。`scenario = "cost"` 是保留名，场景 id 不能取 `cost`。
+
+> 例（general 场景，DeepSeek-V4）：
+> total = 91×0.45 + 95×0.30 + 74×0.08 + 82×0.08 + 80×0.06 + 70×0.03
+> 　　 = 40.95 + 28.5 + 5.92 + 6.56 + 4.8 + 2.1 = 88.83 → **88.8**
+
+## data/rankings.json 结构
+
+```json
+{
+  "rankings": [
+    {
+      "scenario": "general",
+      "name": "综合",
+      "weights": { "effect": 0.45, "cost": 0.3, "speed": 0.08, "stability": 0.08, "ecosystem": 0.06, "privacy": 0.03 },
+      "computed_at": "2026-12-28T10:02:07+08:00",
+      "sources": ["data/models.json", "data/scenarios.json"],
+      "scores": {
+        "deepseek-v4": {
+          "raw": { "effect": 91, "cost": 95, "speed": 74, "stability": 82, "ecosystem": 80, "privacy": 70 },
+          "weighted": { "effect": 40.95, "cost": 28.5, "speed": 5.92, "stability": 6.56, "ecosystem": 4.8, "privacy": 2.1 },
+          "total": 88.8
+        }
+      },
+      "rank": { "deepseek-v4": 1, "openai-gpt-5-2": 2, "moonshot-kimi-k2-5": 3 }
+    }
+  ]
+}
+```
+
+- `rankings[]` 顺序：`scenarios.json` 中的场景（保持原顺序），最后是 `cost` 性价比榜
+- `scores` 键按当前榜单名次顺序排列；每个模型含 `raw` 原始分、`weighted` 加权分、`total` 总分
+- `weights` 始终输出完整六维（性价比榜为 `cost: 1.0`、其余 `0.0`）
+- `sources` 为输入文件路径（溯源到具体网页看 `models.json` 各模型的 `sources`）
 
 ## data/models.json 字段契约
 
-完整定义见 `data/models.schema.json`（`additionalProperties: false`，多写未声明字段会校验失败）。
+完整定义见 `data/models.schema.json`（`schema_version` 现为 `0.2.0`；`additionalProperties: false`，多写未声明字段会校验失败）。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -44,6 +103,7 @@ python scripts/fetch_models.py          # 占位：打印跳过，退出 0
 | `pricing.subscription.monthly` | number \| null | 订阅月费 |
 | `currency` | string | ISO 4217，作用于该模型 pricing 内全部金额（USD/CNY…） |
 | `context_window` | integer \| null | 上下文窗口（tokens） |
+| `scores` | object | 六维原始分 0-100，六维全部必填：`effect` `cost` `speed` `stability` `ecosystem` `privacy` |
 | `benchmarks` | object | `{基准名: 分数\|null}`，可为空对象 `{}` |
 | `sources` | array | `[{url, title?}]`，`url` 必填且为 http(s) |
 | `fetched_at` | date-time \| null | 抓取时间，ISO 8601 带时区 |
@@ -55,17 +115,30 @@ python scripts/fetch_models.py          # 占位：打印跳过，退出 0
 
 已知取舍：`currency` 是模型级单一币种；以后若同一模型 API 与订阅币种不同，需要把 `currency` 下移到 `pricing` 各分支（改 schema 的版本号即可）。
 
-## rankings.json 约定（占位）
+## data/sources.json
 
-`{ rankings: [{ scenario, weights{}, scores{model_id: 分数}, rank{model_id: 名次}, computed_at, sources[] }] }`。
-当前只有一条 `scenario = "general"` 的空占位；`scenarios.json` 里的 `general` 带默认权重（效果 0.45 / 性价比 0.30 / 速度 0.08 / 稳定性 0.08 / 生态 0.06 / 隐私 0.03）。
+抓取源清单，`fetch_models.py` 实现后读写此文件。当前占位：`{ "sources": [], "updated_at": null }`。
 
-## 自动更新
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `sources` | array | 源列表；每项约定 `{ id, name, url, kind, enabled, last_fetched_at }`，可选 `notes`。`kind` ∈ `official` / `pricing` / `docs` / `news`；`enabled=false` 的源不抓；`last_fetched_at` 为 ISO 8601 或 null |
+| `updated_at` | date-time \| null | 清单最近更新时间；未更新为 `null` |
 
-`.github/workflows/weekly.yml`：`cron: 0 4 * * 1` + 手动触发 → 装 `jsonschema` → 跑 `fetch_models.py` → 跑 `build_site.py` → 有变更才 commit & push。部署走 GitHub Pages（`main` 分支根目录）。
+## 构建流程（build_site.py）
+
+1. 读 `data/models.schema.json` 校验 `data/models.json`，不过直接退出 1（此时不写任何文件）
+2. 调用 `ranking.py` 复算并写入 `data/rankings.json`
+3. 生成 `archive/YYYY-MM-DD.html` 占位快照（北京日期；摘要含模型数、综合榜首、榜单数）
+4. 更新 `index.html` 里的 `<time id="last-updated">`（「最后成功更新」时间，北京时间）
+
+## 自动更新与部署
+
+`.github/workflows/weekly.yml`：`cron: 0 4 * * 1` + 手动触发 → 装 `jsonschema` → `fetch_models.py`（占位）→ `build_site.py` → **显式判断暂存区 diff**，有变更才 `git commit` + `git push`（`permissions: contents: write`，bot 身份已 git config）。
+
+部署方式是 **GitHub Pages 的 branch 部署**（仓库 `Settings → Pages → Deploy from a branch: main / (root)`）：push 后 Pages 自动发布。workflow 只 commit/push，不做 deploy，不调用 `actions/deploy-pages`。
 
 ## 下一步（待实现）
 
-1. `fetch_models.py`：按文件头契约抓取公开页面（robots.txt、限速、来源、置信度、缺失→`pending`）并写回 `data/models.json`。
-2. `build_site.py`：生成 `index.html` 与当日 `archive/YYYY-MM-DD.html` 快照。
-3. 评分与排名：读 `scenarios.json` / `models.json` 计算并写入 `rankings.json`。
+1. `fetch_models.py`：按文件头契约抓取公开页面（robots.txt、限速、来源、置信度、缺失→`pending`），写回 `models.json`、更新 `sources.json`
+2. `build_site.py`：把归档占位替换为真正指南页面（读 `rankings.json` 渲染 index / 归档快照）
+3. `sw.js`：在 network-first 基础上补预缓存清单与版本清理

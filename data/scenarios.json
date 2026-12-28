@@ -12,6 +12,16 @@
         "ecosystem": 0.06,
         "privacy": 0.03
       }
+    },
+    {
+      "id": "coding",
+      "name": "编码",
+      "description": "面向代码生成场景：更看重效果与速度，压缩性价比权重。只写要覆盖的维度，未写的用默认权重补齐。",
+      "weights": {
+        "effect": 0.38,
+        "cost": 0.27,
+        "speed": 0.18
+      }
     }
   ]
 }

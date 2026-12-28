@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#05060d">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; min-height: 100%; background: #05060d; color: #eef2ff; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
@@ -19,6 +19,7 @@
   p { margin: 8px 0 0; color: #a3adc9; font-size: 14px; line-height: 1.7; }
   ul { margin: 14px 0 0; padding-left: 18px; color: #a3adc9; font-size: 13px; line-height: 1.9; }
   code { color: #67e8f9; font-size: 12.5px; }
+  .meta { font-size: 12px; color: #6b7594; }
 </style>
 </head>
 <body>
@@ -32,7 +33,15 @@
       <li>归档目录：<code>archive/YYYY-MM-DD.html</code></li>
       <li>更新：<code>.github/workflows/weekly.yml</code>（每周一 12:00 北京时间）</li>
     </ul>
+    <p class="meta">最后成功更新：<time id="last-updated" datetime="2026-12-28T10:02:40+08:00">2026-12-28 10:02</time></p>
   </section>
 </main>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>

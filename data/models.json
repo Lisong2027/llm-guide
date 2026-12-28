@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "updated_at": "2026-12-28T09:55:00+08:00",
   "models": [
     {
@@ -9,18 +9,34 @@
       "country": "US",
       "type": "both",
       "pricing": {
-        "api": { "input_per_mtok": 1.25, "output_per_mtok": 10 },
-        "subscription": { "monthly": 20 }
+        "api": {
+          "input_per_mtok": 1.25,
+          "output_per_mtok": 10
+        },
+        "subscription": {
+          "monthly": 20
+        }
       },
       "currency": "USD",
       "context_window": 400000,
+      "scores": {
+        "effect": 95,
+        "cost": 70,
+        "speed": 78,
+        "stability": 92,
+        "ecosystem": 96,
+        "privacy": 58
+      },
       "benchmarks": {
         "mmlu_pro": 86.5,
         "gpqa_diamond": 88.4,
         "swe_bench_verified": 74.2
       },
       "sources": [
-        { "url": "https://example.com/mock/openai-gpt-5-2/pricing", "title": "MOCK 占位来源 · 定价页" }
+        {
+          "url": "https://example.com/mock/openai-gpt-5-2/pricing",
+          "title": "MOCK 占位来源 · 定价页"
+        }
       ],
       "fetched_at": "2026-12-28T09:55:00+08:00",
       "confidence": "high",
@@ -33,18 +49,32 @@
       "country": "CN",
       "type": "api",
       "pricing": {
-        "api": { "input_per_mtok": 2, "output_per_mtok": 8 },
+        "api": {
+          "input_per_mtok": 2,
+          "output_per_mtok": 8
+        },
         "subscription": null
       },
       "currency": "CNY",
       "context_window": 128000,
+      "scores": {
+        "effect": 91,
+        "cost": 95,
+        "speed": 74,
+        "stability": 82,
+        "ecosystem": 80,
+        "privacy": 70
+      },
       "benchmarks": {
         "mmlu_pro": 84.0,
         "gpqa_diamond": 80.1,
         "swe_bench_verified": 68.5
       },
       "sources": [
-        { "url": "https://example.com/mock/deepseek-v4/pricing", "title": "MOCK 占位来源 · 定价页" }
+        {
+          "url": "https://example.com/mock/deepseek-v4/pricing",
+          "title": "MOCK 占位来源 · 定价页"
+        }
       ],
       "fetched_at": "2026-12-28T09:55:00+08:00",
       "confidence": "medium",
@@ -58,13 +88,26 @@
       "type": "subscription",
       "pricing": {
         "api": null,
-        "subscription": { "monthly": 199 }
+        "subscription": {
+          "monthly": 199
+        }
       },
       "currency": "CNY",
       "context_window": null,
+      "scores": {
+        "effect": 88,
+        "cost": 86,
+        "speed": 76,
+        "stability": 80,
+        "ecosystem": 74,
+        "privacy": 68
+      },
       "benchmarks": {},
       "sources": [
-        { "url": "https://example.com/mock/kimi-k2-5/membership", "title": "MOCK 占位来源 · 会员页" }
+        {
+          "url": "https://example.com/mock/kimi-k2-5/membership",
+          "title": "MOCK 占位来源 · 会员页"
+        }
       ],
       "fetched_at": "2026-12-28T09:55:00+08:00",
       "confidence": "low",

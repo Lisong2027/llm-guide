@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""按场景权重复算综合分，输出 data/rankings.json。
+
+读取：data/models.json（每条含六维 scores）、data/scenarios.json（每场景可覆盖权重）
+输出：data/rankings.json（每个场景一条综合榜 + 一条性价比榜）
+
+用法：
+  python scripts/ranking.py                  # 全部：所有场景综合榜 + 性价比榜
+  python scripts/ranking.py --only general   # 只生成指定榜（场景 id 或 cost，可空格/逗号分隔多个）
+  python scripts/ranking.py --only cost      # 只生成性价比榜
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MODELS_FILE = ROOT / "data" / "models.json"
+SCENARIOS_FILE = ROOT / "data" / "scenarios.json"
+RANKINGS_FILE = ROOT / "data" / "rankings.json"
+
+BJT = timezone(timedelta(hours=8))  # 北京时间（固定 UTC+8，不依赖 tzdata）
+DIMS = ("effect", "cost", "speed", "stability", "ecosystem", "privacy")
+DEFAULT_WEIGHTS = {
+    "effect": 0.45,
+    "cost": 0.30,
+    "speed": 0.08,
+    "stability": 0.08,
+    "ecosystem": 0.06,
+    "privacy": 0.03,
+}
+COST_RANKING_ID = "cost"  # 保留名：性价比榜（按 cost 原始分排序）
+SOURCES = ["data/models.json", "data/scenarios.json"]
+
+Q_WEIGHTED = Decimal("0.0001")
+Q_TOTAL = Decimal("0.1")
+WEIGHT_SUM_TOLERANCE = Decimal("0.0001")
+
+
+def load_json(path: Path) -> dict:
+    with path.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def now_bjt() -> datetime:
+    return datetime.now(BJT).replace(microsecond=0)
+
+
+def resolve_weights(scenario_id: str, override: dict | None) -> dict[str, float]:
+    """场景权重覆盖默认权重：给出某维即覆盖该维，未给的用默认；合并后合计必须为 1。"""
+    override = override or {}
+    unknown = sorted(set(override) - set(DIMS))
+    if unknown:
+        raise ValueError(f"场景 {scenario_id} 含未知维度: {', '.join(unknown)}（允许: {', '.join(DIMS)}）")
+    merged = {**DEFAULT_WEIGHTS, **override}
+    if any(Decimal(str(v)) < 0 for v in merged.values()):
+        raise ValueError(f"场景 {scenario_id} 的权重不能为负数")
+    total = sum(Decimal(str(v)) for v in merged.values())
+    if abs(total - Decimal("1")) > WEIGHT_SUM_TOLERANCE:
+        raise ValueError(f"场景 {scenario_id} 的权重合计为 {total}，必须等于 1")
+    return {d: float(merged[d]) for d in DIMS}
+
+
+def read_scores(model: dict) -> dict[str, float]:
+    scores = model.get("scores")
+    if not isinstance(scores, dict):
+        raise ValueError(f"模型 {model.get('id')} 缺少 scores")
+    out: dict[str, float] = {}
+    for d in DIMS:
+        v = scores.get(d)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not (0 <= v <= 100):
+            raise ValueError(f"模型 {model.get('id')} 的 scores.{d} 必须是 0-100 的数字")
+        out[d] = v
+    return out
+
+
+def compute_ranking(
+    models: list[dict],
+    scenario: str,
+    name: str,
+    weights: dict[str, float],
+    computed_at: str,
+) -> dict:
+    """单条榜单：raw 原始分 → weighted 加权分 → total 总分（四舍五入到 0.1）→ rank。"""
+    w = {d: float(weights.get(d, 0)) for d in DIMS}
+    rows = []
+    for m in models:
+        raw = read_scores(m)
+        weighted = {
+            d: float((Decimal(str(raw[d])) * Decimal(str(w[d]))).quantize(Q_WEIGHTED, ROUND_HALF_UP))
+            for d in DIMS
+        }
+        total = sum(Decimal(str(weighted[d])) for d in DIMS).quantize(Q_TOTAL, ROUND_HALF_UP)
+        rows.append({"id": m["id"], "raw": raw, "weighted": weighted, "total": total})
+
+    # 总分降序；并列按 id 字典序，名次从 1 连续编号
+    rows.sort(key=lambda r: (-r["total"], r["id"]))
+
+    scores_out = {}
+    rank_out = {}
+    for i, r in enumerate(rows, start=1):
+        scores_out[r["id"]] = {"raw": r["raw"], "weighted": r["weighted"], "total": float(r["total"])}
+        rank_out[r["id"]] = i
+
+    return {
+        "scenario": scenario,
+        "name": name,
+        "weights": w,
+        "computed_at": computed_at,
+        "sources": list(SOURCES),
+        "scores": scores_out,
+        "rank": rank_out,
+    }
+
+
+def load_scenarios() -> list[dict]:
+    doc = load_json(SCENARIOS_FILE)
+    scenarios = doc.get("scenarios")
+    if not isinstance(scenarios, list) or not scenarios:
+        raise ValueError("data/scenarios.json 缺少 scenarios 数组")
+    seen = set()
+    for s in scenarios:
+        sid = s.get("id")
+        if not isinstance(sid, str) or not sid:
+            raise ValueError("scenarios.json 中存在缺少 id 的场景")
+        if sid == COST_RANKING_ID:
+            raise ValueError(f'场景 id "{COST_RANKING_ID}" 是保留名，请改名')
+        if sid in seen:
+            raise ValueError(f"场景 id 重复: {sid}")
+        seen.add(sid)
+    return scenarios
+
+
+def generate(only: list[str] | None = None) -> dict:
+    """计算并写入 data/rankings.json，返回写入的文档。only 为场景 id 列表（可含 cost），None 表示全部。"""
+    models_doc = load_json(MODELS_FILE)
+    models = models_doc.get("models")
+    if not isinstance(models, list) or not models:
+        raise ValueError("data/models.json 缺少 models 数组")
+    scenarios = load_scenarios()
+
+    computed_at = now_bjt().isoformat()
+    available = [s["id"] for s in scenarios] + [COST_RANKING_ID]
+
+    if only:
+        unknown = [x for x in only if x not in available]
+        if unknown:
+            raise ValueError(f"未知的榜单: {', '.join(unknown)}（可选: {', '.join(available)}）")
+        wanted = set(only)
+    else:
+        wanted = set(available)
+
+    rankings = []
+    for s in scenarios:
+        if s["id"] not in wanted:
+            continue
+        weights = resolve_weights(s["id"], s.get("weights"))
+        rankings.append(compute_ranking(models, s["id"], s.get("name", s["id"]), weights, computed_at))
+
+    if COST_RANKING_ID in wanted:
+        rankings.append(
+            compute_ranking(models, COST_RANKING_ID, "性价比榜", {"cost": 1.0}, computed_at)
+        )
+
+    doc = {"rankings": rankings}
+    with RANKINGS_FILE.open("w", encoding="utf-8", newline="\n") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    return doc
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="按场景权重复算综合分并输出 data/rankings.json")
+    parser.add_argument(
+        "--only",
+        nargs="+",
+        metavar="ID",
+        help="只生成指定榜（场景 id 或 cost），可空格或逗号分隔多个；不传则生成全部",
+    )
+    args = parser.parse_args(argv)
+    only = None
+    if args.only:
+        only = []
+        for item in args.only:
+            only.extend(x.strip() for x in item.split(",") if x.strip())
+
+    try:
+        doc = generate(only)
+    except (ValueError, OSError, json.JSONDecodeError) as e:
+        print(f"[ranking] 失败: {e}", file=sys.stderr)
+        return 1
+
+    print(f"[ranking] 写入 {RANKINGS_FILE.relative_to(ROOT)}：{len(doc['rankings'])} 条榜单")
+    for r in doc["rankings"]:
+        top_id = next(iter(r["rank"]), None)
+        if top_id:
+            print(f"  - {r['scenario']:<8} {r['name']}：{len(r['scores'])} 个模型，第 1 名 {top_id} ({r['scores'][top_id]['total']})")
+        else:
+            print(f"  - {r['scenario']:<8} {r['name']}：空")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

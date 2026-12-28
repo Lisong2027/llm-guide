@@ -2,16 +2,16 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：骨架 + 排名框架修补完成。** 数据仍是 3 条 MOCK 占位，无真实指南内容。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking、生成归档占位并更新时间戳；`fetch_models.py` 仍是占位。
+> **当前阶段：骨架 + 排名页面完成。** 数据仍是 3 条 MOCK 占位，无真实指南内容。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；`fetch_models.py` 仍是占位。
 
 ## 目录
 
 ```
-index.html                     占位首页（含 manifest / theme-color / apple-touch-icon 与 SW 注册）
+index.html                     由 build_site.py 生成的排名页面（11 条场景榜单 + 置信度说明，含 manifest/SW 注册）
 manifest.json                  PWA 清单
 sw.js                          Service Worker 空壳（network-first 占位）
 icons/                         icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png（180×180）
-archive/                       YYYY-MM-DD.html 归档（build_site.py 生成的占位快照）
+archive/                       YYYY-MM-DD.html 归档快照（与当日首页同内容，相对路径 ../）
 data/
   models.json                  模型数据（3 条 MOCK，含六维 scores）
   models.schema.json           模型数据契约（JSON Schema draft 2020-12）
@@ -21,8 +21,8 @@ data/
   sources.json                 抓取源清单（占位：空数组）
   sources.schema.json          抓取源清单契约（JSON Schema draft 2020-12）
 scripts/
-  ranking.py                   读 scenarios.json 全量场景复算综合分 → rankings.json
-  build_site.py                校验 models/sources → ranking → 校验 rankings → 归档占位 → 更新时间戳
+  ranking.py                   读 scenarios.json 全量场景复算综合分 → rankings.json；--verify 自洽校验
+  build_site.py                校验 models/sources → ranking → 校验 rankings → 渲染 index 与归档快照
   fetch_models.py              抓取入口（占位；文件头写明 robots.txt 等契约）
 .github/workflows/weekly.yml   每周一 04:00 UTC（北京时间 12:00）触发
 ```
@@ -34,7 +34,8 @@ pip install jsonschema                     # 本地需要（Actions 里自动装
 python scripts/ranking.py                  # 全量场景（11 条榜）
 python scripts/ranking.py --only general   # 只生成指定场景（可空格/逗号分隔多个）
 python scripts/ranking.py --only cost      # 只生成性价比场景
-python scripts/build_site.py               # 校验 → 排名 → 归档占位 → 更新 index 时间戳
+python scripts/ranking.py --verify         # 校验 rankings.json 自洽（weights_hash / weighted / total），不一致退出 1
+python scripts/build_site.py               # 校验 → 排名 → 校验 → 渲染 index 与归档快照
 python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 ```
 
@@ -132,6 +133,18 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 - `dimension_scale`：分值标尺，固定 `"0-100"`，表示 `raw`、`weighted`、`total` 都落在 0–100
 - `cost_method`：`cost` 维原始分口径，固定 `"manual_score"`（见上方「cost 维度口径说明」）
 
+### 自洽校验（--verify）
+
+`python scripts/ranking.py --verify` 只读 `data/rankings.json`，不读 `scenarios.json` / `models.json`，不做任何写操作：
+
+1. 每条榜单：`weights_hash` 必须等于 `weights_hash(weights)`（按同一套规范化算法复算）；
+2. 每个 `scores.<id>`：`raw` 六维必须是 0-100 的数字，`downweight`（缺省按 1）必须在 `(0, 1]`；`weighted[d]` 必须等于 `round(raw[d] × weights[d], 4)`；`total` 必须等于 `round(round(Σ weighted, 1) × downweight, 1)`；
+3. 任何一项不一致：逐条列出 `场景 / 模型: 字段不一致（记录值，复算值）` 到 stderr，退出 1；全部一致：打印榜单数与计分条数，退出 0。`--verify` 不能与 `--only` 同时使用。
+
+用途：`build_site.py` 每次都会从 `models.json` + `scenarios.json` 重算并覆盖 `rankings.json`，所以直接手改已提交的 `rankings.json`（改 `total`、`weights`、`weights_hash`、`raw`、`weighted` 等）而没同步改对应字段时，光靠 build 会被静默覆盖、CI 反而通过。`.github/workflows/weekly.yml` 在 `Build site` 的**前一步**执行 `python scripts/ranking.py --verify`，这类不一致会直接拦住 CI。
+
+范围说明：`--verify` 是自洽性校验（`weights_hash` 与 `weights` 对得上、计分能从 `raw × weights` 复算），不是防篡改签名；它不检查 `rank` 顺序、`excluded`、`model_sources` 是否与 `models.json` / `scenarios.json` 一致，这些由 `build_site.py` 完整重算保证。
+
 ### 排除与降权（policy）
 
 `scenarios.json` 顶层 `policy` 控制是否把部分模型排除出榜或降权，**默认全部关闭**：
@@ -145,7 +158,7 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 
 - **排除**：`exclude.status` 写 `verified` / `pending`，`exclude.confidence` 写 `high` / `medium` / `low`。模型命中任一条件即不进任何榜：不参与 `scores`/`rank`、不计入榜单的 `model_sources` 与 `confidence`，并在每条榜单自带的 `excluded` 数组里记一条 `{id, reason, status}`。`reason` 如 `"confidence=low"`、`"status=pending"`，同时命中多项写作 `"status=pending, confidence=low"`；`status` 取模型自身状态。
 - **降权**：`downweight.status` / `downweight.confidence` 是「取值 → 系数」映射，系数范围 `(0, 1]`（>1、≤0、非数字都报错退出 1）。命中条件的模型把**总分**乘系数：`total = round(round(Σ weighted, 1) × 系数, 1)`，`raw`/`weighted` 保持原值；同时命中 status 与 confidence 时系数相乘。被降权且系数 < 1 时，该模型 `scores` 条目会多一个 `downweight` 字段（等于该系数）；系数 = 1 时不出该字段。
-- 默认配置下不排除也不降权：当前 3 条 mock 模型全部上榜（每条榜 3 个模型、`excluded: []`）。因为 Kimi K2.5 的 `confidence = low` 在榜，每条榜单的榜单级 `confidence`（未排除模型最低档）为 `low`。榜单里不保留单模型 confidence 字段，单模型置信度看 `data/models.json` 的 `confidence`。
+- 默认配置下不排除也不降权：当前 3 条 mock 模型全部上榜（每条榜 3 个模型、`excluded: []`）。因为 Kimi K2.5 的 `confidence = low` 在榜，每条榜单的榜单级 `confidence`（未排除模型最低档）为 `low`。榜单 JSON 里不保留单模型 confidence 字段，单模型置信度看 `data/models.json` 的 `confidence`（页面上的模型卡片会直接显示）。
 - 若全部模型都被排除，`ranking.py` 报错退出 1、不写文件。
 
 配置示例（需要时改 `scenarios.json` 即可，默认不要动）：
@@ -219,7 +232,8 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 - `updated_at` 等于本次生成所有榜单的 `computed_at`；`schema_version` 等于 `RANKINGS_SCHEMA_VERSION`（当前 `0.3.0`）
 - `weights` 是补齐后（必要时归一化）的六维权重，之和 = 1（容差 1e-6）
-- `weights_hash` 与 `weights` 实际匹配
+- `weights_hash` 与 `weights` 实际匹配（可用 `ranking.py --verify` 独立校验）
+- `weighted[d] = round(raw[d] × w[d], 4)`、`total = round(round(Σ weighted, 1) × downweight, 1)` 可由 `raw` 与 `weights` 复算（可用 `ranking.py --verify` 独立校验）
 - `rank` 键集合与 `scores` 相同，名次从 1 连续编号，且严格按 `tie_breaker` 链排序：`total` 降序 → `cost` 原始分降序 → `effect` 原始分降序 → `id` 升序
 - `total = round(round(Σ weighted, 1) × downweight, 1)`，`downweight` 缺省为 1；`weighted[d] = round(raw[d] × w[d], 4)`；`downweight` 仅在系数 <1 时出现，且等于 policy 中命中系数的乘积
 - `scores` 键顺序即名次顺序
@@ -232,6 +246,8 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 ## data/models.json 字段契约
 
 完整定义见 `data/models.schema.json`（`schema_version` 现为 `0.2.0`；`additionalProperties: false`，多写未声明字段会校验失败）。
+
+`schema_version` 是数据契约版本，与 schema 文件演进独立：`models.schema.json` 补充约束（例如 `benchmarks` 值限定 0-100、`sources[]` 增加可选的 `type` / `fetched_at` / `confidence`）但数据结构不变时，数据里的 `schema_version` 可以继续是 `0.2.0`；只有数据结构发生不兼容变化时才递增。`rankings.json` 的 `schema_version` 同理，两者各自独立演进。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -275,23 +291,35 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 顶层 `updated_at`：清单最近更新时间（带时区）或 `null`。
 
+## 页面展示口径（置信度 / 状态 / MOCK）
+
+页面由 `build_site.py` 用 `models.json` + `rankings.json` 静态渲染，`index.html` 与 `archive/YYYY-MM-DD.html` 内容同源：
+
+- **榜单头部**：固定文案 `榜单置信度：<level>（含 N 个低置信模型）`。`level` 取榜单的 `confidence`（上榜模型最低档，保守口径）；`N` 是该榜 `scores` 里模型自身 `confidence = low` 的个数（被排除的模型不算）。N 为 0 时括号写「不含低置信模型」。下一行小字点名是哪几个模型把榜单压到 low，并提示去看卡片上的模型置信度徽章。当前 3 个 mock 模型全在榜，含一个 low 的 Kimi K2.5，所以 11 条榜都显示 `low（含 1 个低置信模型）`。
+- **模型卡片**：每张卡片单独显示 `<模型名> · 模型置信度：high|medium|low` 徽章（取 `models.json` 该模型自己的 `confidence`，不随榜单变）和状态徽章：`pending` 显示 `status=pending · 待核实`，`verified` 显示 `status=verified`。当前 GPT-5.2 = high/verified、DeepSeek-V4 = medium/verified、Kimi K2.5 = low/pending。
+- **来源 MOCK 占位**：`build_site.py` 的 `is_mock_url()` 判定——URL host 为 `example.com` 或 `*.example.com`，或路径含 `/mock/`。命中的来源行加「MOCK 占位」徽章，所在模型卡片再加「来源：MOCK 占位」徽章，页面顶部有「MOCK 数据」标签；真实抓取把 `sources[].url` 换成真实网址后，这些标注自动消失，无需改模板。
+- **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
+
 ## 构建流程（build_site.py）
 
 1. 读 `data/models.schema.json` 校验 `data/models.json`，不过直接退出 1（此时不写任何文件）
 2. 读 `data/sources.schema.json` 校验 `data/sources.json`，不过退出 1
 3. 调用 `ranking.py` 复算并写入 `data/rankings.json`（权重归一化日志输出到 stderr）
-4. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过退出 1（不生成归档、不改 index 时间戳）
-5. 生成 `archive/YYYY-MM-DD.html` 占位快照（北京日期；摘要含模型数、上榜/排除数、综合榜首、榜单数）
-6. 更新 `index.html` 里的 `<time id="last-updated">`（「最后成功更新」时间，北京时间）
+4. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过退出 1（不生成任何页面）
+5. 以 `rankings.json` 的 `updated_at` 作为构建时刻，用 `models.json` + `rankings.json` 渲染 `index.html` 与 `archive/YYYY-MM-DD.html`（北京日期；原占位模板已移除）：
+   - 顶部：阶段 / MOCK 标签、最后成功更新时间（归档页为快照生成时间）、模型数 / 上榜 / 排除 / 榜单数 / 数据契约版本
+   - 「置信度与来源怎么看」说明面板
+   - 场景 tabs + 11 个场景面板（头部文案、权重、技术字段、模型卡片、excluded）
+6. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档
 
 ## 自动更新与部署
 
-`.github/workflows/weekly.yml`：`cron: 0 4 * * 1` + 手动触发 → 装 `jsonschema` → `fetch_models.py`（占位）→ `build_site.py` → **显式判断暂存区 diff**，有变更才 `git commit` + `git push`（`permissions: contents: write`，bot 身份已 git config）。
+`.github/workflows/weekly.yml`：`cron: 0 4 * * 1` + 手动触发 → 装 `jsonschema` → `fetch_models.py`（占位）→ **`ranking.py --verify`（校验已提交 rankings.json 自洽，不一致直接失败）** → `build_site.py`（校验/重算/校验/渲染 index 与归档）→ **显式判断暂存区 diff**，有变更才 `git commit` + `git push`（`permissions: contents: write`，bot 身份已 git config）。
 
 部署方式是 **GitHub Pages 的 branch 部署**（仓库 `Settings → Pages → Deploy from a branch: main / (root)`）：push 后 Pages 自动发布。workflow 只 commit/push，不做 deploy，不调用 `actions/deploy-pages`。
 
 ## 下一步（待实现）
 
 1. `fetch_models.py`：按文件头契约抓取公开页面（robots.txt、限速、来源、置信度、缺失→`pending`），写回 `models.json`、更新 `sources.json`
-2. `build_site.py`：把归档占位替换为真正指南页面（读 `rankings.json` 渲染 index / 归档快照）
+2. `build_site.py`：在现有榜单页上补真实指南内容（模型库、API/订阅价格对比、场景说明等）；当前页面只渲染排名 + 置信度/状态/MOCK 标注
 3. `sw.js`：在 network-first 基础上补预缓存清单与版本清理

@@ -1,4 +1,4 @@
-# 每周自动更新：抓取数据（占位）→ 校验/排名/归档/更新时间戳 → 有变更才 commit & push。
+# 每周自动更新：抓取数据（占位）→ 校验 rankings 自洽 → 校验/排名/渲染页面 → 有变更才 commit & push。
 #
 # 部署方式：GitHub Pages 的 branch 部署
 #   Settings → Pages → Source: Deploy from a branch → main / (root)
@@ -36,7 +36,11 @@ jobs:
       - name: Fetch models (placeholder)
         run: python scripts/fetch_models.py
 
-      - name: Build site (validate -> ranking -> archive -> timestamp)
+      # build 前先校验已提交的 rankings.json 自洽（weights_hash / weighted / total 与 weights、raw 对得上），手改 JSON 不一致直接拦住
+      - name: Verify rankings self-consistency
+        run: python scripts/ranking.py --verify
+
+      - name: Build site (validate -> ranking -> render index & archive)
         run: python scripts/build_site.py
 
       - name: Commit and push only if there are changes

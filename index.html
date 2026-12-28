@@ -4,40 +4,793 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>大模型使用指南</title>
-<meta name="description" content="国内外大模型排行与价格对比。当前为骨架占位页，内容待接入。">
+<meta name="description" content="大模型使用指南：按场景查看模型排名、权重、置信度与来源。当前为 MOCK 占位数据。">
 <meta name="theme-color" content="#05060d">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <style>
-  :root { color-scheme: dark; }
-  html, body { margin: 0; min-height: 100%; background: #05060d; color: #eef2ff; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-  main { min-height: 100dvh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
-  .card { max-width: 560px; padding: 28px 24px; border-radius: 20px; background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.1); }
-  h1 { margin: 0 0 10px; font-size: clamp(24px, 6vw, 34px); letter-spacing: -.02em; line-height: 1.2; }
-  h1 span { background: linear-gradient(92deg, #67e8f9, #818cf8 46%, #c084fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  p { margin: 8px 0 0; color: #a3adc9; font-size: 14px; line-height: 1.7; }
-  ul { margin: 14px 0 0; padding-left: 18px; color: #a3adc9; font-size: 13px; line-height: 1.9; }
-  code { color: #67e8f9; font-size: 12.5px; }
-  .meta { font-size: 12px; color: #6b7594; }
+:root{color-scheme:dark;--bg:#05060d;--text:#eef2ff;--muted:#9aa5c3;--faint:#6b7594;--line:rgba(255,255,255,.10);--glass:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02));--cyan:#67e8f9;--indigo:#818cf8;--purple:#c084fc;--radius:18px;}
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
+body{min-height:100dvh;background-image:radial-gradient(620px 420px at 12% -6%,rgba(103,232,249,.11),transparent 62%),radial-gradient(720px 480px at 96% 0%,rgba(192,132,252,.11),transparent 62%);background-attachment:fixed;}
+a{color:var(--cyan);}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:18px 14px 36px;}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+.hero{padding:6px 2px 2px;}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:11.5px;line-height:1.5;color:var(--muted);letter-spacing:.02em;text-decoration:none;}
+.pill.mock{color:#f0abfc;border-color:rgba(192,132,252,.45);border-style:dashed;background:rgba(192,132,252,.08);}
+h1{margin:12px 0 8px;font-size:clamp(26px,7vw,38px);line-height:1.15;letter-spacing:-.02em;}
+h1 .grad{background:linear-gradient(92deg,#67e8f9,#818cf8 46%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.lead{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75;}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;line-height:1.6;color:var(--faint);}
+.meta-row b{color:var(--muted);font-weight:600;}
+.guide{padding:14px 16px;margin-top:14px;}
+.guide h2{margin:0 0 8px;font-size:14px;letter-spacing:.01em;}
+.guide ul{margin:0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.85;}
+.guide li+li{margin-top:3px;}
+.guide b{color:var(--text);font-weight:600;}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:10px -2px 0;background:linear-gradient(180deg,rgba(5,6,13,.97) 62%,rgba(5,6,13,0));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;appearance:none;cursor:pointer;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--muted);font:inherit;font-size:13px;line-height:1.4;white-space:nowrap;transition:color .15s,border-color .15s,background .15s;}
+.tab:hover{color:var(--text);}
+.tab[aria-selected="true"]{color:#06101c;background:linear-gradient(92deg,#67e8f9,#a5b4fc);border-color:transparent;font-weight:600;box-shadow:0 0 18px rgba(103,232,249,.25);}
+.tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+.panel{margin-top:6px;}
+.panel[hidden]{display:none;}
+.rank-head{padding:16px;}
+.rank-head h2{margin:0;font-size:20px;line-height:1.3;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.scenario-id{font-size:11px;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-weight:400;}
+.conf-line{margin:10px 0 0;font-size:14px;line-height:1.7;}
+.conf-note{margin:4px 0 0;font-size:12px;color:var(--faint);line-height:1.7;}
+.weights{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.chip{font-size:11px;line-height:1.5;color:var(--muted);padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);}
+.chip.zero{color:var(--faint);opacity:.75;}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;line-height:1.55;border:1px solid transparent;white-space:nowrap;vertical-align:baseline;}
+.conf-high{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35);}
+.conf-medium{color:#a5b4fc;background:rgba(129,140,248,.14);border-color:rgba(129,140,248,.38);}
+.conf-low{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.38);}
+.status-pending{color:#fdba74;background:rgba(251,146,60,.13);border-color:rgba(251,146,60,.4);}
+.status-verified{color:#7dd3fc;background:rgba(56,189,248,.10);border-color:rgba(56,189,248,.3);}
+.badge-mock{color:#f0abfc;background:rgba(192,132,252,.10);border-color:rgba(192,132,252,.45);border-style:dashed;}
+.badge-down{color:#fda4af;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.4);}
+details.tech{margin-top:10px;font-size:12px;color:var(--faint);}
+details.tech summary{cursor:pointer;color:var(--muted);font-size:12px;width:fit-content;}
+details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+.tech-grid{margin-top:8px;display:grid;gap:4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.65;word-break:break-all;}
+.tech-grid span{color:var(--faint);margin-right:6px;}
+.cards{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px;}
+.model-card{padding:14px 16px;}
+.card-top{display:flex;align-items:flex-start;gap:12px;}
+.rank-no{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#06101c;background:linear-gradient(135deg,#67e8f9,#a5b4fc);box-shadow:0 0 16px rgba(103,232,249,.22);}
+.rank-no.r2{background:linear-gradient(135deg,#a5b4fc,#c084fc);}
+.rank-no.r3{background:linear-gradient(135deg,#c084fc,#f0abfc);}
+.card-title{flex:1 1 auto;min-width:0;}
+.card-title h3{margin:0;font-size:17px;line-height:1.35;}
+.card-sub{margin:2px 0 0;font-size:12px;color:var(--faint);line-height:1.5;}
+.total{flex:0 0 auto;text-align:right;}
+.total b{display:block;font-size:24px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(92deg,#67e8f9,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.total span{font-size:10.5px;color:var(--faint);letter-spacing:.04em;}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.dims{display:grid;gap:6px;margin-top:12px;}
+.dim{display:grid;grid-template-columns:48px 1fr minmax(92px,auto);align-items:center;gap:8px;}
+.dim-name{font-size:12px;color:var(--muted);white-space:nowrap;}
+.dim-track{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;}
+.dim-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#67e8f9,#818cf8 60%,#c084fc);opacity:.9;}
+.dim.zero .dim-fill{opacity:.22;}
+.dim-val{text-align:right;font-size:10.5px;color:var(--faint);line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.dim-val b{display:block;font-size:12.5px;color:var(--text);font-weight:600;}
+.pricing{margin:12px 0 0;padding-top:10px;border-top:1px dashed rgba(255,255,255,.09);font-size:12px;color:var(--muted);line-height:1.7;}
+.model-note{margin:6px 0 0;font-size:12px;color:#fcd34d;line-height:1.65;}
+.sources{margin-top:9px;font-size:12px;}
+.sources-label{display:block;color:var(--faint);margin-bottom:4px;}
+.sources ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;}
+.sources li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;line-height:1.5;}
+.sources a{word-break:break-all;text-decoration:none;border-bottom:1px solid rgba(103,232,249,.3);}
+.muted{color:var(--faint);}
+.excluded{margin:10px 2px 0;font-size:12px;color:var(--faint);line-height:1.7;}
+.excluded b{color:var(--muted);}
+.footer{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;line-height:1.8;color:var(--faint);}
+.footer a{color:var(--muted);}
+@media (min-width:720px){.wrap{padding:26px 20px 44px;}.rank-head{padding:18px 20px;}.model-card{padding:16px 20px;}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 </style>
 </head>
 <body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow"><span class="pill">骨架阶段 · 排名页面已接入</span><span class="pill mock">MOCK 数据</span></div>
+  <h1>大模型<span class="grad">使用指南</span></h1>
+  <p class="lead">按场景查看模型排名、权重、置信度与来源。当前为骨架阶段：3 条模型数据是 MOCK 占位，占位来源统一标注「MOCK 占位」，真实抓取替换后标注自动消失。</p>
+  <div class="meta-row">
+    <span><b>最后成功更新</b>：<time id="last-updated" datetime="2026-12-28T10:57:28+08:00">2026-12-28 10:57</time></span>
+    <span><b>模型</b> 3（上榜 3 / 排除 0）</span>
+    <span><b>榜单</b> 11</span>
+    <span><b>数据契约</b> models 0.2.0 · rankings 0.3.0</span>
+  </div>
+</header>
+
+<section class="guide glass" aria-label="置信度与来源说明">
+  <h2>置信度与来源怎么看</h2>
+  <ul>
+    <li><b>榜单置信度</b>是保守口径：取该榜上榜模型置信度的最低档。榜里只要有 1 个 low 模型，整条榜单就是 low；括号里直接写明有几个低置信模型。</li>
+    <li><b>模型置信度</b>（high / medium / low）是模型自己的，标在每张模型卡片上，不随榜单一起变。</li>
+    <li><b>模型状态</b>：<span class="badge status-pending">status=pending · 待核实</span> 表示还有字段待核实；<span class="badge status-verified">status=verified</span> 表示已核实。</li>
+    <li><b>来源 MOCK 占位</b>：来源 URL 指向 example.com 或 /mock/ 占位地址，不是真实网页；真实抓取替换后该标注自动消失。</li>
+  </ul>
+</section>
+<nav class="tabs" role="tablist" aria-label="场景榜单"><button class="tab" type="button" role="tab" id="tab-general" data-scenario="general" aria-controls="panel-general" aria-selected="true" tabindex="0">综合</button><button class="tab" type="button" role="tab" id="tab-coding" data-scenario="coding" aria-controls="panel-coding" aria-selected="false" tabindex="-1">编码</button><button class="tab" type="button" role="tab" id="tab-writing" data-scenario="writing" aria-controls="panel-writing" aria-selected="false" tabindex="-1">写作</button><button class="tab" type="button" role="tab" id="tab-image" data-scenario="image" aria-controls="panel-image" aria-selected="false" tabindex="-1">图像</button><button class="tab" type="button" role="tab" id="tab-video" data-scenario="video" aria-controls="panel-video" aria-selected="false" tabindex="-1">视频</button><button class="tab" type="button" role="tab" id="tab-office" data-scenario="office" aria-controls="panel-office" aria-selected="false" tabindex="-1">办公</button><button class="tab" type="button" role="tab" id="tab-study" data-scenario="study" aria-controls="panel-study" aria-selected="false" tabindex="-1">学习</button><button class="tab" type="button" role="tab" id="tab-search" data-scenario="search" aria-controls="panel-search" aria-selected="false" tabindex="-1">搜索</button><button class="tab" type="button" role="tab" id="tab-agent" data-scenario="agent" aria-controls="panel-agent" aria-selected="false" tabindex="-1">智能体</button><button class="tab" type="button" role="tab" id="tab-multimodal" data-scenario="multimodal" aria-controls="panel-multimodal" aria-selected="false" tabindex="-1">多模态</button><button class="tab" type="button" role="tab" id="tab-cost" data-scenario="cost" aria-controls="panel-cost" aria-selected="false" tabindex="-1">性价比</button></nav>
 <main>
-  <section class="card">
-    <h1>大模型使用指南 <span>骨架占位</span></h1>
-    <p>本页是骨架阶段的占位文件。页面内容将由 <code>scripts/build_site.py</code> 生成，当前尚无业务逻辑。</p>
-    <ul>
-      <li>数据：<code>data/models.json</code>（3 条 mock 占位）</li>
-      <li>契约：<code>data/models.schema.json</code></li>
-      <li>归档目录：<code>archive/YYYY-MM-DD.html</code></li>
-      <li>更新：<code>.github/workflows/weekly.yml</code>（每周一 12:00 北京时间）</li>
-    </ul>
-    <p class="meta">最后成功更新：<time id="last-updated" datetime="2026-12-28T10:48:53+08:00">2026-12-28 10:48</time></p>
-  </section>
+
+<section class="panel" role="tabpanel" id="panel-general" data-scenario="general" aria-labelledby="tab-general">
+  <header class="rank-head glass">
+    <h2>综合 <span class="scenario-id">general</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 45%</span><span class="chip">性价比 30%</span><span class="chip">速度 8%</span><span class="chip">稳定性 8%</span><span class="chip">生态 6%</span><span class="chip">隐私 3%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>88.8</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>40.95</b><span>原始 91 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>28.5</b><span>原始 95 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>5.92</b><span>原始 74 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>6.56</b><span>原始 82 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>4.8</b><span>原始 80 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>84.9</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>42.75</b><span>原始 95 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>21</b><span>原始 70 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>6.24</b><span>原始 78 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>7.36</b><span>原始 92 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>5.76</b><span>原始 96 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>1.74</b><span>原始 58 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>84.4</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>39.6</b><span>原始 88 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>25.8</b><span>原始 86 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>6.08</b><span>原始 76 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>6.4</b><span>原始 80 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>4.44</b><span>原始 74 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>2.04</b><span>原始 68 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-coding" data-scenario="coding" aria-labelledby="tab-coding" hidden>
+  <header class="rank-head glass">
+    <h2>编码 <span class="scenario-id">coding</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 38%</span><span class="chip">性价比 27%</span><span class="chip">速度 18%</span><span class="chip">稳定性 8%</span><span class="chip">生态 6%</span><span class="chip">隐私 3%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:72ec135c81d0370e1641d932c2e3a6335ddca002b2fcb4f062e2a39968f29c7a</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>87.0</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>34.58</b><span>原始 91 · 权重 38%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>25.65</b><span>原始 95 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>13.32</b><span>原始 74 · 权重 18%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>6.56</b><span>原始 82 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>4.8</b><span>原始 80 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>83.9</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>36.1</b><span>原始 95 · 权重 38%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>18.9</b><span>原始 70 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>14.04</b><span>原始 78 · 权重 18%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>7.36</b><span>原始 92 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>5.76</b><span>原始 96 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>1.74</b><span>原始 58 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>83.2</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>33.44</b><span>原始 88 · 权重 38%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>23.22</b><span>原始 86 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>13.68</b><span>原始 76 · 权重 18%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>6.4</b><span>原始 80 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>4.44</b><span>原始 74 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>2.04</b><span>原始 68 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-writing" data-scenario="writing" aria-labelledby="tab-writing" hidden>
+  <header class="rank-head glass">
+    <h2>写作 <span class="scenario-id">writing</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 48%</span><span class="chip">性价比 22%</span><span class="chip">速度 8%</span><span class="chip">稳定性 10%</span><span class="chip">生态 8%</span><span class="chip">隐私 4%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:1f51aac05dbdd117c27b4533fb5299213cf48acf81a471f0fb7de868b4ef795c</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>87.9</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>43.68</b><span>原始 91 · 权重 48%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>20.9</b><span>原始 95 · 权重 22%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>5.92</b><span>原始 74 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>8.2</b><span>原始 82 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>6.4</b><span>原始 80 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.8</b><span>原始 70 · 权重 4%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>86.4</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>45.6</b><span>原始 95 · 权重 48%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>15.4</b><span>原始 70 · 权重 22%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>6.24</b><span>原始 78 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>9.2</b><span>原始 92 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>7.68</b><span>原始 96 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>2.32</b><span>原始 58 · 权重 4%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>83.9</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>42.24</b><span>原始 88 · 权重 48%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>18.92</b><span>原始 86 · 权重 22%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>6.08</b><span>原始 76 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>8</b><span>原始 80 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>5.92</b><span>原始 74 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>2.72</b><span>原始 68 · 权重 4%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-image" data-scenario="image" aria-labelledby="tab-image" hidden>
+  <header class="rank-head glass">
+    <h2>图像 <span class="scenario-id">image</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 52%</span><span class="chip">性价比 24%</span><span class="chip">速度 10%</span><span class="chip">稳定性 7%</span><span class="chip">生态 5%</span><span class="chip">隐私 2%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:89749b2c01903107790973b7806d996b9e4d063c23183591b79d9bfeb21c5cb4</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>88.7</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>47.32</b><span>原始 91 · 权重 52%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>22.8</b><span>原始 95 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>7.4</b><span>原始 74 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>5.74</b><span>原始 82 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>4</b><span>原始 80 · 权重 5%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>1.4</b><span>原始 70 · 权重 2%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>86.4</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>49.4</b><span>原始 95 · 权重 52%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>16.8</b><span>原始 70 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>7.8</b><span>原始 78 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>6.44</b><span>原始 92 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>4.8</b><span>原始 96 · 权重 5%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>1.16</b><span>原始 58 · 权重 2%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>84.7</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>45.76</b><span>原始 88 · 权重 52%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>20.64</b><span>原始 86 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>7.6</b><span>原始 76 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>5.6</b><span>原始 80 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>3.7</b><span>原始 74 · 权重 5%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>1.36</b><span>原始 68 · 权重 2%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-video" data-scenario="video" aria-labelledby="tab-video" hidden>
+  <header class="rank-head glass">
+    <h2>视频 <span class="scenario-id">video</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 50%</span><span class="chip">性价比 28%</span><span class="chip">速度 9%</span><span class="chip">稳定性 6%</span><span class="chip">生态 4%</span><span class="chip">隐私 3%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:042e8c3c05b087f4ff1d7b43564352a48d9940e0ef5f17fc514dc66a2100a2a2</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>89.0</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>45.5</b><span>原始 91 · 权重 50%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>26.6</b><span>原始 95 · 权重 28%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>6.66</b><span>原始 74 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>4.92</b><span>原始 82 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>3.2</b><span>原始 80 · 权重 4%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>85.2</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>47.5</b><span>原始 95 · 权重 50%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>19.6</b><span>原始 70 · 权重 28%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>7.02</b><span>原始 78 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>5.52</b><span>原始 92 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>3.84</b><span>原始 96 · 权重 4%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>1.74</b><span>原始 58 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>84.7</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>44</b><span>原始 88 · 权重 50%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>24.08</b><span>原始 86 · 权重 28%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>6.84</b><span>原始 76 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>4.8</b><span>原始 80 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>2.96</b><span>原始 74 · 权重 4%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>2.04</b><span>原始 68 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-office" data-scenario="office" aria-labelledby="tab-office" hidden>
+  <header class="rank-head glass">
+    <h2>办公 <span class="scenario-id">office</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 35%</span><span class="chip">性价比 25%</span><span class="chip">速度 10%</span><span class="chip">稳定性 15%</span><span class="chip">生态 12%</span><span class="chip">隐私 3%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:120db4e3a8eaff31c984b7d6c9a8e314de42267195f5878fbae5df55d96854cc</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>87.0</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>31.85</b><span>原始 91 · 权重 35%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>23.75</b><span>原始 95 · 权重 25%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>7.4</b><span>原始 74 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>12.3</b><span>原始 82 · 权重 15%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>9.6</b><span>原始 80 · 权重 12%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>85.6</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>33.25</b><span>原始 95 · 权重 35%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>17.5</b><span>原始 70 · 权重 25%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>7.8</b><span>原始 78 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>13.8</b><span>原始 92 · 权重 15%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>11.52</b><span>原始 96 · 权重 12%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>1.74</b><span>原始 58 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>82.8</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>30.8</b><span>原始 88 · 权重 35%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>21.5</b><span>原始 86 · 权重 25%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>7.6</b><span>原始 76 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>12</b><span>原始 80 · 权重 15%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>8.88</b><span>原始 74 · 权重 12%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>2.04</b><span>原始 68 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-study" data-scenario="study" aria-labelledby="tab-study" hidden>
+  <header class="rank-head glass">
+    <h2>学习 <span class="scenario-id">study</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 40%</span><span class="chip">性价比 30%</span><span class="chip">速度 6%</span><span class="chip">稳定性 10%</span><span class="chip">生态 8%</span><span class="chip">隐私 6%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:a32e15d438b2750a75730df36691f3862d6576e4d683d40e823a85685328fced</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>88.1</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>36.4</b><span>原始 91 · 权重 40%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>28.5</b><span>原始 95 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>4.44</b><span>原始 74 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>8.2</b><span>原始 82 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>6.4</b><span>原始 80 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>4.2</b><span>原始 70 · 权重 6%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>84.0</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>38</b><span>原始 95 · 权重 40%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>21</b><span>原始 70 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>4.68</b><span>原始 78 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>9.2</b><span>原始 92 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>7.68</b><span>原始 96 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>3.48</b><span>原始 58 · 权重 6%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>83.6</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>35.2</b><span>原始 88 · 权重 40%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>25.8</b><span>原始 86 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>4.56</b><span>原始 76 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>8</b><span>原始 80 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>5.92</b><span>原始 74 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>4.08</b><span>原始 68 · 权重 6%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-search" data-scenario="search" aria-labelledby="tab-search" hidden>
+  <header class="rank-head glass">
+    <h2>搜索 <span class="scenario-id">search</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 44%</span><span class="chip">性价比 32%</span><span class="chip">速度 10.4%</span><span class="chip">稳定性 6.4%</span><span class="chip">生态 4.8%</span><span class="chip">隐私 2.4%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:ca3f4712feb583a61715235c7ad255675fa0a7d63b0682e9d4f645bd46b7fd55</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>88.9</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>40.04</b><span>原始 91 · 权重 44%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>30.4</b><span>原始 95 · 权重 32%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>7.696</b><span>原始 74 · 权重 10.4%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>5.248</b><span>原始 82 · 权重 6.4%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>3.84</b><span>原始 80 · 权重 4.8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>1.68</b><span>原始 70 · 权重 2.4%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>84.4</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>38.72</b><span>原始 88 · 权重 44%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>27.52</b><span>原始 86 · 权重 32%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>7.904</b><span>原始 76 · 权重 10.4%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>5.12</b><span>原始 80 · 权重 6.4%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>3.552</b><span>原始 74 · 权重 4.8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>1.632</b><span>原始 68 · 权重 2.4%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>84.2</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>41.8</b><span>原始 95 · 权重 44%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>22.4</b><span>原始 70 · 权重 32%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>8.112</b><span>原始 78 · 权重 10.4%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>5.888</b><span>原始 92 · 权重 6.4%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>4.608</b><span>原始 96 · 权重 4.8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>1.392</b><span>原始 58 · 权重 2.4%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-agent" data-scenario="agent" aria-labelledby="tab-agent" hidden>
+  <header class="rank-head glass">
+    <h2>智能体 <span class="scenario-id">agent</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 42%</span><span class="chip">性价比 24%</span><span class="chip">速度 10%</span><span class="chip">稳定性 10%</span><span class="chip">生态 11%</span><span class="chip">隐私 3%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:41b334700bed153c65ba0fadd2384752f9580af1bc08b91c5ccb6114c3717cb6</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>87.5</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>38.22</b><span>原始 91 · 权重 42%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>22.8</b><span>原始 95 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>7.4</b><span>原始 74 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>8.2</b><span>原始 82 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>8.8</b><span>原始 80 · 权重 11%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>86.0</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>39.9</b><span>原始 95 · 权重 42%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>16.8</b><span>原始 70 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>7.8</b><span>原始 78 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>9.2</b><span>原始 92 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>10.56</b><span>原始 96 · 权重 11%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>1.74</b><span>原始 58 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>83.4</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>36.96</b><span>原始 88 · 权重 42%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>20.64</b><span>原始 86 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>7.6</b><span>原始 76 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>8</b><span>原始 80 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>8.14</b><span>原始 74 · 权重 11%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>2.04</b><span>原始 68 · 权重 3%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-multimodal" data-scenario="multimodal" aria-labelledby="tab-multimodal" hidden>
+  <header class="rank-head glass">
+    <h2>多模态 <span class="scenario-id">multimodal</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip">效果 45%</span><span class="chip">性价比 27%</span><span class="chip">速度 8%</span><span class="chip">稳定性 7%</span><span class="chip">生态 9%</span><span class="chip">隐私 4%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:b71c07df2e8636810c04b7e63ff15b0d6a2ed248b98f014ae46cd7a181d4d0d9</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>88.3</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>40.95</b><span>原始 91 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>25.65</b><span>原始 95 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>5.92</b><span>原始 74 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>5.74</b><span>原始 82 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>7.2</b><span>原始 80 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.8</b><span>原始 70 · 权重 4%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>85.3</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>42.75</b><span>原始 95 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>18.9</b><span>原始 70 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>6.24</b><span>原始 78 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>6.44</b><span>原始 92 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>8.64</b><span>原始 96 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>2.32</b><span>原始 58 · 权重 4%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>83.9</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>39.6</b><span>原始 88 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>23.22</b><span>原始 86 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>6.08</b><span>原始 76 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>5.6</b><span>原始 80 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>6.66</b><span>原始 74 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>2.72</b><span>原始 68 · 权重 4%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-cost" data-scenario="cost" aria-labelledby="tab-cost" hidden>
+  <header class="rank-head glass">
+    <h2>性价比 <span class="scenario-id">cost</span></h2>
+    <p class="conf-line">榜单置信度：<span class="badge conf-low">low</span>（含 1 个低置信模型）</p>
+    <p class="conf-note">保守口径：榜单置信度取上榜模型置信度的最低档；把榜单压到 low 的是 Kimi K2.5，各模型自己的置信度见下方卡片徽章。</p>
+    <div class="weights"><span class="chip zero">效果 0%</span><span class="chip">性价比 100%</span><span class="chip zero">速度 0%</span><span class="chip zero">稳定性 0%</span><span class="chip zero">生态 0%</span><span class="chip zero">隐私 0%</span></div>
+    <details class="tech"><summary>技术字段（可复现性自证）</summary><div class="tech-grid"><div><span>algorithm_version</span>1.2.0</div><div><span>computed_at</span>2026-12-28T10:57:28+08:00</div><div><span>cost_method</span>manual_score</div><div><span>dimension_scale</span>0-100</div><div><span>tie_breaker</span>total:desc → cost:desc → effect:desc → id:asc</div><div><span>weights_hash</span>sha256:322ffd49c25b43ad88116eee0792d9314c469b2b9f1bcc87a5b32aad52c86261</div><div><span>sources</span>data/models.json、data/scenarios.json</div></div></details>
+  </header>
+  <ol class="cards">
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no" aria-label="第 1 名">#1</span>
+    <div class="card-title">
+      <h3>DeepSeek-V4</h3>
+      <p class="card-sub">DeepSeek · CN · API</p>
+    </div>
+    <div class="total"><b>95.0</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim zero"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:91%"></div></div><div class="dim-val"><b>0</b><span>原始 91 · 权重 0%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>95</b><span>原始 95 · 权重 100%</span></div></div><div class="dim zero"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>0</b><span>原始 74 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>0</b><span>原始 82 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>0</b><span>原始 80 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>0</b><span>原始 70 · 权重 0%</span></div></div></div>
+  <p class="pricing">定价：API ¥2 / ¥8 每百万 tokens（入 / 出） · 上下文：128K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/deepseek-v4/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/deepseek-v4/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r2" aria-label="第 2 名">#2</span>
+    <div class="card-title">
+      <h3>Kimi K2.5</h3>
+      <p class="card-sub">月之暗面 · CN · 订阅</p>
+    </div>
+    <div class="total"><b>86.0</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-low">模型置信度：low</span><span class="badge status-pending">status=pending · 待核实</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim zero"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:88%"></div></div><div class="dim-val"><b>0</b><span>原始 88 · 权重 0%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:86%"></div></div><div class="dim-val"><b>86</b><span>原始 86 · 权重 100%</span></div></div><div class="dim zero"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>0</b><span>原始 76 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>0</b><span>原始 80 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:74%"></div></div><div class="dim-val"><b>0</b><span>原始 74 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:68%"></div></div><div class="dim-val"><b>0</b><span>原始 68 · 权重 0%</span></div></div></div>
+  <p class="pricing">定价：订阅 ¥199/月 · 上下文：待核实</p>
+  <p class="model-note">备注：MOCK 占位数据：API 价格与上下文窗口待核实。</p>
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/kimi-k2-5/membership" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/kimi-k2-5/membership">MOCK 占位来源 · 会员页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+<li class="model-card glass">
+  <div class="card-top">
+    <span class="rank-no r3" aria-label="第 3 名">#3</span>
+    <div class="card-title">
+      <h3>GPT-5.2</h3>
+      <p class="card-sub">OpenAI · US · API + 订阅</p>
+    </div>
+    <div class="total"><b>70.0</b><span>总分</span></div>
+  </div>
+  <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span><span class="badge badge-mock">来源：MOCK 占位</span></div>
+  <div class="dims"><div class="dim zero"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>0</b><span>原始 95 · 权重 0%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>70</b><span>原始 70 · 权重 100%</span></div></div><div class="dim zero"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>0</b><span>原始 78 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:92%"></div></div><div class="dim-val"><b>0</b><span>原始 92 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:96%"></div></div><div class="dim-val"><b>0</b><span>原始 96 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:58%"></div></div><div class="dim-val"><b>0</b><span>原始 58 · 权重 0%</span></div></div></div>
+  <p class="pricing">定价：API $1.25 / $10 每百万 tokens（入 / 出） · 订阅 $20/月 · 上下文：400K</p>
+  
+  <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://example.com/mock/openai-gpt-5-2/pricing" target="_blank" rel="noopener noreferrer" title="https://example.com/mock/openai-gpt-5-2/pricing">MOCK 占位来源 · 定价页</a><span class="badge badge-mock">MOCK 占位</span></li></ul></div>
+</li>
+  </ol>
+  <p class="excluded"><b>未上榜（excluded）</b>：无</p>
+</section>
 </main>
+<footer class="footer">骨架阶段 · 模型数据 models.json 0.2.0 · 榜单 rankings.json 0.3.0 · 归档快照见 <a href="./archive/2026-12-28.html">archive/2026-12-28.html</a></footer>
+</div>
 <script>
-  if ("serviceWorker" in navigator) {
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  if (!tabs.length) return;
+  function activate(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-scenario') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.getAttribute('data-scenario') !== id;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { activate(t.getAttribute('data-scenario')); });
+    t.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+        activate(next.getAttribute('data-scenario'));
+      }
+    });
+  });
+  var hash = (location.hash || '').slice(1);
+  if (hash && tabs.some(function (t) { return t.getAttribute('data-scenario') === hash; })) activate(hash);
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("./sw.js").catch(function () {});
     });

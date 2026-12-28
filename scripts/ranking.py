@@ -7,6 +7,7 @@
 用法：
   python scripts/ranking.py                  # 全部场景
   python scripts/ranking.py --only general   # 只生成指定场景（可空格/逗号分隔多个）
+  python scripts/ranking.py --verify         # 校验 data/rankings.json：复算 weights_hash / weighted / total，不一致退出 1
 """
 from __future__ import annotations
 
@@ -238,6 +239,19 @@ def sort_rows(rows: list[dict], tie_breaker: list[str] | None = None) -> list[di
     return ordered
 
 
+def score_model(
+    raw: dict[str, float], weights: dict[str, float], factor: Decimal = Decimal("1")
+) -> tuple[dict[str, float], Decimal]:
+    """单模型计分：weighted[d] = round(raw[d] × w[d], 4)；total = round(round(Σ weighted, 1) × 降权系数, 1)。"""
+    weighted = {
+        d: float((Decimal(str(raw[d])) * Decimal(str(weights.get(d, 0)))).quantize(Q_WEIGHTED, ROUND_HALF_UP))
+        for d in DIMS
+    }
+    base_total = sum((Decimal(str(weighted[d])) for d in DIMS), Decimal("0")).quantize(Q_TOTAL, ROUND_HALF_UP)
+    total = (base_total * factor).quantize(Q_TOTAL, ROUND_HALF_UP) if factor != Decimal("1") else base_total
+    return weighted, total
+
+
 def compute_ranking(
     models: list[dict],
     scenario: str,
@@ -253,13 +267,8 @@ def compute_ranking(
     rows = []
     for m in models:
         raw = read_scores(m)
-        weighted = {
-            d: float((Decimal(str(raw[d])) * Decimal(str(w[d]))).quantize(Q_WEIGHTED, ROUND_HALF_UP))
-            for d in DIMS
-        }
-        base_total = sum(Decimal(str(weighted[d])) for d in DIMS).quantize(Q_TOTAL, ROUND_HALF_UP)
         factor = factors.get(m["id"], Decimal("1"))
-        total = (base_total * factor).quantize(Q_TOTAL, ROUND_HALF_UP) if factor != Decimal("1") else base_total
+        weighted, total = score_model(raw, w, factor)
         rows.append({"id": m["id"], "raw": raw, "weighted": weighted, "total": total, "downweight": factor})
 
     # 按 tie_breaker 链排序（total 降序 → cost 降序 → effect 降序 → id 升序），名次从 1 连续编号
@@ -352,6 +361,91 @@ def generate(only: list[str] | None = None) -> dict:
     return doc
 
 
+def verify(path: Path = RANKINGS_FILE) -> tuple[list[str], int, int]:
+    """自证一致性校验：weights_hash 必须与 weights 匹配；每个模型 weighted/total 必须能由 raw × weights（× downweight）复算。
+
+    返回 (errors, 榜单数, 模型计分条目数)；errors 为空表示通过。
+    """
+    doc = load_json(path)
+    rankings = doc.get("rankings") if isinstance(doc, dict) else None
+    if not isinstance(rankings, list) or not rankings:
+        return ["rankings 缺失或为空"], 0, 0
+
+    errors: list[str] = []
+    checked = 0
+    for idx, r in enumerate(rankings):
+        if not isinstance(r, dict):
+            errors.append(f"rankings[{idx}] 不是对象")
+            continue
+        sid = r.get("scenario") or f"rankings[{idx}]"
+        weights = r.get("weights")
+        if not isinstance(weights, dict):
+            errors.append(f"{sid}: 缺少 weights 对象")
+            continue
+        try:
+            expected_hash = weights_hash(weights)
+            w = {d: float(weights.get(d, 0)) for d in DIMS}
+        except (TypeError, ValueError) as e:
+            errors.append(f"{sid}: weights 非法（{e}）")
+            continue
+        if r.get("weights_hash") != expected_hash:
+            errors.append(f"{sid}: weights_hash 不匹配（记录 {r.get('weights_hash')!r}，复算 {expected_hash}）")
+
+        scores = r.get("scores")
+        if not isinstance(scores, dict) or not scores:
+            errors.append(f"{sid}: 缺少 scores 或为空")
+            continue
+        for mid, entry in scores.items():
+            checked += 1
+            if not isinstance(entry, dict):
+                errors.append(f"{sid} / {mid}: scores 条目不是对象")
+                continue
+            raw = entry.get("raw")
+            if not isinstance(raw, dict):
+                errors.append(f"{sid} / {mid}: 缺少 raw")
+                continue
+            try:
+                raw_vals: dict[str, float] = {}
+                for d in DIMS:
+                    v = raw.get(d)
+                    if isinstance(v, bool) or not isinstance(v, (int, float)) or not (0 <= v <= 100):
+                        raise ValueError(f"raw.{d} 必须是 0-100 的数字，实际 {v!r}")
+                    raw_vals[d] = v
+                factor_raw = entry.get("downweight", 1)
+                if isinstance(factor_raw, bool) or not isinstance(factor_raw, (int, float)):
+                    raise ValueError(f"downweight 必须是数字，实际 {factor_raw!r}")
+                factor = Decimal(str(factor_raw))
+                if not (Decimal("0") < factor <= Decimal("1")):
+                    raise ValueError(f"downweight 超出 (0, 1]，实际 {factor_raw!r}")
+                weighted, total = score_model(raw_vals, w, factor)
+            except (ValueError, TypeError, ArithmeticError) as e:
+                errors.append(f"{sid} / {mid}: {e}")
+                continue
+
+            stored_weighted = entry.get("weighted")
+            if not isinstance(stored_weighted, dict):
+                errors.append(f"{sid} / {mid}: 缺少 weighted")
+            else:
+                for d in DIMS:
+                    sv = stored_weighted.get(d)
+                    ok = (
+                        not isinstance(sv, bool)
+                        and isinstance(sv, (int, float))
+                        and Decimal(str(sv)) == Decimal(str(weighted[d]))
+                    )
+                    if not ok:
+                        errors.append(f"{sid} / {mid}: weighted.{d} 不一致（记录 {sv!r}，复算 {weighted[d]}）")
+            stored_total = entry.get("total")
+            ok = (
+                not isinstance(stored_total, bool)
+                and isinstance(stored_total, (int, float))
+                and Decimal(str(stored_total)) == total
+            )
+            if not ok:
+                errors.append(f"{sid} / {mid}: total 不一致（记录 {stored_total!r}，复算 {float(total)}）")
+    return errors, len(rankings), checked
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="按场景权重复算综合分并输出 data/rankings.json")
     parser.add_argument(
@@ -360,7 +454,35 @@ def main(argv: list[str] | None = None) -> int:
         metavar="ID",
         help="只生成指定场景 id，可空格或逗号分隔多个；不传则生成全部场景",
     )
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="只校验 data/rankings.json 的自证一致性（weights_hash 与每条 weighted/total），不一致退出 1",
+    )
     args = parser.parse_args(argv)
+
+    if args.verify:
+        if args.only:
+            print("[ranking] 失败: --verify 不能与 --only 同时使用", file=sys.stderr)
+            return 1
+        try:
+            errors, ranking_count, checked = verify()
+        except (OSError, json.JSONDecodeError) as e:
+            print(f"[ranking] verify 失败: 无法读取 {RANKINGS_FILE.relative_to(ROOT)}: {e}", file=sys.stderr)
+            return 1
+        if errors:
+            print(f"[ranking] verify 失败：{len(errors)} 处不一致", file=sys.stderr)
+            for line in errors[:30]:
+                print("  -", line, file=sys.stderr)
+            if len(errors) > 30:
+                print(f"  ... 其余 {len(errors) - 30} 处省略", file=sys.stderr)
+            return 1
+        print(
+            f"[ranking] verify 通过：{ranking_count} 条榜单 / {checked} 条模型计分，"
+            "weights_hash 与 weighted/total 全部一致"
+        )
+        return 0
+
     only = None
     if args.only:
         only = []

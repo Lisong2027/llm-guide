@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.2.0",
-  "updated_at": "2026-12-28T17:42:28+08:00",
+  "schema_version": "0.3.0",
+  "updated_at": "2026-12-28T18:03:43+08:00",
   "models": [
     {
       "id": "deepseek-flash",
@@ -19,11 +19,11 @@
       "context_window": 1000000,
       "scores": {
         "effect": 87,
-        "cost": 95,
+        "cost": 98.0,
         "speed": 82,
         "stability": 80,
         "ecosystem": 78,
-        "privacy": 70
+        "privacy": 45
       },
       "benchmarks": {},
       "sources": [
@@ -57,11 +57,11 @@
       "context_window": 1000000,
       "scores": {
         "effect": 94,
-        "cost": 78,
+        "cost": 76.9,
         "speed": 76,
         "stability": 84,
         "ecosystem": 82,
-        "privacy": 70
+        "privacy": 45
       },
       "benchmarks": {},
       "sources": [
@@ -95,11 +95,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 88,
-        "cost": 90,
+        "cost": 99.3,
         "speed": 82,
         "stability": 80,
         "ecosystem": 76,
-        "privacy": 68
+        "privacy": 45
       },
       "benchmarks": {},
       "sources": [
@@ -133,11 +133,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 94,
-        "cost": 74,
+        "cost": 62.6,
         "speed": 76,
         "stability": 84,
         "ecosystem": 80,
-        "privacy": 68
+        "privacy": 45
       },
       "benchmarks": {},
       "sources": [
@@ -171,11 +171,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 94,
-        "cost": 68,
+        "cost": 50.6,
         "speed": 88,
         "stability": 84,
         "ecosystem": 80,
-        "privacy": 68
+        "privacy": 45
       },
       "benchmarks": {},
       "sources": [
@@ -209,11 +209,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 93,
-        "cost": 70,
+        "cost": 55.9,
         "speed": 78,
         "stability": 82,
         "ecosystem": 78,
-        "privacy": 68
+        "privacy": 45
       },
       "benchmarks": {},
       "sources": [
@@ -247,11 +247,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 97,
-        "cost": 55,
+        "cost": 49.6,
         "speed": 72,
         "stability": 86,
         "ecosystem": 92,
-        "privacy": 60
+        "privacy": 80
       },
       "benchmarks": {},
       "sources": [
@@ -292,11 +292,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 95,
-        "cost": 62,
+        "cost": 54.5,
         "speed": 74,
         "stability": 86,
         "ecosystem": 92,
-        "privacy": 60
+        "privacy": 80
       },
       "benchmarks": {},
       "sources": [
@@ -337,11 +337,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 90,
-        "cost": 78,
+        "cost": 66.5,
         "speed": 80,
         "stability": 85,
         "ecosystem": 92,
-        "privacy": 60
+        "privacy": 80
       },
       "benchmarks": {},
       "sources": [
@@ -382,11 +382,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 90,
-        "cost": 78,
+        "cost": 66.5,
         "speed": 80,
         "stability": 85,
         "ecosystem": 92,
-        "privacy": 60
+        "privacy": 80
       },
       "benchmarks": {},
       "sources": [
@@ -427,11 +427,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 88,
-        "cost": 80,
+        "cost": 78.5,
         "speed": 84,
         "stability": 85,
         "ecosystem": 92,
-        "privacy": 60
+        "privacy": 80
       },
       "benchmarks": {},
       "sources": [
@@ -472,11 +472,11 @@
       "context_window": 1048576,
       "scores": {
         "effect": 82,
-        "cost": 90,
+        "cost": 86.0,
         "speed": 88,
         "stability": 83,
         "ecosystem": 90,
-        "privacy": 60
+        "privacy": 80
       },
       "benchmarks": {},
       "sources": [

@@ -142,16 +142,16 @@
         },
         "scores": {
           "type": "object",
-          "description": "六维原始分（0-100），ranking.py 按各场景权重加权后得到综合分；六维全部必填",
+          "description": "六维原始分（0-100），ranking.py 按各场景权重加权后得到综合分；六维全部必填。cost 由 ranking.py 按 API 价格公式派生（price_index）并回写，其余五维为人工初评（未接实测基准）",
           "required": ["effect", "cost", "speed", "stability", "ecosystem", "privacy"],
           "additionalProperties": false,
           "properties": {
-            "effect": { "$ref": "#/$defs/score100", "description": "效果" },
-            "cost": { "$ref": "#/$defs/score100", "description": "性价比" },
-            "speed": { "$ref": "#/$defs/score100", "description": "速度" },
-            "stability": { "$ref": "#/$defs/score100", "description": "稳定性" },
-            "ecosystem": { "$ref": "#/$defs/score100", "description": "生态" },
-            "privacy": { "$ref": "#/$defs/score100", "description": "隐私" }
+            "effect": { "$ref": "#/$defs/score100", "description": "效果（人工初评，未接实测基准）" },
+            "cost": { "$ref": "#/$defs/score100", "description": "性价比：由 ranking.py 的 price_cost 按 API 价格派生并回写，不手填" },
+            "speed": { "$ref": "#/$defs/score100", "description": "速度（人工初评，未接实测基准）" },
+            "stability": { "$ref": "#/$defs/score100", "description": "稳定性（人工初评，未接实测基准）" },
+            "ecosystem": { "$ref": "#/$defs/score100", "description": "生态（人工初评，未接实测基准）" },
+            "privacy": { "$ref": "#/$defs/score100", "description": "隐私（人工评分，口径见 README「privacy 维度评分口径」）" }
           }
         },
         "benchmarks": {

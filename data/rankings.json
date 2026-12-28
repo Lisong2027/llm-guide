@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.3.0",
-  "updated_at": "2026-12-28T17:28:06+08:00",
+  "schema_version": "0.4.0",
+  "updated_at": "2026-12-28T18:03:43+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -14,7 +14,7 @@
         "privacy": 0.03
       },
       "weights_hash": "sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -22,8 +22,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -42,248 +42,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
-        "deepseek-flash": {
-          "raw": {
-            "effect": 87,
-            "cost": 95,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 78,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 39.15,
-            "cost": 28.5,
-            "speed": 6.56,
-            "stability": 6.4,
-            "ecosystem": 4.68,
-            "privacy": 2.1
-          },
-          "total": 87.4
-        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
-            "cost": 90,
+            "cost": 99.3,
             "speed": 82,
             "stability": 80,
             "ecosystem": 76,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 39.6,
-            "cost": 27.0,
+            "cost": 29.79,
             "speed": 6.56,
             "stability": 6.4,
             "ecosystem": 4.56,
-            "privacy": 2.04
+            "privacy": 1.35
           },
-          "total": 86.2
+          "total": 88.3
         },
-        "deepseek-v4-pro": {
+        "deepseek-flash": {
           "raw": {
-            "effect": 94,
-            "cost": 78,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 82,
-            "privacy": 70
+            "effect": 87,
+            "cost": 98.0,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 78,
+            "privacy": 45
           },
           "weighted": {
-            "effect": 42.3,
-            "cost": 23.4,
-            "speed": 6.08,
-            "stability": 6.72,
-            "ecosystem": 4.92,
-            "privacy": 2.1
+            "effect": 39.15,
+            "cost": 29.4,
+            "speed": 6.56,
+            "stability": 6.4,
+            "ecosystem": 4.68,
+            "privacy": 1.35
           },
-          "total": 85.5
-        },
-        "gemini-3.5-flash-lite": {
-          "raw": {
-            "effect": 82,
-            "cost": 90,
-            "speed": 88,
-            "stability": 83,
-            "ecosystem": 90,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 36.9,
-            "cost": 27.0,
-            "speed": 7.04,
-            "stability": 6.64,
-            "ecosystem": 5.4,
-            "privacy": 1.8
-          },
-          "total": 84.8
+          "total": 87.5
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 39.6,
-            "cost": 24.0,
+            "cost": 23.55,
             "speed": 6.72,
             "stability": 6.8,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
+          },
+          "total": 84.6
+        },
+        "deepseek-v4-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 76.9,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 82,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 42.3,
+            "cost": 23.07,
+            "speed": 6.08,
+            "stability": 6.72,
+            "ecosystem": 4.92,
+            "privacy": 1.35
           },
           "total": 84.4
+        },
+        "gemini-3.5-flash-lite": {
+          "raw": {
+            "effect": 82,
+            "cost": 86.0,
+            "speed": 88,
+            "stability": 83,
+            "ecosystem": 90,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 36.9,
+            "cost": 25.8,
+            "speed": 7.04,
+            "stability": 6.64,
+            "ecosystem": 5.4,
+            "privacy": 2.4
+          },
+          "total": 84.2
         },
         "gemini-4-hydrogen": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 40.5,
-            "cost": 23.4,
+            "cost": 19.95,
             "speed": 6.4,
             "stability": 6.8,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 84.4
+          "total": 81.6
         },
         "gemini-helium": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 40.5,
-            "cost": 23.4,
+            "cost": 19.95,
             "speed": 6.4,
             "stability": 6.8,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 84.4
+          "total": 81.6
         },
         "kimi-k3.1-pro": {
           "raw": {
             "effect": 94,
-            "cost": 74,
+            "cost": 62.6,
             "speed": 76,
             "stability": 84,
             "ecosystem": 80,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 42.3,
-            "cost": 22.2,
+            "cost": 18.78,
             "speed": 6.08,
             "stability": 6.72,
             "ecosystem": 4.8,
-            "privacy": 2.04
+            "privacy": 1.35
           },
-          "total": 84.1
-        },
-        "kimi-k3.1-pro-highspeed": {
-          "raw": {
-            "effect": 94,
-            "cost": 68,
-            "speed": 88,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 42.3,
-            "cost": 20.4,
-            "speed": 7.04,
-            "stability": 6.72,
-            "ecosystem": 4.8,
-            "privacy": 2.04
-          },
-          "total": 83.3
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 41.85,
-            "cost": 21.0,
-            "speed": 6.24,
-            "stability": 6.56,
-            "ecosystem": 4.68,
-            "privacy": 2.04
-          },
-          "total": 82.4
+          "total": 80.0
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 42.75,
-            "cost": 18.6,
+            "cost": 16.35,
             "speed": 5.92,
             "stability": 6.88,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 81.5
+          "total": 79.8
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 43.65,
-            "cost": 16.5,
+            "cost": 14.88,
             "speed": 5.76,
             "stability": 6.88,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 80.1
+          "total": 79.1
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 41.85,
+            "cost": 16.77,
+            "speed": 6.24,
+            "stability": 6.56,
+            "ecosystem": 4.68,
+            "privacy": 1.35
+          },
+          "total": 77.5
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 42.3,
+            "cost": 15.18,
+            "speed": 7.04,
+            "stability": 6.72,
+            "ecosystem": 4.8,
+            "privacy": 1.35
+          },
+          "total": 77.4
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "kimi-k3.2-flash": 2,
-        "deepseek-v4-pro": 3,
-        "gemini-3.5-flash-lite": 4,
-        "gemini-3.8-flash": 5,
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
+        "gemini-3.8-flash": 3,
+        "deepseek-v4-pro": 4,
+        "gemini-3.5-flash-lite": 5,
         "gemini-4-hydrogen": 6,
         "gemini-helium": 7,
         "kimi-k3.1-pro": 8,
-        "kimi-k3.1-pro-highspeed": 9,
-        "kimi-k3": 10,
-        "gemini-4-neon": 11,
-        "gemini-4-carbon": 12
+        "gemini-4-neon": 9,
+        "gemini-4-carbon": 10,
+        "kimi-k3": 11,
+        "kimi-k3.1-pro-highspeed": 12
       }
     },
     {
@@ -298,7 +298,7 @@
         "privacy": 0.03
       },
       "weights_hash": "sha256:72ec135c81d0370e1641d932c2e3a6335ddca002b2fcb4f062e2a39968f29c7a",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -306,8 +306,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -326,248 +326,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
-        "deepseek-flash": {
-          "raw": {
-            "effect": 87,
-            "cost": 95,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 78,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 33.06,
-            "cost": 25.65,
-            "speed": 14.76,
-            "stability": 6.4,
-            "ecosystem": 4.68,
-            "privacy": 2.1
-          },
-          "total": 86.7
-        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
-            "cost": 90,
+            "cost": 99.3,
             "speed": 82,
             "stability": 80,
             "ecosystem": 76,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 33.44,
-            "cost": 24.3,
+            "cost": 26.811,
             "speed": 14.76,
             "stability": 6.4,
             "ecosystem": 4.56,
-            "privacy": 2.04
+            "privacy": 1.35
           },
-          "total": 85.5
+          "total": 87.3
+        },
+        "deepseek-flash": {
+          "raw": {
+            "effect": 87,
+            "cost": 98.0,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 33.06,
+            "cost": 26.46,
+            "speed": 14.76,
+            "stability": 6.4,
+            "ecosystem": 4.68,
+            "privacy": 1.35
+          },
+          "total": 86.7
         },
         "gemini-3.5-flash-lite": {
           "raw": {
             "effect": 82,
-            "cost": 90,
+            "cost": 86.0,
             "speed": 88,
             "stability": 83,
             "ecosystem": 90,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 31.16,
-            "cost": 24.3,
+            "cost": 23.22,
             "speed": 15.84,
             "stability": 6.64,
             "ecosystem": 5.4,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 85.1
+          "total": 84.7
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 33.44,
-            "cost": 21.6,
+            "cost": 21.195,
             "speed": 15.12,
             "stability": 6.8,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 84.3
+          "total": 84.5
         },
         "deepseek-v4-pro": {
           "raw": {
             "effect": 94,
-            "cost": 78,
+            "cost": 76.9,
             "speed": 76,
             "stability": 84,
             "ecosystem": 82,
-            "privacy": 70
+            "privacy": 45
           },
           "weighted": {
             "effect": 35.72,
-            "cost": 21.06,
+            "cost": 20.763,
             "speed": 13.68,
             "stability": 6.72,
             "ecosystem": 4.92,
-            "privacy": 2.1
+            "privacy": 1.35
           },
-          "total": 84.2
+          "total": 83.2
         },
         "gemini-4-hydrogen": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 34.2,
-            "cost": 21.06,
+            "cost": 17.955,
             "speed": 14.4,
             "stability": 6.8,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 83.8
+          "total": 81.3
         },
         "gemini-helium": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 34.2,
-            "cost": 21.06,
+            "cost": 17.955,
             "speed": 14.4,
             "stability": 6.8,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 83.8
-        },
-        "kimi-k3.1-pro-highspeed": {
-          "raw": {
-            "effect": 94,
-            "cost": 68,
-            "speed": 88,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 35.72,
-            "cost": 18.36,
-            "speed": 15.84,
-            "stability": 6.72,
-            "ecosystem": 4.8,
-            "privacy": 2.04
-          },
-          "total": 83.5
+          "total": 81.3
         },
         "kimi-k3.1-pro": {
           "raw": {
             "effect": 94,
-            "cost": 74,
+            "cost": 62.6,
             "speed": 76,
             "stability": 84,
             "ecosystem": 80,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 35.72,
-            "cost": 19.98,
+            "cost": 16.902,
             "speed": 13.68,
             "stability": 6.72,
             "ecosystem": 4.8,
-            "privacy": 2.04
+            "privacy": 1.35
           },
-          "total": 82.9
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 35.34,
-            "cost": 18.9,
-            "speed": 14.04,
-            "stability": 6.56,
-            "ecosystem": 4.68,
-            "privacy": 2.04
-          },
-          "total": 81.6
+          "total": 79.2
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 36.1,
-            "cost": 16.74,
+            "cost": 14.715,
             "speed": 13.32,
             "stability": 6.88,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 80.4
+          "total": 78.9
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 35.72,
+            "cost": 13.662,
+            "speed": 15.84,
+            "stability": 6.72,
+            "ecosystem": 4.8,
+            "privacy": 1.35
+          },
+          "total": 78.1
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 36.86,
-            "cost": 14.85,
+            "cost": 13.392,
             "speed": 12.96,
             "stability": 6.88,
             "ecosystem": 5.52,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 78.9
+          "total": 78.0
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 35.34,
+            "cost": 15.093,
+            "speed": 14.04,
+            "stability": 6.56,
+            "ecosystem": 4.68,
+            "privacy": 1.35
+          },
+          "total": 77.1
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "kimi-k3.2-flash": 2,
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
         "gemini-3.5-flash-lite": 3,
         "gemini-3.8-flash": 4,
         "deepseek-v4-pro": 5,
         "gemini-4-hydrogen": 6,
         "gemini-helium": 7,
-        "kimi-k3.1-pro-highspeed": 8,
-        "kimi-k3.1-pro": 9,
-        "kimi-k3": 10,
-        "gemini-4-neon": 11,
-        "gemini-4-carbon": 12
+        "kimi-k3.1-pro": 8,
+        "gemini-4-neon": 9,
+        "kimi-k3.1-pro-highspeed": 10,
+        "gemini-4-carbon": 11,
+        "kimi-k3": 12
       }
     },
     {
@@ -582,7 +582,7 @@
         "privacy": 0.04
       },
       "weights_hash": "sha256:1f51aac05dbdd117c27b4533fb5299213cf48acf81a471f0fb7de868b4ef795c",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -590,8 +590,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -610,248 +610,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
-        "deepseek-flash": {
-          "raw": {
-            "effect": 87,
-            "cost": 95,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 78,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 41.76,
-            "cost": 20.9,
-            "speed": 6.56,
-            "stability": 8.0,
-            "ecosystem": 6.24,
-            "privacy": 2.8
-          },
-          "total": 86.3
-        },
-        "deepseek-v4-pro": {
-          "raw": {
-            "effect": 94,
-            "cost": 78,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 82,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 45.12,
-            "cost": 17.16,
-            "speed": 6.08,
-            "stability": 8.4,
-            "ecosystem": 6.56,
-            "privacy": 2.8
-          },
-          "total": 86.1
-        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
-            "cost": 90,
+            "cost": 99.3,
             "speed": 82,
             "stability": 80,
             "ecosystem": 76,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 42.24,
-            "cost": 19.8,
+            "cost": 21.846,
             "speed": 6.56,
             "stability": 8.0,
             "ecosystem": 6.08,
-            "privacy": 2.72
+            "privacy": 1.8
           },
-          "total": 85.4
+          "total": 86.5
         },
-        "gemini-4-hydrogen": {
+        "deepseek-flash": {
           "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
+            "effect": 87,
+            "cost": 98.0,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 78,
+            "privacy": 45
           },
           "weighted": {
-            "effect": 43.2,
-            "cost": 17.16,
-            "speed": 6.4,
-            "stability": 8.5,
-            "ecosystem": 7.36,
-            "privacy": 2.4
+            "effect": 41.76,
+            "cost": 21.56,
+            "speed": 6.56,
+            "stability": 8.0,
+            "ecosystem": 6.24,
+            "privacy": 1.8
           },
-          "total": 85.0
-        },
-        "gemini-helium": {
-          "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 43.2,
-            "cost": 17.16,
-            "speed": 6.4,
-            "stability": 8.5,
-            "ecosystem": 7.36,
-            "privacy": 2.4
-          },
-          "total": 85.0
-        },
-        "kimi-k3.1-pro": {
-          "raw": {
-            "effect": 94,
-            "cost": 74,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 45.12,
-            "cost": 16.28,
-            "speed": 6.08,
-            "stability": 8.4,
-            "ecosystem": 6.4,
-            "privacy": 2.72
-          },
-          "total": 85.0
+          "total": 85.9
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 42.24,
-            "cost": 17.6,
+            "cost": 17.27,
             "speed": 6.72,
             "stability": 8.5,
             "ecosystem": 7.36,
-            "privacy": 2.4
+            "privacy": 3.2
           },
-          "total": 84.8
+          "total": 85.3
         },
-        "kimi-k3.1-pro-highspeed": {
+        "deepseek-v4-pro": {
           "raw": {
             "effect": 94,
-            "cost": 68,
-            "speed": 88,
+            "cost": 76.9,
+            "speed": 76,
             "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
+            "ecosystem": 82,
+            "privacy": 45
           },
           "weighted": {
             "effect": 45.12,
-            "cost": 14.96,
-            "speed": 7.04,
+            "cost": 16.918,
+            "speed": 6.08,
             "stability": 8.4,
-            "ecosystem": 6.4,
-            "privacy": 2.72
+            "ecosystem": 6.56,
+            "privacy": 1.8
           },
-          "total": 84.6
+          "total": 84.9
         },
         "gemini-3.5-flash-lite": {
           "raw": {
             "effect": 82,
-            "cost": 90,
+            "cost": 86.0,
             "speed": 88,
             "stability": 83,
             "ecosystem": 90,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 39.36,
-            "cost": 19.8,
+            "cost": 18.92,
             "speed": 7.04,
             "stability": 8.3,
             "ecosystem": 7.2,
-            "privacy": 2.4
+            "privacy": 3.2
           },
-          "total": 84.1
+          "total": 84.0
+        },
+        "gemini-4-hydrogen": {
+          "raw": {
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 43.2,
+            "cost": 14.63,
+            "speed": 6.4,
+            "stability": 8.5,
+            "ecosystem": 7.36,
+            "privacy": 3.2
+          },
+          "total": 83.3
+        },
+        "gemini-helium": {
+          "raw": {
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 43.2,
+            "cost": 14.63,
+            "speed": 6.4,
+            "stability": 8.5,
+            "ecosystem": 7.36,
+            "privacy": 3.2
+          },
+          "total": 83.3
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 45.6,
-            "cost": 13.64,
+            "cost": 11.99,
             "speed": 5.92,
             "stability": 8.6,
             "ecosystem": 7.36,
-            "privacy": 2.4
+            "privacy": 3.2
           },
-          "total": 83.5
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 44.64,
-            "cost": 15.4,
-            "speed": 6.24,
-            "stability": 8.2,
-            "ecosystem": 6.24,
-            "privacy": 2.72
-          },
-          "total": 83.4
+          "total": 82.7
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 46.56,
-            "cost": 12.1,
+            "cost": 10.912,
             "speed": 5.76,
             "stability": 8.6,
             "ecosystem": 7.36,
-            "privacy": 2.4
+            "privacy": 3.2
           },
-          "total": 82.8
+          "total": 82.4
+        },
+        "kimi-k3.1-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 62.6,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 45.12,
+            "cost": 13.772,
+            "speed": 6.08,
+            "stability": 8.4,
+            "ecosystem": 6.4,
+            "privacy": 1.8
+          },
+          "total": 81.6
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 45.12,
+            "cost": 11.132,
+            "speed": 7.04,
+            "stability": 8.4,
+            "ecosystem": 6.4,
+            "privacy": 1.8
+          },
+          "total": 79.9
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 44.64,
+            "cost": 12.298,
+            "speed": 6.24,
+            "stability": 8.2,
+            "ecosystem": 6.24,
+            "privacy": 1.8
+          },
+          "total": 79.4
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "deepseek-v4-pro": 2,
-        "kimi-k3.2-flash": 3,
-        "gemini-4-hydrogen": 4,
-        "gemini-helium": 5,
-        "kimi-k3.1-pro": 6,
-        "gemini-3.8-flash": 7,
-        "kimi-k3.1-pro-highspeed": 8,
-        "gemini-3.5-flash-lite": 9,
-        "gemini-4-neon": 10,
-        "kimi-k3": 11,
-        "gemini-4-carbon": 12
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
+        "gemini-3.8-flash": 3,
+        "deepseek-v4-pro": 4,
+        "gemini-3.5-flash-lite": 5,
+        "gemini-4-hydrogen": 6,
+        "gemini-helium": 7,
+        "gemini-4-neon": 8,
+        "gemini-4-carbon": 9,
+        "kimi-k3.1-pro": 10,
+        "kimi-k3.1-pro-highspeed": 11,
+        "kimi-k3": 12
       }
     },
     {
@@ -866,7 +866,7 @@
         "privacy": 0.02
       },
       "weights_hash": "sha256:89749b2c01903107790973b7806d996b9e4d063c23183591b79d9bfeb21c5cb4",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -874,8 +874,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -894,248 +894,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
+        "kimi-k3.2-flash": {
+          "raw": {
+            "effect": 88,
+            "cost": 99.3,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 76,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 45.76,
+            "cost": 23.832,
+            "speed": 8.2,
+            "stability": 5.6,
+            "ecosystem": 3.8,
+            "privacy": 0.9
+          },
+          "total": 88.1
+        },
         "deepseek-flash": {
           "raw": {
             "effect": 87,
-            "cost": 95,
+            "cost": 98.0,
             "speed": 82,
             "stability": 80,
             "ecosystem": 78,
-            "privacy": 70
+            "privacy": 45
           },
           "weighted": {
             "effect": 45.24,
-            "cost": 22.8,
+            "cost": 23.52,
             "speed": 8.2,
             "stability": 5.6,
             "ecosystem": 3.9,
-            "privacy": 1.4
+            "privacy": 0.9
           },
-          "total": 87.1
+          "total": 87.4
         },
         "deepseek-v4-pro": {
           "raw": {
             "effect": 94,
-            "cost": 78,
+            "cost": 76.9,
             "speed": 76,
             "stability": 84,
             "ecosystem": 82,
-            "privacy": 70
+            "privacy": 45
           },
           "weighted": {
             "effect": 48.88,
-            "cost": 18.72,
+            "cost": 18.456,
             "speed": 7.6,
             "stability": 5.88,
             "ecosystem": 4.1,
-            "privacy": 1.4
+            "privacy": 0.9
           },
-          "total": 86.6
-        },
-        "kimi-k3.2-flash": {
-          "raw": {
-            "effect": 88,
-            "cost": 90,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 76,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 45.76,
-            "cost": 21.6,
-            "speed": 8.2,
-            "stability": 5.6,
-            "ecosystem": 3.8,
-            "privacy": 1.36
-          },
-          "total": 86.3
-        },
-        "kimi-k3.1-pro": {
-          "raw": {
-            "effect": 94,
-            "cost": 74,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 48.88,
-            "cost": 17.76,
-            "speed": 7.6,
-            "stability": 5.88,
-            "ecosystem": 4.0,
-            "privacy": 1.36
-          },
-          "total": 85.5
-        },
-        "gemini-4-hydrogen": {
-          "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 46.8,
-            "cost": 18.72,
-            "speed": 8.0,
-            "stability": 5.95,
-            "ecosystem": 4.6,
-            "privacy": 1.2
-          },
-          "total": 85.3
-        },
-        "gemini-helium": {
-          "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 46.8,
-            "cost": 18.72,
-            "speed": 8.0,
-            "stability": 5.95,
-            "ecosystem": 4.6,
-            "privacy": 1.2
-          },
-          "total": 85.3
-        },
-        "kimi-k3.1-pro-highspeed": {
-          "raw": {
-            "effect": 94,
-            "cost": 68,
-            "speed": 88,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 48.88,
-            "cost": 16.32,
-            "speed": 8.8,
-            "stability": 5.88,
-            "ecosystem": 4.0,
-            "privacy": 1.36
-          },
-          "total": 85.2
+          "total": 85.8
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 45.76,
-            "cost": 19.2,
+            "cost": 18.84,
             "speed": 8.4,
             "stability": 5.95,
             "ecosystem": 4.6,
-            "privacy": 1.2
+            "privacy": 1.6
           },
-          "total": 85.1
+          "total": 85.2
         },
         "gemini-3.5-flash-lite": {
           "raw": {
             "effect": 82,
-            "cost": 90,
+            "cost": 86.0,
             "speed": 88,
             "stability": 83,
             "ecosystem": 90,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 42.64,
-            "cost": 21.6,
+            "cost": 20.64,
             "speed": 8.8,
             "stability": 5.81,
             "ecosystem": 4.5,
-            "privacy": 1.2
-          },
-          "total": 84.6
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 48.36,
-            "cost": 16.8,
-            "speed": 7.8,
-            "stability": 5.74,
-            "ecosystem": 3.9,
-            "privacy": 1.36
+            "privacy": 1.6
           },
           "total": 84.0
+        },
+        "gemini-4-hydrogen": {
+          "raw": {
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 46.8,
+            "cost": 15.96,
+            "speed": 8.0,
+            "stability": 5.95,
+            "ecosystem": 4.6,
+            "privacy": 1.6
+          },
+          "total": 82.9
+        },
+        "gemini-helium": {
+          "raw": {
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 46.8,
+            "cost": 15.96,
+            "speed": 8.0,
+            "stability": 5.95,
+            "ecosystem": 4.6,
+            "privacy": 1.6
+          },
+          "total": 82.9
+        },
+        "kimi-k3.1-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 62.6,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 48.88,
+            "cost": 15.024,
+            "speed": 7.6,
+            "stability": 5.88,
+            "ecosystem": 4.0,
+            "privacy": 0.9
+          },
+          "total": 82.3
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 49.4,
-            "cost": 14.88,
+            "cost": 13.08,
             "speed": 7.4,
             "stability": 6.02,
             "ecosystem": 4.6,
-            "privacy": 1.2
+            "privacy": 1.6
           },
-          "total": 83.5
+          "total": 82.1
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 50.44,
-            "cost": 13.2,
+            "cost": 11.904,
             "speed": 7.2,
             "stability": 6.02,
             "ecosystem": 4.6,
-            "privacy": 1.2
+            "privacy": 1.6
           },
-          "total": 82.7
+          "total": 81.8
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 48.88,
+            "cost": 12.144,
+            "speed": 8.8,
+            "stability": 5.88,
+            "ecosystem": 4.0,
+            "privacy": 0.9
+          },
+          "total": 80.6
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 48.36,
+            "cost": 13.416,
+            "speed": 7.8,
+            "stability": 5.74,
+            "ecosystem": 3.9,
+            "privacy": 0.9
+          },
+          "total": 80.1
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "deepseek-v4-pro": 2,
-        "kimi-k3.2-flash": 3,
-        "kimi-k3.1-pro": 4,
-        "gemini-4-hydrogen": 5,
-        "gemini-helium": 6,
-        "kimi-k3.1-pro-highspeed": 7,
-        "gemini-3.8-flash": 8,
-        "gemini-3.5-flash-lite": 9,
-        "kimi-k3": 10,
-        "gemini-4-neon": 11,
-        "gemini-4-carbon": 12
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
+        "deepseek-v4-pro": 3,
+        "gemini-3.8-flash": 4,
+        "gemini-3.5-flash-lite": 5,
+        "gemini-4-hydrogen": 6,
+        "gemini-helium": 7,
+        "kimi-k3.1-pro": 8,
+        "gemini-4-neon": 9,
+        "gemini-4-carbon": 10,
+        "kimi-k3.1-pro-highspeed": 11,
+        "kimi-k3": 12
       }
     },
     {
@@ -1150,7 +1150,7 @@
         "privacy": 0.03
       },
       "weights_hash": "sha256:042e8c3c05b087f4ff1d7b43564352a48d9940e0ef5f17fc514dc66a2100a2a2",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -1158,8 +1158,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1178,248 +1178,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
-        "deepseek-flash": {
-          "raw": {
-            "effect": 87,
-            "cost": 95,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 78,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 43.5,
-            "cost": 26.6,
-            "speed": 7.38,
-            "stability": 4.8,
-            "ecosystem": 3.12,
-            "privacy": 2.1
-          },
-          "total": 87.5
-        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
-            "cost": 90,
+            "cost": 99.3,
             "speed": 82,
             "stability": 80,
             "ecosystem": 76,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 44.0,
-            "cost": 25.2,
+            "cost": 27.804,
             "speed": 7.38,
             "stability": 4.8,
             "ecosystem": 3.04,
-            "privacy": 2.04
+            "privacy": 1.35
           },
-          "total": 86.5
+          "total": 88.4
+        },
+        "deepseek-flash": {
+          "raw": {
+            "effect": 87,
+            "cost": 98.0,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 43.5,
+            "cost": 27.44,
+            "speed": 7.38,
+            "stability": 4.8,
+            "ecosystem": 3.12,
+            "privacy": 1.35
+          },
+          "total": 87.6
         },
         "deepseek-v4-pro": {
           "raw": {
             "effect": 94,
-            "cost": 78,
+            "cost": 76.9,
             "speed": 76,
             "stability": 84,
             "ecosystem": 82,
-            "privacy": 70
+            "privacy": 45
           },
           "weighted": {
             "effect": 47.0,
-            "cost": 21.84,
+            "cost": 21.532,
             "speed": 6.84,
             "stability": 5.04,
             "ecosystem": 3.28,
-            "privacy": 2.1
+            "privacy": 1.35
           },
-          "total": 86.1
-        },
-        "kimi-k3.1-pro": {
-          "raw": {
-            "effect": 94,
-            "cost": 74,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 47.0,
-            "cost": 20.72,
-            "speed": 6.84,
-            "stability": 5.04,
-            "ecosystem": 3.2,
-            "privacy": 2.04
-          },
-          "total": 84.8
-        },
-        "gemini-4-hydrogen": {
-          "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 45.0,
-            "cost": 21.84,
-            "speed": 7.2,
-            "stability": 5.1,
-            "ecosystem": 3.68,
-            "privacy": 1.8
-          },
-          "total": 84.6
-        },
-        "gemini-helium": {
-          "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 45.0,
-            "cost": 21.84,
-            "speed": 7.2,
-            "stability": 5.1,
-            "ecosystem": 3.68,
-            "privacy": 1.8
-          },
-          "total": 84.6
-        },
-        "gemini-3.5-flash-lite": {
-          "raw": {
-            "effect": 82,
-            "cost": 90,
-            "speed": 88,
-            "stability": 83,
-            "ecosystem": 90,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 41.0,
-            "cost": 25.2,
-            "speed": 7.92,
-            "stability": 4.98,
-            "ecosystem": 3.6,
-            "privacy": 1.8
-          },
-          "total": 84.5
+          "total": 85.0
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 44.0,
-            "cost": 22.4,
+            "cost": 21.98,
             "speed": 7.56,
             "stability": 5.1,
             "ecosystem": 3.68,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 84.5
+          "total": 84.7
         },
-        "kimi-k3.1-pro-highspeed": {
+        "gemini-3.5-flash-lite": {
+          "raw": {
+            "effect": 82,
+            "cost": 86.0,
+            "speed": 88,
+            "stability": 83,
+            "ecosystem": 90,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 41.0,
+            "cost": 24.08,
+            "speed": 7.92,
+            "stability": 4.98,
+            "ecosystem": 3.6,
+            "privacy": 2.4
+          },
+          "total": 84.0
+        },
+        "gemini-4-hydrogen": {
+          "raw": {
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 45.0,
+            "cost": 18.62,
+            "speed": 7.2,
+            "stability": 5.1,
+            "ecosystem": 3.68,
+            "privacy": 2.4
+          },
+          "total": 82.0
+        },
+        "gemini-helium": {
+          "raw": {
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 45.0,
+            "cost": 18.62,
+            "speed": 7.2,
+            "stability": 5.1,
+            "ecosystem": 3.68,
+            "privacy": 2.4
+          },
+          "total": 82.0
+        },
+        "kimi-k3.1-pro": {
           "raw": {
             "effect": 94,
-            "cost": 68,
-            "speed": 88,
+            "cost": 62.6,
+            "speed": 76,
             "stability": 84,
             "ecosystem": 80,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 47.0,
-            "cost": 19.04,
-            "speed": 7.92,
+            "cost": 17.528,
+            "speed": 6.84,
             "stability": 5.04,
             "ecosystem": 3.2,
-            "privacy": 2.04
+            "privacy": 1.35
           },
-          "total": 84.2
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 46.5,
-            "cost": 19.6,
-            "speed": 7.02,
-            "stability": 4.92,
-            "ecosystem": 3.12,
-            "privacy": 2.04
-          },
-          "total": 83.2
+          "total": 81.0
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 47.5,
-            "cost": 17.36,
+            "cost": 15.26,
             "speed": 6.66,
             "stability": 5.16,
             "ecosystem": 3.68,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 82.2
+          "total": 80.7
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 48.5,
-            "cost": 15.4,
+            "cost": 13.888,
             "speed": 6.48,
             "stability": 5.16,
             "ecosystem": 3.68,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 81.0
+          "total": 80.1
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 47.0,
+            "cost": 14.168,
+            "speed": 7.92,
+            "stability": 5.04,
+            "ecosystem": 3.2,
+            "privacy": 1.35
+          },
+          "total": 78.7
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 46.5,
+            "cost": 15.652,
+            "speed": 7.02,
+            "stability": 4.92,
+            "ecosystem": 3.12,
+            "privacy": 1.35
+          },
+          "total": 78.6
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "kimi-k3.2-flash": 2,
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
         "deepseek-v4-pro": 3,
-        "kimi-k3.1-pro": 4,
-        "gemini-4-hydrogen": 5,
-        "gemini-helium": 6,
-        "gemini-3.5-flash-lite": 7,
-        "gemini-3.8-flash": 8,
-        "kimi-k3.1-pro-highspeed": 9,
-        "kimi-k3": 10,
-        "gemini-4-neon": 11,
-        "gemini-4-carbon": 12
+        "gemini-3.8-flash": 4,
+        "gemini-3.5-flash-lite": 5,
+        "gemini-4-hydrogen": 6,
+        "gemini-helium": 7,
+        "kimi-k3.1-pro": 8,
+        "gemini-4-neon": 9,
+        "gemini-4-carbon": 10,
+        "kimi-k3.1-pro-highspeed": 11,
+        "kimi-k3": 12
       }
     },
     {
@@ -1434,7 +1434,7 @@
         "privacy": 0.03
       },
       "weights_hash": "sha256:120db4e3a8eaff31c984b7d6c9a8e314de42267195f5878fbae5df55d96854cc",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -1442,8 +1442,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1462,248 +1462,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
+        "kimi-k3.2-flash": {
+          "raw": {
+            "effect": 88,
+            "cost": 99.3,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 76,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 30.8,
+            "cost": 24.825,
+            "speed": 8.2,
+            "stability": 12.0,
+            "ecosystem": 9.12,
+            "privacy": 1.35
+          },
+          "total": 86.3
+        },
         "deepseek-flash": {
           "raw": {
             "effect": 87,
-            "cost": 95,
+            "cost": 98.0,
             "speed": 82,
             "stability": 80,
             "ecosystem": 78,
-            "privacy": 70
+            "privacy": 45
           },
           "weighted": {
             "effect": 30.45,
-            "cost": 23.75,
+            "cost": 24.5,
             "speed": 8.2,
             "stability": 12.0,
             "ecosystem": 9.36,
-            "privacy": 2.1
+            "privacy": 1.35
           },
           "total": 85.9
-        },
-        "gemini-3.5-flash-lite": {
-          "raw": {
-            "effect": 82,
-            "cost": 90,
-            "speed": 88,
-            "stability": 83,
-            "ecosystem": 90,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 28.7,
-            "cost": 22.5,
-            "speed": 8.8,
-            "stability": 12.45,
-            "ecosystem": 10.8,
-            "privacy": 1.8
-          },
-          "total": 85.1
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 30.8,
-            "cost": 20.0,
+            "cost": 19.625,
             "speed": 8.4,
             "stability": 12.75,
             "ecosystem": 11.04,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 84.8
+          "total": 85.0
         },
-        "kimi-k3.2-flash": {
+        "gemini-3.5-flash-lite": {
           "raw": {
-            "effect": 88,
-            "cost": 90,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 76,
-            "privacy": 68
+            "effect": 82,
+            "cost": 86.0,
+            "speed": 88,
+            "stability": 83,
+            "ecosystem": 90,
+            "privacy": 80
           },
           "weighted": {
-            "effect": 30.8,
-            "cost": 22.5,
-            "speed": 8.2,
-            "stability": 12.0,
-            "ecosystem": 9.12,
-            "privacy": 2.04
+            "effect": 28.7,
+            "cost": 21.5,
+            "speed": 8.8,
+            "stability": 12.45,
+            "ecosystem": 10.8,
+            "privacy": 2.4
           },
           "total": 84.7
-        },
-        "gemini-4-hydrogen": {
-          "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 31.5,
-            "cost": 19.5,
-            "speed": 8.0,
-            "stability": 12.75,
-            "ecosystem": 11.04,
-            "privacy": 1.8
-          },
-          "total": 84.6
-        },
-        "gemini-helium": {
-          "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 31.5,
-            "cost": 19.5,
-            "speed": 8.0,
-            "stability": 12.75,
-            "ecosystem": 11.04,
-            "privacy": 1.8
-          },
-          "total": 84.6
         },
         "deepseek-v4-pro": {
           "raw": {
             "effect": 94,
-            "cost": 78,
+            "cost": 76.9,
             "speed": 76,
             "stability": 84,
             "ecosystem": 82,
-            "privacy": 70
+            "privacy": 45
           },
           "weighted": {
             "effect": 32.9,
-            "cost": 19.5,
+            "cost": 19.225,
             "speed": 7.6,
             "stability": 12.6,
             "ecosystem": 9.84,
-            "privacy": 2.1
+            "privacy": 1.35
           },
-          "total": 84.5
+          "total": 83.5
         },
-        "kimi-k3.1-pro": {
+        "gemini-4-hydrogen": {
           "raw": {
-            "effect": 94,
-            "cost": 74,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
           },
           "weighted": {
-            "effect": 32.9,
-            "cost": 18.5,
-            "speed": 7.6,
-            "stability": 12.6,
-            "ecosystem": 9.6,
-            "privacy": 2.04
+            "effect": 31.5,
+            "cost": 16.625,
+            "speed": 8.0,
+            "stability": 12.75,
+            "ecosystem": 11.04,
+            "privacy": 2.4
           },
-          "total": 83.2
+          "total": 82.3
         },
-        "kimi-k3.1-pro-highspeed": {
+        "gemini-helium": {
           "raw": {
-            "effect": 94,
-            "cost": 68,
-            "speed": 88,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
           },
           "weighted": {
-            "effect": 32.9,
-            "cost": 17.0,
-            "speed": 8.8,
-            "stability": 12.6,
-            "ecosystem": 9.6,
-            "privacy": 2.04
+            "effect": 31.5,
+            "cost": 16.625,
+            "speed": 8.0,
+            "stability": 12.75,
+            "ecosystem": 11.04,
+            "privacy": 2.4
           },
-          "total": 82.9
+          "total": 82.3
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 33.25,
-            "cost": 15.5,
+            "cost": 13.625,
             "speed": 7.4,
             "stability": 12.9,
             "ecosystem": 11.04,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 81.9
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 32.55,
-            "cost": 17.5,
-            "speed": 7.8,
-            "stability": 12.3,
-            "ecosystem": 9.36,
-            "privacy": 2.04
-          },
-          "total": 81.6
+          "total": 80.6
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 33.95,
-            "cost": 13.75,
+            "cost": 12.4,
             "speed": 7.2,
             "stability": 12.9,
             "ecosystem": 11.04,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 80.6
+          "total": 79.9
+        },
+        "kimi-k3.1-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 62.6,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 32.9,
+            "cost": 15.65,
+            "speed": 7.6,
+            "stability": 12.6,
+            "ecosystem": 9.6,
+            "privacy": 1.35
+          },
+          "total": 79.7
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 32.9,
+            "cost": 12.65,
+            "speed": 8.8,
+            "stability": 12.6,
+            "ecosystem": 9.6,
+            "privacy": 1.35
+          },
+          "total": 77.9
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 32.55,
+            "cost": 13.975,
+            "speed": 7.8,
+            "stability": 12.3,
+            "ecosystem": 9.36,
+            "privacy": 1.35
+          },
+          "total": 77.3
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "gemini-3.5-flash-lite": 2,
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
         "gemini-3.8-flash": 3,
-        "kimi-k3.2-flash": 4,
-        "gemini-4-hydrogen": 5,
-        "gemini-helium": 6,
-        "deepseek-v4-pro": 7,
-        "kimi-k3.1-pro": 8,
-        "kimi-k3.1-pro-highspeed": 9,
-        "gemini-4-neon": 10,
-        "kimi-k3": 11,
-        "gemini-4-carbon": 12
+        "gemini-3.5-flash-lite": 4,
+        "deepseek-v4-pro": 5,
+        "gemini-4-hydrogen": 6,
+        "gemini-helium": 7,
+        "gemini-4-neon": 8,
+        "gemini-4-carbon": 9,
+        "kimi-k3.1-pro": 10,
+        "kimi-k3.1-pro-highspeed": 11,
+        "kimi-k3": 12
       }
     },
     {
@@ -1718,7 +1718,7 @@
         "privacy": 0.06
       },
       "weights_hash": "sha256:a32e15d438b2750a75730df36691f3862d6576e4d683d40e823a85685328fced",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -1726,8 +1726,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1746,248 +1746,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
-        "deepseek-flash": {
-          "raw": {
-            "effect": 87,
-            "cost": 95,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 78,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 34.8,
-            "cost": 28.5,
-            "speed": 4.92,
-            "stability": 8.0,
-            "ecosystem": 6.24,
-            "privacy": 4.2
-          },
-          "total": 86.7
-        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
-            "cost": 90,
+            "cost": 99.3,
             "speed": 82,
             "stability": 80,
             "ecosystem": 76,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 35.2,
-            "cost": 27.0,
+            "cost": 29.79,
             "speed": 4.92,
             "stability": 8.0,
             "ecosystem": 6.08,
-            "privacy": 4.08
+            "privacy": 2.7
           },
-          "total": 85.3
+          "total": 86.7
         },
-        "deepseek-v4-pro": {
+        "deepseek-flash": {
           "raw": {
-            "effect": 94,
-            "cost": 78,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 82,
-            "privacy": 70
+            "effect": 87,
+            "cost": 98.0,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 78,
+            "privacy": 45
           },
           "weighted": {
-            "effect": 37.6,
-            "cost": 23.4,
-            "speed": 4.56,
-            "stability": 8.4,
-            "ecosystem": 6.56,
-            "privacy": 4.2
+            "effect": 34.8,
+            "cost": 29.4,
+            "speed": 4.92,
+            "stability": 8.0,
+            "ecosystem": 6.24,
+            "privacy": 2.7
           },
-          "total": 84.7
-        },
-        "gemini-3.5-flash-lite": {
-          "raw": {
-            "effect": 82,
-            "cost": 90,
-            "speed": 88,
-            "stability": 83,
-            "ecosystem": 90,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 32.8,
-            "cost": 27.0,
-            "speed": 5.28,
-            "stability": 8.3,
-            "ecosystem": 7.2,
-            "privacy": 3.6
-          },
-          "total": 84.2
+          "total": 86.1
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 35.2,
-            "cost": 24.0,
+            "cost": 23.55,
             "speed": 5.04,
             "stability": 8.5,
             "ecosystem": 7.36,
-            "privacy": 3.6
+            "privacy": 4.8
           },
-          "total": 83.7
+          "total": 84.5
+        },
+        "gemini-3.5-flash-lite": {
+          "raw": {
+            "effect": 82,
+            "cost": 86.0,
+            "speed": 88,
+            "stability": 83,
+            "ecosystem": 90,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 32.8,
+            "cost": 25.8,
+            "speed": 5.28,
+            "stability": 8.3,
+            "ecosystem": 7.2,
+            "privacy": 4.8
+          },
+          "total": 84.2
+        },
+        "deepseek-v4-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 76.9,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 82,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 37.6,
+            "cost": 23.07,
+            "speed": 4.56,
+            "stability": 8.4,
+            "ecosystem": 6.56,
+            "privacy": 2.7
+          },
+          "total": 82.9
         },
         "gemini-4-hydrogen": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 36.0,
-            "cost": 23.4,
+            "cost": 19.95,
             "speed": 4.8,
             "stability": 8.5,
             "ecosystem": 7.36,
-            "privacy": 3.6
+            "privacy": 4.8
           },
-          "total": 83.7
+          "total": 81.4
         },
         "gemini-helium": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 36.0,
-            "cost": 23.4,
+            "cost": 19.95,
             "speed": 4.8,
             "stability": 8.5,
             "ecosystem": 7.36,
-            "privacy": 3.6
-          },
-          "total": 83.7
-        },
-        "kimi-k3.1-pro": {
-          "raw": {
-            "effect": 94,
-            "cost": 74,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 37.6,
-            "cost": 22.2,
-            "speed": 4.56,
-            "stability": 8.4,
-            "ecosystem": 6.4,
-            "privacy": 4.08
-          },
-          "total": 83.2
-        },
-        "kimi-k3.1-pro-highspeed": {
-          "raw": {
-            "effect": 94,
-            "cost": 68,
-            "speed": 88,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 37.6,
-            "cost": 20.4,
-            "speed": 5.28,
-            "stability": 8.4,
-            "ecosystem": 6.4,
-            "privacy": 4.08
-          },
-          "total": 82.2
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 37.2,
-            "cost": 21.0,
-            "speed": 4.68,
-            "stability": 8.2,
-            "ecosystem": 6.24,
-            "privacy": 4.08
+            "privacy": 4.8
           },
           "total": 81.4
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 38.0,
-            "cost": 18.6,
+            "cost": 16.35,
             "speed": 4.44,
             "stability": 8.6,
             "ecosystem": 7.36,
-            "privacy": 3.6
+            "privacy": 4.8
           },
-          "total": 80.6
+          "total": 79.6
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 38.8,
-            "cost": 16.5,
+            "cost": 14.88,
             "speed": 4.32,
             "stability": 8.6,
             "ecosystem": 7.36,
-            "privacy": 3.6
+            "privacy": 4.8
           },
-          "total": 79.2
+          "total": 78.8
+        },
+        "kimi-k3.1-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 62.6,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 37.6,
+            "cost": 18.78,
+            "speed": 4.56,
+            "stability": 8.4,
+            "ecosystem": 6.4,
+            "privacy": 2.7
+          },
+          "total": 78.4
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 37.2,
+            "cost": 16.77,
+            "speed": 4.68,
+            "stability": 8.2,
+            "ecosystem": 6.24,
+            "privacy": 2.7
+          },
+          "total": 75.8
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 37.6,
+            "cost": 15.18,
+            "speed": 5.28,
+            "stability": 8.4,
+            "ecosystem": 6.4,
+            "privacy": 2.7
+          },
+          "total": 75.6
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "kimi-k3.2-flash": 2,
-        "deepseek-v4-pro": 3,
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
+        "gemini-3.8-flash": 3,
         "gemini-3.5-flash-lite": 4,
-        "gemini-3.8-flash": 5,
+        "deepseek-v4-pro": 5,
         "gemini-4-hydrogen": 6,
         "gemini-helium": 7,
-        "kimi-k3.1-pro": 8,
-        "kimi-k3.1-pro-highspeed": 9,
-        "kimi-k3": 10,
-        "gemini-4-neon": 11,
-        "gemini-4-carbon": 12
+        "gemini-4-neon": 8,
+        "gemini-4-carbon": 9,
+        "kimi-k3.1-pro": 10,
+        "kimi-k3": 11,
+        "kimi-k3.1-pro-highspeed": 12
       }
     },
     {
@@ -2002,7 +2002,7 @@
         "privacy": 0.024
       },
       "weights_hash": "sha256:ca3f4712feb583a61715235c7ad255675fa0a7d63b0682e9d4f645bd46b7fd55",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -2010,8 +2010,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2030,248 +2030,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
-        "deepseek-flash": {
-          "raw": {
-            "effect": 87,
-            "cost": 95,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 78,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 38.28,
-            "cost": 30.4,
-            "speed": 8.528,
-            "stability": 5.12,
-            "ecosystem": 3.744,
-            "privacy": 1.68
-          },
-          "total": 87.8
-        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
-            "cost": 90,
+            "cost": 99.3,
             "speed": 82,
             "stability": 80,
             "ecosystem": 76,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 38.72,
-            "cost": 28.8,
+            "cost": 31.776,
             "speed": 8.528,
             "stability": 5.12,
             "ecosystem": 3.648,
-            "privacy": 1.632
+            "privacy": 1.08
           },
-          "total": 86.4
+          "total": 88.9
         },
-        "deepseek-v4-pro": {
+        "deepseek-flash": {
           "raw": {
-            "effect": 94,
-            "cost": 78,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 82,
-            "privacy": 70
+            "effect": 87,
+            "cost": 98.0,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 78,
+            "privacy": 45
           },
           "weighted": {
-            "effect": 41.36,
-            "cost": 24.96,
-            "speed": 7.904,
-            "stability": 5.376,
-            "ecosystem": 3.936,
-            "privacy": 1.68
+            "effect": 38.28,
+            "cost": 31.36,
+            "speed": 8.528,
+            "stability": 5.12,
+            "ecosystem": 3.744,
+            "privacy": 1.08
           },
-          "total": 85.2
-        },
-        "gemini-3.5-flash-lite": {
-          "raw": {
-            "effect": 82,
-            "cost": 90,
-            "speed": 88,
-            "stability": 83,
-            "ecosystem": 90,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 36.08,
-            "cost": 28.8,
-            "speed": 9.152,
-            "stability": 5.312,
-            "ecosystem": 4.32,
-            "privacy": 1.44
-          },
-          "total": 85.1
+          "total": 88.1
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 38.72,
-            "cost": 25.6,
+            "cost": 25.12,
             "speed": 8.736,
             "stability": 5.44,
             "ecosystem": 4.416,
-            "privacy": 1.44
+            "privacy": 1.92
           },
           "total": 84.4
+        },
+        "gemini-3.5-flash-lite": {
+          "raw": {
+            "effect": 82,
+            "cost": 86.0,
+            "speed": 88,
+            "stability": 83,
+            "ecosystem": 90,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 36.08,
+            "cost": 27.52,
+            "speed": 9.152,
+            "stability": 5.312,
+            "ecosystem": 4.32,
+            "privacy": 1.92
+          },
+          "total": 84.3
+        },
+        "deepseek-v4-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 76.9,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 82,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 41.36,
+            "cost": 24.608,
+            "speed": 7.904,
+            "stability": 5.376,
+            "ecosystem": 3.936,
+            "privacy": 1.08
+          },
+          "total": 84.3
         },
         "gemini-4-hydrogen": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 39.6,
-            "cost": 24.96,
+            "cost": 21.28,
             "speed": 8.32,
             "stability": 5.44,
             "ecosystem": 4.416,
-            "privacy": 1.44
+            "privacy": 1.92
           },
-          "total": 84.2
+          "total": 81.0
         },
         "gemini-helium": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 39.6,
-            "cost": 24.96,
+            "cost": 21.28,
             "speed": 8.32,
             "stability": 5.44,
             "ecosystem": 4.416,
-            "privacy": 1.44
+            "privacy": 1.92
           },
-          "total": 84.2
+          "total": 81.0
         },
         "kimi-k3.1-pro": {
           "raw": {
             "effect": 94,
-            "cost": 74,
+            "cost": 62.6,
             "speed": 76,
             "stability": 84,
             "ecosystem": 80,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 41.36,
-            "cost": 23.68,
+            "cost": 20.032,
             "speed": 7.904,
             "stability": 5.376,
             "ecosystem": 3.84,
-            "privacy": 1.632
+            "privacy": 1.08
           },
-          "total": 83.8
-        },
-        "kimi-k3.1-pro-highspeed": {
-          "raw": {
-            "effect": 94,
-            "cost": 68,
-            "speed": 88,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 41.36,
-            "cost": 21.76,
-            "speed": 9.152,
-            "stability": 5.376,
-            "ecosystem": 3.84,
-            "privacy": 1.632
-          },
-          "total": 83.1
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 40.92,
-            "cost": 22.4,
-            "speed": 8.112,
-            "stability": 5.248,
-            "ecosystem": 3.744,
-            "privacy": 1.632
-          },
-          "total": 82.1
+          "total": 79.6
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 41.8,
-            "cost": 19.84,
+            "cost": 17.44,
             "speed": 7.696,
             "stability": 5.504,
             "ecosystem": 4.416,
-            "privacy": 1.44
+            "privacy": 1.92
           },
-          "total": 80.7
+          "total": 78.8
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 42.68,
-            "cost": 17.6,
+            "cost": 15.872,
             "speed": 7.488,
             "stability": 5.504,
             "ecosystem": 4.416,
-            "privacy": 1.44
+            "privacy": 1.92
           },
-          "total": 79.1
+          "total": 77.9
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 40.92,
+            "cost": 17.888,
+            "speed": 8.112,
+            "stability": 5.248,
+            "ecosystem": 3.744,
+            "privacy": 1.08
+          },
+          "total": 77.0
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 41.36,
+            "cost": 16.192,
+            "speed": 9.152,
+            "stability": 5.376,
+            "ecosystem": 3.84,
+            "privacy": 1.08
+          },
+          "total": 77.0
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "kimi-k3.2-flash": 2,
-        "deepseek-v4-pro": 3,
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
+        "gemini-3.8-flash": 3,
         "gemini-3.5-flash-lite": 4,
-        "gemini-3.8-flash": 5,
+        "deepseek-v4-pro": 5,
         "gemini-4-hydrogen": 6,
         "gemini-helium": 7,
         "kimi-k3.1-pro": 8,
-        "kimi-k3.1-pro-highspeed": 9,
-        "kimi-k3": 10,
-        "gemini-4-neon": 11,
-        "gemini-4-carbon": 12
+        "gemini-4-neon": 9,
+        "gemini-4-carbon": 10,
+        "kimi-k3": 11,
+        "kimi-k3.1-pro-highspeed": 12
       }
     },
     {
@@ -2286,7 +2286,7 @@
         "privacy": 0.03
       },
       "weights_hash": "sha256:41b334700bed153c65ba0fadd2384752f9580af1bc08b91c5ccb6114c3717cb6",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -2294,8 +2294,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2314,248 +2314,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
-        "deepseek-flash": {
-          "raw": {
-            "effect": 87,
-            "cost": 95,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 78,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 36.54,
-            "cost": 22.8,
-            "speed": 8.2,
-            "stability": 8.0,
-            "ecosystem": 8.58,
-            "privacy": 2.1
-          },
-          "total": 86.2
-        },
-        "deepseek-v4-pro": {
-          "raw": {
-            "effect": 94,
-            "cost": 78,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 82,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 39.48,
-            "cost": 18.72,
-            "speed": 7.6,
-            "stability": 8.4,
-            "ecosystem": 9.02,
-            "privacy": 2.1
-          },
-          "total": 85.3
-        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
-            "cost": 90,
+            "cost": 99.3,
             "speed": 82,
             "stability": 80,
             "ecosystem": 76,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 36.96,
-            "cost": 21.6,
+            "cost": 23.832,
             "speed": 8.2,
             "stability": 8.0,
             "ecosystem": 8.36,
-            "privacy": 2.04
+            "privacy": 1.35
           },
-          "total": 85.2
+          "total": 86.7
+        },
+        "deepseek-flash": {
+          "raw": {
+            "effect": 87,
+            "cost": 98.0,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 36.54,
+            "cost": 23.52,
+            "speed": 8.2,
+            "stability": 8.0,
+            "ecosystem": 8.58,
+            "privacy": 1.35
+          },
+          "total": 86.2
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 36.96,
-            "cost": 19.2,
+            "cost": 18.84,
             "speed": 8.4,
             "stability": 8.5,
             "ecosystem": 10.12,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 85.0
-        },
-        "gemini-4-hydrogen": {
-          "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 37.8,
-            "cost": 18.72,
-            "speed": 8.0,
-            "stability": 8.5,
-            "ecosystem": 10.12,
-            "privacy": 1.8
-          },
-          "total": 84.9
-        },
-        "gemini-helium": {
-          "raw": {
-            "effect": 90,
-            "cost": 78,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 37.8,
-            "cost": 18.72,
-            "speed": 8.0,
-            "stability": 8.5,
-            "ecosystem": 10.12,
-            "privacy": 1.8
-          },
-          "total": 84.9
+          "total": 85.2
         },
         "gemini-3.5-flash-lite": {
           "raw": {
             "effect": 82,
-            "cost": 90,
+            "cost": 86.0,
             "speed": 88,
             "stability": 83,
             "ecosystem": 90,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 34.44,
-            "cost": 21.6,
+            "cost": 20.64,
             "speed": 8.8,
             "stability": 8.3,
             "ecosystem": 9.9,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 84.8
+          "total": 84.5
         },
-        "kimi-k3.1-pro": {
+        "deepseek-v4-pro": {
           "raw": {
             "effect": 94,
-            "cost": 74,
+            "cost": 76.9,
             "speed": 76,
             "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
+            "ecosystem": 82,
+            "privacy": 45
           },
           "weighted": {
             "effect": 39.48,
-            "cost": 17.76,
+            "cost": 18.456,
             "speed": 7.6,
             "stability": 8.4,
-            "ecosystem": 8.8,
-            "privacy": 2.04
+            "ecosystem": 9.02,
+            "privacy": 1.35
           },
-          "total": 84.1
+          "total": 84.3
         },
-        "kimi-k3.1-pro-highspeed": {
+        "gemini-4-hydrogen": {
           "raw": {
-            "effect": 94,
-            "cost": 68,
-            "speed": 88,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
           },
           "weighted": {
-            "effect": 39.48,
-            "cost": 16.32,
-            "speed": 8.8,
-            "stability": 8.4,
-            "ecosystem": 8.8,
-            "privacy": 2.04
+            "effect": 37.8,
+            "cost": 15.96,
+            "speed": 8.0,
+            "stability": 8.5,
+            "ecosystem": 10.12,
+            "privacy": 2.4
           },
-          "total": 83.8
+          "total": 82.8
+        },
+        "gemini-helium": {
+          "raw": {
+            "effect": 90,
+            "cost": 66.5,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 37.8,
+            "cost": 15.96,
+            "speed": 8.0,
+            "stability": 8.5,
+            "ecosystem": 10.12,
+            "privacy": 2.4
+          },
+          "total": 82.8
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 39.9,
-            "cost": 14.88,
+            "cost": 13.08,
             "speed": 7.4,
             "stability": 8.6,
             "ecosystem": 10.12,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 82.7
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 39.06,
-            "cost": 16.8,
-            "speed": 7.8,
-            "stability": 8.2,
-            "ecosystem": 8.58,
-            "privacy": 2.04
-          },
-          "total": 82.5
+          "total": 81.5
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 40.74,
-            "cost": 13.2,
+            "cost": 11.904,
             "speed": 7.2,
             "stability": 8.6,
             "ecosystem": 10.12,
-            "privacy": 1.8
+            "privacy": 2.4
           },
-          "total": 81.7
+          "total": 81.0
+        },
+        "kimi-k3.1-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 62.6,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 39.48,
+            "cost": 15.024,
+            "speed": 7.6,
+            "stability": 8.4,
+            "ecosystem": 8.8,
+            "privacy": 1.35
+          },
+          "total": 80.7
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 39.48,
+            "cost": 12.144,
+            "speed": 8.8,
+            "stability": 8.4,
+            "ecosystem": 8.8,
+            "privacy": 1.35
+          },
+          "total": 79.0
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 39.06,
+            "cost": 13.416,
+            "speed": 7.8,
+            "stability": 8.2,
+            "ecosystem": 8.58,
+            "privacy": 1.35
+          },
+          "total": 78.4
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "deepseek-v4-pro": 2,
-        "kimi-k3.2-flash": 3,
-        "gemini-3.8-flash": 4,
-        "gemini-4-hydrogen": 5,
-        "gemini-helium": 6,
-        "gemini-3.5-flash-lite": 7,
-        "kimi-k3.1-pro": 8,
-        "kimi-k3.1-pro-highspeed": 9,
-        "gemini-4-neon": 10,
-        "kimi-k3": 11,
-        "gemini-4-carbon": 12
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
+        "gemini-3.8-flash": 3,
+        "gemini-3.5-flash-lite": 4,
+        "deepseek-v4-pro": 5,
+        "gemini-4-hydrogen": 6,
+        "gemini-helium": 7,
+        "gemini-4-neon": 8,
+        "gemini-4-carbon": 9,
+        "kimi-k3.1-pro": 10,
+        "kimi-k3.1-pro-highspeed": 11,
+        "kimi-k3": 12
       }
     },
     {
@@ -2570,7 +2570,7 @@
         "privacy": 0.04
       },
       "weights_hash": "sha256:b71c07df2e8636810c04b7e63ff15b0d6a2ed248b98f014ae46cd7a181d4d0d9",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -2578,8 +2578,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2598,248 +2598,248 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
-        "deepseek-flash": {
-          "raw": {
-            "effect": 87,
-            "cost": 95,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 78,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 39.15,
-            "cost": 25.65,
-            "speed": 6.56,
-            "stability": 5.6,
-            "ecosystem": 7.02,
-            "privacy": 2.8
-          },
-          "total": 86.8
-        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
-            "cost": 90,
+            "cost": 99.3,
             "speed": 82,
             "stability": 80,
             "ecosystem": 76,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 39.6,
-            "cost": 24.3,
+            "cost": 26.811,
             "speed": 6.56,
             "stability": 5.6,
             "ecosystem": 6.84,
-            "privacy": 2.72
+            "privacy": 1.8
           },
-          "total": 85.6
+          "total": 87.2
         },
-        "deepseek-v4-pro": {
+        "deepseek-flash": {
           "raw": {
-            "effect": 94,
-            "cost": 78,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 82,
-            "privacy": 70
+            "effect": 87,
+            "cost": 98.0,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 78,
+            "privacy": 45
           },
           "weighted": {
-            "effect": 42.3,
-            "cost": 21.06,
-            "speed": 6.08,
-            "stability": 5.88,
-            "ecosystem": 7.38,
-            "privacy": 2.8
+            "effect": 39.15,
+            "cost": 26.46,
+            "speed": 6.56,
+            "stability": 5.6,
+            "ecosystem": 7.02,
+            "privacy": 1.8
           },
-          "total": 85.5
-        },
-        "gemini-3.5-flash-lite": {
-          "raw": {
-            "effect": 82,
-            "cost": 90,
-            "speed": 88,
-            "stability": 83,
-            "ecosystem": 90,
-            "privacy": 60
-          },
-          "weighted": {
-            "effect": 36.9,
-            "cost": 24.3,
-            "speed": 7.04,
-            "stability": 5.81,
-            "ecosystem": 8.1,
-            "privacy": 2.4
-          },
-          "total": 84.6
+          "total": 86.6
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 39.6,
-            "cost": 21.6,
+            "cost": 21.195,
             "speed": 6.72,
             "stability": 5.95,
             "ecosystem": 8.28,
-            "privacy": 2.4
+            "privacy": 3.2
           },
-          "total": 84.6
+          "total": 84.9
+        },
+        "gemini-3.5-flash-lite": {
+          "raw": {
+            "effect": 82,
+            "cost": 86.0,
+            "speed": 88,
+            "stability": 83,
+            "ecosystem": 90,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 36.9,
+            "cost": 23.22,
+            "speed": 7.04,
+            "stability": 5.81,
+            "ecosystem": 8.1,
+            "privacy": 3.2
+          },
+          "total": 84.3
+        },
+        "deepseek-v4-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 76.9,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 82,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 42.3,
+            "cost": 20.763,
+            "speed": 6.08,
+            "stability": 5.88,
+            "ecosystem": 7.38,
+            "privacy": 1.8
+          },
+          "total": 84.2
         },
         "gemini-4-hydrogen": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 40.5,
-            "cost": 21.06,
+            "cost": 17.955,
             "speed": 6.4,
             "stability": 5.95,
             "ecosystem": 8.28,
-            "privacy": 2.4
+            "privacy": 3.2
           },
-          "total": 84.6
+          "total": 82.3
         },
         "gemini-helium": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 40.5,
-            "cost": 21.06,
+            "cost": 17.955,
             "speed": 6.4,
             "stability": 5.95,
             "ecosystem": 8.28,
-            "privacy": 2.4
+            "privacy": 3.2
           },
-          "total": 84.6
-        },
-        "kimi-k3.1-pro": {
-          "raw": {
-            "effect": 94,
-            "cost": 74,
-            "speed": 76,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 42.3,
-            "cost": 19.98,
-            "speed": 6.08,
-            "stability": 5.88,
-            "ecosystem": 7.2,
-            "privacy": 2.72
-          },
-          "total": 84.2
-        },
-        "kimi-k3.1-pro-highspeed": {
-          "raw": {
-            "effect": 94,
-            "cost": 68,
-            "speed": 88,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 42.3,
-            "cost": 18.36,
-            "speed": 7.04,
-            "stability": 5.88,
-            "ecosystem": 7.2,
-            "privacy": 2.72
-          },
-          "total": 83.5
-        },
-        "kimi-k3": {
-          "raw": {
-            "effect": 93,
-            "cost": 70,
-            "speed": 78,
-            "stability": 82,
-            "ecosystem": 78,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 41.85,
-            "cost": 18.9,
-            "speed": 6.24,
-            "stability": 5.74,
-            "ecosystem": 7.02,
-            "privacy": 2.72
-          },
-          "total": 82.5
+          "total": 82.3
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 42.75,
-            "cost": 16.74,
+            "cost": 14.715,
             "speed": 5.92,
             "stability": 6.02,
             "ecosystem": 8.28,
-            "privacy": 2.4
+            "privacy": 3.2
           },
-          "total": 82.1
+          "total": 80.9
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 43.65,
-            "cost": 14.85,
+            "cost": 13.392,
             "speed": 5.76,
             "stability": 6.02,
             "ecosystem": 8.28,
-            "privacy": 2.4
+            "privacy": 3.2
           },
-          "total": 81.0
+          "total": 80.3
+        },
+        "kimi-k3.1-pro": {
+          "raw": {
+            "effect": 94,
+            "cost": 62.6,
+            "speed": 76,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 42.3,
+            "cost": 16.902,
+            "speed": 6.08,
+            "stability": 5.88,
+            "ecosystem": 7.2,
+            "privacy": 1.8
+          },
+          "total": 80.2
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 42.3,
+            "cost": 13.662,
+            "speed": 7.04,
+            "stability": 5.88,
+            "ecosystem": 7.2,
+            "privacy": 1.8
+          },
+          "total": 77.9
+        },
+        "kimi-k3": {
+          "raw": {
+            "effect": 93,
+            "cost": 55.9,
+            "speed": 78,
+            "stability": 82,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 41.85,
+            "cost": 15.093,
+            "speed": 6.24,
+            "stability": 5.74,
+            "ecosystem": 7.02,
+            "privacy": 1.8
+          },
+          "total": 77.7
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "kimi-k3.2-flash": 2,
-        "deepseek-v4-pro": 3,
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
+        "gemini-3.8-flash": 3,
         "gemini-3.5-flash-lite": 4,
-        "gemini-3.8-flash": 5,
+        "deepseek-v4-pro": 5,
         "gemini-4-hydrogen": 6,
         "gemini-helium": 7,
-        "kimi-k3.1-pro": 8,
-        "kimi-k3.1-pro-highspeed": 9,
-        "kimi-k3": 10,
-        "gemini-4-neon": 11,
-        "gemini-4-carbon": 12
+        "gemini-4-neon": 8,
+        "gemini-4-carbon": 9,
+        "kimi-k3.1-pro": 10,
+        "kimi-k3.1-pro-highspeed": 11,
+        "kimi-k3": 12
       }
     },
     {
@@ -2854,7 +2854,7 @@
         "privacy": 0.0
       },
       "weights_hash": "sha256:322ffd49c25b43ad88116eee0792d9314c469b2b9f1bcc87a5b32aad52c86261",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -2862,8 +2862,8 @@
         "id:asc"
       ],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
-      "computed_at": "2026-12-28T17:28:06+08:00",
+      "cost_method": "price_index",
+      "computed_at": "2026-12-28T18:03:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2882,238 +2882,238 @@
       "confidence": "high",
       "excluded": [],
       "scores": {
-        "deepseek-flash": {
-          "raw": {
-            "effect": 87,
-            "cost": 95,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 78,
-            "privacy": 70
-          },
-          "weighted": {
-            "effect": 0.0,
-            "cost": 95.0,
-            "speed": 0.0,
-            "stability": 0.0,
-            "ecosystem": 0.0,
-            "privacy": 0.0
-          },
-          "total": 95.0
-        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
-            "cost": 90,
+            "cost": 99.3,
             "speed": 82,
             "stability": 80,
             "ecosystem": 76,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 90.0,
+            "cost": 99.3,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 90.0
+          "total": 99.3
+        },
+        "deepseek-flash": {
+          "raw": {
+            "effect": 87,
+            "cost": 98.0,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 78,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 98.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 98.0
         },
         "gemini-3.5-flash-lite": {
           "raw": {
             "effect": 82,
-            "cost": 90,
+            "cost": 86.0,
             "speed": 88,
             "stability": 83,
             "ecosystem": 90,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 90.0,
+            "cost": 86.0,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 90.0
+          "total": 86.0
         },
         "gemini-3.8-flash": {
           "raw": {
             "effect": 88,
-            "cost": 80,
+            "cost": 78.5,
             "speed": 84,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 80.0,
+            "cost": 78.5,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 80.0
+          "total": 78.5
         },
         "deepseek-v4-pro": {
           "raw": {
             "effect": 94,
-            "cost": 78,
+            "cost": 76.9,
             "speed": 76,
             "stability": 84,
             "ecosystem": 82,
-            "privacy": 70
+            "privacy": 45
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 78.0,
+            "cost": 76.9,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 78.0
+          "total": 76.9
         },
         "gemini-4-hydrogen": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 78.0,
+            "cost": 66.5,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 78.0
+          "total": 66.5
         },
         "gemini-helium": {
           "raw": {
             "effect": 90,
-            "cost": 78,
+            "cost": 66.5,
             "speed": 80,
             "stability": 85,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 78.0,
+            "cost": 66.5,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 78.0
+          "total": 66.5
         },
         "kimi-k3.1-pro": {
           "raw": {
             "effect": 94,
-            "cost": 74,
+            "cost": 62.6,
             "speed": 76,
             "stability": 84,
             "ecosystem": 80,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 74.0,
+            "cost": 62.6,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 74.0
+          "total": 62.6
         },
         "kimi-k3": {
           "raw": {
             "effect": 93,
-            "cost": 70,
+            "cost": 55.9,
             "speed": 78,
             "stability": 82,
             "ecosystem": 78,
-            "privacy": 68
+            "privacy": 45
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 70.0,
+            "cost": 55.9,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 70.0
-        },
-        "kimi-k3.1-pro-highspeed": {
-          "raw": {
-            "effect": 94,
-            "cost": 68,
-            "speed": 88,
-            "stability": 84,
-            "ecosystem": 80,
-            "privacy": 68
-          },
-          "weighted": {
-            "effect": 0.0,
-            "cost": 68.0,
-            "speed": 0.0,
-            "stability": 0.0,
-            "ecosystem": 0.0,
-            "privacy": 0.0
-          },
-          "total": 68.0
+          "total": 55.9
         },
         "gemini-4-neon": {
           "raw": {
             "effect": 95,
-            "cost": 62,
+            "cost": 54.5,
             "speed": 74,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 62.0,
+            "cost": 54.5,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 62.0
+          "total": 54.5
+        },
+        "kimi-k3.1-pro-highspeed": {
+          "raw": {
+            "effect": 94,
+            "cost": 50.6,
+            "speed": 88,
+            "stability": 84,
+            "ecosystem": 80,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 50.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 50.6
         },
         "gemini-4-carbon": {
           "raw": {
             "effect": 97,
-            "cost": 55,
+            "cost": 49.6,
             "speed": 72,
             "stability": 86,
             "ecosystem": 92,
-            "privacy": 60
+            "privacy": 80
           },
           "weighted": {
             "effect": 0.0,
-            "cost": 55.0,
+            "cost": 49.6,
             "speed": 0.0,
             "stability": 0.0,
             "ecosystem": 0.0,
             "privacy": 0.0
           },
-          "total": 55.0
+          "total": 49.6
         }
       },
       "rank": {
-        "deepseek-flash": 1,
-        "kimi-k3.2-flash": 2,
+        "kimi-k3.2-flash": 1,
+        "deepseek-flash": 2,
         "gemini-3.5-flash-lite": 3,
         "gemini-3.8-flash": 4,
         "deepseek-v4-pro": 5,
@@ -3121,8 +3121,8 @@
         "gemini-helium": 7,
         "kimi-k3.1-pro": 8,
         "kimi-k3": 9,
-        "kimi-k3.1-pro-highspeed": 10,
-        "gemini-4-neon": 11,
+        "gemini-4-neon": 10,
+        "kimi-k3.1-pro-highspeed": 11,
         "gemini-4-carbon": 12
       }
     }

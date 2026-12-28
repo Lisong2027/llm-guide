@@ -2,7 +2,7 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：排名页面已上线，首批真实数据已接入。** `fetch_models.py` 从 3 家官方定价页抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个，共 12 个模型（2026-12-28 首次抓取）；scores 六维为初始人工初评（待校准）、benchmarks 为空（待人工补），cost 为人工评分。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、模型库、场景权重说明），Hero 与底部导航均有入口。
+> **当前阶段：排名页面已上线，首批真实数据已接入。** `fetch_models.py` 从 3 家官方定价页抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个，共 12 个模型（2026-12-28 首次抓取）；六维分中 `cost` 由 API 价格公式派生（`price_index`，每周随价格自动重算并回写 `models.json`），其余五维（效果/速度/稳定性/生态/隐私）为人工初评、未接实测基准，`benchmarks` 为空（待人工补）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、模型库、场景权重说明），Hero 与底部导航均有入口。
 
 ## 目录
 
@@ -14,7 +14,7 @@ sw.js                          Service Worker 空壳（不缓存 HTML/JSON）
 icons/                         icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png（180×180）
 archive/                       YYYY-MM-DD.html 归档快照（与当日首页同内容，相对路径 ../）
 data/
-  models.json                  模型数据（12 个真实模型：API 价格/上下文抓取自官方定价页 + 六维 scores 人工评分）
+  models.json                  模型数据（12 个真实模型：API 价格/上下文抓取自官方定价页；scores 中 cost 由价格派生，其余五维人工初评）
   models.schema.json           模型数据契约（JSON Schema draft 2020-12）
   scenarios.json               全量场景（10 个使用场景 + cost）+ 权重覆盖 + policy
   rankings.json                ranking.py 产出（schema_version/updated_at + rankings[]）
@@ -67,7 +67,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 
 ## 评分与排名公式
 
-六维维度：`effect`（效果）、`cost`（性价比）、`speed`（速度）、`stability`（稳定性）、`ecosystem`（生态）、`privacy`（隐私）。原始分 `raw[d]` ∈ [0, 100]，来自 `data/models.json` 的 `scores` 字段（六维必填）。
+六维维度：`effect`（效果）、`cost`（性价比）、`speed`（速度）、`stability`（稳定性）、`ecosystem`（生态）、`privacy`（隐私）。原始分 `raw[d]` ∈ [0, 100]，来自 `data/models.json` 的 `scores` 字段（六维必填）。其中 `cost` 不取文件里的人工值：`cost_method = price_index` 时由 `ranking.py` 的 `price_cost()` 按 API 价格公式派生，并回写 `scores.cost`（见「cost 维度口径说明」）；其余五维为人工初评（未接实测基准）。
 
 默认权重（`scripts/ranking.py` 的 `DEFAULT_WEIGHTS`）：
 
@@ -112,16 +112,38 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 
 ### cost 维度口径说明
 
-- `cost` 维度的原始分是**人工评分**：直接取 `data/models.json` 的 `scores.cost`（0-100），不是由 API 价格 / 订阅月费做公式换算或归一化得来的。价格字段目前只作展示和人工打分参考。
-- 每条榜单都用 `cost_method: "manual_score"` 明确标注这一口径；性价比榜（`scenario = "cost"`）同样带此字段。
+- **当前口径：`cost_method = "price_index"`（0.4.0 起）**——`cost` 原始分由 API 价格公式派生，不再人工打分。公式在 `scripts/ranking.py` 的 `price_cost()`：
+  - 混合价 `p = 输入价 + 3 × 输出价`（`COST_OUTPUT_MULTIPLIER = 3`，假设输出 token 约为输入的 3 倍；`pricing` 单位已是「每百万 tokens」），`currency = USD` 时按固定汇率 `FX_USD_CNY = 7.2` 折人民币，`CNY` 不折。
+  - `cost = 100 − 12 × log2(p / 25)`（`COST_PRICE_ANCHOR_CNY = 25`、`COST_POINTS_PER_DOUBLING = 12`），HALF_UP 保留 1 位小数并截断在 `[0, 100]`：混合价 25 元 → 100 分，每翻一倍降 12 分；越便宜分越高，与价格严格单调。
+  - 缺输入价或输出价（任一项为 `null`）直接报错退出 1，不估算、不沿用旧值。
+- `ranking.py` 每次 `generate()` 先用 `price_cost()` 重算 `scores.cost` 并**写回 `data/models.json`**（其余五维不动；值有变化才写文件并刷新 `models.json` 的 `updated_at`），保证榜单里的 `raw.cost`、模型库展示的 `scores.cost`、公式三者一致。`build_site.py` 在 `ranking.generate()` 之后会重读一次 `models.json`。
+- 每条榜单都用 `cost_method: "price_index"` 标注口径；性价比榜（`scenario = "cost"`）同样带此字段。
 - 性价比榜 = `scenarios.json` 里的 `cost` 场景，`weights = {cost: 1.0, 其余 0.0}`，由 `scenarios.json` 驱动生成，`ranking.py` 不硬编码；排序仍是 `tie_breaker` 链（`total` 即 `cost` 分）。
-- 以后若要改成「按价格公式换算 cost 分」，属于口径变更：需新增 `cost_method` 取值（如 `price_derived`）、更新 schema 枚举并递增 `schema_version` 与 `ALGORITHM_VERSION`；历史归档里的 `manual_score` 仍可区分追溯。
+- 历史口径 `manual_score`（人工打分，取 `models.json` 的 `scores.cost`）保留在 schema 枚举里以便追溯旧归档；改公式常量（混合比、锚点、每倍降分、汇率）同样算口径变更，需递增 `schema_version` 与 `ALGORITHM_VERSION`。
+
+### privacy 维度评分口径（2026-12-28 定）
+
+`privacy` 仍为人工评分，但不再拍脑袋，按三项可核查条款打分（各厂商同一口径，写死在 `models.json` 的 `scores.privacy`，`fetch_models.py` 不碰）：
+
+| 项 | 满分 | 判分 |
+| --- | --- | --- |
+| 训练用途（API 输入输出是否用于训练/改进） | 40 | 条款明确「付费层不用于改进产品」= 40；条款写明用于训练/优化模型 = 0；未明确 = 10 |
+| 存储地可预期性 | 30 | 明示境内存储 = 30；可选区域 = 30；仅声明「存于服务商设施所在任意国家」= 10 |
+| 合规与合同 | 30 | 公开 DPA / SOC2 / ISO 等可签 = 30；仅适用本地个人信息保护法、未见公开 DPA = 15 |
+
+当前结果与依据（页面抓取日期 2026-12-28）：
+
+- **Google（Gemini API）80 = 40 + 10 + 30**：Gemini API 条款 Paid Services 明示「不会用你的 prompts 或 responses 改进产品」、按 Data Processing Addendum 处理（https://ai.google.dev/gemini-api/terms）；同一页写明月度用量日志为防违规有限期留存，且「可能存储于 Google 或其代理有设施的任意国家」，故存储地 10。
+- **DeepSeek 45 = 0 + 30 + 15**：隐私政策写明为「train and improve our technology, such as our machine learning models and algorithms」使用个人数据，且「collect, process and store your Personal Data in People's Republic of China」（https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html）。
+- **月之暗面 Kimi 45 = 0 + 30 + 15**：Kimi 开放平台隐私政策写明对话信息「有助于我们优化模型」，并「将您的个人信息存储于中华人民共和国境内」（https://platform.moonshot.cn/docs/agreement/userprivacy）。
+
+注意：三项判分依据是公开条款的定性表述，条款更新后需人工复评（`notes` 会被 `fetch_models.py` 覆盖，所以依据写在本节，不写进 `models.json`）；免费层/未绑定计费的 AI Studio 属于 Unpaid Services，Google 会用于改进产品并可能人工审核，不适用上面的 40 分。
 
 ### 算法与可复现性字段
 
 每条榜单（`rankings[]` 每项）自带以下字段，保证单条快照可独立自证：
 
-- `algorithm_version`：算法版本，`scripts/ranking.py` 的 `ALGORITHM_VERSION`（当前 `1.2.0`）。加分、取整、并列、权重归一化、排除/降权规则有任何变化时递增（`1.1.0`：并列改为 `tie_breaker` 链；`1.2.0`：权重改为补齐后归一化、`cost` 场景化、policy 默认不排除并支持降权）。
+- `algorithm_version`：算法版本，`scripts/ranking.py` 的 `ALGORITHM_VERSION`（当前 `1.3.0`）。加分、取整、并列、权重归一化、排除/降权、cost 口径有任何变化时递增（`1.1.0`：并列改为 `tie_breaker` 链；`1.2.0`：权重改为补齐后归一化、`cost` 场景化、policy 默认不排除并支持降权；`1.3.0`：cost 改为 `price_index` 价格公式派生）。
 - `weights_hash`：权重指纹 `sha256:<hex>`，只取决于**最终六维权重**（补齐/归一化后）数值本身，与场景名、模型、时间无关。算法：
 
   1. 取该榜完整六维权重对象（缺失维度按 0 补），键按字典序、紧凑 JSON（无空格）、ASCII 输出
@@ -132,7 +154,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 
 - `tie_breaker`：并列排序键链，当前 `["total:desc","cost:desc","effect:desc","id:asc"]`（见上方「tie_breaker 规则」）
 - `dimension_scale`：分值标尺，固定 `"0-100"`，表示 `raw`、`weighted`、`total` 都落在 0–100
-- `cost_method`：`cost` 维原始分口径，固定 `"manual_score"`（见上方「cost 维度口径说明」）
+- `cost_method`：`cost` 维原始分口径，当前 `"price_index"`（见上方「cost 维度口径说明」；历史归档可能为 `"manual_score"`）
 
 ### 自洽校验（--verify）
 
@@ -144,7 +166,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 
 用途：`build_site.py` 每次都会从 `models.json` + `scenarios.json` 重算并覆盖 `rankings.json`，所以直接手改已提交的 `rankings.json`（改 `total`、`weights`、`weights_hash`、`raw`、`weighted` 等）而没同步改对应字段时，光靠 build 会被静默覆盖、CI 反而通过。`.github/workflows/weekly.yml` 在 `Build site` 的**前一步**执行 `python scripts/ranking.py --verify`，这类不一致会直接拦住 CI。
 
-范围说明：`--verify` 是自洽性校验（`weights_hash` 与 `weights` 对得上、计分能从 `raw × weights` 复算），不是防篡改签名；它不检查 `rank` 顺序、`excluded`、`model_sources` 是否与 `models.json` / `scenarios.json` 一致，这些由 `build_site.py` 完整重算保证。
+范围说明：`--verify` 是自洽性校验（`weights_hash` 与 `weights` 对得上、计分能从 `raw × weights` 复算），不是防篡改签名；它只读 `rankings.json`，不校验 `raw.cost` 是否等于 `price_cost()` 复算值（`build_site.py` 每次重算会覆盖），也不检查 `rank` 顺序、`excluded`、`model_sources` 是否与 `models.json` / `scenarios.json` 一致，这些由 `build_site.py` 完整重算保证。
 
 ### 排除与降权（policy）
 
@@ -171,7 +193,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 "policy": { "exclude": { "status": [], "confidence": [] }, "downweight": { "status": { "pending": 0.9 }, "confidence": {} } }
 ```
 
-> 例（general 场景，DeepSeek-V4）：
+> 例（general 场景，DeepSeek-V4；数值为历史示意，cost 现由价格公式派生，见「cost 维度口径说明」）：
 > total = 91×0.45 + 95×0.30 + 74×0.08 + 82×0.08 + 80×0.06 + 70×0.03
 > 　　 = 40.95 + 28.5 + 5.92 + 6.56 + 4.8 + 2.1 = 88.83 → **88.8**
 
@@ -179,7 +201,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 
 ```json
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "updated_at": "2026-12-28T10:48:00+08:00",
   "rankings": [
     {
@@ -187,10 +209,10 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
       "name": "综合",
       "weights": { "effect": 0.45, "cost": 0.3, "speed": 0.08, "stability": 0.08, "ecosystem": 0.06, "privacy": 0.03 },
       "weights_hash": "sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7",
-      "algorithm_version": "1.2.0",
+      "algorithm_version": "1.3.0",
       "tie_breaker": ["total:desc", "cost:desc", "effect:desc", "id:asc"],
       "dimension_scale": "0-100",
-      "cost_method": "manual_score",
+      "cost_method": "price_index",
       "computed_at": "2026-12-28T10:48:00+08:00",
       "sources": ["data/models.json", "data/scenarios.json"],
       "model_sources": [
@@ -215,7 +237,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 
 顶层只有 `{ schema_version, updated_at, rankings }` 三个必填键（原顶层 `cost_board` 与顶层 `excluded` 已移除：cost 作为 scenarios 里的场景进 `rankings[]`，excluded 改为每条榜单自带）。
 
-- `schema_version`：`rankings.json` 数据契约版本（semver，当前 `0.3.0`，`ranking.py` 的 `RANKINGS_SCHEMA_VERSION`）；与 `models.json` 的 `schema_version` 各自独立演进
+- `schema_version`：`rankings.json` 数据契约版本（semver，当前 `0.4.0`，`ranking.py` 的 `RANKINGS_SCHEMA_VERSION`）；与 `models.json` 的 `schema_version` 各自独立演进
 - `updated_at`：整份榜单数据的生成时间（北京时间 ISO 8601，带时区），与本次生成所有榜单的 `computed_at` 相同
 - `rankings[]`：11 条，顺序与 `scenarios.json` 一致（`general`、`coding`、`writing`、`image`、`video`、`office`、`study`、`search`、`agent`、`multimodal`、`cost`）；每条 15 个必填字段
 - `weights`：最终完整六维权重（补齐 + 必要时归一化后），六项之和为 1；`cost` 场景固定 `cost: 1.0` 其余 `0.0`（schema 用 `if/then` 强制）
@@ -227,11 +249,11 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 - `scores` 键按名次顺序排列；每个模型含 `raw` 原始分、`weighted` 加权分、`total` 总分，若命中降权且系数 <1 还含 `downweight` 系数
 - `rank`：模型 id → 名次（从 1 连续编号），键顺序与 `scores` 相同
 
-完整定义见 `data/rankings.schema.json`（`additionalProperties: false`；顶层 `schema_version` + `updated_at` + `rankings` 均必填，`schema_version` 为 semver，`updated_at` 为带时区 ISO 8601；`rankings[]` 每条 15 个字段全部必填：`weights` 六维齐全且 0-1，`scores.<id>` 含 `raw`/`weighted`/`total` 均 0-100、可选 `downweight` ∈ (0,1]，`rank.<id>` 为 ≥1 整数，`weights_hash` 匹配 `^sha256:[0-9a-f]{64}$`，`algorithm_version` 为 semver，`tie_breaker` 非空去重且每项匹配 `^(total|effect|cost|speed|stability|ecosystem|privacy|id):(asc|desc)$`，`dimension_scale` 固定 `"0-100"`，`cost_method` 为 `manual_score`，`computed_at` 为带时区 ISO 8601，`scenario` 与模型 id 均为 slug，`model_sources` 为去重 http(s) URL 数组，`confidence` 为 high/medium/low，`excluded[]` 每项 `id` 为 slug、`reason` 非空、`status` 为 verified/pending；`scenario = "cost"` 时 `weights` 必须恰为 `cost:1` 其余 `0`）。
+完整定义见 `data/rankings.schema.json`（`additionalProperties: false`；顶层 `schema_version` + `updated_at` + `rankings` 均必填，`schema_version` 为 semver，`updated_at` 为带时区 ISO 8601；`rankings[]` 每条 15 个字段全部必填：`weights` 六维齐全且 0-1，`scores.<id>` 含 `raw`/`weighted`/`total` 均 0-100、可选 `downweight` ∈ (0,1]，`rank.<id>` 为 ≥1 整数，`weights_hash` 匹配 `^sha256:[0-9a-f]{64}$`，`algorithm_version` 为 semver，`tie_breaker` 非空去重且每项匹配 `^(total|effect|cost|speed|stability|ecosystem|privacy|id):(asc|desc)$`，`dimension_scale` 固定 `"0-100"`，`cost_method` 为 `manual_score` 或 `price_index`（当前 `price_index`），`computed_at` 为带时区 ISO 8601，`scenario` 与模型 id 均为 slug，`model_sources` 为去重 http(s) URL 数组，`confidence` 为 high/medium/low，`excluded[]` 每项 `id` 为 slug、`reason` 非空、`status` 为 verified/pending；`scenario = "cost"` 时 `weights` 必须恰为 `cost:1` 其余 `0`）。
 
 schema 表达不了、由 `ranking.py` 保证的一致性：
 
-- `updated_at` 等于本次生成所有榜单的 `computed_at`；`schema_version` 等于 `RANKINGS_SCHEMA_VERSION`（当前 `0.3.0`）
+- `updated_at` 等于本次生成所有榜单的 `computed_at`；`schema_version` 等于 `RANKINGS_SCHEMA_VERSION`（当前 `0.4.0`）
 - `weights` 是补齐后（必要时归一化）的六维权重，之和 = 1（容差 1e-6）
 - `weights_hash` 与 `weights` 实际匹配（可用 `ranking.py --verify` 独立校验）
 - `weighted[d] = round(raw[d] × w[d], 4)`、`total = round(round(Σ weighted, 1) × downweight, 1)` 可由 `raw` 与 `weights` 复算（可用 `ranking.py --verify` 独立校验）
@@ -246,9 +268,9 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 ## data/models.json 字段契约
 
-完整定义见 `data/models.schema.json`（`schema_version` 现为 `0.2.0`；`additionalProperties: false`，多写未声明字段会校验失败）。
+完整定义见 `data/models.schema.json`（`schema_version` 现为 `0.3.0`；`additionalProperties: false`，多写未声明字段会校验失败）。
 
-`schema_version` 是数据契约版本，与 schema 文件演进独立：`models.schema.json` 补充约束（例如 `benchmarks` 值限定 0-100、`sources[]` 增加可选的 `type` / `fetched_at` / `confidence`）但数据结构不变时，数据里的 `schema_version` 可以继续是 `0.2.0`；只有数据结构发生不兼容变化时才递增。`rankings.json` 的 `schema_version` 同理，两者各自独立演进。
+`schema_version` 是数据契约版本，与 schema 文件演进独立：`models.schema.json` 补充约束（例如 `benchmarks` 值限定 0-100、`sources[]` 增加可选的 `type` / `fetched_at` / `confidence`）但数据结构不变时，数据里的 `schema_version` 可以继续沿用；只有数据结构发生不兼容变化时才递增（`0.3.0`：`scores.cost` 改为由 ranking 的 `price_index` 派生并回写，字段本身不变）。`rankings.json` 的 `schema_version` 同理，两者各自独立演进。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -260,7 +282,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 | `pricing.subscription.monthly` | number \| null | 订阅月费 |
 | `currency` | string | ISO 4217，作用于该模型 pricing 内全部金额（USD/CNY…） |
 | `context_window` | integer \| null | 上下文窗口（tokens） |
-| `scores` | object | 六维原始分 0-100，六维全部必填：`effect` `cost` `speed` `stability` `ecosystem` `privacy` |
+| `scores` | object | 六维原始分 0-100，六维全部必填：`effect` `cost` `speed` `stability` `ecosystem` `privacy`。`cost` 由 ranking 按价格公式回写，其余五维人工初评 |
 | `benchmarks` | object | `{基准名: 分数\|null}`，分数范围 **0-100**（schema 有 minimum/maximum），可为空对象 `{}` |
 | `sources` | array | `[{url, title?, type?, fetched_at?, confidence?}]`：`url` 必填且为 http(s)；`title`、`type`、`fetched_at`、`confidence` 可选 |
 | `fetched_at` | date-time \| null | 抓取时间，ISO 8601 带时区 |
@@ -299,7 +321,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - **榜单头部**：固定文案 `榜单置信度：<level>（含 N 个低置信模型）`。`level` 取榜单的 `confidence`（上榜模型最低档，保守口径）；`N` 是该榜 `scores` 里模型自身 `confidence = low` 的个数（被排除的模型不算）。N 为 0 时括号写「不含低置信模型」。下一行小字点名是哪几个模型把榜单压到 low，并提示去看卡片上的模型置信度徽章。当前 12 个模型 confidence 均为 high，11 条榜均不含低置信模型。
 - **模型卡片**：每张卡片单独显示 `<模型名> · 模型置信度：high|medium|low` 徽章（取 `models.json` 该模型自己的 `confidence`，不随榜单变）和状态徽章：`pending` 显示 `status=pending · 待核实`，`verified` 显示 `status=verified`。当前 12 个模型均为 `high` / `verified`（价格与上下文都从官方页取到）。
 - **来源 MOCK 占位**：`build_site.py` 的 `is_mock_url()` 判定——URL host 为 `example.com` 或 `*.example.com`，或路径含 `/mock/`。命中的来源行加「MOCK 占位」徽章，所在模型卡片再加「来源：MOCK 占位」徽章（原 Hero 区「MOCK 数据」标签已随真实数据接入移除）；真实抓取把 `sources[].url` 换成真实网址后，这些标注自动消失，无需改模板。当前 12 个模型来源均为真实 URL，页面已无 MOCK 徽章。
-- **顶部 sticky bar**：版本号（`v{rankings.json 的 schema_version}`，当前 `v0.3.0`，悬停提示含算法版本）、最后成功更新时间（`<time id="last-updated">`，取 `rankings.json` 的 `updated_at`，不是 build 时间）、搜索框（按模型名 / 厂商过滤**当前场景**卡片，忽略大小写与首尾空格）、国家/地区筛选（全部 / 国内 `country=CN` / 国外 = 其余）。筛选状态在切换场景 tab 后保留并作用于新场景；无匹配时显示「当前筛选下没有匹配的模型」。
+- **顶部 sticky bar**：版本号（`v{rankings.json 的 schema_version}`，当前 `v0.4.0`，悬停提示含算法版本）、最后成功更新时间（`<time id="last-updated">`，取 `rankings.json` 的 `updated_at`，不是 build 时间）、搜索框（按模型名 / 厂商过滤**当前场景**卡片，忽略大小写与首尾空格）、国家/地区筛选（全部 / 国内 `country=CN` / 国外 = 其余）。筛选状态在切换场景 tab 后保留并作用于新场景；无匹配时显示「当前筛选下没有匹配的模型」。
 - **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
 - **每个场景面板的占位区**（排名与 excluded 下方，不生成真实内容）：`组合模型使用攻略`（TODO：路由分发 / 串联精修 / 并行投票 / 评审模型 / 失败降级 / 成本控制 / 上下文压缩）、`变更日志`（TODO：读 changelog）、`归档入口`（链接到相对路径 `./archive/`，归档页为 `../archive/`）。
 - **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略占位）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应占位块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
@@ -331,9 +353,9 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 3. **模型库**（`#models`）：按厂商分组（声明顺序），每个模型列 id、置信度与状态徽章、类型与上下文、原币价格（USD 模型附折算 ¥）、六维评分、备注、来源链接；`id="model-<id>"` 供价格表跳转。
 4. **场景与权重说明**（`#scenarios`）：11 个场景各一张卡——说明文案（`SCENARIO_GUIDE_TEXT`，只写定性，权重百分比实时取自 `rankings.json` 的 `weights`）、权重 chips、当前榜首与总分、`看榜 →` 跳 `index.html#<场景>`。
 
-**固定汇率**：`scripts/build_site.py` 顶部 `FX_USD_CNY = 7.2`（1 USD = 7.2 CNY），写死不联网；Hero 元信息、价格表注释、USD 模型卡片的价格行都写明「固定汇率」。改汇率：改这个常量后重跑 `python scripts/build_site.py`。
+**固定汇率**：`scripts/ranking.py` 顶部 `FX_USD_CNY = 7.2`（1 USD = 7.2 CNY），`build_site.py` 直接引用同一常量（`FX_USD_CNY = ranking.FX_USD_CNY`），写死不联网；Hero 元信息、价格表注释、USD 模型卡片的价格行都写明「固定汇率」。改汇率：改 `ranking.py` 的常量后重跑 `python scripts/build_site.py`（会同时影响 cost 折算价与价格表）。
 
-口径边界：选型建议与场景说明都由数据自动生成，页面标注「六维评分为人工初评（待校准），不构成购买建议」；`guide.html` 只保留当前版本，不随归档快照留存。
+口径边界：选型建议与场景说明都由数据自动生成，页面标注「cost 由 API 价格公式派生，其余五维为人工初评（未接实测基准），不构成购买建议」；`guide.html` 只保留当前版本，不随归档快照留存。
 
 ## 抓取流程（fetch_models.py）
 
@@ -345,7 +367,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 | moonshot-pricing | platform.moonshot.cn/docs/pricing/chat | K3 系列 4 个：kimi-k3.2-flash / kimi-k3.1-pro / kimi-k3.1-pro-highspeed / kimi-k3 | 标准输入/输出价（CNY）；K2 系列官方公告 2026 年底下线，不纳入；context 1,048,576 |
 | gemini-pricing | ai.google.dev/gemini-api/docs/pricing?hl=en | Gemini Carbon / Neon / Helium / Hydrogen / 3.8 Flash / 3.5 Flash-Lite | Standard · Paid Tier 价（USD）；context 另抓各模型 docs 页（1,048,576） |
 
-- 合并规则：同 id 只更新价格 / 上下文 / 来源 / `fetched_at` / `confidence` / `status` / `notes`；`scores` 等人工字段不动；抓取页出现的新模型以 50 占位并置 `pending`（待人工评分）。
+- 合并规则：同 id 只更新价格 / 上下文 / 来源 / `fetched_at` / `confidence` / `status` / `notes`；`scores` 等人工字段不动（`scores.cost` 随后由 `ranking.py` 按 `price_index` 重算并回写）；抓取页出现的新模型六维先以 50 占位并置 `pending`（待人工评分，`cost` 同次会被公式覆盖）。
 - 缺失写 `null` + `pending`，不估算；单个源失败保留旧数据；全部源失败退出 1 且不写文件；写回前校验 `models.schema.json` 与 `sources.schema.json`。
 - 促销价按抓取当日页面价记：Gemini 3.8 Flash 当前为 $0.75 / $3.75（截至 2026-12-31，2027-01-01 起 $1.50 / $7.50）。
 
@@ -390,6 +412,6 @@ python -m http.server 8000          # 在仓库根目录执行
 
 ## 下一步（待实现）
 
-1. scores 六维为初始人工初评（2026-12-28），需人工校准；`benchmarks` 目前为空，待人工补
+1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为人工初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）
 2. `fetch_models.py`：扩展抓取源（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱等）与订阅价
 3. `sw.js`：补预缓存清单与版本清理（当前为空壳，不缓存）

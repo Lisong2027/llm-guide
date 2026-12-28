@@ -3,6 +3,7 @@
 
 读取：data/models.json（每条含六维 scores）、data/scenarios.json（场景清单 + 可选权重覆盖 + policy）
 输出：data/rankings.json（schema_version/updated_at 信封 + rankings = scenarios.json 全量场景榜；cost 场景同样由 scenarios.json 驱动）
+      另：cost_method=price_index 时，cost 维由 API 价格公式派生（price_cost），并把这些分数写回 data/models.json 的 scores.cost
 
 用法：
   python scripts/ranking.py                  # 全部场景
@@ -36,11 +37,15 @@ DEFAULT_WEIGHTS = {
     "privacy": 0.03,
 }
 SOURCES = ["data/models.json", "data/scenarios.json"]
-RANKINGS_SCHEMA_VERSION = "0.3.0"  # rankings.json 数据契约版本（与 models.json 的 schema_version 各自独立）
-ALGORITHM_VERSION = "1.2.0"  # 加权/取整/并列/权重归一化/降权规则有变时递增
+RANKINGS_SCHEMA_VERSION = "0.4.0"  # rankings.json 数据契约版本（与 models.json 的 schema_version 各自独立）
+ALGORITHM_VERSION = "1.3.0"  # 加权/取整/并列/权重归一化/降权/cost 口径有变时递增
 TIE_BREAKER = ["total:desc", "cost:desc", "effect:desc", "id:asc"]  # 并列时按此链逐级比较
 DIMENSION_SCALE = "0-100"  # 原始分/加权分/总分的取值标尺
-COST_METHOD = "manual_score"  # cost 维原始分来源：人工打分（models.json 的 scores.cost），非按价格换算
+COST_METHOD = "price_index"  # cost 维原始分来源：由 API 价格按固定公式派生（见 price_cost），不再取人工打分
+FX_USD_CNY = 7.2  # 固定汇率：1 USD = 7.2 CNY（写死不联网，与 build_site.py 共用）
+COST_OUTPUT_MULTIPLIER = 3  # 混合价 = 输入价 + 3 × 输出价（假设输出 token 用量约为输入的 3 倍）
+COST_PRICE_ANCHOR_CNY = 25.0  # 混合价 25 元/百万 tokens 对应 cost = 100
+COST_POINTS_PER_DOUBLING = 12.0  # 混合价每翻一倍，cost 降 12 分
 CONFIDENCE_ORDER = {"low": 0, "medium": 1, "high": 2}  # 榜单置信度取最低档（保守口径）
 STATUSES = ("verified", "pending")
 
@@ -174,6 +179,34 @@ def apply_policy(models: list[dict], policy: dict) -> tuple[list[dict], list[dic
     return eligible, excluded, factors
 
 
+def price_cost(model: dict) -> float:
+    """cost 维 price_index 口径：由 API 价格派生的 0-100 分，越高越便宜。
+
+    混合价 p = 输入价 + 3 × 输出价（USD 按 FX_USD_CNY 折算，单位 元/百万 tokens）；
+    cost = 100 − 12 × log2(p / 25)，保留 1 位小数并截断在 [0, 100]。
+    价格越便宜分越高，且与价格严格单调；同为 25 元时 p 翻倍则分降 12。
+    """
+    api = ((model.get("pricing") or {}).get("api")) or {}
+    inp, out = api.get("input_per_mtok"), api.get("output_per_mtok")
+    if inp is None or out is None:
+        raise ValueError(f"模型 {model.get('id')} 缺少 API 输入/输出价，无法按 price_index 计算 cost")
+    currency = model.get("currency")
+    if currency == "USD":
+        fx = Decimal(str(FX_USD_CNY))
+    elif currency == "CNY":
+        fx = Decimal("1")
+    else:
+        raise ValueError(f"模型 {model.get('id')} 的 currency 不支持 price_index 口径: {currency!r}")
+    blended = (Decimal(str(inp)) + Decimal(str(COST_OUTPUT_MULTIPLIER)) * Decimal(str(out))) * fx
+    if blended <= 0:
+        raise ValueError(f"模型 {model.get('id')} 的价格必须大于 0，实际混合价 {blended}")
+    doublings = (blended.log10() - Decimal(str(COST_PRICE_ANCHOR_CNY)).log10()) / Decimal(2).log10()
+    score = (Decimal("100") - Decimal(str(COST_POINTS_PER_DOUBLING)) * doublings).quantize(
+        Decimal("0.1"), ROUND_HALF_UP
+    )
+    return float(min(Decimal("100"), max(Decimal("0"), score)))
+
+
 def read_scores(model: dict) -> dict[str, float]:
     scores = model.get("scores")
     if not isinstance(scores, dict):
@@ -184,6 +217,8 @@ def read_scores(model: dict) -> dict[str, float]:
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not (0 <= v <= 100):
             raise ValueError(f"模型 {model.get('id')} 的 scores.{d} 必须是 0-100 的数字")
         out[d] = v
+    if COST_METHOD == "price_index":
+        out["cost"] = price_cost(model)
     return out
 
 
@@ -332,17 +367,42 @@ def content_without_times(doc: dict) -> dict:
     }
 
 
+def sync_cost_scores(models_doc: dict) -> bool:
+    """price_index 口径下把派生的 cost 写回 models.json 的 scores.cost（其余五维人工分不动）。
+
+    只在数值变化时写文件并刷新 models.json 的 updated_at；返回是否改写。
+    """
+    if COST_METHOD != "price_index":
+        return False
+    changed = False
+    for m in models_doc.get("models", []):
+        cost = price_cost(m)
+        scores = m.get("scores")
+        if isinstance(scores, dict) and scores.get("cost") != cost:
+            scores["cost"] = cost
+            changed = True
+    if changed:
+        models_doc["updated_at"] = now_bjt().isoformat()
+        with MODELS_FILE.open("w", encoding="utf-8", newline="\n") as f:
+            json.dump(models_doc, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        logger.info("models.json 的 scores.cost 已按 price_index 重算并写回")
+    return changed
+
+
 def generate(only: list[str] | None = None) -> dict:
     """计算并写入 data/rankings.json，返回写入（或沿用）的文档。
 
     数据无实质变化（schema_version 与各榜内容除 computed_at 外完全相同）时不重写文件、
     保持原 updated_at / computed_at，避免每次运行都产生无意义的 diff 提交。
+    cost_method=price_index 时先把派生的 scores.cost 写回 data/models.json（同步函数见上）。
     only 为场景 id 列表，None 表示全部场景。
     """
     models_doc = load_json(MODELS_FILE)
     models = models_doc.get("models")
     if not isinstance(models, list) or not models:
         raise ValueError("data/models.json 缺少 models 数组")
+    sync_cost_scores(models_doc)
     scenarios, policy = load_scenarios()
     eligible, excluded, factors = apply_policy(models, policy)
 

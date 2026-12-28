@@ -9,7 +9,7 @@
     "schema_version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "description": "rankings.json 数据契约版本，遵循 semver（当前 0.3.0；与 models.json 的 schema_version 各自独立演进）"
+      "description": "rankings.json 数据契约版本，遵循 semver（当前 0.4.0；0.4.0：cost_method 新增 price_index，cost 由价格公式派生；与 models.json 的 schema_version 各自独立演进）"
     },
     "updated_at": {
       "$ref": "#/$defs/datetime",
@@ -40,7 +40,7 @@
     },
     "dims_raw": {
       "type": "object",
-      "description": "六维原始分（0-100），取自 data/models.json 的 scores（人工评分，见 cost_method）",
+      "description": "六维原始分（0-100）：cost 由 API 价格公式派生（price_index，见 ranking.price_cost），其余五维取自 data/models.json 的 scores（人工初评，未接实测基准）",
       "required": ["effect", "cost", "speed", "stability", "ecosystem", "privacy"],
       "additionalProperties": false,
       "properties": {
@@ -191,8 +191,8 @@
         },
         "cost_method": {
           "type": "string",
-          "enum": ["manual_score"],
-          "description": "cost 维原始分的来源：manual_score = 人工打分（models.json 的 scores.cost），非按价格公式换算"
+          "enum": ["manual_score", "price_index"],
+          "description": "cost 维原始分口径：manual_score = 人工打分（历史口径，取 models.json 的 scores.cost）；price_index = 由 API 价格按固定公式派生（混合价 = 输入价 + 3 × 输出价，折人民币后按 log2 映射，见 ranking.price_cost）"
         },
         "computed_at": { "$ref": "#/$defs/datetime" },
         "sources": {

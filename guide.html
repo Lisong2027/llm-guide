@@ -205,8 +205,8 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="topbar-inner">
     <div class="topbar-row">
       <a class="brand-mini" href="./index.html">大模型<span class="grad">使用指南</span></a>
-      <span class="ver" title="数据契约 rankings 0.3.0 · 算法 1.2.0">v0.3.0</span>
-      <span class="updated">数据更新：<time datetime="2026-12-28T17:28:06+08:00">2026-12-28 17:28</time></span>
+      <span class="ver" title="数据契约 rankings 0.4.0 · 算法 1.3.0">v0.4.0</span>
+      <span class="updated">数据更新：<time datetime="2026-12-28T18:03:43+08:00">2026-12-28 18:03</time></span>
     </div>
   </div>
 </header>
@@ -215,21 +215,21 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <header class="hero">
   <div class="eyebrow"><span class="pill">使用指南</span><a class="pill" href="./index.html">← 返回榜单</a></div>
   <h1>大模型<span class="grad">选型指南</span></h1>
-  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新），六维评分为人工初评（待校准）；建议由数据自动生成，不构成购买建议。</p>
+  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；六维分中 cost 由 API 价格公式派生（price_index），其余五维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
   <div class="meta-row">
     <span><b>模型</b> 12</span>
     <span><b>榜单</b> 11</span>
-    <span><b>数据更新</b> 2026-12-28 17:28</span>
+    <span><b>数据更新</b> 2026-12-28 18:03</span>
     <span><b>固定汇率</b> 1 USD = 7.2 CNY</span>
   </div>
 </header>
 
 <section class="g-sec glass" id="picks">
   <h2>选型建议</h2>
-  <p class="g-note">由当前六维评分与官方价格自动计算；并列时全部列出。评分为人工初评（待校准），仅作参考。</p>
-  <div class="rec-grid"><a class="rec-card" href="./index.html#general"><span class="rec-kicker">效果最强</span><b class="rec-name">Gemini Carbon</b><span class="rec-val">效果 97 分</span><span class="rec-link">看综合榜 →</span></a><a class="rec-card" href="./index.html#cost"><span class="rec-kicker">性价比最高</span><b class="rec-name">DeepSeek-Flash</b><span class="rec-val">性价比 95 分</span><span class="rec-link">看性价比榜 →</span></a><a class="rec-card" href="#price-table"><span class="rec-kicker">输入价最低</span><b class="rec-name">Kimi K3.2 Flash</b><span class="rec-val">¥2 / 百万 tokens</span><span class="rec-link">看价格对比 ↓</span></a><a class="rec-card" href="#models"><span class="rec-kicker">上下文最长</span><b class="rec-name">Kimi K3.2 Flash 等 10 个</b><span class="rec-val">1,048,576 tokens</span><span class="rec-link">看模型库 ↓</span></a><a class="rec-card" href="./index.html#search"><span class="rec-kicker">速度最快</span><b class="rec-name">Kimi K3.1 Pro Highspeed / Gemini 3.5 Flash-Lite</b><span class="rec-val">速度 88 分</span><span class="rec-link">看搜索榜 →</span></a><a class="rec-card" href="./index.html#writing"><span class="rec-kicker">稳定性最好</span><b class="rec-name">Gemini Carbon / Gemini Neon</b><span class="rec-val">稳定性 86 分</span><span class="rec-link">看写作榜 →</span></a><a class="rec-card" href="./index.html#agent"><span class="rec-kicker">生态最好</span><b class="rec-name">Gemini Carbon 等 5 个</b><span class="rec-val">生态 92 分</span><span class="rec-link">看智能体榜 →</span></a><a class="rec-card" href="./index.html#study"><span class="rec-kicker">隐私最佳</span><b class="rec-name">DeepSeek-Flash / DeepSeek-V4-Pro</b><span class="rec-val">隐私 70 分</span><span class="rec-link">看学习榜 →</span></a></div>
+  <p class="g-note">由当前六维评分与官方价格自动计算；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
+  <div class="rec-grid"><a class="rec-card" href="./index.html#general"><span class="rec-kicker">效果最强</span><b class="rec-name">Gemini Carbon</b><span class="rec-val">效果 97 分</span><span class="rec-link">看综合榜 →</span></a><a class="rec-card" href="./index.html#cost"><span class="rec-kicker">性价比最高</span><b class="rec-name">Kimi K3.2 Flash</b><span class="rec-val">性价比 99.3 分</span><span class="rec-link">看性价比榜 →</span></a><a class="rec-card" href="#price-table"><span class="rec-kicker">输入价最低</span><b class="rec-name">Kimi K3.2 Flash</b><span class="rec-val">¥2 / 百万 tokens</span><span class="rec-link">看价格对比 ↓</span></a><a class="rec-card" href="#models"><span class="rec-kicker">上下文最长</span><b class="rec-name">Kimi K3.2 Flash 等 10 个</b><span class="rec-val">1,048,576 tokens</span><span class="rec-link">看模型库 ↓</span></a><a class="rec-card" href="./index.html#search"><span class="rec-kicker">速度最快</span><b class="rec-name">Kimi K3.1 Pro Highspeed / Gemini 3.5 Flash-Lite</b><span class="rec-val">速度 88 分</span><span class="rec-link">看搜索榜 →</span></a><a class="rec-card" href="./index.html#writing"><span class="rec-kicker">稳定性最好</span><b class="rec-name">Gemini Carbon / Gemini Neon</b><span class="rec-val">稳定性 86 分</span><span class="rec-link">看写作榜 →</span></a><a class="rec-card" href="./index.html#agent"><span class="rec-kicker">生态最好</span><b class="rec-name">Gemini Carbon 等 5 个</b><span class="rec-val">生态 92 分</span><span class="rec-link">看智能体榜 →</span></a><a class="rec-card" href="./index.html#study"><span class="rec-kicker">隐私最佳</span><b class="rec-name">Gemini Carbon 等 6 个</b><span class="rec-val">隐私 80 分</span><span class="rec-link">看学习榜 →</span></a></div>
   <h3>按场景推荐的榜首</h3>
-  <div class="table-wrap"><table class="g-table"><thead><tr><th>场景（点击看榜）</th><th>榜首模型</th><th class="num">总分</th></tr></thead><tbody><tr><td><a href="./index.html#general">综合</a><span class="td-sub">general</span></td><td>DeepSeek-Flash</td><td class="num">87.4</td></tr><tr><td><a href="./index.html#coding">编码</a><span class="td-sub">coding</span></td><td>DeepSeek-Flash</td><td class="num">86.7</td></tr><tr><td><a href="./index.html#writing">写作</a><span class="td-sub">writing</span></td><td>DeepSeek-Flash</td><td class="num">86.3</td></tr><tr><td><a href="./index.html#image">图像</a><span class="td-sub">image</span></td><td>DeepSeek-Flash</td><td class="num">87.1</td></tr><tr><td><a href="./index.html#video">视频</a><span class="td-sub">video</span></td><td>DeepSeek-Flash</td><td class="num">87.5</td></tr><tr><td><a href="./index.html#office">办公</a><span class="td-sub">office</span></td><td>DeepSeek-Flash</td><td class="num">85.9</td></tr><tr><td><a href="./index.html#study">学习</a><span class="td-sub">study</span></td><td>DeepSeek-Flash</td><td class="num">86.7</td></tr><tr><td><a href="./index.html#search">搜索</a><span class="td-sub">search</span></td><td>DeepSeek-Flash</td><td class="num">87.8</td></tr><tr><td><a href="./index.html#agent">智能体</a><span class="td-sub">agent</span></td><td>DeepSeek-Flash</td><td class="num">86.2</td></tr><tr><td><a href="./index.html#multimodal">多模态</a><span class="td-sub">multimodal</span></td><td>DeepSeek-Flash</td><td class="num">86.8</td></tr><tr><td><a href="./index.html#cost">性价比</a><span class="td-sub">cost</span></td><td>DeepSeek-Flash</td><td class="num">95.0</td></tr></tbody></table></div>
+  <div class="table-wrap"><table class="g-table"><thead><tr><th>场景（点击看榜）</th><th>榜首模型</th><th class="num">总分</th></tr></thead><tbody><tr><td><a href="./index.html#general">综合</a><span class="td-sub">general</span></td><td>Kimi K3.2 Flash</td><td class="num">88.3</td></tr><tr><td><a href="./index.html#coding">编码</a><span class="td-sub">coding</span></td><td>Kimi K3.2 Flash</td><td class="num">87.3</td></tr><tr><td><a href="./index.html#writing">写作</a><span class="td-sub">writing</span></td><td>Kimi K3.2 Flash</td><td class="num">86.5</td></tr><tr><td><a href="./index.html#image">图像</a><span class="td-sub">image</span></td><td>Kimi K3.2 Flash</td><td class="num">88.1</td></tr><tr><td><a href="./index.html#video">视频</a><span class="td-sub">video</span></td><td>Kimi K3.2 Flash</td><td class="num">88.4</td></tr><tr><td><a href="./index.html#office">办公</a><span class="td-sub">office</span></td><td>Kimi K3.2 Flash</td><td class="num">86.3</td></tr><tr><td><a href="./index.html#study">学习</a><span class="td-sub">study</span></td><td>Kimi K3.2 Flash</td><td class="num">86.7</td></tr><tr><td><a href="./index.html#search">搜索</a><span class="td-sub">search</span></td><td>Kimi K3.2 Flash</td><td class="num">88.9</td></tr><tr><td><a href="./index.html#agent">智能体</a><span class="td-sub">agent</span></td><td>Kimi K3.2 Flash</td><td class="num">86.7</td></tr><tr><td><a href="./index.html#multimodal">多模态</a><span class="td-sub">multimodal</span></td><td>Kimi K3.2 Flash</td><td class="num">87.2</td></tr><tr><td><a href="./index.html#cost">性价比</a><span class="td-sub">cost</span></td><td>Kimi K3.2 Flash</td><td class="num">99.3</td></tr></tbody></table></div>
 </section>
 
 <section class="g-sec glass" id="price-table">
@@ -241,13 +241,13 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 
 <section class="g-sec glass" id="models">
   <h2>模型库<span class="g-sub">12 个模型</span></h2>
-  <p class="g-note">六维评分为 0–100 的人工初评（待校准）；价格与上下文为抓取到的官方数值。</p>
+  <p class="g-note">六维分 0–100：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高）；其余五维为人工初评（未接实测基准）；隐私分按「训练用途 40 + 存储地 30 + 合规合同 30」口径打分（见 README）。价格与上下文为抓取到的官方数值。</p>
   <h3 class="lib-vendor">DeepSeek<span class="muted">2 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-deepseek-flash">
   <div class="lib-head"><b>DeepSeek-Flash</b><span class="lib-id">deepseek-flash</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">DeepSeek · CN · API · 上下文 1M</p>
   <p class="lib-price">API $0.3 / $1.2 每百万 tokens（入 / 出） · ≈ ¥2.16 / ¥8.64（固定汇率折算）</p>
-  <p class="lib-dims">效果 87 · 性价比 95 · 速度 82 · 稳定性 80 · 生态 78 · 隐私 70</p>
+  <p class="lib-dims">效果 87 · 性价比 98 · 速度 82 · 稳定性 80 · 生态 78 · 隐私 45</p>
   <p class="lib-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <p class="lib-src">来源：<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek 官方定价页</a></p>
 </article>
@@ -255,7 +255,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>DeepSeek-V4-Pro</b><span class="lib-id">deepseek-v4-pro</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">DeepSeek · CN · API · 上下文 1M</p>
   <p class="lib-price">API $1.32 / $3.96 每百万 tokens（入 / 出） · ≈ ¥9.5 / ¥28.51（固定汇率折算）</p>
-  <p class="lib-dims">效果 94 · 性价比 78 · 速度 76 · 稳定性 84 · 生态 82 · 隐私 70</p>
+  <p class="lib-dims">效果 94 · 性价比 76.9 · 速度 76 · 稳定性 84 · 生态 82 · 隐私 45</p>
   <p class="lib-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <p class="lib-src">来源：<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek 官方定价页</a></p>
 </article></div><h3 class="lib-vendor">月之暗面<span class="muted">4 个</span></h3><div class="lib-grid">
@@ -263,7 +263,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Kimi K3.2 Flash</b><span class="lib-id">kimi-k3.2-flash</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥2 / ¥8 每百万 tokens（入 / 出）</p>
-  <p class="lib-dims">效果 88 · 性价比 90 · 速度 82 · 稳定性 80 · 生态 76 · 隐私 68</p>
+  <p class="lib-dims">效果 88 · 性价比 99.3 · 速度 82 · 稳定性 80 · 生态 76 · 隐私 45</p>
   <p class="lib-note">备注：Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价</p>
   <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a></p>
 </article>
@@ -271,7 +271,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Kimi K3.1 Pro</b><span class="lib-id">kimi-k3.1-pro</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥13 / ¥68 每百万 tokens（入 / 出）</p>
-  <p class="lib-dims">效果 94 · 性价比 74 · 速度 76 · 稳定性 84 · 生态 80 · 隐私 68</p>
+  <p class="lib-dims">效果 94 · 性价比 62.6 · 速度 76 · 稳定性 84 · 生态 80 · 隐私 45</p>
   <p class="lib-note">备注：Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价</p>
   <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a></p>
 </article>
@@ -279,7 +279,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Kimi K3.1 Pro Highspeed</b><span class="lib-id">kimi-k3.1-pro-highspeed</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥26 / ¥136 每百万 tokens（入 / 出）</p>
-  <p class="lib-dims">效果 94 · 性价比 68 · 速度 88 · 稳定性 84 · 生态 80 · 隐私 68</p>
+  <p class="lib-dims">效果 94 · 性价比 50.6 · 速度 88 · 稳定性 84 · 生态 80 · 隐私 45</p>
   <p class="lib-note">备注：Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价</p>
   <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a></p>
 </article>
@@ -287,7 +287,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Kimi K3</b><span class="lib-id">kimi-k3</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥20 / ¥100 每百万 tokens（入 / 出）</p>
-  <p class="lib-dims">效果 93 · 性价比 70 · 速度 78 · 稳定性 82 · 生态 78 · 隐私 68</p>
+  <p class="lib-dims">效果 93 · 性价比 55.9 · 速度 78 · 稳定性 82 · 生态 78 · 隐私 45</p>
   <p class="lib-note">备注：Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价</p>
   <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a></p>
 </article></div><h3 class="lib-vendor">Google<span class="muted">6 个</span></h3><div class="lib-grid">
@@ -295,7 +295,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Gemini Carbon</b><span class="lib-id">gemini-4-carbon</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $4 / $20 每百万 tokens（入 / 出） · ≈ ¥28.8 / ¥144（固定汇率折算）</p>
-  <p class="lib-dims">效果 97 · 性价比 55 · 速度 72 · 稳定性 86 · 生态 92 · 隐私 60</p>
+  <p class="lib-dims">效果 97 · 性价比 49.6 · 速度 72 · 稳定性 86 · 生态 92 · 隐私 80</p>
   <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）</p>
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a></p>
 </article>
@@ -303,7 +303,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Gemini Neon</b><span class="lib-id">gemini-4-neon</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $3 / $15 每百万 tokens（入 / 出） · ≈ ¥21.6 / ¥108（固定汇率折算）</p>
-  <p class="lib-dims">效果 95 · 性价比 62 · 速度 74 · 稳定性 86 · 生态 92 · 隐私 60</p>
+  <p class="lib-dims">效果 95 · 性价比 54.5 · 速度 74 · 稳定性 86 · 生态 92 · 隐私 80</p>
   <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）</p>
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-neon" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a></p>
 </article>
@@ -311,7 +311,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Gemini Helium</b><span class="lib-id">gemini-helium</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $1.5 / $7.5 每百万 tokens（入 / 出） · ≈ ¥10.8 / ¥54（固定汇率折算）</p>
-  <p class="lib-dims">效果 90 · 性价比 78 · 速度 80 · 稳定性 85 · 生态 92 · 隐私 60</p>
+  <p class="lib-dims">效果 90 · 性价比 66.5 · 速度 80 · 稳定性 85 · 生态 92 · 隐私 80</p>
   <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）</p>
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-helium" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a></p>
 </article>
@@ -319,7 +319,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Gemini Hydrogen</b><span class="lib-id">gemini-4-hydrogen</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $1.5 / $7.5 每百万 tokens（入 / 出） · ≈ ¥10.8 / ¥54（固定汇率折算）</p>
-  <p class="lib-dims">效果 90 · 性价比 78 · 速度 80 · 稳定性 85 · 生态 92 · 隐私 60</p>
+  <p class="lib-dims">效果 90 · 性价比 66.5 · 速度 80 · 稳定性 85 · 生态 92 · 隐私 80</p>
   <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）</p>
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a></p>
 </article>
@@ -327,7 +327,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Gemini 3.8 Flash</b><span class="lib-id">gemini-3.8-flash</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $0.75 / $3.75 每百万 tokens（入 / 出） · ≈ ¥5.4 / ¥27（固定汇率折算）</p>
-  <p class="lib-dims">效果 88 · 性价比 80 · 速度 84 · 稳定性 85 · 生态 92 · 隐私 60</p>
+  <p class="lib-dims">效果 88 · 性价比 78.5 · 速度 84 · 稳定性 85 · 生态 92 · 隐私 80</p>
   <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）</p>
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a></p>
 </article>
@@ -335,7 +335,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Gemini 3.5 Flash-Lite</b><span class="lib-id">gemini-3.5-flash-lite</span><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $0.3 / $2.5 每百万 tokens（入 / 出） · ≈ ¥2.16 / ¥18（固定汇率折算）</p>
-  <p class="lib-dims">效果 82 · 性价比 90 · 速度 88 · 稳定性 83 · 生态 90 · 隐私 60</p>
+  <p class="lib-dims">效果 82 · 性价比 86 · 速度 88 · 稳定性 83 · 生态 90 · 隐私 80</p>
   <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）</p>
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a></p>
 </article></div>
@@ -349,70 +349,70 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="sc-head"><h3>综合 <span class="scenario-id">general</span></h3><a class="extra-link" href="./index.html#general">看榜 →</a></div>
   <p class="sc-desc">不针对特定用途的默认榜单，完全沿用默认权重。</p>
   <div class="weights"><span class="chip">效果 45%</span><span class="chip">性价比 30%</span><span class="chip">速度 8%</span><span class="chip">稳定性 8%</span><span class="chip">生态 6%</span><span class="chip">隐私 3%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 87.4</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 88.3</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>编码 <span class="scenario-id">coding</span></h3><a class="extra-link" href="./index.html#coding">看榜 →</a></div>
   <p class="sc-desc">写代码、改代码：效果优先，同时比综合榜更看重响应速度。</p>
   <div class="weights"><span class="chip">效果 38%</span><span class="chip">性价比 27%</span><span class="chip">速度 18%</span><span class="chip">稳定性 8%</span><span class="chip">生态 6%</span><span class="chip">隐私 3%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 86.7</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 87.3</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>写作 <span class="scenario-id">writing</span></h3><a class="extra-link" href="./index.html#writing">看榜 →</a></div>
   <p class="sc-desc">长文与文案写作：效果与稳定性优先。</p>
   <div class="weights"><span class="chip">效果 48%</span><span class="chip">性价比 22%</span><span class="chip">速度 8%</span><span class="chip">稳定性 10%</span><span class="chip">生态 8%</span><span class="chip">隐私 4%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 86.3</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 86.5</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>图像 <span class="scenario-id">image</span></h3><a class="extra-link" href="./index.html#image">看榜 →</a></div>
   <p class="sc-desc">图像生成与理解：效果权重最高，其次是性价比。</p>
   <div class="weights"><span class="chip">效果 52%</span><span class="chip">性价比 24%</span><span class="chip">速度 10%</span><span class="chip">稳定性 7%</span><span class="chip">生态 5%</span><span class="chip">隐私 2%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 87.1</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 88.1</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>视频 <span class="scenario-id">video</span></h3><a class="extra-link" href="./index.html#video">看榜 →</a></div>
   <p class="sc-desc">视频生成：效果与成本优先。</p>
   <div class="weights"><span class="chip">效果 50%</span><span class="chip">性价比 28%</span><span class="chip">速度 9%</span><span class="chip">稳定性 6%</span><span class="chip">生态 4%</span><span class="chip">隐私 3%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 87.5</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 88.4</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>办公 <span class="scenario-id">office</span></h3><a class="extra-link" href="./index.html#office">看榜 →</a></div>
   <p class="sc-desc">日常办公：稳定性与生态（文档 / 插件 / 集成）更重要。</p>
   <div class="weights"><span class="chip">效果 35%</span><span class="chip">性价比 25%</span><span class="chip">速度 10%</span><span class="chip">稳定性 15%</span><span class="chip">生态 12%</span><span class="chip">隐私 3%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 85.9</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 86.3</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>学习 <span class="scenario-id">study</span></h3><a class="extra-link" href="./index.html#study">看榜 →</a></div>
   <p class="sc-desc">学习答疑：效果、性价比与隐私并重。</p>
   <div class="weights"><span class="chip">效果 40%</span><span class="chip">性价比 30%</span><span class="chip">速度 6%</span><span class="chip">稳定性 10%</span><span class="chip">生态 8%</span><span class="chip">隐私 6%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 86.7</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 86.7</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>搜索 <span class="scenario-id">search</span></h3><a class="extra-link" href="./index.html#search">看榜 →</a></div>
   <p class="sc-desc">搜索 / 检索问答：速度优先（只写了 3 个维度，其余按默认补齐后再归一化，具体权重见下方百分比）。</p>
   <div class="weights"><span class="chip">效果 44%</span><span class="chip">性价比 32%</span><span class="chip">速度 10.4%</span><span class="chip">稳定性 6.4%</span><span class="chip">生态 4.8%</span><span class="chip">隐私 2.4%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 87.8</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 88.9</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>智能体 <span class="scenario-id">agent</span></h3><a class="extra-link" href="./index.html#agent">看榜 →</a></div>
   <p class="sc-desc">Agent / 工具调用：效果、生态与稳定性优先。</p>
   <div class="weights"><span class="chip">效果 42%</span><span class="chip">性价比 24%</span><span class="chip">速度 10%</span><span class="chip">稳定性 10%</span><span class="chip">生态 11%</span><span class="chip">隐私 3%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 86.2</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 86.7</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>多模态 <span class="scenario-id">multimodal</span></h3><a class="extra-link" href="./index.html#multimodal">看榜 →</a></div>
   <p class="sc-desc">多模态理解：效果与生态优先。</p>
   <div class="weights"><span class="chip">效果 45%</span><span class="chip">性价比 27%</span><span class="chip">速度 8%</span><span class="chip">稳定性 7%</span><span class="chip">生态 9%</span><span class="chip">隐私 4%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 86.8</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 87.2</p>
 </article>
 <article class="sc-card">
   <div class="sc-head"><h3>性价比 <span class="scenario-id">cost</span></h3><a class="extra-link" href="./index.html#cost">看榜 →</a></div>
   <p class="sc-desc">只看性价比维度，不掺效果、速度等因素。</p>
   <div class="weights"><span class="chip zero">效果 0%</span><span class="chip">性价比 100%</span><span class="chip zero">速度 0%</span><span class="chip zero">稳定性 0%</span><span class="chip zero">生态 0%</span><span class="chip zero">隐私 0%</span></div>
-  <p class="sc-top">当前榜首：<b>DeepSeek-Flash</b> · 总分 95.0</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 99.3</p>
 </article></div>
 </section>
-<footer class="footer">使用指南 · 数据更新 2026-12-28 17:28（北京时间） · <a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>
+<footer class="footer">使用指南 · 数据更新 2026-12-28 18:03（北京时间） · <a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>
 </div>
 <nav class="bottom-nav" aria-label="页面导航"><div class="bottom-nav-inner"><a href="./index.html#rankings">榜单</a><a href="./index.html#strategy">攻略</a><a href="./guide.html" aria-current="page">指南</a><a href="./archive/">归档</a><a href="./index.html#about">关于</a></div></nav>
 

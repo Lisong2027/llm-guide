@@ -51,7 +51,7 @@ DIM_LABELS = {
 TYPE_LABELS = {"api": "API", "subscription": "订阅", "both": "API + 订阅"}
 CONF_LABELS = {"high": "high", "medium": "medium", "low": "low"}
 CURRENCY_SYMBOLS = {"USD": "$", "CNY": "¥", "EUR": "€"}
-FX_USD_CNY = 7.2  # 固定汇率：1 USD = 7.2 CNY（人工写死，不随行情更新），仅用于价格对比
+FX_USD_CNY = ranking.FX_USD_CNY  # 固定汇率：1 USD = 7.2 CNY（与 ranking.py 同一常量，不随行情更新）
 SCENARIOS_FILE = ROOT / "data" / "scenarios.json"
 
 # 指南页的场景说明文案（只看定性描述；权重百分比始终从 scenarios.json 实时计算）
@@ -736,6 +736,7 @@ def render_panel(r: dict, model_by_id: dict, is_first: bool, base: str) -> str:
     <h2>{esc(name)} <span class="scenario-id">{esc(sid)}</span></h2>
     <p class="conf-line">榜单置信度：<span class="badge conf-{conf}">{conf}</span>{conf_suffix}</p>
     <p class="conf-note">{conf_note}</p>
+    <p class="conf-note">维度原始分：cost 由 API 价格公式派生（price_index），其余五维为人工初评（未接实测基准），不是统一基准的实测分。</p>
     <div class="weights">{''.join(chips)}</div>
     {render_tech_details(r)}
   </header>
@@ -1031,7 +1032,7 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
 <header class="hero">
   <div class="eyebrow"><span class="pill">使用指南</span><a class="pill" href="./index.html">← 返回榜单</a></div>
   <h1>大模型<span class="grad">选型指南</span></h1>
-  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新），六维评分为人工初评（待校准）；建议由数据自动生成，不构成购买建议。</p>
+  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；六维分中 cost 由 API 价格公式派生（price_index），其余五维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
   <div class="meta-row">
     <span><b>模型</b> {len(models)}</span>
     <span><b>榜单</b> {len(rankings)}</span>
@@ -1043,7 +1044,7 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
     picks = f"""
 <section class="g-sec glass" id="picks">
   <h2>选型建议</h2>
-  <p class="g-note">由当前六维评分与官方价格自动计算；并列时全部列出。评分为人工初评（待校准），仅作参考。</p>
+  <p class="g-note">由当前六维评分与官方价格自动计算；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
   <div class="rec-grid">{render_rec_cards(models)}</div>
   <h3>按场景推荐的榜首</h3>
   {render_scene_table(rankings, model_by_id)}
@@ -1060,7 +1061,7 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
     library = f"""
 <section class="g-sec glass" id="models">
   <h2>模型库<span class="g-sub">{len(models)} 个模型</span></h2>
-  <p class="g-note">六维评分为 0–100 的人工初评（待校准）；价格与上下文为抓取到的官方数值。</p>
+  <p class="g-note">六维分 0–100：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高）；其余五维为人工初评（未接实测基准）；隐私分按「训练用途 40 + 存储地 30 + 合规合同 30」口径打分（见 README）。价格与上下文为抓取到的官方数值。</p>
   {render_lib_groups(models)}
 </section>"""
 
@@ -1113,13 +1114,13 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
         )
         lead = (
             f"本页是 {archive_date} 的归档快照，保存当日排名、权重与置信度标注；"
-            "价格与上下文由官方定价页抓取，六维评分为人工初评（待校准）。"
+            "价格与上下文由官方定价页抓取，cost 由价格公式派生，其余五维为人工初评（未接实测基准）。"
         )
     else:
         eyebrow = f'<span class="pill">每周一 12:00 自动更新</span><a class="pill" href="{base}guide.html">使用指南 →</a>'
         lead = (
             "按场景查看模型排名、权重、置信度与来源。"
-            f"{model_count} 个模型的价格与上下文由官方定价页自动抓取，六维评分为人工初评（待校准）；"
+            f"{model_count} 个模型的价格与上下文由官方定价页自动抓取，cost 由 API 价格公式派生，其余五维为人工初评（未接实测基准）；"
             "选型建议与 API 价格对比见使用指南。"
         )
 
@@ -1154,6 +1155,7 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
     <li><b>模型置信度</b>（high / medium / low）是模型自己的，标在每张模型卡片上，不随榜单一起变。</li>
     <li><b>模型状态</b>：<span class="badge status-pending">status=pending · 待核实</span> 表示还有字段待核实；<span class="badge status-verified">status=verified</span> 表示已核实。</li>
     <li><b>来源 MOCK 占位</b>：来源 URL 指向 example.com 或 /mock/ 占位地址，不是真实网页；真实抓取替换后该标注自动消失。</li>
+    <li><b>维度原始分</b>：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高，可复算）；其余五维为人工初评，未接实测基准。</li>
   </ul>
 </section>"""
 
@@ -1175,7 +1177,7 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
     about = f"""
 <section class="about glass" id="about">
   <h2>关于</h2>
-  <p>个人用《大模型使用指南》静态站 / PWA：{model_count} 个模型的价格与上下文由官方定价页自动抓取（每周一 12:00 北京时间更新），{ranking_count} 条场景榜单由 data/scenarios.json 的权重驱动；六维评分为人工初评（待校准），不构成购买建议。选型建议与 API 价格对比见 <a href="{base}guide.html">使用指南</a>。</p>
+  <p>个人用《大模型使用指南》静态站 / PWA：{model_count} 个模型的价格与上下文由官方定价页自动抓取（每周一 12:00 北京时间更新），{ranking_count} 条场景榜单由 data/scenarios.json 的权重驱动；六维分中 cost 由 API 价格公式派生，其余五维为人工初评（未接实测基准），不构成购买建议。选型建议与 API 价格对比见 <a href="{base}guide.html">使用指南</a>。</p>
   <p class="about-meta">数据：data/models.json（models {esc(models_doc.get("schema_version"))}）· data/rankings.json（rankings {esc(rankings_doc.get("schema_version"))}）· 每周一 12:00（北京时间）自动更新并归档</p>
 </section>"""
 
@@ -1256,6 +1258,10 @@ def main() -> int:
         return 1
     ranking_count = len(rankings_doc["rankings"])
     print(f"[build] data/rankings.json 已更新：{ranking_count} 条榜单")
+
+    # ranking.generate() 会把 price_index 派生的 scores.cost 写回 models.json，这里重读保证页面用的是回写后的值
+    document = load_json(MODELS_FILE)
+    models = document["models"]
 
     messages = validate(rankings_doc, load_json(RANKINGS_SCHEMA_FILE))
     if messages:

@@ -2,14 +2,14 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：骨架 + 排名页面完成。** 数据仍是 3 条 MOCK 占位，无真实指南内容。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；`fetch_models.py` 仍是占位。
+> **当前阶段：骨架 + 排名页面完成。** 数据仍是 3 条 MOCK 占位，无真实指南内容（scores 为示例值，非真实评测；cost 为人工评分）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；`fetch_models.py` 仍是占位。
 
 ## 目录
 
 ```
 index.html                     由 build_site.py 生成的排名页面（11 条场景榜单 + 置信度说明，含 manifest/SW 注册）
 manifest.json                  PWA 清单
-sw.js                          Service Worker 空壳（network-first 占位）
+sw.js                          Service Worker 空壳（不缓存 HTML/JSON）
 icons/                         icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png（180×180）
 archive/                       YYYY-MM-DD.html 归档快照（与当日首页同内容，相对路径 ../）
 data/
@@ -361,4 +361,4 @@ python -m http.server 8000          # 在仓库根目录执行
 
 1. `fetch_models.py`：按文件头契约抓取公开页面（robots.txt、限速、来源、置信度、缺失→`pending`），写回 `models.json`、更新 `sources.json`
 2. `build_site.py`：在现有榜单页上补真实指南内容（模型库、API/订阅价格对比、场景说明等）；当前页面只渲染排名 + 置信度/状态/MOCK 标注
-3. `sw.js`：在 network-first 基础上补预缓存清单与版本清理
+3. `sw.js`：补预缓存清单与版本清理（当前为空壳，不缓存）

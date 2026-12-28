@@ -324,6 +324,39 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 部署方式是 **GitHub Pages 的 branch 部署**（仓库 `Settings → Pages → Deploy from a branch: main / (root)`）：push 后 Pages 自动发布。workflow 只 commit/push，不做 deploy，不调用 `actions/deploy-pages`。
 
+## PWA 与手机桌面
+
+站点是纯静态 PWA（`manifest.json` + `sw.js` + 图标），部署在 GitHub Pages（HTTPS），可直接添加到手机桌面。
+
+### 添加到主屏幕
+
+- **iOS Safari**：打开站点 → 底部「分享」→「添加到主屏幕」。桌面图标取自 `<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">`，名称取页面 `<title>`。
+- **Android Chrome**：右上角菜单 →「安装应用」或「添加到主屏幕」。需要 HTTPS（GitHub Pages 默认满足）且已注册 Service Worker；图标与名称取自 `manifest.json` 的 `icons` 与 `name` / `short_name`。
+
+### 修改图标
+
+1. 替换四个文件：`icons/icon-192.png`、`icons/icon-512.png`、`icons/icon.svg`、`icons/apple-touch-icon.png`（180×180）。
+2. 如果改了文件名，加版本参数绕过缓存，例如 `icon-192.png?v=2`；`manifest.json` 的 `icons[].src` 与 `index.html` 的 `rel="icon"` / `rel="apple-touch-icon"` 引用要同步。`index.html` 是生成的：引用在 `scripts/build_site.py` 的 `render_page()`（`head_links`），改完重跑 `python scripts/build_site.py`。
+3. 重新部署：push 到 `main` 后 GitHub Pages 自动发布。
+4. 删除手机桌面上的旧图标，再按上面步骤重新添加。iOS 可能缓存旧图标：删旧图标重加；不生效就等缓存过期（或删掉 PWA 重装）。
+
+### 本地打开
+
+```bash
+python -m http.server 8000          # 在仓库根目录执行
+# 浏览器访问 http://localhost:8000
+```
+
+- 不要直接双击 `index.html`（`file://` 下 Service Worker 与 manifest 不生效，`http://localhost` 才被视为安全上下文）。
+- 部署在 GitHub Pages 子路径（如 `https://<user>.github.io/<repo>/`）时，所有资源用相对路径（`./icons/...`、`./archive/...`），不要以 `/` 开头；归档页在 `archive/` 下用 `../` 回退。
+
+### 自动更新
+
+- 每周一北京时间 12:00（UTC `cron: 0 4 * * 1`）由 GitHub Actions 自动运行：`fetch_models.py`（占位）→ `ranking.py --verify` → `build_site.py` → 有 diff 才 commit / push。
+- 手动触发：GitHub 仓库 Actions 页 → weekly →「Run workflow」（`workflow_dispatch`）。
+- 每次更新都会生成当日快照 `archive/YYYY-MM-DD.html`，首页底部有入口。
+- `sw.js` 为空壳，不缓存 HTML/JSON；页面更新后刷新即可看到新版本，不会被旧缓存卡住。
+
 ## 下一步（待实现）
 
 1. `fetch_models.py`：按文件头契约抓取公开页面（robots.txt、限速、来源、置信度、缺失→`pending`），写回 `models.json`、更新 `sources.json`

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "大模型使用指南 · data/rankings.json",
-  "description": "榜单数据的契约，由 scripts/ranking.py 产出：rankings = 各场景综合榜，cost_board = 顶层性价比榜（rankings 里不再出现 scenario=cost），excluded = 因 confidence=low 被排除出所有榜的模型。schema 只校验结构、取值范围与嵌套；跨字段一致性（weights 合计=1、weights_hash 与 weights 匹配、rank 键集合与 scores 相同且从 1 连续、total 与 weighted 求和一致、cost_board 按 cost 原始分排序且 total=cost×1.0、excluded 恰为 confidence=low 的模型）以及 model_sources/confidence 是否与 models.json 一致，均由 ranking.py 保证。",
+  "description": "榜单数据的契约，由 scripts/ranking.py 产出：rankings = 各场景综合榜，cost_board = 顶层性价比榜（rankings 里不再出现 scenario=cost），excluded = 因 confidence=low 被排除出所有榜的模型。schema 只校验结构、取值范围与嵌套；跨字段一致性（weights 合计=1、weights_hash 与 weights 匹配、rank 严格按 tie_breaker 链排序且键集合与 scores 相同并从 1 连续、total 与 weighted 求和一致、cost_board 按 cost 原始分排序且 total=cost×1.0、excluded 恰为 confidence=low 的模型）以及 model_sources/confidence 是否与 models.json 一致，均由 ranking.py 保证。",
   "type": "object",
   "required": ["rankings", "cost_board", "excluded"],
   "additionalProperties": false,
@@ -158,6 +158,9 @@
         "weights",
         "weights_hash",
         "algorithm_version",
+        "tie_breaker",
+        "dimension_scale",
+        "cost_method",
         "computed_at",
         "sources",
         "model_sources",
@@ -186,6 +189,26 @@
           "type": "string",
           "pattern": "^\\d+\\.\\d+\\.\\d+$",
           "description": "排名算法版本，semver"
+        },
+        "tie_breaker": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(?:total|effect|cost|speed|stability|ecosystem|privacy|id):(?:asc|desc)$"
+          },
+          "description": "并列时的排序键链（按优先级从高到低，如 total:desc → cost:desc → effect:desc → id:asc）；字段可为 total、id 或任一维度（取 raw 原始分）。实际排序严格按此链执行，由 ranking.py 保证"
+        },
+        "dimension_scale": {
+          "type": "string",
+          "const": "0-100",
+          "description": "原始分/加权分/总分的取值标尺：0-100"
+        },
+        "cost_method": {
+          "type": "string",
+          "enum": ["manual_score"],
+          "description": "cost 维原始分的来源：manual_score = 人工打分（models.json 的 scores.cost），非按价格公式换算"
         },
         "computed_at": { "$ref": "#/$defs/datetime" },
         "sources": {

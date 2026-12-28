@@ -12,8 +12,16 @@
         "privacy": 0.03
       },
       "weights_hash": "sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7",
-      "algorithm_version": "1.0.0",
-      "computed_at": "2026-12-28T10:36:00+08:00",
+      "algorithm_version": "1.1.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:39:39+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -80,8 +88,16 @@
         "privacy": 0.03
       },
       "weights_hash": "sha256:72ec135c81d0370e1641d932c2e3a6335ddca002b2fcb4f062e2a39968f29c7a",
-      "algorithm_version": "1.0.0",
-      "computed_at": "2026-12-28T10:36:00+08:00",
+      "algorithm_version": "1.1.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:39:39+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"

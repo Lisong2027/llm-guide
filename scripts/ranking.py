@@ -36,7 +36,10 @@ DEFAULT_WEIGHTS = {
 }
 COST_RANKING_ID = "cost"  # 保留名：性价比榜顶层块 cost_board；场景 id 不能取 cost
 SOURCES = ["data/models.json", "data/scenarios.json"]
-ALGORITHM_VERSION = "1.0.0"  # 加权/取整/并列规则有变时递增
+ALGORITHM_VERSION = "1.1.0"  # 加权/取整/并列规则有变时递增（1.1.0：并列改为 tie_breaker 链）
+TIE_BREAKER = ["total:desc", "cost:desc", "effect:desc", "id:asc"]  # 并列时按此链逐级比较
+DIMENSION_SCALE = "0-100"  # 原始分/加权分/总分的取值标尺
+COST_METHOD = "manual_score"  # cost 维原始分来源：人工打分（models.json 的 scores.cost），非按价格换算
 CONFIDENCE_ORDER = {"low": 0, "medium": 1, "high": 2}  # 榜单置信度取最低档（保守口径）
 
 Q_WEIGHTED = Decimal("0.0001")
@@ -112,6 +115,27 @@ def summarize_model_evidence(models: list[dict]) -> tuple[list[str], str]:
     return urls, confidence
 
 
+def sort_rows(rows: list[dict], tie_breaker: list[str] | None = None) -> list[dict]:
+    """按 tie_breaker 链排序：规则形如 "字段:asc|desc"。
+
+    从最后一个键起逐轮稳定排序，等价于多关键字排序；字段可为 total、id 或任一维度（取 raw 原始分）。
+    """
+    rules = TIE_BREAKER if tie_breaker is None else tie_breaker
+    ordered = list(rows)
+    for rule in reversed(rules):
+        field, sep, direction = rule.partition(":")
+        if not sep or direction not in ("asc", "desc"):
+            raise ValueError(f"tie_breaker 规则非法: {rule!r}（应形如 total:desc）")
+        if field in ("total", "id"):
+            getter = lambda r, f=field: r[f]
+        elif field in DIMS:
+            getter = lambda r, f=field: r["raw"][f]
+        else:
+            raise ValueError(f"tie_breaker 含未知排序键: {field!r}")
+        ordered.sort(key=getter, reverse=(direction == "desc"))
+    return ordered
+
+
 def compute_ranking(
     models: list[dict],
     scenario: str,
@@ -131,8 +155,8 @@ def compute_ranking(
         total = sum(Decimal(str(weighted[d])) for d in DIMS).quantize(Q_TOTAL, ROUND_HALF_UP)
         rows.append({"id": m["id"], "raw": raw, "weighted": weighted, "total": total})
 
-    # 总分降序；并列按 id 字典序，名次从 1 连续编号
-    rows.sort(key=lambda r: (-r["total"], r["id"]))
+    # 按 tie_breaker 链排序（total 降序 → cost 降序 → effect 降序 → id 升序），名次从 1 连续编号
+    rows = sort_rows(rows)
 
     scores_out = {}
     rank_out = {}
@@ -148,6 +172,9 @@ def compute_ranking(
         "weights": w,
         "weights_hash": weights_hash(w),
         "algorithm_version": ALGORITHM_VERSION,
+        "tie_breaker": list(TIE_BREAKER),
+        "dimension_scale": DIMENSION_SCALE,
+        "cost_method": COST_METHOD,
         "computed_at": computed_at,
         "sources": list(SOURCES),
         "model_sources": model_sources,

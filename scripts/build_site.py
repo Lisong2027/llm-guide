@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""站点构建入口（校验 models → 校验 sources → 排名 → 校验 rankings → 渲染 index 与归档快照）。
+"""站点构建入口（校验 models → 校验 sources → 排名 → 校验 rankings → 渲染 index / 归档 / guide）。
 
 每次运行依次：
   1. 读 data/models.schema.json 校验 data/models.json，不通过直接退出 1；
@@ -13,7 +13,8 @@
      - 每个模型卡片单独标出自己的 confidence 与 status（pending 标「待核实」）；
      - 来源 URL 命中 example.com 或 /mock/ 路径时标注「MOCK 占位」；
      - 每个场景面板在排名下方有「组合模型使用攻略」「变更日志」「归档入口」三个占位区；
-     - 底部导航：榜单 / 攻略 / 归档 / 关于。
+     - 底部导航：榜单 / 攻略 / 指南（guide.html）/ 归档 / 关于；
+  6. 渲染 guide.html（二级页）：选型建议、API 价格对比（USD 按固定汇率折 CNY）、模型库、场景权重说明。
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ SOURCES_SCHEMA_FILE = ROOT / "data" / "sources.schema.json"
 SOURCES_FILE = ROOT / "data" / "sources.json"
 RANKINGS_SCHEMA_FILE = ROOT / "data" / "rankings.schema.json"
 INDEX_FILE = ROOT / "index.html"
+GUIDE_FILE = ROOT / "guide.html"
 ARCHIVE_DIR = ROOT / "archive"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -49,6 +51,23 @@ DIM_LABELS = {
 TYPE_LABELS = {"api": "API", "subscription": "订阅", "both": "API + 订阅"}
 CONF_LABELS = {"high": "high", "medium": "medium", "low": "low"}
 CURRENCY_SYMBOLS = {"USD": "$", "CNY": "¥", "EUR": "€"}
+FX_USD_CNY = 7.2  # 固定汇率：1 USD = 7.2 CNY（人工写死，不随行情更新），仅用于价格对比
+SCENARIOS_FILE = ROOT / "data" / "scenarios.json"
+
+# 指南页的场景说明文案（只看定性描述；权重百分比始终从 scenarios.json 实时计算）
+SCENARIO_GUIDE_TEXT = {
+    "general": "不针对特定用途的默认榜单，完全沿用默认权重。",
+    "coding": "写代码、改代码：效果优先，同时比综合榜更看重响应速度。",
+    "writing": "长文与文案写作：效果与稳定性优先。",
+    "image": "图像生成与理解：效果权重最高，其次是性价比。",
+    "video": "视频生成：效果与成本优先。",
+    "office": "日常办公：稳定性与生态（文档 / 插件 / 集成）更重要。",
+    "study": "学习答疑：效果、性价比与隐私并重。",
+    "search": "搜索 / 检索问答：速度优先（只写了 3 个维度，其余按默认补齐后再归一化，具体权重见下方百分比）。",
+    "agent": "Agent / 工具调用：效果、生态与稳定性优先。",
+    "multimodal": "多模态理解：效果与生态优先。",
+    "cost": "只看性价比维度，不掺效果、速度等因素。",
+}
 
 PAGE_TEMPLATE = Template(
     """<!DOCTYPE html>
@@ -57,7 +76,7 @@ PAGE_TEMPLATE = Template(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>$title</title>
-<meta name="description" content="大模型使用指南：按场景查看模型排名、权重、置信度与来源。当前为 MOCK 占位数据。">
+<meta name="description" content="$meta_desc">
 <meta name="theme-color" content="#05060d">
 $head_links
 <style>
@@ -213,11 +232,57 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .about p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75;}
 .about .about-meta{margin-top:6px;color:var(--faint);font-size:11.5px;}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(5,6,13,.92);border-top:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom);}
-.bottom-nav-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.bottom-nav-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);}
 .bottom-nav a{display:flex;align-items:center;justify-content:center;padding:12px 4px;font-size:12.5px;line-height:1.4;color:var(--muted);text-decoration:none;letter-spacing:.02em;}
 .bottom-nav a:hover{color:var(--text);}
 .bottom-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;}
-@media (min-width:720px){.wrap{padding:26px 20px 100px;}.rank-head{padding:18px 20px;}.model-card{padding:16px 20px;}.top-cards{grid-template-columns:1fr 1fr;}.extras{grid-template-columns:1fr 1fr;}.strategy-block{grid-column:1/-1;}}
+.g-sec{margin-top:16px;padding:16px;}
+.g-sec h2{margin:0 0 4px;font-size:17px;line-height:1.35;}
+.g-sec h3{margin:18px 0 8px;font-size:14px;line-height:1.4;}
+.g-note{margin:0;font-size:12px;color:var(--faint);line-height:1.7;}
+.g-sub{font-size:12px;color:var(--faint);font-weight:400;margin-left:6px;}
+.g-foot{margin:8px 0 0;font-size:11.5px;color:var(--faint);line-height:1.7;}
+.rec-grid{display:grid;gap:10px;margin-top:12px;}
+.rec-card{display:flex;flex-direction:column;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-decoration:none;color:inherit;transition:border-color .15s;}
+.rec-card:hover{border-color:rgba(103,232,249,.45);}
+.rec-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+.rec-kicker{font-size:11px;color:var(--cyan);font-weight:600;letter-spacing:.02em;}
+.rec-name{font-size:15px;line-height:1.4;}
+.rec-val{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.rec-link{margin-top:4px;font-size:12px;color:var(--faint);}
+.rec-card:hover .rec-link{color:var(--cyan);}
+.table-wrap{margin-top:10px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch;}
+.g-table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.5px;line-height:1.55;}
+.g-table th{text-align:left;font-size:11.5px;font-weight:600;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:rgba(255,255,255,.03);}
+.g-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;white-space:nowrap;}
+.g-table tbody tr:last-child td{border-bottom:0;}
+.g-table th.num,.g-table td.num{text-align:right;font-variant-numeric:tabular-nums;}
+.g-table td b{font-weight:600;}
+.g-table a{text-decoration:none;color:var(--text);}
+.g-table a:hover{color:var(--cyan);}
+.td-sub{display:block;font-size:11px;color:var(--faint);line-height:1.5;}
+.lib-vendor{margin:16px 0 0;font-size:13.5px;}
+.lib-vendor .muted{font-weight:400;font-size:12px;margin-left:6px;}
+.lib-grid{display:grid;gap:10px;margin-top:8px;}
+.lib-card{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);scroll-margin-top:128px;}
+.lib-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.lib-head b{font-size:15px;line-height:1.4;}
+.lib-id{font-size:11px;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+.lib-sub{margin:4px 0 0;font-size:12px;color:var(--faint);line-height:1.6;}
+.lib-price{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;}
+.lib-dims{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.65;}
+.lib-note{margin:6px 0 0;font-size:11.5px;color:#fcd34d;line-height:1.6;}
+.lib-src{margin:6px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.lib-src a{word-break:break-all;}
+.sc-grid{display:grid;gap:10px;margin-top:12px;}
+.sc-card{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+.sc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.sc-head h3{margin:0;font-size:14px;}
+.sc-head .extra-link{margin-top:0;}
+.sc-desc{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;}
+.sc-top{margin:8px 0 0;font-size:12px;color:var(--faint);line-height:1.6;}
+.sc-top b{color:var(--text);}
+@media (min-width:720px){.wrap{padding:26px 20px 100px;}.rank-head{padding:18px 20px;}.model-card{padding:16px 20px;}.top-cards{grid-template-columns:1fr 1fr;}.extras{grid-template-columns:1fr 1fr;}.strategy-block{grid-column:1/-1;}.rec-grid{grid-template-columns:1fr 1fr;}.lib-grid{grid-template-columns:1fr 1fr;}.sc-grid{grid-template-columns:1fr 1fr;}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 """.strip()
 
@@ -335,14 +400,27 @@ TABS_JS = """
 
 STRATEGY_TODOS = ["路由分发", "串联精修", "并行投票", "评审模型", "失败降级", "成本控制", "上下文压缩"]
 
-BOTTOM_NAV = """<nav class="bottom-nav" aria-label="页面导航">
-  <div class="bottom-nav-inner">
-    <a href="#rankings" data-nav="rankings">榜单</a>
-    <a href="#strategy" data-nav="strategy">攻略</a>
-    <a href="#archive" data-nav="archive">归档</a>
-    <a href="#about" data-nav="about">关于</a>
-  </div>
-</nav>"""
+def render_bottom_nav(base: str, mode: str) -> str:
+    """底部固定导航（榜单 / 攻略 / 指南 / 归档 / 关于）。指南是指向 guide.html 的独立页。"""
+    if mode == "guide":
+        items = [
+            (f"{base}index.html#rankings", "榜单", ""),
+            (f"{base}index.html#strategy", "攻略", ""),
+            (f"{base}guide.html", "指南", ' aria-current="page"'),
+            (f"{base}archive/", "归档", ""),
+            (f"{base}index.html#about", "关于", ""),
+        ]
+    else:
+        items = [
+            ("#rankings", "榜单", ' data-nav="rankings"'),
+            ("#strategy", "攻略", ' data-nav="strategy"'),
+            (f"{base}guide.html", "指南", ""),
+            ("#archive", "归档", ' data-nav="archive"'),
+            ("#about", "关于", ""),
+        ]
+    links = "".join(f'<a href="{href}"{extra}>{label}</a>' for href, label, extra in items)
+    return f'<nav class="bottom-nav" aria-label="页面导航"><div class="bottom-nav-inner">{links}</div></nav>'
+
 
 SW_JS = """
   if ("serviceWorker" in navigator) {
@@ -389,9 +467,13 @@ def pct(weight) -> str:
 def fmt_context(value) -> str:
     if value is None:
         return "待核实"
-    if isinstance(value, int) and not isinstance(value, bool) and value >= 1000 and value % 1000 == 0:
-        return f"{value // 1000}K"
-    return f"{value:,}" if isinstance(value, int) and not isinstance(value, bool) else str(value)
+    if isinstance(value, int) and not isinstance(value, bool):
+        if value >= 1_000_000 and value % 1_000_000 == 0:
+            return f"{value // 1_000_000}M"
+        if value >= 1000 and value % 1000 == 0:
+            return f"{value // 1000}K"
+        return f"{value:,}"
+    return str(value)
 
 
 def is_mock_url(url: str) -> bool:
@@ -425,6 +507,37 @@ def pricing_text(model: dict) -> str:
         parts.append(f"订阅 {sym}{fmt_num(sub.get('monthly'))}/月")
     price = " · ".join(parts) if parts else "价格待核实"
     return f"定价：{price} · 上下文：{fmt_context(model.get('context_window'))}"
+
+
+def fmt_money_orig(value, currency: str) -> str:
+    if value is None:
+        return "—"
+    sym = CURRENCY_SYMBOLS.get(currency, (currency + " ") if currency else "")
+    return f"{sym}{fmt_num(value)}"
+
+
+def fmt_cny(value) -> str:
+    if value is None:
+        return "—"
+    text = f"{float(value):.2f}".rstrip("0").rstrip(".")
+    return f"¥{text or '0'}"
+
+
+def model_cny_price(model: dict) -> tuple:
+    """返回 (输入价, 输出价)，单位人民币元 / 百万 tokens；USD 按 FX_USD_CNY 折算，无法换算返回 None。"""
+    api = ((model.get("pricing") or {}).get("api")) or {}
+    currency = model.get("currency") or ""
+
+    def conv(value):
+        if value is None:
+            return None
+        if currency == "USD":
+            return float(value) * FX_USD_CNY
+        if currency == "CNY":
+            return float(value)
+        return None
+
+    return conv(api.get("input_per_mtok")), conv(api.get("output_per_mtok"))
 
 
 def render_tech_details(r: dict) -> str:
@@ -673,6 +786,316 @@ def count_excluded(rankings: list[dict]) -> int:
     return len(ids)
 
 
+def _pick_extreme(models: list[dict], value_fn, pick=max):
+    """在 models 中按 value_fn 取极值模型列表（并列全部返回）；忽略 None。"""
+    best = None
+    winners = []
+    for m in models:
+        v = value_fn(m)
+        if v is None:
+            continue
+        if best is None or (v > best if pick is max else v < best):
+            best = v
+            winners = [m]
+        elif v == best:
+            winners.append(m)
+    return best, winners
+
+
+def _rec_card(kicker: str, names: list[str], val_text: str, href: str, link_label: str) -> str:
+    if not names:
+        return ""
+    if len(names) == 1:
+        label = names[0]
+    elif len(names) == 2:
+        label = f"{names[0]} / {names[1]}"
+    else:
+        label = f"{names[0]} 等 {len(names)} 个"
+    return (
+        f'<a class="rec-card" href="{esc(href)}">'
+        f'<span class="rec-kicker">{esc(kicker)}</span>'
+        f'<b class="rec-name">{esc(label)}</b>'
+        f'<span class="rec-val">{esc(val_text)}</span>'
+        f'<span class="rec-link">{esc(link_label)}</span></a>'
+    )
+
+
+def render_rec_cards(models: list[dict]) -> str:
+    """选型建议卡：全部由当前六维评分 / 价格 / 上下文自动计算，并列时全部列出。"""
+
+    def score(m, dim):
+        return (m.get("scores") or {}).get(dim)
+
+    def names(winners):
+        return [m.get("name") or m.get("id") for m in winners]
+
+    cards = []
+    best, ws = _pick_extreme(models, lambda m: score(m, "effect"))
+    cards.append(_rec_card("效果最强", names(ws), f"效果 {fmt_num(best)} 分", "./index.html#general", "看综合榜 →"))
+    best, ws = _pick_extreme(models, lambda m: score(m, "cost"))
+    cards.append(_rec_card("性价比最高", names(ws), f"性价比 {fmt_num(best)} 分", "./index.html#cost", "看性价比榜 →"))
+    best, ws = _pick_extreme(models, lambda m: model_cny_price(m)[0], pick=min)
+    cards.append(_rec_card("输入价最低", names(ws), f"{fmt_cny(best)} / 百万 tokens", "#price-table", "看价格对比 ↓"))
+    best, ws = _pick_extreme(models, lambda m: m.get("context_window"))
+    val = f"{best:,} tokens" if isinstance(best, int) and not isinstance(best, bool) else str(best)
+    cards.append(_rec_card("上下文最长", names(ws), val, "#models", "看模型库 ↓"))
+    for dim, kicker, sid, link_label in (
+        ("speed", "速度最快", "search", "看搜索榜 →"),
+        ("stability", "稳定性最好", "writing", "看写作榜 →"),
+        ("ecosystem", "生态最好", "agent", "看智能体榜 →"),
+        ("privacy", "隐私最佳", "study", "看学习榜 →"),
+    ):
+        best, ws = _pick_extreme(models, lambda m, d=dim: score(m, d))
+        cards.append(_rec_card(kicker, names(ws), f"{DIM_LABELS[dim]} {fmt_num(best)} 分", f"./index.html#{sid}", link_label))
+    return "".join(c for c in cards if c)
+
+
+def render_scene_table(rankings: list[dict], model_by_id: dict) -> str:
+    rows = []
+    for r in rankings:
+        sid = r["scenario"]
+        rank = r.get("rank") or {}
+        scores = r.get("scores") or {}
+        if not rank:
+            continue
+        top_id = min(rank, key=lambda k: rank[k])
+        model = model_by_id.get(top_id) or {"name": top_id}
+        total = f"{float((scores.get(top_id) or {}).get('total', 0)):.1f}"
+        rows.append(
+            f'<tr><td><a href="./index.html#{esc(sid)}">{esc(r.get("name") or sid)}</a>'
+            f'<span class="td-sub">{esc(sid)}</span></td>'
+            f'<td>{esc(model.get("name") or top_id)}</td>'
+            f'<td class="num">{esc(total)}</td></tr>'
+        )
+    return (
+        '<div class="table-wrap"><table class="g-table">'
+        '<thead><tr><th>场景（点击看榜）</th><th>榜首模型</th><th class="num">总分</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+    )
+
+
+def render_price_table(models: list[dict]) -> str:
+    ordered = []
+    for m in models:
+        cny_in, cny_out = model_cny_price(m)
+        ordered.append((cny_in if cny_in is not None else float("inf"), m.get("id") or "", m, cny_in, cny_out))
+    ordered.sort(key=lambda x: (x[0], x[1]))
+    rows = []
+    for _, mid, m, cny_in, cny_out in ordered:
+        api = ((m.get("pricing") or {}).get("api")) or {}
+        cur = m.get("currency") or ""
+        orig_in = fmt_money_orig(api.get("input_per_mtok"), cur)
+        orig_out = fmt_money_orig(api.get("output_per_mtok"), cur)
+        ratio = "—"
+        if api.get("input_per_mtok") and api.get("output_per_mtok"):
+            ratio = f"{float(api['output_per_mtok']) / float(api['input_per_mtok']):.1f}×"
+        conf = m.get("confidence") if m.get("confidence") in CONF_LABELS else "low"
+        # 人民币定价与折算价相同，不再重复标注原始价
+        orig_in_sub = "" if cur == "CNY" else f'<span class="td-sub">{esc(orig_in)}</span>'
+        orig_out_sub = "" if cur == "CNY" else f'<span class="td-sub">{esc(orig_out)}</span>'
+        rows.append(
+            f'<tr><td><a href="#model-{esc(mid)}"><b>{esc(m.get("name") or mid)}</b></a>'
+            f'<span class="td-sub">{esc(m.get("vendor") or "—")} · {esc(m.get("country") or "—")}</span></td>'
+            f'<td class="num"><b>{esc(fmt_cny(cny_in))}</b>{orig_in_sub}</td>'
+            f'<td class="num"><b>{esc(fmt_cny(cny_out))}</b>{orig_out_sub}</td>'
+            f'<td class="num">{esc(ratio)}</td>'
+            f'<td class="num">{esc(fmt_context(m.get("context_window")))}</td>'
+            f'<td><span class="badge conf-{conf}">{conf}</span></td></tr>'
+        )
+    return (
+        '<div class="table-wrap"><table class="g-table">'
+        '<thead><tr><th>模型</th><th class="num">输入价（¥/百万 tokens）</th><th class="num">输出价（¥/百万 tokens）</th>'
+        '<th class="num">输出÷输入</th><th class="num">上下文</th><th>置信度</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+    )
+
+
+def render_lib_card(m: dict) -> str:
+    mid = m.get("id") or ""
+    name = m.get("name") or mid
+    vendor = m.get("vendor") or "—"
+    country = m.get("country") or "—"
+    mtype = TYPE_LABELS.get(m.get("type"), m.get("type") or "—")
+    conf = m.get("confidence") if m.get("confidence") in CONF_LABELS else "low"
+    status = m.get("status") or "pending"
+    cur = m.get("currency") or ""
+    api = ((m.get("pricing") or {}).get("api")) or {}
+    sub = (m.get("pricing") or {}).get("subscription")
+    price_bits = []
+    if api.get("input_per_mtok") is not None or api.get("output_per_mtok") is not None:
+        price_bits.append(
+            f"API {fmt_money_orig(api.get('input_per_mtok'), cur)} / {fmt_money_orig(api.get('output_per_mtok'), cur)} 每百万 tokens（入 / 出）"
+        )
+    if isinstance(sub, dict) and sub.get("monthly") is not None:
+        price_bits.append(f"订阅 {fmt_money_orig(sub.get('monthly'), cur)}/月")
+    cny_in, cny_out = model_cny_price(m)
+    if cur != "CNY" and (cny_in is not None or cny_out is not None):
+        price_bits.append(f"≈ {fmt_cny(cny_in)} / {fmt_cny(cny_out)}（固定汇率折算）")
+    price_line = " · ".join(price_bits) if price_bits else "价格待核实"
+    scores = m.get("scores") or {}
+    dims = " · ".join(
+        f"{DIM_LABELS[d]} {esc(fmt_num(scores.get(d)))}" for d in ranking.DIMS if scores.get(d) is not None
+    )
+    notes = m.get("notes")
+    notes_html = f'<p class="lib-note">备注：{esc(notes)}</p>' if notes else ""
+    src_links = []
+    for s in m.get("sources") or []:
+        if not isinstance(s, dict):
+            continue
+        url = str(s.get("url") or "")
+        title = s.get("title") or url or "来源"
+        if url.startswith(("http://", "https://")):
+            src_links.append(f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a>')
+        else:
+            src_links.append(esc(title))
+    src_html = "、".join(src_links) if src_links else "待补充"
+    return f"""
+<article class="lib-card" id="model-{esc(mid)}">
+  <div class="lib-head"><b>{esc(name)}</b><span class="lib-id">{esc(mid)}</span><span class="badge conf-{conf}">模型置信度：{conf}</span>{status_badge_html(status)}</div>
+  <p class="lib-sub">{esc(vendor)} · {esc(country)} · {esc(mtype)} · 上下文 {esc(fmt_context(m.get('context_window')))}</p>
+  <p class="lib-price">{esc(price_line)}</p>
+  <p class="lib-dims">{dims}</p>
+  {notes_html}
+  <p class="lib-src">来源：{src_html}</p>
+</article>"""
+
+
+def render_lib_groups(models: list[dict]) -> str:
+    groups: dict[str, list[dict]] = {}
+    for m in models:
+        groups.setdefault(m.get("vendor") or "未分组", []).append(m)
+    parts = []
+    for vendor, items in groups.items():
+        cards = "".join(render_lib_card(m) for m in items)
+        parts.append(
+            f'<h3 class="lib-vendor">{esc(vendor)}<span class="muted">{len(items)} 个</span></h3>'
+            f'<div class="lib-grid">{cards}</div>'
+        )
+    return "".join(parts)
+
+
+def render_scenario_cards(rankings: list[dict], scenarios: list[dict], model_by_id: dict) -> str:
+    sc_by_id = {s.get("id"): s for s in scenarios if isinstance(s, dict)}
+    cards = []
+    for r in rankings:
+        sid = r["scenario"]
+        sname = r.get("name") or sid
+        weights = r.get("weights") or {}
+        desc = SCENARIO_GUIDE_TEXT.get(sid) or (sc_by_id.get(sid) or {}).get("description") or ""
+        chips = "".join(
+            f'<span class="chip{" zero" if not weights.get(d, 0) else ""}">{DIM_LABELS[d]} {pct(weights.get(d, 0))}</span>'
+            for d in ranking.DIMS
+        )
+        rank = r.get("rank") or {}
+        scores = r.get("scores") or {}
+        top_html = ""
+        if rank:
+            top_id = min(rank, key=lambda k: rank[k])
+            m = model_by_id.get(top_id) or {"name": top_id}
+            total = f"{float((scores.get(top_id) or {}).get('total', 0)):.1f}"
+            top_html = f'<p class="sc-top">当前榜首：<b>{esc(m.get("name") or top_id)}</b> · 总分 {esc(total)}</p>'
+        cards.append(
+            f"""
+<article class="sc-card">
+  <div class="sc-head"><h3>{esc(sname)} <span class="scenario-id">{esc(sid)}</span></h3><a class="extra-link" href="./index.html#{esc(sid)}">看榜 →</a></div>
+  <p class="sc-desc">{esc(desc)}</p>
+  <div class="weights">{chips}</div>
+  {top_html}
+</article>"""
+        )
+    return "".join(cards)
+
+
+def render_guide_topbar(*, rankings_doc: dict, now: datetime) -> str:
+    rankings = rankings_doc.get("rankings") or []
+    version = rankings_doc.get("schema_version") or "—"
+    algo = next((r.get("algorithm_version") for r in rankings if r.get("algorithm_version")), "—")
+    return f"""<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <a class="brand-mini" href="./index.html">大模型<span class="grad">使用指南</span></a>
+      <span class="ver" title="数据契约 rankings {esc(version)} · 算法 {esc(algo)}">v{esc(version)}</span>
+      <span class="updated">数据更新：<time datetime="{esc(now.isoformat())}">{esc(now.strftime("%Y-%m-%d %H:%M"))}</time></span>
+    </div>
+  </div>
+</header>"""
+
+
+def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[dict], now: datetime) -> str:
+    models = models_doc.get("models") or []
+    rankings = rankings_doc.get("rankings") or []
+    model_by_id = {m["id"]: m for m in models}
+    now_short = now.strftime("%Y-%m-%d %H:%M")
+
+    hero = f"""
+<header class="hero">
+  <div class="eyebrow"><span class="pill">使用指南</span><a class="pill" href="./index.html">← 返回榜单</a></div>
+  <h1>大模型<span class="grad">选型指南</span></h1>
+  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新），六维评分为人工初评（待校准）；建议由数据自动生成，不构成购买建议。</p>
+  <div class="meta-row">
+    <span><b>模型</b> {len(models)}</span>
+    <span><b>榜单</b> {len(rankings)}</span>
+    <span><b>数据更新</b> {esc(now_short)}</span>
+    <span><b>固定汇率</b> 1 USD = {FX_USD_CNY:g} CNY</span>
+  </div>
+</header>"""
+
+    picks = f"""
+<section class="g-sec glass" id="picks">
+  <h2>选型建议</h2>
+  <p class="g-note">由当前六维评分与官方价格自动计算；并列时全部列出。评分为人工初评（待校准），仅作参考。</p>
+  <div class="rec-grid">{render_rec_cards(models)}</div>
+  <h3>按场景推荐的榜首</h3>
+  {render_scene_table(rankings, model_by_id)}
+</section>"""
+
+    price = f"""
+<section class="g-sec glass" id="price-table">
+  <h2>API 价格对比<span class="g-sub">每百万 tokens · 按折算后输入价升序</span></h2>
+  <p class="g-note">原始价来自各厂商官方定价页；USD 按固定汇率 1 USD = {FX_USD_CNY:g} CNY 折算（写死在 build_site.py，不随行情更新），仅用于横向对比，实际结算以官方为准。</p>
+  {render_price_table(models)}
+  <p class="g-foot">输出÷输入 = 输出价 ÷ 输入价，越接近 1 说明输出越便宜；点击模型名跳到下方模型库对应条目。</p>
+</section>"""
+
+    library = f"""
+<section class="g-sec glass" id="models">
+  <h2>模型库<span class="g-sub">{len(models)} 个模型</span></h2>
+  <p class="g-note">六维评分为 0–100 的人工初评（待校准）；价格与上下文为抓取到的官方数值。</p>
+  {render_lib_groups(models)}
+</section>"""
+
+    scenes = f"""
+<section class="g-sec glass" id="scenarios">
+  <h2>场景与权重说明<span class="g-sub">{len(rankings)} 个场景</span></h2>
+  <p class="g-note">每个榜单按该场景的六维权重加权求和；权重显示为归一化后的百分比，未列出的维度沿用默认权重补齐。</p>
+  <div class="sc-grid">{render_scenario_cards(rankings, scenarios, model_by_id)}</div>
+</section>"""
+
+    footer = (
+        f'<footer class="footer">使用指南 · 数据更新 {esc(now_short)}（北京时间） · '
+        '<a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>'
+    )
+    return "\n".join([hero, picks, price, library, scenes, footer])
+
+
+def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenarios: list[dict], now: datetime) -> str:
+    head_links = (
+        f'<link rel="manifest" href="{base}manifest.json">\n'
+        f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
+        f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png">'
+    )
+    return PAGE_TEMPLATE.substitute(
+        title=esc("使用指南 · 大模型使用指南"),
+        meta_desc=esc("大模型使用指南：选型建议、API 价格对比（按固定汇率折算人民币）、模型库与场景权重说明。"),
+        head_links=head_links,
+        css=PAGE_CSS,
+        topbar=render_guide_topbar(rankings_doc=rankings_doc, now=now),
+        body=render_guide_body(models_doc=models_doc, rankings_doc=rankings_doc, scenarios=scenarios, now=now),
+        bottom_nav=render_bottom_nav(base, "guide"),
+        script="",
+    )
+
+
 def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, now: datetime, archive_date: str) -> str:
     models = models_doc.get("models") or []
     rankings = rankings_doc.get("rankings") or []
@@ -685,18 +1108,19 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
     if mode == "archive":
         eyebrow = (
             f'<span class="pill">归档快照 · {esc(archive_date)}</span>'
-            '<span class="pill mock">MOCK 数据</span>'
-            '<a class="pill" href="../index.html">← 返回首页</a>'
+            f'<a class="pill" href="{base}index.html">← 返回首页</a>'
+            f'<a class="pill" href="{base}guide.html">使用指南 →</a>'
         )
         lead = (
-            f"本页是 {archive_date} 的归档快照，保存当日排名、权重与置信度标注。"
-            f"当前为骨架阶段：{model_count} 条模型数据是 MOCK 占位，占位来源统一标注「MOCK 占位」，真实抓取替换后标注自动消失。"
+            f"本页是 {archive_date} 的归档快照，保存当日排名、权重与置信度标注；"
+            "价格与上下文由官方定价页抓取，六维评分为人工初评（待校准）。"
         )
     else:
-        eyebrow = '<span class="pill">骨架阶段 · 排名页面已接入</span><span class="pill mock">MOCK 数据</span>'
+        eyebrow = f'<span class="pill">每周一 12:00 自动更新</span><a class="pill" href="{base}guide.html">使用指南 →</a>'
         lead = (
             "按场景查看模型排名、权重、置信度与来源。"
-            f"当前为骨架阶段：{model_count} 条模型数据是 MOCK 占位，占位来源统一标注「MOCK 占位」，真实抓取替换后标注自动消失。"
+            f"{model_count} 个模型的价格与上下文由官方定价页自动抓取，六维评分为人工初评（待校准）；"
+            "选型建议与 API 价格对比见使用指南。"
         )
 
     top_cards = "".join(
@@ -751,7 +1175,7 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
     about = f"""
 <section class="about glass" id="about">
   <h2>关于</h2>
-  <p>个人用《大模型使用指南》静态站 / PWA 的骨架阶段：当前 {model_count} 条模型数据为 MOCK 占位，{ranking_count} 条场景榜单由 data/scenarios.json 的权重驱动，不生成真实攻略内容；置信度、状态与 MOCK 来源标注规则见页面顶部说明。</p>
+  <p>个人用《大模型使用指南》静态站 / PWA：{model_count} 个模型的价格与上下文由官方定价页自动抓取（每周一 12:00 北京时间更新），{ranking_count} 条场景榜单由 data/scenarios.json 的权重驱动；六维评分为人工初评（待校准），不构成购买建议。选型建议与 API 价格对比见 <a href="{base}guide.html">使用指南</a>。</p>
   <p class="about-meta">数据：data/models.json（models {esc(models_doc.get("schema_version"))}）· data/rankings.json（rankings {esc(rankings_doc.get("schema_version"))}）· 每周一 12:00（北京时间）自动更新并归档</p>
 </section>"""
 
@@ -762,8 +1186,9 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
         )
     else:
         footer = (
-            f'<footer class="footer">骨架阶段 · 模型数据 models.json {esc(models_doc.get("schema_version"))} · '
+            f'<footer class="footer">每周一 12:00 自动更新 · 模型数据 models.json {esc(models_doc.get("schema_version"))} · '
             f'榜单 rankings.json {esc(rankings_doc.get("schema_version"))} · '
+            f'<a href="{base}guide.html">使用指南</a> · '
             f'归档快照见 <a href="./archive/{esc(archive_date)}.html">archive/{esc(archive_date)}.html</a></footer>'
         )
 
@@ -771,7 +1196,12 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
 
 
 def render_page(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, now: datetime, archive_date: str) -> str:
-    title = f"归档快照 {archive_date} · 大模型使用指南" if mode == "archive" else "大模型使用指南"
+    if mode == "archive":
+        title = f"归档快照 {archive_date} · 大模型使用指南"
+        meta_desc = f"大模型使用指南 {archive_date} 归档快照：场景榜单、权重与置信度标注。"
+    else:
+        title = "大模型使用指南"
+        meta_desc = "大模型使用指南：按场景查看大模型排名、权重、置信度与来源，附 API 价格对比与选型建议。"
     head_links = (
         f'<link rel="manifest" href="{base}manifest.json">\n'
         f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
@@ -786,11 +1216,12 @@ def render_page(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
     )
     return PAGE_TEMPLATE.substitute(
         title=esc(title),
+        meta_desc=esc(meta_desc),
         head_links=head_links,
         css=PAGE_CSS,
         topbar=topbar,
         body=body,
-        bottom_nav=BOTTOM_NAV,
+        bottom_nav=render_bottom_nav(base, mode),
         script="\n".join(scripts),
     )
 
@@ -850,6 +1281,17 @@ def main() -> int:
     index_html = render_page(base="./", mode="index", **page_kwargs)
     INDEX_FILE.write_text(index_html, encoding="utf-8", newline="\n")
     print(f"[build] index.html 已生成：排名面板已渲染，时间戳 -> {now_short} (+08:00)")
+
+    scenarios_doc = load_json(SCENARIOS_FILE)
+    guide_html = render_guide_page(
+        base="./",
+        models_doc=document,
+        rankings_doc=rankings_doc,
+        scenarios=scenarios_doc.get("scenarios") or [],
+        now=now,
+    )
+    GUIDE_FILE.write_text(guide_html, encoding="utf-8", newline="\n")
+    print(f"[build] guide.html 已生成：{len(document['models'])} 个模型 · 选型建议 / 价格对比 / 模型库 / 场景说明")
 
     excluded_count = count_excluded(rankings_doc["rankings"])
     ranked_count = len(models) - excluded_count

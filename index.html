@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>大模型使用指南</title>
-<meta name="description" content="大模型使用指南：按场景查看模型排名、权重、置信度与来源。当前为 MOCK 占位数据。">
+<meta name="description" content="大模型使用指南：按场景查看大模型排名、权重、置信度与来源，附 API 价格对比与选型建议。">
 <meta name="theme-color" content="#05060d">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
@@ -146,11 +146,57 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .about p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75;}
 .about .about-meta{margin-top:6px;color:var(--faint);font-size:11.5px;}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(5,6,13,.92);border-top:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom);}
-.bottom-nav-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.bottom-nav-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);}
 .bottom-nav a{display:flex;align-items:center;justify-content:center;padding:12px 4px;font-size:12.5px;line-height:1.4;color:var(--muted);text-decoration:none;letter-spacing:.02em;}
 .bottom-nav a:hover{color:var(--text);}
 .bottom-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;}
-@media (min-width:720px){.wrap{padding:26px 20px 100px;}.rank-head{padding:18px 20px;}.model-card{padding:16px 20px;}.top-cards{grid-template-columns:1fr 1fr;}.extras{grid-template-columns:1fr 1fr;}.strategy-block{grid-column:1/-1;}}
+.g-sec{margin-top:16px;padding:16px;}
+.g-sec h2{margin:0 0 4px;font-size:17px;line-height:1.35;}
+.g-sec h3{margin:18px 0 8px;font-size:14px;line-height:1.4;}
+.g-note{margin:0;font-size:12px;color:var(--faint);line-height:1.7;}
+.g-sub{font-size:12px;color:var(--faint);font-weight:400;margin-left:6px;}
+.g-foot{margin:8px 0 0;font-size:11.5px;color:var(--faint);line-height:1.7;}
+.rec-grid{display:grid;gap:10px;margin-top:12px;}
+.rec-card{display:flex;flex-direction:column;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-decoration:none;color:inherit;transition:border-color .15s;}
+.rec-card:hover{border-color:rgba(103,232,249,.45);}
+.rec-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+.rec-kicker{font-size:11px;color:var(--cyan);font-weight:600;letter-spacing:.02em;}
+.rec-name{font-size:15px;line-height:1.4;}
+.rec-val{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.rec-link{margin-top:4px;font-size:12px;color:var(--faint);}
+.rec-card:hover .rec-link{color:var(--cyan);}
+.table-wrap{margin-top:10px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch;}
+.g-table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.5px;line-height:1.55;}
+.g-table th{text-align:left;font-size:11.5px;font-weight:600;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:rgba(255,255,255,.03);}
+.g-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;white-space:nowrap;}
+.g-table tbody tr:last-child td{border-bottom:0;}
+.g-table th.num,.g-table td.num{text-align:right;font-variant-numeric:tabular-nums;}
+.g-table td b{font-weight:600;}
+.g-table a{text-decoration:none;color:var(--text);}
+.g-table a:hover{color:var(--cyan);}
+.td-sub{display:block;font-size:11px;color:var(--faint);line-height:1.5;}
+.lib-vendor{margin:16px 0 0;font-size:13.5px;}
+.lib-vendor .muted{font-weight:400;font-size:12px;margin-left:6px;}
+.lib-grid{display:grid;gap:10px;margin-top:8px;}
+.lib-card{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);scroll-margin-top:128px;}
+.lib-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.lib-head b{font-size:15px;line-height:1.4;}
+.lib-id{font-size:11px;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+.lib-sub{margin:4px 0 0;font-size:12px;color:var(--faint);line-height:1.6;}
+.lib-price{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;}
+.lib-dims{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.65;}
+.lib-note{margin:6px 0 0;font-size:11.5px;color:#fcd34d;line-height:1.6;}
+.lib-src{margin:6px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.lib-src a{word-break:break-all;}
+.sc-grid{display:grid;gap:10px;margin-top:12px;}
+.sc-card{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+.sc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.sc-head h3{margin:0;font-size:14px;}
+.sc-head .extra-link{margin-top:0;}
+.sc-desc{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;}
+.sc-top{margin:8px 0 0;font-size:12px;color:var(--faint);line-height:1.6;}
+.sc-top b{color:var(--text);}
+@media (min-width:720px){.wrap{padding:26px 20px 100px;}.rank-head{padding:18px 20px;}.model-card{padding:16px 20px;}.top-cards{grid-template-columns:1fr 1fr;}.extras{grid-template-columns:1fr 1fr;}.strategy-block{grid-column:1/-1;}.rec-grid{grid-template-columns:1fr 1fr;}.lib-grid{grid-template-columns:1fr 1fr;}.sc-grid{grid-template-columns:1fr 1fr;}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 </style>
 </head>
@@ -177,9 +223,9 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <div class="wrap" id="top">
 
 <header class="hero">
-  <div class="eyebrow"><span class="pill">骨架阶段 · 排名页面已接入</span><span class="pill mock">MOCK 数据</span></div>
+  <div class="eyebrow"><span class="pill">每周一 12:00 自动更新</span><a class="pill" href="./guide.html">使用指南 →</a></div>
   <h1>大模型<span class="grad">使用指南</span></h1>
-  <p class="lead">按场景查看模型排名、权重、置信度与来源。当前为骨架阶段：12 条模型数据是 MOCK 占位，占位来源统一标注「MOCK 占位」，真实抓取替换后标注自动消失。</p>
+  <p class="lead">按场景查看模型排名、权重、置信度与来源。12 个模型的价格与上下文由官方定价页自动抓取，六维评分为人工初评（待校准）；选型建议与 API 价格对比见使用指南。</p>
   <div class="meta-row">
     <span><b>模型</b> 12（上榜 12 / 排除 0）</span>
     <span><b>榜单</b> 11</span>
@@ -242,7 +288,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>39.15</b><span>原始 87 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>28.5</b><span>原始 95 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>6.56</b><span>原始 82 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>6.4</b><span>原始 80 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>4.68</b><span>原始 78 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -272,7 +318,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>42.3</b><span>原始 94 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>23.4</b><span>原始 78 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>6.08</b><span>原始 76 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>6.72</b><span>原始 84 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>4.92</b><span>原始 82 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -453,7 +499,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>33.06</b><span>原始 87 · 权重 38%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>25.65</b><span>原始 95 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>14.76</b><span>原始 82 · 权重 18%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>6.4</b><span>原始 80 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>4.68</b><span>原始 78 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -513,7 +559,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>35.72</b><span>原始 94 · 权重 38%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>21.06</b><span>原始 78 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>13.68</b><span>原始 76 · 权重 18%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>6.72</b><span>原始 84 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>4.92</b><span>原始 82 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -664,7 +710,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>41.76</b><span>原始 87 · 权重 48%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>20.9</b><span>原始 95 · 权重 22%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>6.56</b><span>原始 82 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>8</b><span>原始 80 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>6.24</b><span>原始 78 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.8</b><span>原始 70 · 权重 4%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -679,7 +725,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>45.12</b><span>原始 94 · 权重 48%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>17.16</b><span>原始 78 · 权重 22%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>6.08</b><span>原始 76 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>8.4</b><span>原始 84 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>6.56</b><span>原始 82 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.8</b><span>原始 70 · 权重 4%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -875,7 +921,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>45.24</b><span>原始 87 · 权重 52%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>22.8</b><span>原始 95 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>8.2</b><span>原始 82 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>5.6</b><span>原始 80 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>3.9</b><span>原始 78 · 权重 5%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>1.4</b><span>原始 70 · 权重 2%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -890,7 +936,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>48.88</b><span>原始 94 · 权重 52%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>18.72</b><span>原始 78 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>7.6</b><span>原始 76 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>5.88</b><span>原始 84 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>4.1</b><span>原始 82 · 权重 5%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>1.4</b><span>原始 70 · 权重 2%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1086,7 +1132,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>43.5</b><span>原始 87 · 权重 50%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>26.6</b><span>原始 95 · 权重 28%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>7.38</b><span>原始 82 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>4.8</b><span>原始 80 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>3.12</b><span>原始 78 · 权重 4%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1116,7 +1162,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>47</b><span>原始 94 · 权重 50%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>21.84</b><span>原始 78 · 权重 28%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>6.84</b><span>原始 76 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>5.04</b><span>原始 84 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>3.28</b><span>原始 82 · 权重 4%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1297,7 +1343,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>30.45</b><span>原始 87 · 权重 35%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>23.75</b><span>原始 95 · 权重 25%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>8.2</b><span>原始 82 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>12</b><span>原始 80 · 权重 15%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>9.36</b><span>原始 78 · 权重 12%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1387,7 +1433,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>32.9</b><span>原始 94 · 权重 35%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>19.5</b><span>原始 78 · 权重 25%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>7.6</b><span>原始 76 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>12.6</b><span>原始 84 · 权重 15%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>9.84</b><span>原始 82 · 权重 12%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1508,7 +1554,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>34.8</b><span>原始 87 · 权重 40%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>28.5</b><span>原始 95 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>4.92</b><span>原始 82 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>8</b><span>原始 80 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>6.24</b><span>原始 78 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>4.2</b><span>原始 70 · 权重 6%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1538,7 +1584,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>37.6</b><span>原始 94 · 权重 40%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>23.4</b><span>原始 78 · 权重 30%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>4.56</b><span>原始 76 · 权重 6%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>8.4</b><span>原始 84 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>6.56</b><span>原始 82 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>4.2</b><span>原始 70 · 权重 6%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1719,7 +1765,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>38.28</b><span>原始 87 · 权重 44%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>30.4</b><span>原始 95 · 权重 32%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>8.528</b><span>原始 82 · 权重 10.4%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>5.12</b><span>原始 80 · 权重 6.4%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>3.744</b><span>原始 78 · 权重 4.8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>1.68</b><span>原始 70 · 权重 2.4%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1749,7 +1795,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>41.36</b><span>原始 94 · 权重 44%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>24.96</b><span>原始 78 · 权重 32%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>7.904</b><span>原始 76 · 权重 10.4%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>5.376</b><span>原始 84 · 权重 6.4%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>3.936</b><span>原始 82 · 权重 4.8%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>1.68</b><span>原始 70 · 权重 2.4%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1930,7 +1976,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>36.54</b><span>原始 87 · 权重 42%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>22.8</b><span>原始 95 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>8.2</b><span>原始 82 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>8</b><span>原始 80 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>8.58</b><span>原始 78 · 权重 11%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -1945,7 +1991,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>39.48</b><span>原始 94 · 权重 42%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>18.72</b><span>原始 78 · 权重 24%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>7.6</b><span>原始 76 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>8.4</b><span>原始 84 · 权重 10%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>9.02</b><span>原始 82 · 权重 11%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.1</b><span>原始 70 · 权重 3%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -2141,7 +2187,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>39.15</b><span>原始 87 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>25.65</b><span>原始 95 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>6.56</b><span>原始 82 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>5.6</b><span>原始 80 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>7.02</b><span>原始 78 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.8</b><span>原始 70 · 权重 4%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -2171,7 +2217,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>42.3</b><span>原始 94 · 权重 45%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>21.06</b><span>原始 78 · 权重 27%</span></div></div><div class="dim"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>6.08</b><span>原始 76 · 权重 8%</span></div></div><div class="dim"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>5.88</b><span>原始 84 · 权重 7%</span></div></div><div class="dim"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>7.38</b><span>原始 82 · 权重 9%</span></div></div><div class="dim"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>2.8</b><span>原始 70 · 权重 4%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -2352,7 +2398,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim zero"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:87%"></div></div><div class="dim-val"><b>0</b><span>原始 87 · 权重 0%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:95%"></div></div><div class="dim-val"><b>95</b><span>原始 95 · 权重 100%</span></div></div><div class="dim zero"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>0</b><span>原始 82 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:80%"></div></div><div class="dim-val"><b>0</b><span>原始 80 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>0</b><span>原始 78 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>0</b><span>原始 70 · 权重 0%</span></div></div></div>
-  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $0.3 / $1.2 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -2412,7 +2458,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </div>
   <div class="badges"><span class="badge conf-high">模型置信度：high</span><span class="badge status-verified">status=verified</span></div>
   <div class="dims"><div class="dim zero"><span class="dim-name">效果</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:94%"></div></div><div class="dim-val"><b>0</b><span>原始 94 · 权重 0%</span></div></div><div class="dim"><span class="dim-name">性价比</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:78%"></div></div><div class="dim-val"><b>78</b><span>原始 78 · 权重 100%</span></div></div><div class="dim zero"><span class="dim-name">速度</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:76%"></div></div><div class="dim-val"><b>0</b><span>原始 76 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">稳定性</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:84%"></div></div><div class="dim-val"><b>0</b><span>原始 84 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">生态</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:82%"></div></div><div class="dim-val"><b>0</b><span>原始 82 · 权重 0%</span></div></div><div class="dim zero"><span class="dim-name">隐私</span><div class="dim-track" aria-hidden="true"><div class="dim-fill" style="width:70%"></div></div><div class="dim-val"><b>0</b><span>原始 70 · 权重 0%</span></div></div></div>
-  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1000K</p>
+  <p class="pricing">定价：API $1.32 / $3.96 每百万 tokens（入 / 出） · 上下文：1M</p>
   <p class="model-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价</p>
   <div class="sources"><span class="sources-label">来源</span><ul><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" title="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方定价页</a></li></ul></div>
 </li>
@@ -2546,19 +2592,12 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 
 <section class="about glass" id="about">
   <h2>关于</h2>
-  <p>个人用《大模型使用指南》静态站 / PWA 的骨架阶段：当前 12 条模型数据为 MOCK 占位，11 条场景榜单由 data/scenarios.json 的权重驱动，不生成真实攻略内容；置信度、状态与 MOCK 来源标注规则见页面顶部说明。</p>
+  <p>个人用《大模型使用指南》静态站 / PWA：12 个模型的价格与上下文由官方定价页自动抓取（每周一 12:00 北京时间更新），11 条场景榜单由 data/scenarios.json 的权重驱动；六维评分为人工初评（待校准），不构成购买建议。选型建议与 API 价格对比见 <a href="./guide.html">使用指南</a>。</p>
   <p class="about-meta">数据：data/models.json（models 0.2.0）· data/rankings.json（rankings 0.3.0）· 每周一 12:00（北京时间）自动更新并归档</p>
 </section>
-<footer class="footer">骨架阶段 · 模型数据 models.json 0.2.0 · 榜单 rankings.json 0.3.0 · 归档快照见 <a href="./archive/2026-12-28.html">archive/2026-12-28.html</a></footer>
+<footer class="footer">每周一 12:00 自动更新 · 模型数据 models.json 0.2.0 · 榜单 rankings.json 0.3.0 · <a href="./guide.html">使用指南</a> · 归档快照见 <a href="./archive/2026-12-28.html">archive/2026-12-28.html</a></footer>
 </div>
-<nav class="bottom-nav" aria-label="页面导航">
-  <div class="bottom-nav-inner">
-    <a href="#rankings" data-nav="rankings">榜单</a>
-    <a href="#strategy" data-nav="strategy">攻略</a>
-    <a href="#archive" data-nav="archive">归档</a>
-    <a href="#about" data-nav="about">关于</a>
-  </div>
-</nav>
+<nav class="bottom-nav" aria-label="页面导航"><div class="bottom-nav-inner"><a href="#rankings" data-nav="rankings">榜单</a><a href="#strategy" data-nav="strategy">攻略</a><a href="./guide.html">指南</a><a href="#archive" data-nav="archive">归档</a><a href="#about">关于</a></div></nav>
 <script>
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));

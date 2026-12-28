@@ -2,12 +2,13 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：排名页面已上线，首批真实数据已接入。** `fetch_models.py` 从 3 家官方定价页抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个，共 12 个模型（2026-12-28 首次抓取）；scores 六维为初始人工初评（待校准）、benchmarks 为空（待人工补），cost 为人工评分。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）。
+> **当前阶段：排名页面已上线，首批真实数据已接入。** `fetch_models.py` 从 3 家官方定价页抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个，共 12 个模型（2026-12-28 首次抓取）；scores 六维为初始人工初评（待校准）、benchmarks 为空（待人工补），cost 为人工评分。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、模型库、场景权重说明），Hero 与底部导航均有入口。
 
 ## 目录
 
 ```
 index.html                     由 build_site.py 生成的排名页面（11 条场景榜单 + 置信度说明，含 manifest/SW 注册）
+guide.html                     由 build_site.py 生成的使用指南二级页（选型建议 / 价格对比 / 模型库 / 场景说明）
 manifest.json                  PWA 清单
 sw.js                          Service Worker 空壳（不缓存 HTML/JSON）
 icons/                         icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png（180×180）
@@ -22,7 +23,7 @@ data/
   sources.schema.json          抓取源清单契约（JSON Schema draft 2020-12）
 scripts/
   ranking.py                   读 scenarios.json 全量场景复算综合分 → rankings.json；--verify 自洽校验
-  build_site.py                校验 models/sources → ranking → 校验 rankings → 渲染 index 与归档快照
+  build_site.py                校验 models/sources → ranking → 校验 rankings → 渲染 index / 归档 / guide.html
   fetch_models.py              真实抓取：robots.txt → 限速/重试 → 解析 3 家定价页 → 写回 models.json / sources.json
 .github/workflows/weekly.yml   每周一 04:00 UTC（北京时间 12:00）触发
 ```
@@ -35,7 +36,7 @@ python scripts/ranking.py                  # 全量场景（11 条榜）
 python scripts/ranking.py --only general   # 只生成指定场景（可空格/逗号分隔多个）
 python scripts/ranking.py --only cost      # 只生成性价比场景
 python scripts/ranking.py --verify         # 校验 rankings.json 自洽（weights_hash / weighted / total），不一致退出 1
-python scripts/build_site.py               # 校验 → 排名 → 校验 → 渲染 index 与归档快照
+python scripts/build_site.py               # 校验 → 排名 → 校验 → 渲染 index / 归档 / guide.html
 python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 → 更新 models.json / sources.json（本机需代理时加 HTTPS_PROXY=...）
 ```
 
@@ -297,11 +298,11 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 - **榜单头部**：固定文案 `榜单置信度：<level>（含 N 个低置信模型）`。`level` 取榜单的 `confidence`（上榜模型最低档，保守口径）；`N` 是该榜 `scores` 里模型自身 `confidence = low` 的个数（被排除的模型不算）。N 为 0 时括号写「不含低置信模型」。下一行小字点名是哪几个模型把榜单压到 low，并提示去看卡片上的模型置信度徽章。当前 12 个模型 confidence 均为 high，11 条榜均不含低置信模型。
 - **模型卡片**：每张卡片单独显示 `<模型名> · 模型置信度：high|medium|low` 徽章（取 `models.json` 该模型自己的 `confidence`，不随榜单变）和状态徽章：`pending` 显示 `status=pending · 待核实`，`verified` 显示 `status=verified`。当前 12 个模型均为 `high` / `verified`（价格与上下文都从官方页取到）。
-- **来源 MOCK 占位**：`build_site.py` 的 `is_mock_url()` 判定——URL host 为 `example.com` 或 `*.example.com`，或路径含 `/mock/`。命中的来源行加「MOCK 占位」徽章，所在模型卡片再加「来源：MOCK 占位」徽章，页面顶部有「MOCK 数据」标签；真实抓取把 `sources[].url` 换成真实网址后，这些标注自动消失，无需改模板。当前 12 个模型来源均为真实 URL，页面已无 MOCK 徽章。
+- **来源 MOCK 占位**：`build_site.py` 的 `is_mock_url()` 判定——URL host 为 `example.com` 或 `*.example.com`，或路径含 `/mock/`。命中的来源行加「MOCK 占位」徽章，所在模型卡片再加「来源：MOCK 占位」徽章（原 Hero 区「MOCK 数据」标签已随真实数据接入移除）；真实抓取把 `sources[].url` 换成真实网址后，这些标注自动消失，无需改模板。当前 12 个模型来源均为真实 URL，页面已无 MOCK 徽章。
 - **顶部 sticky bar**：版本号（`v{rankings.json 的 schema_version}`，当前 `v0.3.0`，悬停提示含算法版本）、最后成功更新时间（`<time id="last-updated">`，取 `rankings.json` 的 `updated_at`，不是 build 时间）、搜索框（按模型名 / 厂商过滤**当前场景**卡片，忽略大小写与首尾空格）、国家/地区筛选（全部 / 国内 `country=CN` / 国外 = 其余）。筛选状态在切换场景 tab 后保留并作用于新场景；无匹配时显示「当前筛选下没有匹配的模型」。
 - **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
 - **每个场景面板的占位区**（排名与 excluded 下方，不生成真实内容）：`组合模型使用攻略`（TODO：路由分发 / 串联精修 / 并行投票 / 评审模型 / 失败降级 / 成本控制 / 上下文压缩）、`变更日志`（TODO：读 changelog）、`归档入口`（链接到相对路径 `./archive/`，归档页为 `../archive/`）。
-- **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略占位）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应占位块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
+- **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略占位）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应占位块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
 - **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
 
 ## 构建流程（build_site.py）
@@ -315,8 +316,24 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
    - Hero 区：综合榜 Top1 与性价比榜 Top1 推荐卡（`general` / `cost` 第 1 名）
    - 「置信度与来源怎么看」说明面板
    - 场景 tabs + 11 个场景面板（头部文案、权重、技术字段、模型卡片、excluded、攻略/变更日志/归档三个占位区）
-   - 「关于」区块与底部固定导航（榜单 / 攻略 / 归档 / 关于）
-6. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档
+   - 「关于」区块与底部固定导航（榜单 / 攻略 / 指南 / 归档 / 关于）
+6. 渲染 `guide.html`（二级页，位于仓库根，`base="./"`）：选型建议、API 价格对比、模型库、场景与权重说明；纯静态不加 JS，`archive/` 不生成指南副本，归档页/首页的「指南」入口都指向这份当前版本
+7. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档
+
+## 使用指南页（guide.html）
+
+由 `build_site.py` 的 `render_guide_page()` 生成，数据全部来自 `models.json` + `rankings.json` + `scenarios.json`，不手写模型数据；入口：Hero 区「使用指南 →」pill、底部导航「指南」、场景说明卡「看榜 →」/ 选型卡跳回 `index.html#<场景>`。
+
+四块内容：
+
+1. **选型建议**（`#picks`）：8 张自动计算卡——效果最强 / 性价比最高（取六维单维最高分）/ 输入价最低（折算人民币后最小）/ 上下文最长 / 速度最快 / 稳定性最好 / 生态最好 / 隐私最佳；并列时全部列出（2 个写 `A / B`，3 个以上写 `A 等 N 个`）。下方「按场景推荐的榜首」表取每条榜单 `rank` 第 1 名。
+2. **API 价格对比**（`#price-table`）：按折算后输入价升序；列：模型 / 输入价 ¥/百万 tokens（USD 模型下方小字标原价 $）/ 输出价 ¥（同）/ 输出÷输入 / 上下文 / 置信度。金额为每百万 tokens，`¥` 为折算人民币。
+3. **模型库**（`#models`）：按厂商分组（声明顺序），每个模型列 id、置信度与状态徽章、类型与上下文、原币价格（USD 模型附折算 ¥）、六维评分、备注、来源链接；`id="model-<id>"` 供价格表跳转。
+4. **场景与权重说明**（`#scenarios`）：11 个场景各一张卡——说明文案（`SCENARIO_GUIDE_TEXT`，只写定性，权重百分比实时取自 `rankings.json` 的 `weights`）、权重 chips、当前榜首与总分、`看榜 →` 跳 `index.html#<场景>`。
+
+**固定汇率**：`scripts/build_site.py` 顶部 `FX_USD_CNY = 7.2`（1 USD = 7.2 CNY），写死不联网；Hero 元信息、价格表注释、USD 模型卡片的价格行都写明「固定汇率」。改汇率：改这个常量后重跑 `python scripts/build_site.py`。
+
+口径边界：选型建议与场景说明都由数据自动生成，页面标注「六维评分为人工初评（待校准），不构成购买建议」；`guide.html` 只保留当前版本，不随归档快照留存。
 
 ## 抓取流程（fetch_models.py）
 
@@ -373,7 +390,6 @@ python -m http.server 8000          # 在仓库根目录执行
 
 ## 下一步（待实现）
 
-1. `build_site.py`：在现有榜单页上补真实指南内容（模型库、API/订阅价格对比、场景说明等）；当前页面只渲染排名 + 置信度/状态/MOCK 标注
-2. scores 六维为初始人工初评（2026-12-28），需人工校准；`benchmarks` 目前为空，待人工补
-3. `fetch_models.py`：扩展抓取源（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱等）与订阅价
-4. `sw.js`：补预缓存清单与版本清理（当前为空壳，不缓存）
+1. scores 六维为初始人工初评（2026-12-28），需人工校准；`benchmarks` 目前为空，待人工补
+2. `fetch_models.py`：扩展抓取源（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱等）与订阅价
+3. `sw.js`：补预缓存清单与版本清理（当前为空壳，不缓存）

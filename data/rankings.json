@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3.0",
-  "updated_at": "2026-12-28T10:57:28+08:00",
+  "updated_at": "2026-12-28T11:14:49+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -23,7 +23,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -121,7 +121,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -219,7 +219,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -317,7 +317,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -415,7 +415,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -513,7 +513,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -611,7 +611,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -709,7 +709,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -807,7 +807,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -905,7 +905,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1003,7 +1003,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:57:28+08:00",
+      "computed_at": "2026-12-28T11:14:49+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"

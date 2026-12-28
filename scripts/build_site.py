@@ -7,9 +7,13 @@
   3. 调用 scripts/ranking.py 复算排名并写入 data/rankings.json；
   4. 读 data/rankings.schema.json 校验刚生成的排名数据，不通过退出 1；
   5. 用 models.json + rankings.json 渲染 index.html 与 archive/YYYY-MM-DD.html（北京时间日期）：
+     - 顶部 sticky bar：版本号、最后成功更新时间（取 rankings.json 的 updated_at）、搜索框、国内/国外筛选；
+     - Hero 区：综合榜 Top1 与性价比榜 Top1 推荐卡（取 general / cost 场景第 1 名）；
      - 榜单头部写明「榜单置信度：low（含 N 个低置信模型）」并解释保守口径；
      - 每个模型卡片单独标出自己的 confidence 与 status（pending 标「待核实」）；
-     - 来源 URL 命中 example.com 或 /mock/ 路径时标注「MOCK 占位」。
+     - 来源 URL 命中 example.com 或 /mock/ 路径时标注「MOCK 占位」；
+     - 每个场景面板在排名下方有「组合模型使用攻略」「变更日志」「归档入口」三个占位区；
+     - 底部导航：榜单 / 攻略 / 归档 / 关于。
 """
 from __future__ import annotations
 
@@ -61,9 +65,11 @@ $css
 </style>
 </head>
 <body>
-<div class="wrap">
+$topbar
+<div class="wrap" id="top">
 $body
 </div>
+$bottom_nav
 $script
 </body>
 </html>
@@ -76,7 +82,7 @@ PAGE_CSS = """
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
 body{min-height:100dvh;background-image:radial-gradient(620px 420px at 12% -6%,rgba(103,232,249,.11),transparent 62%),radial-gradient(720px 480px at 96% 0%,rgba(192,132,252,.11),transparent 62%);background-attachment:fixed;}
 a{color:var(--cyan);}
-.wrap{width:100%;max-width:900px;margin:0 auto;padding:18px 14px 36px;}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:18px 14px 92px;}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
 .hero{padding:6px 2px 2px;}
 .eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -92,7 +98,7 @@ h1 .grad{background:linear-gradient(92deg,#67e8f9,#818cf8 46%,#c084fc);-webkit-b
 .guide ul{margin:0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.85;}
 .guide li+li{margin-top:3px;}
 .guide b{color:var(--text);font-weight:600;}
-.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:10px -2px 0;background:linear-gradient(180deg,rgba(5,6,13,.97) 62%,rgba(5,6,13,0));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:10px -2px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
 .tabs::-webkit-scrollbar{display:none;}
 .tab{flex:0 0 auto;appearance:none;cursor:pointer;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--muted);font:inherit;font-size:13px;line-height:1.4;white-space:nowrap;transition:color .15s,border-color .15s,background .15s;}
 .tab:hover{color:var(--text);}
@@ -154,7 +160,64 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .excluded b{color:var(--muted);}
 .footer{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;line-height:1.8;color:var(--faint);}
 .footer a{color:var(--muted);}
-@media (min-width:720px){.wrap{padding:26px 20px 44px;}.rank-head{padding:18px 20px;}.model-card{padding:16px 20px;}}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(5,6,13,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);}
+.topbar-inner{max-width:900px;margin:0 auto;padding:8px 14px;display:flex;flex-direction:column;gap:8px;}
+.topbar-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
+.brand-mini{font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--text);text-decoration:none;white-space:nowrap;}
+.brand-mini .grad{background:linear-gradient(92deg,#67e8f9,#818cf8 46%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.ver{font-size:11px;line-height:1.5;padding:1px 7px;border-radius:999px;border:1px solid rgba(129,140,248,.4);color:#a5b4fc;background:rgba(129,140,248,.12);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.updated{margin-left:auto;font-size:11.5px;color:var(--faint);white-space:nowrap;}
+.updated time{color:var(--muted);font-variant-numeric:tabular-nums;}
+.search{flex:1 1 150px;min-width:0;display:block;}
+.search input{width:100%;height:34px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:13px;outline:none;}
+.search input::placeholder{color:var(--faint);}
+.search input:focus{border-color:rgba(103,232,249,.55);box-shadow:0 0 0 3px rgba(103,232,249,.12);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.seg{display:inline-flex;flex:0 0 auto;padding:2px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);}
+.seg-btn{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;line-height:1.4;padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+.seg-btn[aria-pressed="true"]{color:#06101c;background:linear-gradient(92deg,#67e8f9,#a5b4fc);font-weight:600;}
+.seg-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:1px;}
+.top-cards{display:grid;gap:10px;margin-top:14px;}
+.top-card{display:block;padding:13px 14px;text-decoration:none;color:inherit;transition:border-color .15s;}
+.top-card:hover{border-color:rgba(103,232,249,.4);}
+.top-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+.top-card-kicker{display:block;font-size:11px;line-height:1.5;color:var(--cyan);letter-spacing:.02em;font-weight:600;}
+.top-card-body{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:6px;}
+.top-card-info{min-width:0;}
+.top-card-name{display:block;font-size:18px;line-height:1.3;color:var(--text);}
+.top-card-sub{display:block;margin-top:2px;font-size:12px;color:var(--faint);line-height:1.5;}
+.top-card-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.top-card-score{flex:0 0 auto;text-align:right;}
+.top-card-score b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(92deg,#67e8f9,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.top-card-score span{font-size:10.5px;color:var(--faint);}
+.top-card-link{display:inline-block;margin-top:9px;font-size:12px;color:var(--muted);}
+.top-card:hover .top-card-link{color:var(--cyan);}
+.rankings{scroll-margin-top:128px;}
+.model-card[hidden]{display:none;}
+.empty-filter{margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);color:var(--faint);font-size:12.5px;text-align:center;background:rgba(255,255,255,.02);}
+.empty-filter[hidden]{display:none;}
+.extras{margin-top:12px;display:grid;gap:10px;}
+.extra{padding:13px 14px;scroll-margin-top:128px;}
+.extra-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.extra-head h3{margin:0;font-size:14px;}
+.badge-todo{color:#c4b5fd;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4);border-style:dashed;}
+.extra-note{margin:6px 0 0;font-size:12px;color:var(--faint);line-height:1.7;}
+.extra-note code{color:var(--cyan);font-size:11.5px;}
+.extra-todo{margin:8px 0 0;font-size:11.5px;color:var(--muted);}
+.todo-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;}
+.todo-list li{font-size:11.5px;line-height:1.5;color:var(--muted);padding:3px 9px;border-radius:8px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);}
+.extra-link{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(103,232,249,.3);}
+.anchor{display:block;height:0;scroll-margin-top:128px;}
+.about{margin-top:22px;padding:14px 16px;scroll-margin-top:128px;}
+.about h2{margin:0 0 6px;font-size:14px;}
+.about p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75;}
+.about .about-meta{margin-top:6px;color:var(--faint);font-size:11.5px;}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(5,6,13,.92);border-top:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom);}
+.bottom-nav-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.bottom-nav a{display:flex;align-items:center;justify-content:center;padding:12px 4px;font-size:12.5px;line-height:1.4;color:var(--muted);text-decoration:none;letter-spacing:.02em;}
+.bottom-nav a:hover{color:var(--text);}
+.bottom-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;}
+@media (min-width:720px){.wrap{padding:26px 20px 100px;}.rank-head{padding:18px 20px;}.model-card{padding:16px 20px;}.top-cards{grid-template-columns:1fr 1fr;}.extras{grid-template-columns:1fr 1fr;}.strategy-block{grid-column:1/-1;}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 """.strip()
 
@@ -162,7 +225,38 @@ TABS_JS = """
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
-  if (!tabs.length) return;
+  var searchInput = document.getElementById('model-search');
+  var countryButtons = Array.prototype.slice.call(document.querySelectorAll('[data-country-filter]'));
+  var state = { query: '', country: 'all' };
+
+  function visiblePanel() {
+    for (var i = 0; i < panels.length; i++) {
+      if (!panels[i].hidden) return panels[i];
+    }
+    return null;
+  }
+
+  function applyFilter() {
+    var panel = visiblePanel();
+    if (!panel) return;
+    var q = state.query.trim().toLowerCase();
+    var country = state.country;
+    var cards = Array.prototype.slice.call(panel.querySelectorAll('.model-card'));
+    var shown = 0;
+    cards.forEach(function (card) {
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var vendor = (card.getAttribute('data-vendor') || '').toLowerCase();
+      var c = card.getAttribute('data-country') || '';
+      var okQuery = !q || name.indexOf(q) !== -1 || vendor.indexOf(q) !== -1;
+      var okCountry = country === 'all' || (country === 'CN' ? c === 'CN' : c !== 'CN');
+      var ok = okQuery && okCountry;
+      card.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    var empty = panel.querySelector('.empty-filter');
+    if (empty) empty.hidden = shown !== 0;
+  }
+
   function activate(id) {
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-scenario') === id;
@@ -173,7 +267,9 @@ TABS_JS = """
     panels.forEach(function (p) {
       p.hidden = p.getAttribute('data-scenario') !== id;
     });
+    applyFilter();
   }
+
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { activate(t.getAttribute('data-scenario')); });
     t.addEventListener('keydown', function (e) {
@@ -189,10 +285,64 @@ TABS_JS = """
       }
     });
   });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      state.query = searchInput.value || '';
+      applyFilter();
+    });
+  }
+  countryButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.country = btn.getAttribute('data-country-filter') || 'all';
+      countryButtons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      applyFilter();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto-scenario]'), function (el) {
+    el.addEventListener('click', function (e) {
+      var sid = el.getAttribute('data-goto-scenario');
+      var exists = tabs.some(function (t) { return t.getAttribute('data-scenario') === sid; });
+      if (!exists) return;
+      e.preventDefault();
+      activate(sid);
+      var target = document.getElementById('rankings');
+      if (target && target.scrollIntoView) target.scrollIntoView({ block: 'start' });
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (link) {
+    link.addEventListener('click', function (e) {
+      var key = link.getAttribute('data-nav');
+      if (key !== 'strategy' && key !== 'archive') return;
+      var panel = visiblePanel();
+      var target = panel && panel.querySelector(key === 'strategy' ? '.strategy-block' : '.archive-block');
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ block: 'start' });
+    });
+  });
+
   var hash = (location.hash || '').slice(1);
-  if (hash && tabs.some(function (t) { return t.getAttribute('data-scenario') === hash; })) activate(hash);
+  var matched = tabs.some(function (t) { return t.getAttribute('data-scenario') === hash; });
+  if (hash && matched) activate(hash);
+  else applyFilter();
 })();
 """.strip()
+
+STRATEGY_TODOS = ["路由分发", "串联精修", "并行投票", "评审模型", "失败降级", "成本控制", "上下文压缩"]
+
+BOTTOM_NAV = """<nav class="bottom-nav" aria-label="页面导航">
+  <div class="bottom-nav-inner">
+    <a href="#rankings" data-nav="rankings">榜单</a>
+    <a href="#strategy" data-nav="strategy">攻略</a>
+    <a href="#archive" data-nav="archive">归档</a>
+    <a href="#about" data-nav="about">关于</a>
+  </div>
+</nav>"""
 
 SW_JS = """
   if ("serviceWorker" in navigator) {
@@ -254,6 +404,12 @@ def is_mock_url(url: str) -> bool:
     return host == "example.com" or host.endswith(".example.com") or "/mock/" in parsed.path
 
 
+def status_badge_html(status: str) -> str:
+    if status == "pending":
+        return '<span class="badge status-pending">status=pending · 待核实</span>'
+    return f'<span class="badge status-verified">status={esc(status)}</span>'
+
+
 def pricing_text(model: dict) -> str:
     currency = model.get("currency") or ""
     sym = CURRENCY_SYMBOLS.get(currency, (currency + " ") if currency else "")
@@ -298,11 +454,7 @@ def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights:
     sources = [s for s in (model.get("sources") or []) if isinstance(s, dict)]
     any_mock = any(is_mock_url(str(s.get("url") or "")) for s in sources)
 
-    badges = [f'<span class="badge conf-{conf}">模型置信度：{conf}</span>']
-    if status == "pending":
-        badges.append('<span class="badge status-pending">status=pending · 待核实</span>')
-    else:
-        badges.append(f'<span class="badge status-verified">status={esc(status)}</span>')
+    badges = [f'<span class="badge conf-{conf}">模型置信度：{conf}</span>', status_badge_html(status)]
     if any_mock:
         badges.append('<span class="badge badge-mock">来源：MOCK 占位</span>')
     if "downweight" in entry:
@@ -347,7 +499,7 @@ def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights:
     rank_cls = " r2" if rank_no == 2 else (" r3" if rank_no == 3 else "")
 
     return f"""
-<li class="model-card glass">
+<li class="model-card glass" data-name="{esc(name)}" data-vendor="{esc(vendor)}" data-country="{esc(country)}">
   <div class="card-top">
     <span class="rank-no{rank_cls}" aria-label="第 {rank_no} 名">#{rank_no}</span>
     <div class="card-title">
@@ -364,7 +516,61 @@ def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights:
 </li>"""
 
 
-def render_panel(r: dict, model_by_id: dict, is_first: bool) -> str:
+def render_extras(is_first: bool, base: str) -> str:
+    strategy_anchor = '<span class="anchor" id="strategy"></span>' if is_first else ""
+    archive_anchor = '<span class="anchor" id="archive"></span>' if is_first else ""
+    todos = "".join(f"<li>{esc(x)}</li>" for x in STRATEGY_TODOS)
+    return f"""
+<div class="extras">
+  <section class="extra glass strategy-block">{strategy_anchor}
+    <div class="extra-head"><h3>组合模型使用攻略</h3><span class="badge badge-todo">占位 · TODO</span></div>
+    <p class="extra-note">占位卡，不生成真实攻略内容；后续按场景补齐组合用法。</p>
+    <p class="extra-todo">TODO：</p>
+    <ul class="todo-list">{todos}</ul>
+  </section>
+  <section class="extra glass changelog-block">
+    <div class="extra-head"><h3>变更日志</h3><span class="badge badge-todo">占位 · TODO</span></div>
+    <p class="extra-note">TODO：读 changelog（后续接入 changelog 数据源，展示权重、模型、分数变更）。</p>
+  </section>
+  <section class="extra glass archive-block">{archive_anchor}
+    <div class="extra-head"><h3>归档入口</h3><span class="badge badge-todo">占位</span></div>
+    <p class="extra-note">每个版本归档到 <code>archive/YYYY-MM-DD.html</code>。</p>
+    <a class="extra-link" href="{base}archive/">进入归档 archive/ →</a>
+  </section>
+</div>"""
+
+
+def render_top_card(rankings: list[dict], scenario: str, label: str, model_by_id: dict) -> str:
+    r = next((x for x in rankings if x.get("scenario") == scenario), None)
+    if not r or not r.get("rank") or not r.get("scores"):
+        return ""
+    top_id = min(r["rank"], key=lambda mid: r["rank"][mid])
+    if top_id not in r["scores"]:
+        return ""
+    model = model_by_id.get(top_id) or {"name": top_id}
+    entry = r["scores"][top_id]
+    name = model.get("name") or top_id
+    vendor = model.get("vendor") or "—"
+    country = model.get("country") or "—"
+    conf = model.get("confidence") if model.get("confidence") in CONF_LABELS else "low"
+    status = model.get("status") or "pending"
+    total_text = f"{float(entry.get('total', 0)):.1f}"
+    return f"""
+<a class="top-card glass" href="#rankings" data-goto-scenario="{esc(scenario)}">
+  <span class="top-card-kicker">{esc(label)} · {esc(scenario)}</span>
+  <div class="top-card-body">
+    <div class="top-card-info">
+      <b class="top-card-name">{esc(name)}</b>
+      <span class="top-card-sub">{esc(vendor)} · {esc(country)}</span>
+      <span class="top-card-badges"><span class="badge conf-{conf}">模型置信度：{conf}</span>{status_badge_html(status)}</span>
+    </div>
+    <div class="top-card-score"><b>{esc(total_text)}</b><span>总分</span></div>
+  </div>
+  <span class="top-card-link">查看榜单 →</span>
+</a>"""
+
+
+def render_panel(r: dict, model_by_id: dict, is_first: bool, base: str) -> str:
     sid = r["scenario"]
     name = r.get("name") or sid
     weights = r.get("weights") or {}
@@ -422,11 +628,42 @@ def render_panel(r: dict, model_by_id: dict, is_first: bool) -> str:
   </header>
   <ol class="cards">{cards}
   </ol>
+  <p class="empty-filter" hidden>当前筛选下没有匹配的模型</p>
   {excluded_html}
+  {render_extras(is_first, base)}
 </section>"""
 
 
-def render_body(*, mode: str, models_doc: dict, rankings_doc: dict, now: datetime, archive_date: str) -> str:
+def render_topbar(*, mode: str, rankings_doc: dict, now: datetime) -> str:
+    rankings = rankings_doc.get("rankings") or []
+    version = rankings_doc.get("schema_version") or "—"
+    algo = next((r.get("algorithm_version") for r in rankings if r.get("algorithm_version")), "—")
+    now_iso = now.isoformat()
+    now_short = now.strftime("%Y-%m-%d %H:%M")
+    label = "数据时间" if mode == "archive" else "最后成功更新"
+    time_id = "" if mode == "archive" else ' id="last-updated"'
+    return f"""<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <a class="brand-mini" href="#top">大模型<span class="grad">使用指南</span></a>
+      <span class="ver" title="数据契约 rankings {esc(version)} · 算法 {esc(algo)}">v{esc(version)}</span>
+      <span class="updated">{label}：<time{time_id} datetime="{esc(now_iso)}">{esc(now_short)}</time></span>
+    </div>
+    <div class="topbar-row">
+      <label class="search"><span class="sr-only">搜索当前场景的模型</span>
+        <input id="model-search" type="search" placeholder="搜索模型名 / 厂商（当前场景）" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="seg" role="group" aria-label="按国家/地区筛选">
+        <button type="button" class="seg-btn" data-country-filter="all" aria-pressed="true">全部</button>
+        <button type="button" class="seg-btn" data-country-filter="CN" aria-pressed="false">国内</button>
+        <button type="button" class="seg-btn" data-country-filter="other" aria-pressed="false">国外</button>
+      </div>
+    </div>
+  </div>
+</header>"""
+
+
+def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, now: datetime, archive_date: str) -> str:
     models = models_doc.get("models") or []
     rankings = rankings_doc.get("rankings") or []
     model_by_id = {m["id"]: m for m in models}
@@ -434,8 +671,6 @@ def render_body(*, mode: str, models_doc: dict, rankings_doc: dict, now: datetim
     excluded_count = len(rankings[0].get("excluded") or []) if rankings else 0
     ranked_count = model_count - excluded_count
     ranking_count = len(rankings)
-    now_iso = now.isoformat()
-    now_short = now.strftime("%Y-%m-%d %H:%M")
 
     if mode == "archive":
         eyebrow = (
@@ -443,18 +678,26 @@ def render_body(*, mode: str, models_doc: dict, rankings_doc: dict, now: datetim
             '<span class="pill mock">MOCK 数据</span>'
             '<a class="pill" href="../index.html">← 返回首页</a>'
         )
-        time_html = f'<span><b>快照生成于</b>：<time datetime="{esc(now_iso)}">{esc(now_short)}</time></span>'
         lead = (
             f"本页是 {archive_date} 的归档快照，保存当日排名、权重与置信度标注。"
             f"当前为骨架阶段：{model_count} 条模型数据是 MOCK 占位，占位来源统一标注「MOCK 占位」，真实抓取替换后标注自动消失。"
         )
     else:
         eyebrow = '<span class="pill">骨架阶段 · 排名页面已接入</span><span class="pill mock">MOCK 数据</span>'
-        time_html = f'<span><b>最后成功更新</b>：<time id="last-updated" datetime="{esc(now_iso)}">{esc(now_short)}</time></span>'
         lead = (
             "按场景查看模型排名、权重、置信度与来源。"
             f"当前为骨架阶段：{model_count} 条模型数据是 MOCK 占位，占位来源统一标注「MOCK 占位」，真实抓取替换后标注自动消失。"
         )
+
+    top_cards = "".join(
+        card
+        for card in (
+            render_top_card(rankings, "general", "综合榜 Top1", model_by_id),
+            render_top_card(rankings, "cost", "性价比榜 Top1", model_by_id),
+        )
+        if card
+    )
+    top_cards_html = f'<div class="top-cards">{top_cards}</div>' if top_cards else ""
 
     hero = f"""
 <header class="hero">
@@ -462,11 +705,11 @@ def render_body(*, mode: str, models_doc: dict, rankings_doc: dict, now: datetim
   <h1>大模型<span class="grad">使用指南</span></h1>
   <p class="lead">{esc(lead)}</p>
   <div class="meta-row">
-    {time_html}
     <span><b>模型</b> {model_count}（上榜 {ranked_count} / 排除 {excluded_count}）</span>
     <span><b>榜单</b> {ranking_count}</span>
     <span><b>数据契约</b> models {esc(models_doc.get("schema_version"))} · rankings {esc(rankings_doc.get("schema_version"))}</span>
   </div>
+  {top_cards_html}
 </header>"""
 
     guide = """
@@ -492,11 +735,19 @@ def render_body(*, mode: str, models_doc: dict, rankings_doc: dict, now: datetim
         )
     tabs_html = f'<nav class="tabs" role="tablist" aria-label="场景榜单">{"".join(tab_buttons)}</nav>'
 
-    panels_html = "".join(render_panel(r, model_by_id, i == 0) for i, r in enumerate(rankings))
+    panels_html = "".join(render_panel(r, model_by_id, i == 0, base) for i, r in enumerate(rankings))
+    rankings_html = f'<div class="rankings" id="rankings">{tabs_html}<main>{panels_html}</main></div>'
+
+    about = f"""
+<section class="about glass" id="about">
+  <h2>关于</h2>
+  <p>个人用《大模型使用指南》静态站 / PWA 的骨架阶段：当前 {model_count} 条模型数据为 MOCK 占位，{ranking_count} 条场景榜单由 data/scenarios.json 的权重驱动，不生成真实攻略内容；置信度、状态与 MOCK 来源标注规则见页面顶部说明。</p>
+  <p class="about-meta">数据：data/models.json（models {esc(models_doc.get("schema_version"))}）· data/rankings.json（rankings {esc(rankings_doc.get("schema_version"))}）· 每周一 12:00（北京时间）自动更新并归档</p>
+</section>"""
 
     if mode == "archive":
         footer = (
-            f'<footer class="footer">归档快照 · {esc(archive_date)} · 生成于 {esc(now_short)}（北京时间） · '
+            f'<footer class="footer">归档快照 · {esc(archive_date)} · 数据时间 {esc(now.strftime("%Y-%m-%d %H:%M"))}（北京时间） · '
             '<a href="../index.html">← 返回首页</a></footer>'
         )
     else:
@@ -506,7 +757,7 @@ def render_body(*, mode: str, models_doc: dict, rankings_doc: dict, now: datetim
             f'归档快照见 <a href="./archive/{esc(archive_date)}.html">archive/{esc(archive_date)}.html</a></footer>'
         )
 
-    return "\n".join([hero, guide, tabs_html, "<main>", panels_html, "</main>", footer])
+    return "\n".join([hero, guide, rankings_html, about, footer])
 
 
 def render_page(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, now: datetime, archive_date: str) -> str:
@@ -519,9 +770,18 @@ def render_page(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
     scripts = [f"<script>\n{TABS_JS}\n</script>"]
     if mode == "index":
         scripts.append(f"<script>\n{SW_JS}\n</script>")
-    body = render_body(mode=mode, models_doc=models_doc, rankings_doc=rankings_doc, now=now, archive_date=archive_date)
+    topbar = render_topbar(mode=mode, rankings_doc=rankings_doc, now=now)
+    body = render_body(
+        base=base, mode=mode, models_doc=models_doc, rankings_doc=rankings_doc, now=now, archive_date=archive_date
+    )
     return PAGE_TEMPLATE.substitute(
-        title=esc(title), head_links=head_links, css=PAGE_CSS, body=body, script="\n".join(scripts)
+        title=esc(title),
+        head_links=head_links,
+        css=PAGE_CSS,
+        topbar=topbar,
+        body=body,
+        bottom_nav=BOTTOM_NAV,
+        script="\n".join(scripts),
     )
 
 

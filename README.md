@@ -298,6 +298,10 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - **榜单头部**：固定文案 `榜单置信度：<level>（含 N 个低置信模型）`。`level` 取榜单的 `confidence`（上榜模型最低档，保守口径）；`N` 是该榜 `scores` 里模型自身 `confidence = low` 的个数（被排除的模型不算）。N 为 0 时括号写「不含低置信模型」。下一行小字点名是哪几个模型把榜单压到 low，并提示去看卡片上的模型置信度徽章。当前 3 个 mock 模型全在榜，含一个 low 的 Kimi K2.5，所以 11 条榜都显示 `low（含 1 个低置信模型）`。
 - **模型卡片**：每张卡片单独显示 `<模型名> · 模型置信度：high|medium|low` 徽章（取 `models.json` 该模型自己的 `confidence`，不随榜单变）和状态徽章：`pending` 显示 `status=pending · 待核实`，`verified` 显示 `status=verified`。当前 GPT-5.2 = high/verified、DeepSeek-V4 = medium/verified、Kimi K2.5 = low/pending。
 - **来源 MOCK 占位**：`build_site.py` 的 `is_mock_url()` 判定——URL host 为 `example.com` 或 `*.example.com`，或路径含 `/mock/`。命中的来源行加「MOCK 占位」徽章，所在模型卡片再加「来源：MOCK 占位」徽章，页面顶部有「MOCK 数据」标签；真实抓取把 `sources[].url` 换成真实网址后，这些标注自动消失，无需改模板。
+- **顶部 sticky bar**：版本号（`v{rankings.json 的 schema_version}`，当前 `v0.3.0`，悬停提示含算法版本）、最后成功更新时间（`<time id="last-updated">`，取 `rankings.json` 的 `updated_at`，不是 build 时间）、搜索框（按模型名 / 厂商过滤**当前场景**卡片，忽略大小写与首尾空格）、国家/地区筛选（全部 / 国内 `country=CN` / 国外 = 其余）。筛选状态在切换场景 tab 后保留并作用于新场景；无匹配时显示「当前筛选下没有匹配的模型」。
+- **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
+- **每个场景面板的占位区**（排名与 excluded 下方，不生成真实内容）：`组合模型使用攻略`（TODO：路由分发 / 串联精修 / 并行投票 / 评审模型 / 失败降级 / 成本控制 / 上下文压缩）、`变更日志`（TODO：读 changelog）、`归档入口`（链接到相对路径 `./archive/`，归档页为 `../archive/`）。
+- **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略占位）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应占位块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
 - **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
 
 ## 构建流程（build_site.py）
@@ -307,9 +311,11 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 3. 调用 `ranking.py` 复算并写入 `data/rankings.json`（权重归一化日志输出到 stderr）
 4. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过退出 1（不生成任何页面）
 5. 以 `rankings.json` 的 `updated_at` 作为构建时刻，用 `models.json` + `rankings.json` 渲染 `index.html` 与 `archive/YYYY-MM-DD.html`（北京日期；原占位模板已移除）：
-   - 顶部：阶段 / MOCK 标签、最后成功更新时间（归档页为快照生成时间）、模型数 / 上榜 / 排除 / 榜单数 / 数据契约版本
+   - 顶部 sticky bar（版本号 / 最后成功更新时间 / 搜索框 / 国内国外筛选）——时间取 `rankings.json` 的 `updated_at`
+   - Hero 区：综合榜 Top1 与性价比榜 Top1 推荐卡（`general` / `cost` 第 1 名）
    - 「置信度与来源怎么看」说明面板
-   - 场景 tabs + 11 个场景面板（头部文案、权重、技术字段、模型卡片、excluded）
+   - 场景 tabs + 11 个场景面板（头部文案、权重、技术字段、模型卡片、excluded、攻略/变更日志/归档三个占位区）
+   - 「关于」区块与底部固定导航（榜单 / 攻略 / 归档 / 关于）
 6. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档
 
 ## 自动更新与部署

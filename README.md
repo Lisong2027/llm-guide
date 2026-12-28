@@ -326,6 +326,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - **每个场景面板的占位区**（排名与 excluded 下方，不生成真实内容）：`组合模型使用攻略`（TODO：路由分发 / 串联精修 / 并行投票 / 评审模型 / 失败降级 / 成本控制 / 上下文压缩）、`变更日志`（TODO：读 changelog）、`归档入口`（链接到相对路径 `./archive/`，归档页为 `../archive/`）。
 - **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略占位）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应占位块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
 - **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
+- **单模型通吃说明（2026-12-28）**：当前 11 条榜单 top1 均为 `kimi-k3.2-flash`。原因是 `effect` 等四维为人工初评、未接实测基准，且 `effect` 初评与 `price_index` 派生出的低价高度共线（kimi-k3.2-flash effect 88、cost 99.3，均处第一梯队），默认权重 `effect 0.45 + cost 0.30` 合计 0.75 主导排序。这不代表真实效果差距，benchmarks 接入后需重排；页面「置信度与来源怎么看」面板与榜单前说明已同步该提示。
 
 ## 构建流程（build_site.py）
 
@@ -412,6 +413,6 @@ python -m http.server 8000          # 在仓库根目录执行
 
 ## 下一步（待实现）
 
-1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为人工初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）
+1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为人工初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 11 榜 top1 全为 `kimi-k3.2-flash` 正是这一缺口的直接体现（人工初评与低价格共线，见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
 2. `fetch_models.py`：扩展抓取源（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱等）与订阅价
 3. `sw.js`：补预缓存清单与版本清理（当前为空壳，不缓存）

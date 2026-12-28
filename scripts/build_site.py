@@ -1154,6 +1154,20 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
     ) or "—"
     pending_n = sum(1 for m in models if m.get("status") == "pending")
     verified_n = model_count - pending_n
+    top1_ids = [next(iter(r.get("rank") or {})) for r in rankings if r.get("rank")]
+    if top1_ids and len(set(top1_ids)) == 1:
+        only_id = top1_ids[0]
+        only_name = (model_by_id.get(only_id) or {}).get("name") or only_id
+        sweep_li = (
+            f'<li><b>单模型通吃提示</b>：当前 {len(top1_ids)} 条榜单 top1 均为 {esc(only_name)}——'
+            "effect 等四维为人工初评、与 price_index 低价共线，默认权重 effect 0.45 + cost 0.30 主导排序；"
+            "不代表真实效果差距，benchmarks 接入后需重排。</li>"
+        )
+    else:
+        sweep_li = (
+            '<li><b>维度口径提示</b>：各场景 top1 不全相同；但 effect 等四维仍为人工初评（未接实测基准），'
+            "榜首不代表真实效果差距。</li>"
+        )
     guide = f"""
 <section class="guide glass" aria-label="置信度与来源说明">
   <h2>置信度与来源怎么看</h2>
@@ -1161,6 +1175,7 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
     <li><b>榜单置信度</b>是保守口径：取该榜上榜模型置信度的最低档。榜里只要有 1 个 low 模型，整条榜单就是 low；括号里直接写明有几个低置信模型。</li>
     <li><b>模型置信度</b>（high / medium / low）是模型自己的，标在每张模型卡片上，反映整体数据可信度：价格/上下文来自官方页、cost 可由公式复算，但其余五维为人工初评且未接实测基准（benchmarks 待补）时最高只到 medium；当前 {conf_summary}。</li>
     <li><b>模型状态</b>：<span class="badge status-pending">status=pending · 待核实</span> 表示还有字段待核实（五维评分待校准 / benchmarks 待补）；<span class="badge status-verified">status=verified</span> 表示关键字段均已人工核实；当前 pending {pending_n} 个 / verified {verified_n} 个。</li>
+    {sweep_li}
     <li><b>来源 MOCK 占位</b>：来源 URL 指向 example.com 或 /mock/ 占位地址，不是真实网页；真实抓取替换后该标注自动消失。</li>
     <li><b>维度原始分</b>：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高，可复算）；其余五维为人工初评，未接实测基准。</li>
   </ul>

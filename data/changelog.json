@@ -43,6 +43,13 @@
       "type": "分数",
       "summary": "25 个模型 effect/stability 按定位重新校准",
       "detail": "只改 2026-12-28 新增的 25 个模型（OpenAI / Anthropic / 阿里云 / 火山 / 智谱）的 scores.effect 与 scores.stability，speed / ecosystem / privacy 与 12 个既有模型分数不动。effect 按档位：旗舰 90–95（Opus 5.6 95、GPT-6.3 Astra 94、Opus 5.5 93、Qwen4 Max 92、GLM-5.4 90）、中档 82–88、轻量 70–82；stability 按厂商成熟度 + 发布时长 + 冗余设施拉开到 77–90。结果：effect 均值 88.8→83.8、σ 4.52→5.96；stability 均值 82.8→84.0、σ 1.55→3.70；corr(effect, 输入价) = +0.77；11 榜 top1 仍为 qwen3.7-flash（通吃未缓解，如实记录）。依据表见 README「effect / stability 校准依据」。"
+    },
+    {
+      "date": "2026-12-28",
+      "version": "0.4.0",
+      "type": "权重",
+      "summary": "10 个使用场景 cost 权重减半（份额并入 effect），缓解单模型通吃",
+      "detail": "路线 a：除 cost 榜外的 10 个场景（general/coding/writing/image/video/office/study/search/agent/multimodal）cost 权重统一 ×0.5，减掉的份额并入 effect，其余四维不变；10 个场景改为显式写全六维（原 general 用默认权重、coding/search 只写 3 维依赖补齐与归一化）。cost 榜仍为纯 cost（cost 1.0，未改）；算法仍 1.4.0（规则未变，权重数值变化体现在 weights_hash）；模型分数未动。减半后 cost 权重：general 0.30→0.15、study 0.30→0.15、search 0.32→0.16、video 0.28→0.14、coding 0.27→0.135、multimodal 0.27→0.135、office 0.25→0.125、image 0.24→0.12、agent 0.24→0.12、writing 0.22→0.11。结果：11 榜 top1 由 1 个模型变 4 个——qwen3.7-flash 5（general/coding/study/search/cost）、claude-haiku-5.5 4（video/office/agent/multimodal）、qwen4-max 1（writing）、deepseek-v4-pro 1（image）；general 榜首仍为 qwen3.7-flash 81.4，仅领先 claude-haiku-5.5（81.3）0.1 分。"
     }
   ]
 }

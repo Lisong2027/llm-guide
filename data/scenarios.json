@@ -13,17 +13,27 @@
     {
       "id": "general",
       "name": "综合",
-      "description": "默认场景，不针对特定用途；不写 weights，完全沿用默认权重。",
-      "weights": {}
+      "description": "默认场景，不针对特定用途；显式写全 6 维（原默认权重 effect 0.45 / cost 0.30，2026-12-28 起 cost 减半、份额并入 effect）。",
+      "weights": {
+        "effect": 0.6,
+        "cost": 0.15,
+        "speed": 0.08,
+        "stability": 0.08,
+        "ecosystem": 0.06,
+        "privacy": 0.03
+      }
     },
     {
       "id": "coding",
       "name": "编码",
-      "description": "代码生成：更看重效果与速度，压缩性价比。只写要覆盖的维度，其余用默认权重补齐。",
+      "description": "代码生成：更看重效果与速度，压缩性价比；显式写全 6 维（原只写 3 维，其余沿用默认权重）。",
       "weights": {
-        "effect": 0.38,
-        "cost": 0.27,
-        "speed": 0.18
+        "effect": 0.515,
+        "cost": 0.135,
+        "speed": 0.18,
+        "stability": 0.08,
+        "ecosystem": 0.06,
+        "privacy": 0.03
       }
     },
     {
@@ -31,8 +41,8 @@
       "name": "写作",
       "description": "长文/文案写作：效果与稳定性优先。",
       "weights": {
-        "effect": 0.48,
-        "cost": 0.22,
+        "effect": 0.59,
+        "cost": 0.11,
         "speed": 0.08,
         "stability": 0.1,
         "ecosystem": 0.08,
@@ -44,8 +54,8 @@
       "name": "图像",
       "description": "图像生成/理解：效果权重最高，关注出图速度。",
       "weights": {
-        "effect": 0.52,
-        "cost": 0.24,
+        "effect": 0.64,
+        "cost": 0.12,
         "speed": 0.1,
         "stability": 0.07,
         "ecosystem": 0.05,
@@ -57,8 +67,8 @@
       "name": "视频",
       "description": "视频生成：效果与成本优先。",
       "weights": {
-        "effect": 0.5,
-        "cost": 0.28,
+        "effect": 0.64,
+        "cost": 0.14,
         "speed": 0.09,
         "stability": 0.06,
         "ecosystem": 0.04,
@@ -70,8 +80,8 @@
       "name": "办公",
       "description": "日常办公：稳定性与生态（文档/插件/集成）更重要。",
       "weights": {
-        "effect": 0.35,
-        "cost": 0.25,
+        "effect": 0.475,
+        "cost": 0.125,
         "speed": 0.1,
         "stability": 0.15,
         "ecosystem": 0.12,
@@ -83,8 +93,8 @@
       "name": "学习",
       "description": "学习/答疑：效果、稳定性与隐私并重。",
       "weights": {
-        "effect": 0.4,
-        "cost": 0.3,
+        "effect": 0.55,
+        "cost": 0.15,
         "speed": 0.06,
         "stability": 0.1,
         "ecosystem": 0.08,
@@ -94,11 +104,14 @@
     {
       "id": "search",
       "name": "搜索",
-      "description": "搜索/检索问答：速度优先。只写 3 个维度，合并默认权重后合计 1.25，会被归一化。",
+      "description": "搜索/检索问答：速度优先；显式写全 6 维（原只写 3 维、合并默认后合计 1.25 被归一化，现直接写归一化后的数值）。",
       "weights": {
-        "effect": 0.55,
-        "cost": 0.4,
-        "speed": 0.13
+        "effect": 0.6,
+        "cost": 0.16,
+        "speed": 0.104,
+        "stability": 0.064,
+        "ecosystem": 0.048,
+        "privacy": 0.024
       }
     },
     {
@@ -106,8 +119,8 @@
       "name": "智能体",
       "description": "Agent/工具调用：效果、生态与稳定性优先。",
       "weights": {
-        "effect": 0.42,
-        "cost": 0.24,
+        "effect": 0.54,
+        "cost": 0.12,
         "speed": 0.1,
         "stability": 0.1,
         "ecosystem": 0.11,
@@ -119,8 +132,8 @@
       "name": "多模态",
       "description": "多模态理解：效果与生态优先。",
       "weights": {
-        "effect": 0.45,
-        "cost": 0.27,
+        "effect": 0.585,
+        "cost": 0.135,
         "speed": 0.08,
         "stability": 0.07,
         "ecosystem": 0.09,

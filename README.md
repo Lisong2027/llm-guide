@@ -52,17 +52,19 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 
 | 场景 id | 名称 | 最终权重（effect / cost / speed / stability / ecosystem / privacy） | 备注 |
 | --- | --- | --- | --- |
-| `general` | 综合 | 0.45 / 0.30 / 0.08 / 0.08 / 0.06 / 0.03 | 不写权重，完全用默认 |
-| `coding` | 编码 | 0.38 / 0.27 / 0.18 / 0.08 / 0.06 / 0.03 | 只写 3 维，补齐后恰好合计 1 |
-| `writing` | 写作 | 0.48 / 0.22 / 0.08 / 0.10 / 0.08 / 0.04 | 写全六维 |
-| `image` | 图像 | 0.52 / 0.24 / 0.10 / 0.07 / 0.05 / 0.02 | 写全六维 |
-| `video` | 视频 | 0.50 / 0.28 / 0.09 / 0.06 / 0.04 / 0.03 | 写全六维 |
-| `office` | 办公 | 0.35 / 0.25 / 0.10 / 0.15 / 0.12 / 0.03 | 写全六维 |
-| `study` | 学习 | 0.40 / 0.30 / 0.06 / 0.10 / 0.08 / 0.06 | 写全六维 |
-| `search` | 搜索 | 0.44 / 0.32 / 0.104 / 0.064 / 0.048 / 0.024 | 只写 3 维，补齐后合计 1.25 → 归一化 |
-| `agent` | 智能体 | 0.42 / 0.24 / 0.10 / 0.10 / 0.11 / 0.03 | 写全六维 |
-| `multimodal` | 多模态 | 0.45 / 0.27 / 0.08 / 0.07 / 0.09 / 0.04 | 写全六维 |
+| `general` | 综合 | 0.60 / 0.15 / 0.08 / 0.08 / 0.06 / 0.03 | 写全六维（原用默认 0.45/0.30） |
+| `coding` | 编码 | 0.515 / 0.135 / 0.18 / 0.08 / 0.06 / 0.03 | 写全六维（原只写 3 维） |
+| `writing` | 写作 | 0.59 / 0.11 / 0.08 / 0.10 / 0.08 / 0.04 | 写全六维 |
+| `image` | 图像 | 0.64 / 0.12 / 0.10 / 0.07 / 0.05 / 0.02 | 写全六维 |
+| `video` | 视频 | 0.64 / 0.14 / 0.09 / 0.06 / 0.04 / 0.03 | 写全六维 |
+| `office` | 办公 | 0.475 / 0.125 / 0.10 / 0.15 / 0.12 / 0.03 | 写全六维 |
+| `study` | 学习 | 0.55 / 0.15 / 0.06 / 0.10 / 0.08 / 0.06 | 写全六维 |
+| `search` | 搜索 | 0.60 / 0.16 / 0.104 / 0.064 / 0.048 / 0.024 | 写全六维（原只写 3 维，补齐 1.25 → 归一化） |
+| `agent` | 智能体 | 0.54 / 0.12 / 0.10 / 0.10 / 0.11 / 0.03 | 写全六维 |
+| `multimodal` | 多模态 | 0.585 / 0.135 / 0.08 / 0.07 / 0.09 / 0.04 | 写全六维 |
 | `cost` | 性价比 | 0.00 / 1.00 / 0.00 / 0.00 / 0.00 / 0.00 | 只看 cost 维度，写全六维 |
+
+> 2026-12-28（路线 a）：上述 10 个使用场景的 `cost` 权重统一 ×0.5，减掉的份额并入 `effect`，其余四维不变；`cost` 榜保持纯 cost（`cost: 1.0`）未动。10 个场景同时改为显式写全六维（不再依赖默认权重补齐与 search 的归一化）；`DEFAULT_WEIGHTS` 保留为缺省兜底、当前无场景依赖它。
 
 > 需求原话写「完整场景清单（10 个）」但列了 11 个名字：前 10 个是使用场景，`cost` 是性价比场景，一并放进 `scenarios.json`，共 11 条，全部由 `scenarios.json` 驱动生成，`ranking.py` 里没有任何硬编码的 cost 榜逻辑。
 
@@ -90,7 +92,7 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 
 ### 权重补齐与归一化规则
 
-1. 取默认权重，用场景 `weights` 里写出的维度覆盖对应项，**未写的维度沿用默认权重**（`general` 的 `weights: {}` 即全默认）。
+1. 取默认权重，用场景 `weights` 里写出的维度覆盖对应项，**未写的维度沿用默认权重**（当前 11 个场景均显式写全六维，不再依赖默认权重）。
 2. 校验：未知维度、负权重、六维合计 ≤ 0 直接报错、退出 1、不写文件。
 3. 合并后用 Decimal 求六维合计 `S`：
    - `|S − 1| ≤ 1e-6`：直接使用，不写日志；
@@ -100,7 +102,7 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 
 注意：`cost` 场景必须把六维写全（`cost: 1.0`，其余 `0.0`）。如果只写 `{"cost": 1.0}`，其余五维会被默认权重补齐，合计 1.45 再归一化后 `cost` 只剩约 0.69，不再是纯性价比榜。
 
-例（`search`）：写 `{effect: 0.55, cost: 0.40, speed: 0.13}`，补齐默认的 stability 0.08 / ecosystem 0.06 / privacy 0.03，合计 1.25 → 各项 ÷ 1.25 → `0.44 / 0.32 / 0.104 / 0.064 / 0.048 / 0.024`。
+例（`search`，历史写法，现已直接写归一化后的数值）：写 `{effect: 0.55, cost: 0.40, speed: 0.13}`，补齐默认的 stability 0.08 / ecosystem 0.06 / privacy 0.03，合计 1.25 → 各项 ÷ 1.25 → `0.44 / 0.32 / 0.104 / 0.064 / 0.048 / 0.024`；2026-12-28 cost 减半后为 `0.60 / 0.16 / 0.104 / 0.064 / 0.048 / 0.024`。
 
 ### tie_breaker 规则
 
@@ -195,7 +197,7 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 
   1. 取该榜完整六维权重对象（缺失维度按 0 补），键按字典序、紧凑 JSON（无空格）、ASCII 输出
   2. 对 UTF-8 字节取 SHA-256，加前缀 `sha256:`
-  3. 例（general 默认权重）待哈希串为 `{"cost":0.3,"ecosystem":0.06,"effect":0.45,"privacy":0.03,"speed":0.08,"stability":0.08}`
+  3. 例（general 原默认权重）待哈希串为 `{"cost":0.3,"ecosystem":0.06,"effect":0.45,"privacy":0.03,"speed":0.08,"stability":0.08}`；2026-12-28 cost 减半后为 `{"cost":0.15,"ecosystem":0.06,"effect":0.6,"privacy":0.03,"speed":0.08,"stability":0.08}`
 
   核对：`python -c "import hashlib,json;w=json.load(open('data/rankings.json',encoding='utf-8'))['rankings'][0]['weights'];print('sha256:'+hashlib.sha256(json.dumps(w,sort_keys=True,separators=(',',':')).encode()).hexdigest())"`
 
@@ -243,9 +245,9 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 "policy": { "exclude": { "status": [], "confidence": [] }, "downweight": { "status": { "pending": 0.9 }, "confidence": {} } }
 ```
 
-> 例（general 场景，DeepSeek-V4；数值为历史示意，cost 现由价格公式派生，见「cost 维度口径说明」）：
-> total = 91×0.45 + 95×0.30 + 74×0.08 + 82×0.08 + 80×0.06 + 70×0.03
-> 　　 = 40.95 + 28.5 + 5.92 + 6.56 + 4.8 + 2.1 = 88.83 → **88.8**
+> 例（general 场景，DeepSeek-V4；数值为历史示意，cost 现由价格公式派生，见「cost 维度口径说明」；权重为 cost 减半后的现行值）：
+> total = 91×0.60 + 95×0.15 + 74×0.08 + 82×0.08 + 80×0.06 + 70×0.03
+> 　　 = 54.6 + 14.25 + 5.92 + 6.56 + 4.8 + 2.1 = 88.23 → **88.2**
 
 ## data/rankings.json 结构
 
@@ -378,7 +380,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 - 顶层 `{schema_version（0.1.0）, updated_at, entries[]}`；每条 `{date（YYYY-MM-DD）, version（对应 rankings schema 版本）, type（权重 | 模型 | 分数 | 数据源）, summary（≤80 字）, detail}`。
 - 渲染：`render_changelog_block()` 按 `date` 倒序（同日保持文件顺序），每个场景面板附同一份全局日志。
-- 当前 6 条（2026-12-28 / `v0.4.0`）：①分数：cost 改 price_index 公式派生；②数据源：抓取源扩至 8 家、模型 37 个；③模型：方案 1 临时排除 25 个 low 占位；④模型：25 个模型补齐并升 medium、policy 恢复 `[]`；⑤分数：cost 公式改为 log 归一化（P_MIN=2 / P_MAX=500），消除截断并列；⑥分数：25 个模型 effect/stability 按定位重新校准。
+- 当前 7 条（2026-12-28 / `v0.4.0`）：①分数：cost 改 price_index 公式派生；②数据源：抓取源扩至 8 家、模型 37 个；③模型：方案 1 临时排除 25 个 low 占位；④模型：25 个模型补齐并升 medium、policy 恢复 `[]`；⑤分数：cost 公式改为 log 归一化（P_MIN=2 / P_MAX=500），消除截断并列；⑥分数：25 个模型 effect/stability 按定位重新校准；⑦权重：10 个使用场景 cost 权重减半、份额并入 effect（路线 a）。
 - 维护规则：改动 `scenarios.json`（权重）/ `models.json`（模型增删与评分）/ 公式 / 数据源时，同步追加一条；schema 或枚举不过 build 直接失败。
 
 ## 页面展示口径（置信度 / 状态 / MOCK）
@@ -392,11 +394,11 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
 - **每个场景面板的附加区**（排名与 excluded 下方，由数据渲染）：
   - `组合模型使用攻略`：读 `data/guides.json`，按当前场景渲染七类（路由分发 `routing` / 串联精修 `refine` / 并行投票 `vote` / 评审模型 `judge` / 失败降级 `fallback` / 成本控制 `budget` / 上下文压缩 `compress`），每条显示标题、模型徽章（`models.json` 里的模型名，`title` 为模型 id）、适合任务 / 用法 / 成本；头部固定 `AI 草稿 · 待复核` 徽章 + `disclaimer` 原文 + 可折叠的「成本估算假设」（`cost_assumptions`）。当前每场景 7 类共 8 条，11 场景共 88 条。
-  - `变更日志`：读 `data/changelog.json`，按 `date` 倒序（同日保持文件顺序）渲染 `date / type / version / summary / detail`；当前 6 条（price_index 口径、8 家扩展、方案 1 临时排除、恢复全量并补全 25 模型、cost log 归一化、25 模型 effect/stability 重校准）。
+  - `变更日志`：读 `data/changelog.json`，按 `date` 倒序（同日保持文件顺序）渲染 `date / type / version / summary / detail`；当前 7 条（price_index 口径、8 家扩展、方案 1 临时排除、恢复全量并补全 25 模型、cost log 归一化、25 模型 effect/stability 重校准、cost 权重减半）。
   - `归档入口`：链接到相对路径 `./archive/`，归档页为 `../archive/`。
 - **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略块）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
 - **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
-- **单模型通吃说明（2026-12-28，B 步 effect/stability 重校准后更新）**：`qwen3.7-flash` 仍为 **11/11 榜 top1**（`general` 83.8、`coding` 84.3、`writing` 82.9、`image` 82.7、`video` 83.4、`office` 83.8、`study` 84.4、`search` 84.0、`agent` 83.4、`multimodal` 83.6、`cost` 92.5）。A 步已消除 cost 榜 9 个并列 100；B 步按定位重校准后，`qwen3.7-flash` 的 `effect` 从 84 降到 77、`general` 从 86.9 降到 83.8（第 2 名 `claude-haiku-5.5` 79.2，差距从约 5.5 收窄到 4.6），但排序没变。原因：拆解 general 加权分，它比第 2 名少 effect 加权 2.3 分（34.6 vs 36.9），却多 cost 加权 7.3 分（27.8 vs 20.5）——混合价 3.02 元对应 cost 92.5，与第二名 79.5 差 13 分，在 cost 权重 0.24–0.40 下折成 3–5 分，直接盖过 effect 与稳定性的差距。换句话说：**只要 cost 权重 0.24–0.40 不变、log 归一化把低价段的模型间价差放大到十几分，最便宜那档就会持续通吃，靠重校准 effect 解决不了**。要真正缓解只有改权重或改 cost 曲线（本轮按约定都没动）。另：`price_cost()` P_MIN=2/P_MAX=500 使 37 个模型混合价全部 >2 元，无人触顶 100；`gpt-6.3-astra` 混合价 921.6 元已触底 0 分。页面「置信度与来源怎么看」面板在 11 榜 top1 全相同时仍显示「单模型通吃提示」。
+- **单模型通吃说明（2026-12-28，路线 a 降 cost 权重后更新）**：10 个使用场景的 `cost` 权重减半（份额并入 `effect`）后，**11 榜 top1 不再由单一模型通吃，变为 4 个模型**：`qwen3.7-flash` 5 榜（`general` 81.4、`coding` 82.2、`study` 82.1、`search` 81.6、`cost` 92.5）、`claude-haiku-5.5` 4 榜（`video` 81.4、`office` 82.0、`agent` 82.0、`multimodal` 81.8）、`qwen4-max` 1 榜（`writing` 82.9）、`deepseek-v4-pro` 1 榜（`image` 82.3）。`cost` 榜仍是纯 cost、权重未动，top1 必然是最便宜的 `qwen3.7-flash`。但分差极小、榜首不稳：`general` 第 1（81.4）与第 2 `claude-haiku-5.5`（81.3）只差 0.1 分，`coding` 82.2 vs 82.1、`video` 81.4 vs 81.2、`search` 81.6 vs 81.1，多数榜前 3 在 1 分内——这反映的是 AI 初评四维 + 价格派生 cost 的精度有限，不是真实效果差距。此前 A 步（cost log 归一化）消除的是并列 100 的失真、B 步（effect/stability 按定位重校准）拉大了分布但没改变排序，二者都未能打破通吃；路线 a 是第一个让 top1 分散的手段。页面「置信度与来源怎么看」面板的「单模型通吃提示」在 11 榜 top1 不全相同时自动切换为「维度口径提示」。
 
 ## 构建流程（build_site.py）
 
@@ -523,11 +525,11 @@ python -m http.server 8000          # 在仓库根目录执行
 - 每次更新都会生成当日快照 `archive/YYYY-MM-DD.html`，首页底部有入口。
 - `sw.js` 已开预缓存：`CACHE_VERSION = "v0.4.0-2026-12-28"`，预缓存 `./`、`./index.html`、`./guide.html`、`./manifest.json` 与 4 个图标（`archive/` 不预缓存）；activate 时删除同前缀旧缓存。HTML 导航网络优先、失败回退缓存（再回退 `./index.html`）；静态资源缓存优先。首页注册处监听 `controllerchange`，检测到新版本时弹出「有新版本，点此刷新」按钮（不自动刷新）。
 - 发版或改静态资源时**必须递增 `sw.js` 的 `CACHE_VERSION`**，否则手机端会继续用旧缓存；`index.html`/`guide.html` 本身是网络优先，更新后刷新即可看到新版。
-- 本地验证（Edge + Playwright，2026-12-28）：`python -m http.server 8123` 下加载首页→预缓存 8 项齐全（`caches.keys()` 仅 `llm-guide-v0.4.0-2026-12-28`）；断网 reload 首页与 `guide.html` 均从缓存渲染（Hero、攻略 7 类×11 面板、变更日志 4 条都在）；伪造 `llm-guide-v0.0.1-old` 后重装 SW，旧缓存被清、`other-app-cache` 等其他前缀缓存保留。
+- 本地验证（Edge + Playwright，2026-12-28）：`python -m http.server 8123` 下加载首页→预缓存 8 项齐全（`caches.keys()` 仅 `llm-guide-v0.4.0-2026-12-28`）；断网 reload 首页与 `guide.html` 均从缓存渲染（Hero、攻略 7 类×11 面板、变更日志都在）；伪造 `llm-guide-v0.0.1-old` 后重装 SW，旧缓存被清、`other-app-cache` 等其他前缀缓存保留。
 
 ## 下一步（待实现）
 
-1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；新增 5 家 25 个的 `effect/speed/stability/ecosystem` 已按定位初校准（见「effect / stability 校准依据」），仍为初评待人工复核；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 11/11 榜 top1 均为 `qwen3.7-flash`（`general` 83.8，`cost` 榜 92.5，无并列 100），正是这一缺口的直接体现（见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
+1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；新增 5 家 25 个的 `effect/speed/stability/ecosystem` 已按定位初校准（见「effect / stability 校准依据」），仍为初评待人工复核；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 11 榜 top1 分散到 4 个模型（qwen3.7-flash 5 / claude-haiku-5.5 4 / qwen4-max 1 / deepseek-v4-pro 1），但多数榜前 2 只差 0.1–0.3 分（见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
 2. `fetch_models.py`：8 家 API 抓取源已接入（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱已补）；订阅价已独立为 `data/subscriptions.json`（方案 A，5 家 25 个套餐，人工核对，`guide.html` 已有「订阅对比」区）；25 个模型的 `context_window` 与 `privacy` 已补（见上节）；剩余：订阅价定期人工复核（或对稳定来源接自动抓取）、更多厂商、`benchmarks` 与四维人工校准
-3. `guides.json`（88 条，AI 草稿）与 `changelog.json`（6 条）待人工复核；`sw.js` 预缓存已上线，后续改静态资源记得递增 `CACHE_VERSION`。
-4. 单模型通吃风险（11/11 榜 top1 为 `qwen3.7-flash`）：A 步已把 cost 公式改 log 归一化（消除 9 个并列 100），B 步已按定位重校准 25 个模型的 `effect` / `stability`（通吃未缓解，见「单模型通吃说明」的加权拆解）。剩余手段只有改 cost 权重/改 cost 曲线（如 P_MAX 调大让旗舰段也有区分度，或降低 cost 在 general 场景的 0.30 权重）/ 接 benchmark，均未动，等拍板。
+3. `guides.json`（88 条，AI 草稿）与 `changelog.json`（7 条）待人工复核；`sw.js` 预缓存已上线，后续改静态资源记得递增 `CACHE_VERSION`。
+4. 单模型通吃风险已按路线 a 处理：10 个使用场景 `cost` 权重减半（份额并入 effect），11 榜 top1 由 1 个模型分散为 4 个（qwen3.7-flash 5 / claude-haiku-5.5 4 / qwen4-max 1 / deepseek-v4-pro 1），但多数榜前 2 仅差 0.1–0.3 分、榜首不稳；A 步（cost log 归一化）与 B 步（effect/stability 按定位重校准）均保留。剩余：接 benchmark 替换人工/初评分，或调 `COST_PRICE_MAX_CNY` 让旗舰段在 cost 维也有区分度。

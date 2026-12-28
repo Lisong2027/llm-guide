@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3.0",
-  "updated_at": "2026-12-28T18:38:45+08:00",
+  "updated_at": "2026-12-28T18:40:20+08:00",
   "models": [
     {
       "id": "deepseek-flash",
@@ -31,11 +31,11 @@
           "url": "https://api-docs.deepseek.com/quick_start/pricing",
           "title": "DeepSeek 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -69,11 +69,11 @@
           "url": "https://api-docs.deepseek.com/quick_start/pricing",
           "title": "DeepSeek 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -107,11 +107,11 @@
           "url": "https://platform.moonshot.cn/docs/pricing/chat",
           "title": "Moonshot Kimi 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -145,11 +145,11 @@
           "url": "https://platform.moonshot.cn/docs/pricing/chat",
           "title": "Moonshot Kimi 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -183,11 +183,11 @@
           "url": "https://platform.moonshot.cn/docs/pricing/chat",
           "title": "Moonshot Kimi 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -221,11 +221,11 @@
           "url": "https://platform.moonshot.cn/docs/pricing/chat",
           "title": "Moonshot Kimi 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -259,18 +259,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -304,18 +304,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -349,18 +349,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -394,18 +394,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -439,18 +439,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -484,18 +484,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "medium",
       "status": "pending",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
@@ -529,14 +529,14 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
           "title": "阿里云百炼模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "qwen3.8-max",
@@ -567,14 +567,14 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
           "title": "阿里云百炼模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "qwen-max",
@@ -605,14 +605,14 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
           "title": "阿里云百炼模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（无阶梯计价）"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（无阶梯计价）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "qwen3.7-plus",
@@ -643,14 +643,14 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
           "title": "阿里云百炼模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "qwen3.6-plus",
@@ -681,14 +681,14 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
           "title": "阿里云百炼模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "qwen-plus",
@@ -719,14 +719,14 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
           "title": "阿里云百炼模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "qwen3.8-flash",
@@ -757,14 +757,14 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
           "title": "阿里云百炼模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "qwen3.7-flash",
@@ -795,14 +795,14 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
           "title": "阿里云百炼模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤32K）"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤32K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "qwen-flash",
@@ -833,14 +833,14 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
           "title": "阿里云百炼模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "doubao-seed-2.0-pro",
@@ -871,14 +871,14 @@
           "url": "https://docs.volcengine.com/docs/82379/1544106",
           "title": "火山方舟模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.64 不混入主价"
+      "notes": "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.64 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "doubao-seed-2.0-lite",
@@ -909,14 +909,14 @@
           "url": "https://docs.volcengine.com/docs/82379/1544106",
           "title": "火山方舟模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.12 不混入主价"
+      "notes": "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.12 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "doubao-seed-2.0-mini",
@@ -947,14 +947,14 @@
           "url": "https://docs.volcengine.com/docs/82379/1544106",
           "title": "火山方舟模型价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.04 不混入主价"
+      "notes": "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.04 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "glm-5.3-flashx",
@@ -985,14 +985,14 @@
           "url": "https://open.bigmodel.cn/pricing",
           "title": "智谱 BigModel 价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.57元、缓存存储 未标注 不混入主价"
+      "notes": "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.57元、缓存存储 未标注 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "glm-5.4",
@@ -1023,14 +1023,14 @@
           "url": "https://open.bigmodel.cn/pricing",
           "title": "智谱 BigModel 价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 2元 / M、缓存存储 限时免费 不混入主价"
+      "notes": "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 2元 / M、缓存存储 限时免费 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
     },
     {
       "id": "glm-5.3-flash",
@@ -1061,14 +1061,394 @@
           "url": "https://open.bigmodel.cn/pricing",
           "title": "智谱 BigModel 价格页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T18:37:25+08:00",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T18:37:25+08:00",
+      "fetched_at": "2026-12-28T18:39:15+08:00",
       "confidence": "low",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.23元 / M、缓存存储 限时免费 不混入主价"
+      "notes": "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.23元 / M、缓存存储 限时免费 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 8.0,
+          "output_per_mtok": 40.0
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 37.6,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "title": "OpenAI API 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.4；Long context（>272K 输入）$16/输出 $60 不混入主价"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 2.0,
+          "output_per_mtok": 10.0
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 61.6,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "title": "OpenAI API 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.1；Long context（>272K 输入）$4/输出 $15 不混入主价"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "vendor": "OpenAI",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 1.0,
+          "output_per_mtok": 5.0
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 73.6,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "title": "OpenAI API 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.05；Long context（>272K 输入）$2/输出 $7.5 不混入主价"
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 0.1,
+          "output_per_mtok": 0.5
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 100.0,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "title": "OpenAI API 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.01；Long context（>272K 输入）$0.2/输出 $0.75 不混入主价"
+    },
+    {
+      "id": "claude-opus-5.6",
+      "name": "Claude Opus 5.6",
+      "vendor": "Anthropic",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 4.0,
+          "output_per_mtok": 20.0
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 49.6,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/zh-CN/about-claude/pricing",
+          "title": "Anthropic Claude 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $5、1h 缓存写入 $8、缓存命中 $0.2 不混入主价"
+    },
+    {
+      "id": "claude-opus-5.5",
+      "name": "Claude Opus 5.5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 4.0,
+          "output_per_mtok": 20.0
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 49.6,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/zh-CN/about-claude/pricing",
+          "title": "Anthropic Claude 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $5、1h 缓存写入 $8、缓存命中 $0.2 不混入主价"
+    },
+    {
+      "id": "claude-sonnet-5.6",
+      "name": "Claude Sonnet 5.6",
+      "vendor": "Anthropic",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 2.0,
+          "output_per_mtok": 10.0
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 61.6,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/zh-CN/about-claude/pricing",
+          "title": "Anthropic Claude 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.1 不混入主价"
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 2.0,
+          "output_per_mtok": 10.0
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 61.6,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/zh-CN/about-claude/pricing",
+          "title": "Anthropic Claude 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.1 不混入主价"
+    },
+    {
+      "id": "claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 2.0,
+          "output_per_mtok": 10.0
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 61.6,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/zh-CN/about-claude/pricing",
+          "title": "Anthropic Claude 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.2 不混入主价"
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "type": "api",
+      "pricing": {
+        "api": {
+          "input_per_mtok": 0.1,
+          "output_per_mtok": 0.5
+        },
+        "subscription": null
+      },
+      "currency": "USD",
+      "context_window": null,
+      "scores": {
+        "effect": 50,
+        "cost": 100.0,
+        "speed": 50,
+        "stability": 50,
+        "ecosystem": 50,
+        "privacy": 50
+      },
+      "benchmarks": {},
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/zh-CN/about-claude/pricing",
+          "title": "Anthropic Claude 定价页",
+          "type": "pricing",
+          "fetched_at": "2026-12-28T18:39:15+08:00",
+          "confidence": "high"
+        }
+      ],
+      "fetched_at": "2026-12-28T18:39:15+08:00",
+      "confidence": "low",
+      "status": "pending",
+      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $0.125、1h 缓存写入 $0.2、缓存命中 $0.01 不混入主价；≤100K prompts 档，>100K prompts 为 $0.50 / $2.50"
     }
   ]
 }

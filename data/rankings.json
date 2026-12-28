@@ -1,6 +1,6 @@
 {
   "schema_version": "0.4.0",
-  "updated_at": "2026-12-28T18:38:45+08:00",
+  "updated_at": "2026-12-28T18:40:20+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -23,7 +23,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -40,7 +40,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -273,6 +275,25 @@
           },
           "total": 77.4
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 30.0,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 65.0
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -331,6 +352,25 @@
           "total": 65.0
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 30.0,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 65.0
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -520,6 +560,25 @@
           },
           "total": 57.4
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 22.08,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 57.1
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -557,6 +616,139 @@
             "privacy": 1.5
           },
           "total": 55.7
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 18.48,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 53.5
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 18.48,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 53.5
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 18.48,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 53.5
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 18.48,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 53.5
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 14.88,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 14.88,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 11.28,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 46.3
         }
       },
       "rank": {
@@ -572,21 +764,31 @@
         "gemini-4-carbon": 10,
         "kimi-k3": 11,
         "kimi-k3.1-pro-highspeed": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -610,7 +812,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -627,7 +829,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -860,6 +1064,25 @@
           },
           "total": 77.1
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 27.0,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 63.5
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -918,6 +1141,25 @@
           "total": 63.5
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 27.0,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 63.5
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -1107,6 +1349,25 @@
           },
           "total": 56.7
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 19.872,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 56.4
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -1144,6 +1405,139 @@
             "privacy": 1.5
           },
           "total": 55.1
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 16.632,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 53.1
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 16.632,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 53.1
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 16.632,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 53.1
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 16.632,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 53.1
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 13.392,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 13.392,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 10.152,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 46.7
         }
       },
       "rank": {
@@ -1159,21 +1553,31 @@
         "kimi-k3.1-pro-highspeed": 10,
         "gemini-4-carbon": 11,
         "kimi-k3": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -1197,7 +1601,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1214,7 +1618,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -1447,6 +1853,25 @@
           },
           "total": 79.4
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 22.0,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 61.0
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -1505,6 +1930,25 @@
           "total": 61.0
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 22.0,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 61.0
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -1694,6 +2138,25 @@
           },
           "total": 55.4
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 16.192,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 55.2
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -1731,6 +2194,139 @@
             "privacy": 2.0
           },
           "total": 54.2
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 13.552,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 52.6
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 13.552,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 52.6
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 13.552,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 52.6
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 13.552,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 52.6
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 10.912,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 10.912,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 8.272,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 47.3
         }
       },
       "rank": {
@@ -1746,21 +2342,31 @@
         "kimi-k3.1-pro": 10,
         "kimi-k3.1-pro-highspeed": 11,
         "kimi-k3": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -1784,7 +2390,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1801,7 +2407,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -2034,6 +2642,25 @@
           },
           "total": 80.1
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 62.0
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -2092,6 +2719,25 @@
           "total": 62.0
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 62.0
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -2281,6 +2927,25 @@
           },
           "total": 55.9
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 17.664,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 55.7
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -2318,6 +2983,139 @@
             "privacy": 1.0
           },
           "total": 54.6
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 14.784,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 52.8
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 14.784,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 52.8
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 14.784,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 52.8
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 14.784,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 52.8
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 11.904,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 11.904,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 9.024,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 47.0
         }
       },
       "rank": {
@@ -2333,21 +3131,31 @@
         "gemini-4-carbon": 10,
         "kimi-k3.1-pro-highspeed": 11,
         "kimi-k3": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -2371,7 +3179,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2388,7 +3196,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -2621,6 +3431,25 @@
           },
           "total": 78.6
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 28.0,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 64.0
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -2679,6 +3508,25 @@
           "total": 64.0
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 28.0,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 64.0
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -2868,6 +3716,25 @@
           },
           "total": 56.9
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 20.608,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 56.6
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -2905,6 +3772,139 @@
             "privacy": 1.5
           },
           "total": 55.3
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 17.248,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 53.2
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 17.248,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 53.2
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 17.248,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 53.2
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 17.248,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 53.2
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 13.888,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 13.888,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 10.528,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 46.5
         }
       },
       "rank": {
@@ -2920,21 +3920,31 @@
         "gemini-4-carbon": 10,
         "kimi-k3.1-pro-highspeed": 11,
         "kimi-k3": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -2958,7 +3968,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2975,7 +3985,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -3208,6 +4220,25 @@
           },
           "total": 77.3
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 25.0,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 62.5
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -3266,6 +4297,25 @@
           "total": 62.5
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 25.0,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 62.5
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -3455,6 +4505,25 @@
           },
           "total": 56.2
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 18.4,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 55.9
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -3492,6 +4561,139 @@
             "privacy": 1.5
           },
           "total": 54.8
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 15.4,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 52.9
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 15.4,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 52.9
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 15.4,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 52.9
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 15.4,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 52.9
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 12.4,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 12.4,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 9.4,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 46.9
         }
       },
       "rank": {
@@ -3507,21 +4709,31 @@
         "kimi-k3.1-pro": 10,
         "kimi-k3.1-pro-highspeed": 11,
         "kimi-k3": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -3545,7 +4757,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -3562,7 +4774,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -3795,6 +5009,25 @@
           },
           "total": 75.6
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 30.0,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 65.0
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -3853,6 +5086,25 @@
           "total": 65.0
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 30.0,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 65.0
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -4042,6 +5294,25 @@
           },
           "total": 57.4
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 22.08,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 57.1
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -4079,6 +5350,139 @@
             "privacy": 3.0
           },
           "total": 55.7
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 18.48,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 53.5
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 18.48,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 53.5
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 18.48,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 53.5
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 18.48,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 53.5
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 14.88,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 14.88,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 11.28,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 46.3
         }
       },
       "rank": {
@@ -4094,21 +5498,31 @@
         "kimi-k3.1-pro": 10,
         "kimi-k3": 11,
         "kimi-k3.1-pro-highspeed": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -4132,7 +5546,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -4149,7 +5563,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -4382,6 +5798,25 @@
           },
           "total": 77.0
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 32.0,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 66.0
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -4440,6 +5875,25 @@
           "total": 66.0
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 32.0,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 66.0
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -4629,6 +6083,25 @@
           },
           "total": 57.9
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 23.552,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 57.6
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -4666,6 +6139,139 @@
             "privacy": 1.2
           },
           "total": 56.1
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 19.712,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 53.7
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 19.712,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 53.7
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 19.712,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 53.7
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 19.712,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 53.7
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 15.872,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 15.872,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 12.032,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 46.0
         }
       },
       "rank": {
@@ -4681,21 +6287,31 @@
         "gemini-4-carbon": 10,
         "kimi-k3": 11,
         "kimi-k3.1-pro-highspeed": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -4719,7 +6335,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -4736,7 +6352,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -4969,6 +6587,25 @@
           },
           "total": 78.4
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -5027,6 +6664,25 @@
           "total": 62.0
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -5216,6 +6872,25 @@
           },
           "total": 55.9
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 17.664,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 55.7
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -5253,6 +6928,139 @@
             "privacy": 1.5
           },
           "total": 54.6
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 14.784,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 52.8
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 14.784,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 52.8
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 14.784,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 52.8
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 14.784,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 52.8
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 11.904,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 11.904,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 9.024,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 47.0
         }
       },
       "rank": {
@@ -5268,21 +7076,31 @@
         "kimi-k3.1-pro": 10,
         "kimi-k3.1-pro-highspeed": 11,
         "kimi-k3": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -5306,7 +7124,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -5323,7 +7141,9 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
@@ -5556,6 +7376,25 @@
           },
           "total": 77.7
         },
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.0,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 63.5
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -5614,6 +7453,25 @@
           "total": 63.5
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.0,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 63.5
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -5803,6 +7661,25 @@
           },
           "total": 56.7
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 19.872,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 56.4
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -5840,6 +7717,139 @@
             "privacy": 2.0
           },
           "total": 55.1
+        },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 16.632,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 53.1
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 16.632,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 53.1
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 16.632,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 53.1
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 16.632,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 53.1
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 13.392,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 49.9
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 13.392,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 49.9
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 10.152,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 46.7
         }
       },
       "rank": {
@@ -5855,21 +7865,31 @@
         "kimi-k3.1-pro": 10,
         "kimi-k3.1-pro-highspeed": 11,
         "kimi-k3": 12,
-        "doubao-seed-2.0-lite": 13,
-        "doubao-seed-2.0-mini": 14,
-        "glm-5.3-flash": 15,
-        "glm-5.3-flashx": 16,
-        "qwen-flash": 17,
-        "qwen3.7-flash": 18,
-        "qwen3.8-flash": 19,
-        "qwen-plus": 20,
-        "qwen3.7-plus": 21,
-        "doubao-seed-2.0-pro": 22,
-        "qwen3.6-plus": 23,
-        "glm-5.4": 24,
-        "qwen4-max": 25,
-        "qwen3.8-max": 26,
-        "qwen-max": 27
+        "claude-haiku-5.5": 13,
+        "doubao-seed-2.0-lite": 14,
+        "doubao-seed-2.0-mini": 15,
+        "glm-5.3-flash": 16,
+        "glm-5.3-flashx": 17,
+        "gpt-6-luna": 18,
+        "qwen-flash": 19,
+        "qwen3.7-flash": 20,
+        "qwen3.8-flash": 21,
+        "qwen-plus": 22,
+        "qwen3.7-plus": 23,
+        "doubao-seed-2.0-pro": 24,
+        "qwen3.6-plus": 25,
+        "glm-5.4": 26,
+        "qwen4-max": 27,
+        "gpt-6.1-terra": 28,
+        "qwen3.8-max": 29,
+        "qwen-max": 30,
+        "claude-sonnet-5": 31,
+        "claude-sonnet-5.5": 32,
+        "claude-sonnet-5.6": 33,
+        "gpt-6.2-sol": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     },
     {
@@ -5893,7 +7913,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:38:45+08:00",
+      "computed_at": "2026-12-28T18:40:20+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -5910,11 +7930,32 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
         "https://docs.volcengine.com/docs/82379/1544106",
-        "https://open.bigmodel.cn/pricing"
+        "https://open.bigmodel.cn/pricing",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/zh-CN/about-claude/pricing"
       ],
       "confidence": "low",
       "excluded": [],
       "scores": {
+        "claude-haiku-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 100.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 100.0
+        },
         "doubao-seed-2.0-lite": {
           "raw": {
             "effect": 50,
@@ -5973,6 +8014,25 @@
           "total": 100.0
         },
         "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 100.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 100.0
+        },
+        "gpt-6-luna": {
           "raw": {
             "effect": 50,
             "cost": 100.0,
@@ -6257,6 +8317,25 @@
           },
           "total": 74.7
         },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 50,
+            "cost": 73.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 73.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 73.6
+        },
         "qwen3.8-max": {
           "raw": {
             "effect": 50,
@@ -6352,6 +8431,82 @@
           },
           "total": 62.6
         },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 61.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 61.6
+        },
+        "claude-sonnet-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 61.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 61.6
+        },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 61.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 61.6
+        },
+        "gpt-6.2-sol": {
+          "raw": {
+            "effect": 50,
+            "cost": 61.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 61.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 61.6
+        },
         "kimi-k3": {
           "raw": {
             "effect": 93,
@@ -6427,36 +8582,103 @@
             "privacy": 0.0
           },
           "total": 49.6
+        },
+        "claude-opus-5.5": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 49.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 49.6
+        },
+        "claude-opus-5.6": {
+          "raw": {
+            "effect": 50,
+            "cost": 49.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 49.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 49.6
+        },
+        "gpt-6.3-astra": {
+          "raw": {
+            "effect": 50,
+            "cost": 37.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 37.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 37.6
         }
       },
       "rank": {
-        "doubao-seed-2.0-lite": 1,
-        "doubao-seed-2.0-mini": 2,
-        "glm-5.3-flash": 3,
-        "glm-5.3-flashx": 4,
-        "qwen-flash": 5,
-        "qwen3.7-flash": 6,
-        "qwen3.8-flash": 7,
-        "kimi-k3.2-flash": 8,
-        "deepseek-flash": 9,
-        "qwen-plus": 10,
-        "qwen3.7-plus": 11,
-        "doubao-seed-2.0-pro": 12,
-        "gemini-3.5-flash-lite": 13,
-        "qwen3.6-plus": 14,
-        "gemini-3.8-flash": 15,
-        "glm-5.4": 16,
-        "deepseek-v4-pro": 17,
-        "qwen4-max": 18,
-        "qwen3.8-max": 19,
-        "qwen-max": 20,
-        "gemini-4-hydrogen": 21,
-        "gemini-helium": 22,
-        "kimi-k3.1-pro": 23,
-        "kimi-k3": 24,
-        "gemini-4-neon": 25,
-        "kimi-k3.1-pro-highspeed": 26,
-        "gemini-4-carbon": 27
+        "claude-haiku-5.5": 1,
+        "doubao-seed-2.0-lite": 2,
+        "doubao-seed-2.0-mini": 3,
+        "glm-5.3-flash": 4,
+        "glm-5.3-flashx": 5,
+        "gpt-6-luna": 6,
+        "qwen-flash": 7,
+        "qwen3.7-flash": 8,
+        "qwen3.8-flash": 9,
+        "kimi-k3.2-flash": 10,
+        "deepseek-flash": 11,
+        "qwen-plus": 12,
+        "qwen3.7-plus": 13,
+        "doubao-seed-2.0-pro": 14,
+        "gemini-3.5-flash-lite": 15,
+        "qwen3.6-plus": 16,
+        "gemini-3.8-flash": 17,
+        "glm-5.4": 18,
+        "deepseek-v4-pro": 19,
+        "qwen4-max": 20,
+        "gpt-6.1-terra": 21,
+        "qwen3.8-max": 22,
+        "qwen-max": 23,
+        "gemini-4-hydrogen": 24,
+        "gemini-helium": 25,
+        "kimi-k3.1-pro": 26,
+        "claude-sonnet-5": 27,
+        "claude-sonnet-5.5": 28,
+        "claude-sonnet-5.6": 29,
+        "gpt-6.2-sol": 30,
+        "kimi-k3": 31,
+        "gemini-4-neon": 32,
+        "kimi-k3.1-pro-highspeed": 33,
+        "gemini-4-carbon": 34,
+        "claude-opus-5.5": 35,
+        "claude-opus-5.6": 36,
+        "gpt-6.3-astra": 37
       }
     }
   ]

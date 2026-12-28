@@ -2,7 +2,7 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：排名页面已上线，首批真实数据已接入。** `fetch_models.py` 从 3 家官方定价页抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个，共 12 个模型（2026-12-28 首次抓取）；六维分中 `cost` 由 API 价格公式派生（`price_index`，每周随价格自动重算并回写 `models.json`），其余五维（效果/速度/稳定性/生态/隐私）为人工初评、未接实测基准，`benchmarks` 为空（待人工补）；因此 12 个模型 `confidence` 均为 `medium`、`status` 均为 `pending`（页面卡片徽章与榜单置信度均按此显示）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、模型库、场景权重说明），Hero 与底部导航均有入口。
+> **当前阶段：排名页面已上线，8 家厂商 API 价格已接入（第 6 步-扩展）。** `fetch_models.py` 从 8 家官方定价页 / 文档站抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个、OpenAI 4 个（gpt-6.3-astra / 6.2-sol / 6.1-terra / 6-luna）、Anthropic 6 个（Claude Opus 5.6 / 5.5、Sonnet 5.6 / 5.5 / 5、Haiku 5.5）、阿里云百炼 9 个（Qwen Max / Plus / Flash 系）、火山方舟 3 个（Doubao-Seed-2.0 pro / lite / mini）、智谱 3 个（GLM-5.4 / 5.3-Flash / 5.3-FlashX），共 37 个模型（2026-12-28）。原 3 家 12 个模型 `confidence=medium`；新增 5 家 25 个模型六维为 50 占位、`confidence=low`；37 个模型 `status` 均为 `pending`。六维分中 `cost` 由 API 价格公式派生（`price_index`，每周随价格自动重算并回写 `models.json`），其余五维为人工初评、未接实测基准，`benchmarks` 为空（待人工补）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、模型库、场景权重说明），Hero 与底部导航均有入口。
 
 ## 目录
 
@@ -14,17 +14,17 @@ sw.js                          Service Worker 空壳（不缓存 HTML/JSON）
 icons/                         icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png（180×180）
 archive/                       YYYY-MM-DD.html 归档快照（与当日首页同内容，相对路径 ../）
 data/
-  models.json                  模型数据（12 个真实模型：API 价格/上下文抓取自官方定价页；scores 中 cost 由价格派生，其余五维人工初评）
+  models.json                  模型数据（37 个真实模型 / 8 家厂商：API 价格/上下文抓取自官方定价页；scores 中 cost 由价格派生，其余五维人工初评，新增 25 个为 50 占位）
   models.schema.json           模型数据契约（JSON Schema draft 2020-12）
   scenarios.json               全量场景（10 个使用场景 + cost）+ 权重覆盖 + policy
   rankings.json                ranking.py 产出（schema_version/updated_at + rankings[]）
   rankings.schema.json         榜单数据契约（JSON Schema draft 2020-12）
-  sources.json                 抓取源清单（4 个源：3 个定价页 + Gemini 模型文档）
+  sources.json                 抓取源清单（9 个源：8 个定价/文档抓取源 + Gemini 模型文档）
   sources.schema.json          抓取源清单契约（JSON Schema draft 2020-12）
 scripts/
   ranking.py                   读 scenarios.json 全量场景复算综合分 → rankings.json；--verify 自洽校验
   build_site.py                校验 models/sources → ranking → 校验 rankings → 渲染 index / 归档 / guide.html
-  fetch_models.py              真实抓取：robots.txt → 限速/重试 → 解析 3 家定价页 → 写回 models.json / sources.json
+  fetch_models.py              真实抓取：robots.txt → 限速/重试 → 解析 8 家定价页/文档 → 写回 models.json / sources.json
 .github/workflows/weekly.yml   每周一 04:00 UTC（北京时间 12:00）触发
 ```
 
@@ -37,7 +37,7 @@ python scripts/ranking.py --only general   # 只生成指定场景（可空格/�
 python scripts/ranking.py --only cost      # 只生成性价比场景
 python scripts/ranking.py --verify         # 校验 rankings.json 自洽（weights_hash / weighted / total），不一致退出 1
 python scripts/build_site.py               # 校验 → 排名 → 校验 → 渲染 index / 归档 / guide.html
-python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 → 更新 models.json / sources.json（本机需代理时加 HTTPS_PROXY=...）
+python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 → 更新 models.json / sources.json（本机需代理时加 HTTPS_PROXY=...；OpenAI/Anthropic 需可访问的网络出口）
 ```
 
 ## 场景清单（data/scenarios.json）
@@ -181,7 +181,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 
 - **排除**：`exclude.status` 写 `verified` / `pending`，`exclude.confidence` 写 `high` / `medium` / `low`。模型命中任一条件即不进任何榜：不参与 `scores`/`rank`、不计入榜单的 `model_sources` 与 `confidence`，并在每条榜单自带的 `excluded` 数组里记一条 `{id, reason, status}`。`reason` 如 `"confidence=low"`、`"status=pending"`，同时命中多项写作 `"status=pending, confidence=low"`；`status` 取模型自身状态。
 - **降权**：`downweight.status` / `downweight.confidence` 是「取值 → 系数」映射，系数范围 `(0, 1]`（>1、≤0、非数字都报错退出 1）。命中条件的模型把**总分**乘系数：`total = round(round(Σ weighted, 1) × 系数, 1)`，`raw`/`weighted` 保持原值；同时命中 status 与 confidence 时系数相乘。被降权且系数 < 1 时，该模型 `scores` 条目会多一个 `downweight` 字段（等于该系数）；系数 = 1 时不出该字段。
-- 默认配置下不排除也不降权：当前 12 个真实模型全部上榜（每条榜 12 个模型、`excluded: []`）。12 个模型 `confidence` 均为 `medium`、`status` 均为 `pending`（价格/上下文来自官方页、cost 由价格公式派生，其余五维人工初评待校准、benchmarks 待补，故不给 high/verified），因此每条榜单的榜单级 `confidence`（未排除模型最低档）均为 `medium`、括号显示「不含低置信模型」。榜单 JSON 里不保留单模型 confidence 字段，单模型置信度看 `data/models.json` 的 `confidence`（页面上的模型卡片会直接显示）。
+- 默认配置下不排除也不降权：当前 37 个模型全部上榜（每条榜 37 个模型、`excluded: []`）。`confidence`：原 3 家 12 个为 `medium`（价格/上下文来自官方页、cost 由公式派生，其余五维人工初评待校准），新增 5 家 25 个为 `low`（六维 50 占位、待人工评分）；`status` 37 个均为 `pending`。榜单级 `confidence` 取未排除模型最低档，故 11 条榜均为 `low`，括号显示「含 25 个低置信模型」。榜单 JSON 里不保留单模型 confidence 字段，单模型置信度看 `data/models.json` 的 `confidence`（页面上的模型卡片会直接显示）。
 - 若全部模型都被排除，`ranking.py` 报错退出 1、不写文件。
 
 配置示例（需要时改 `scenarios.json` 即可，默认不要动）：
@@ -244,7 +244,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 - `weights_hash` / `algorithm_version` / `tie_breaker` / `dimension_scale` / `cost_method`：每条榜单自带（见上方「算法与可复现性字段」），权重不同则 hash 不同
 - `sources`：输入文件路径（溯源到具体网页看 `model_sources`）
 - `model_sources`：未排除模型在 `data/models.json` 里 `sources[].url` 的并集，去重、保持出现顺序；空数组表示没有来源链接
-- `confidence`：榜单整体置信度 `high` | `medium` | `low`，取未排除模型 `confidence` 的**最低档**（当前 12 个模型均为 `medium`、无 `low`，故 11 条榜均为 `medium`）
+- `confidence`：榜单整体置信度 `high` | `medium` | `low`，取未排除模型 `confidence` 的**最低档**（当前 37 个模型中 12 个 `medium` + 25 个 `low`，最低档为 `low`，故 11 条榜均为 `low`）
 - `excluded`：被 policy 排除、未进入该榜的模型数组，每项 `{ id, reason, status }`；默认不排除时为空数组 `[]`，`id` 不重复；当前 policy 是全局的，所以各榜 `excluded` 相同
 - `scores` 键按名次顺序排列；每个模型含 `raw` 原始分、`weighted` 加权分、`total` 总分，若命中降权且系数 <1 还含 `downweight` 系数
 - `rank`：模型 id → 名次（从 1 连续编号），键顺序与 `scores` 相同
@@ -286,8 +286,8 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 | `benchmarks` | object | `{基准名: 分数\|null}`，分数范围 **0-100**（schema 有 minimum/maximum），可为空对象 `{}` |
 | `sources` | array | `[{url, title?, type?, fetched_at?, confidence?}]`：`url` 必填且为 http(s)；`title`、`type`、`fetched_at`、`confidence` 可选 |
 | `fetched_at` | date-time \| null | 抓取时间，ISO 8601 带时区 |
-| `confidence` | `high` \| `medium` \| `low` | 整体数据置信度（覆盖价格/上下文 + 六维评分依据）：`high` = 关键字段来自官方页且六维评分有实测基准；`medium` = 价格/上下文来自官方页、其余五维为人工初评未接实测基准；`low` = 评分为占位值或来源不可核/字段缺失。当前 12 个模型均为 `medium` |
-| `status` | `verified` \| `pending` | `pending` = 存在待核实字段（评分待校准 / benchmarks 待补，对应「待核实」）；`verified` = 关键字段均已人工核实。当前 12 个模型均为 `pending` |
+| `confidence` | `high` \| `medium` \| `low` | 整体数据置信度（覆盖价格/上下文 + 六维评分依据）：`high` = 关键字段来自官方页且六维评分有实测基准；`medium` = 价格/上下文来自官方页、其余五维为人工初评未接实测基准；`low` = 评分为占位值或来源不可核/字段缺失。当前 37 个模型中 12 个 `medium`、25 个 `low`（新增 5 家为 50 占位分） |
+| `status` | `verified` \| `pending` | `pending` = 存在待核实字段（评分待校准 / benchmarks 待补，对应「待核实」）；`verified` = 关键字段均已人工核实。当前 37 个模型均为 `pending` |
 | `notes` | string（可选） | 备注 |
 
 `sources[]` 每项的可选字段：`type` ∈ `official` / `pricing` / `docs` / `benchmark` / `news` / `other`；`fetched_at` 为 ISO 8601 带时区或 `null`；`confidence` ∈ `high` / `medium` / `low`（均可不写）。
@@ -298,7 +298,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 ## data/sources.json 与 data/sources.schema.json
 
-抓取源清单，由 `fetch_models.py` 读写。当前登记 4 个源：`deepseek-pricing`、`moonshot-pricing`、`gemini-pricing`（type=pricing）与 `gemini-models-docs`（type=docs，补 Gemini 的 context window）。
+抓取源清单，由 `fetch_models.py` 读写。当前登记 9 个源：8 个定价/文档抓取源（`deepseek-pricing`、`moonshot-pricing`、`gemini-pricing`、`openai-pricing`、`anthropic-pricing`、`qwen-pricing`、`volcengine-pricing`、`zhipu-pricing`，type=pricing）与 `gemini-models-docs`（type=docs，补 Gemini 的 context window）。
 
 完整定义见 `data/sources.schema.json`（`additionalProperties: false`；顶层 `sources` + `updated_at` 必填）。`sources[]` 每项 7 个字段全部必填：
 
@@ -318,15 +318,15 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 页面由 `build_site.py` 用 `models.json` + `rankings.json` 静态渲染，`index.html` 与 `archive/YYYY-MM-DD.html` 内容同源：
 
-- **榜单头部**：固定文案 `榜单置信度：<level>（含 N 个低置信模型）`。`level` 取榜单的 `confidence`（上榜模型最低档，保守口径）；`N` 是该榜 `scores` 里模型自身 `confidence = low` 的个数（被排除的模型不算）。N 为 0 时括号写「不含低置信模型」。下一行小字点名是哪几个模型把榜单压到 low，并提示去看卡片上的模型置信度徽章。当前 12 个模型 confidence 均为 medium、无 low，11 条榜均为「榜单置信度：medium（不含低置信模型）」。
-- **模型卡片**：每张卡片单独显示 `<模型名> · 模型置信度：high|medium|low` 徽章（取 `models.json` 该模型自己的 `confidence`，不随榜单变）和状态徽章：`pending` 显示 `status=pending · 待核实`，`verified` 显示 `status=verified`。当前 12 个模型均为 `medium` / `pending`（价格与上下文来自官方页，但其余五维人工初评待校准、benchmarks 待补，不足以标 high / verified）；notes 统一附「价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补」。
-- **来源 MOCK 占位**：`build_site.py` 的 `is_mock_url()` 判定——URL host 为 `example.com` 或 `*.example.com`，或路径含 `/mock/`。命中的来源行加「MOCK 占位」徽章，所在模型卡片再加「来源：MOCK 占位」徽章（原 Hero 区「MOCK 数据」标签已随真实数据接入移除）；真实抓取把 `sources[].url` 换成真实网址后，这些标注自动消失，无需改模板。当前 12 个模型来源均为真实 URL，页面已无 MOCK 徽章。
+- **榜单头部**：固定文案 `榜单置信度：<level>（含 N 个低置信模型）`。`level` 取榜单的 `confidence`（上榜模型最低档，保守口径）；`N` 是该榜 `scores` 里模型自身 `confidence = low` 的个数（被排除的模型不算）。N 为 0 时括号写「不含低置信模型」。下一行小字点名是哪几个模型把榜单压到 low，并提示去看卡片上的模型置信度徽章。当前 37 个模型里 25 个 `confidence = low`，11 条榜均为「榜单置信度：low（含 25 个低置信模型）」。
+- **模型卡片**：每张卡片单独显示 `<模型名> · 模型置信度：high|medium|low` 徽章（取 `models.json` 该模型自己的 `confidence`，不随榜单变）和状态徽章：`pending` 显示 `status=pending · 待核实`，`verified` 显示 `status=verified`。当前 37 个模型均为 `pending`：12 个 `medium`（原 3 家，价格/上下文来自官方页，其余五维人工初评待校准），25 个 `low`（新增 5 家，六维 50 占位、待人工评分）。原 3 家 notes 统一附「价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补」，新增模型 notes 前缀为「scores 为占位 50，待人工评分；benchmarks 待补；」。
+- **来源 MOCK 占位**：`build_site.py` 的 `is_mock_url()` 判定——URL host 为 `example.com` 或 `*.example.com`，或路径含 `/mock/`。命中的来源行加「MOCK 占位」徽章，所在模型卡片再加「来源：MOCK 占位」徽章（原 Hero 区「MOCK 数据」标签已随真实数据接入移除）；真实抓取把 `sources[].url` 换成真实网址后，这些标注自动消失，无需改模板。当前 37 个模型来源均为真实 URL，页面已无 MOCK 徽章。
 - **顶部 sticky bar**：版本号（`v{rankings.json 的 schema_version}`，当前 `v0.4.0`，悬停提示含算法版本）、最后成功更新时间（`<time id="last-updated">`，取 `rankings.json` 的 `updated_at`，不是 build 时间）、搜索框（按模型名 / 厂商过滤**当前场景**卡片，忽略大小写与首尾空格）、国家/地区筛选（全部 / 国内 `country=CN` / 国外 = 其余）。筛选状态在切换场景 tab 后保留并作用于新场景；无匹配时显示「当前筛选下没有匹配的模型」。
 - **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
 - **每个场景面板的占位区**（排名与 excluded 下方，不生成真实内容）：`组合模型使用攻略`（TODO：路由分发 / 串联精修 / 并行投票 / 评审模型 / 失败降级 / 成本控制 / 上下文压缩）、`变更日志`（TODO：读 changelog）、`归档入口`（链接到相对路径 `./archive/`，归档页为 `../archive/`）。
 - **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略占位）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应占位块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
 - **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
-- **单模型通吃说明（2026-12-28）**：当前 11 条榜单 top1 均为 `kimi-k3.2-flash`。原因是 `effect` 等四维为人工初评、未接实测基准，且 `effect` 初评与 `price_index` 派生出的低价高度共线（kimi-k3.2-flash effect 88、cost 99.3，均处第一梯队），默认权重 `effect 0.45 + cost 0.30` 合计 0.75 主导排序。这不代表真实效果差距，benchmarks 接入后需重排；页面「置信度与来源怎么看」面板与榜单前说明已同步该提示。
+- **单模型通吃说明（2026-12-28，扩展 5 家后更新）**：11 条榜单里 10 条 top1 仍为 `kimi-k3.2-flash`——`effect` 等四维为人工初评、未接实测基准，且 `effect` 初评与 `price_index` 派生出的低价高度共线，默认权重 `effect 0.45 + cost 0.30` 合计 0.75 主导排序。唯一例外是 `cost` 榜：top1 为 `claude-haiku-5.5`（100.0），原因是新增 25 个模型六维为 50 占位，其中 8 个低价模型（`claude-haiku-5.5`、`doubao-seed-2.0-lite/mini`、`glm-5.3-flash/flashx`、`gpt-6-luna`、`qwen-flash`、`qwen3.7-flash`）的 `price_index` 被截断到 100 分、`effect` 同为 50，`tie_breaker` 的 `id:asc` 取到 `claude-haiku-5.5`——这是占位分 + 截断 + 并列规则的产物，不是真实性价比结论。两者都不代表真实效果差距，benchmarks 与人工评分补齐后需重排；页面「置信度与来源怎么看」面板在 11 榜 top1 不全相同时自动切换为通用口径提示（`维度口径提示`）。
 
 ## 构建流程（build_site.py）
 
@@ -360,21 +360,28 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 ## 抓取流程（fetch_models.py）
 
-首批 3 家官方定价页（零第三方依赖，仅写回校验用 jsonschema）；每次请求前查 robots.txt，遵守才抓；固定 UA、同源请求间隔 ≥1s、失败重试 2 次：
+8 家官方定价页 / 文档站（零第三方依赖，仅写回校验用 jsonschema）；每次请求前查 robots.txt，遵守才抓；固定 UA、同源请求间隔 ≥1s、失败重试 2 次：
 
 | 源 id | 页面 | 抓到的模型 | 口径 |
 | --- | --- | --- | --- |
 | deepseek-pricing | api-docs.deepseek.com/quick_start/pricing | deepseek-flash、deepseek-v4-pro | 取 PEAK 标准价（cache miss），OFF-PEAK 半价写 notes；context 取 CONTEXT LENGTH（1M） |
 | moonshot-pricing | platform.moonshot.cn/docs/pricing/chat | K3 系列 4 个：kimi-k3.2-flash / kimi-k3.1-pro / kimi-k3.1-pro-highspeed / kimi-k3 | 标准输入/输出价（CNY）；K2 系列官方公告 2026 年底下线，不纳入；context 1,048,576 |
 | gemini-pricing | ai.google.dev/gemini-api/docs/pricing?hl=en | Gemini Carbon / Neon / Helium / Hydrogen / 3.8 Flash / 3.5 Flash-Lite | Standard · Paid Tier 价（USD）；context 另抓各模型 docs 页（1,048,576） |
+| openai-pricing | developers.openai.com/api/docs/pricing（抓 `.md` 版） | 4 个旗舰文本模型：gpt-6.3-astra / gpt-6.2-sol / gpt-6.1-terra / gpt-6-luna | Flagship models 的 Standard 表 Short context 价（USD/百万 tokens）；Long context（>272K 输入）价与缓存命中写 notes，不混入主价；context 未取，写 null |
+| anthropic-pricing | platform.claude.com/docs/zh-CN/about-claude/pricing（抓 `.md` 版） | 6 个在售文本模型：Claude Opus 5.6 / 5.5、Sonnet 5.6 / 5.5 / 5、Haiku 5.5 | 「模型定价」表 Base input / Output（USD/MTok）；5m/1h cache writes、cache hits 写 notes 不混入主价；Haiku 5.5 取 ≤100K prompts 档（>100K 档写 notes）；retired 模型不抓；context 写 null |
+| qwen-pricing | alibabacloud.com/help/zh/model-studio/model-pricing | 9 个：qwen4-max / qwen3.8-max / qwen-max / qwen3.7-plus / qwen3.6-plus / qwen-plus / qwen3.8-flash / qwen3.7-flash / qwen-flash | 只取 服务部署范围=国际（新加坡地域）行，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（写 notes）；context 价格页未给，写 null |
+| volcengine-pricing | docs.volcengine.com/docs/82379/1544106（跳 docs.ark/model-pricing） | doubao-seed-2.0-pro / 2.0-lite / 2.0-mini | 在线推理（常规）表，CNY/百万 tokens，输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]K，写 notes）；缓存命中不混入主价；页面已无 Doubao-Seed-1.8 / 1.6-flash，不抓；context 写 null |
+| zhipu-pricing | open.bigmodel.cn/pricing（抓页面数据接口 `/api/biz/operation/query?ids=1160,1161`） | glm-5.4 / glm-5.3-flash / glm-5.3-flashx | 智谱 BigModel 开放平台 CNY/百万 tokens；缓存命中/缓存存储写 notes 不混入主价；context 取页面「1M」= 1,000,000；docs.z.ai 的 USD 价仅交叉参考不混用 |
 
 - 合并规则：同 id 只更新价格 / 上下文 / 来源 / `fetched_at` / `notes`（notes = 价格口径说明 + 固定尾注「价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补」）；`confidence` / `status` 由人工维护，抓取不改动已有模型的这两项，仅在价格或上下文缺失时把 `status` 置 `pending`；`scores` 等人工字段不动（`scores.cost` 随后由 `ranking.py` 按 `price_index` 重算并回写）；抓取页出现的新模型六维先以 50 占位、`confidence=low`、`status=pending`（待人工评分，`cost` 同次会被公式覆盖）。
+- 抓取入口：OpenAI / Anthropic 抓文档站的 markdown 版（页面 URL 加 `.md`）；智谱抓 `open.bigmodel.cn/pricing` 背后的数据接口（页面为 SPA）。OpenAI / Anthropic 在部分国内网络出口不可达（本机实测：`developers.openai.com` TLS 握手失败、`platform.claude.com` 重定向到区域不可用页），此时按「单源失败保留旧数据」处理，并在 `sources.json` 记 `robots_ok` / `last_fetched_at` 状态；GitHub Actions 上 8 个源实测均可抓（2026-12-28，`openai-pricing` / `anthropic-pricing` 均 `robots_ok=true`）。
 - 缺失写 `null` + `pending`，不估算；单个源失败保留旧数据；全部源失败退出 1 且不写文件；写回前校验 `models.schema.json` 与 `sources.schema.json`。
+- 新增 25 个模型（OpenAI 4 / Anthropic 6 / 阿里云 9 / 火山 3 / 智谱 3）：六维先 50 占位、`confidence=low`、`status=pending`、`context_window=null`（价格页未给），`scores.cost` 同次由 `price_index` 覆盖；页面「选型建议」等由数据自动计算，故这 25 个在人工评分前只具占位意义。
 - 促销价按抓取当日页面价记：Gemini 3.8 Flash 当前为 $0.75 / $3.75（截至 2026-12-31，2027-01-01 起 $1.50 / $7.50）。
 
 ## 自动更新与部署
 
-`.github/workflows/weekly.yml`：`cron: 0 4 * * 1` + 手动触发 → 装 `jsonschema` → `fetch_models.py`（真实抓取 3 家官方定价页）→ **`ranking.py --verify`（校验已提交 rankings.json 自洽，不一致直接失败）** → `build_site.py`（校验/重算/校验/渲染 index 与归档）→ **显式判断暂存区 diff**，有变更才 `git commit` + `git push`（`permissions: contents: write`，bot 身份已 git config）。
+`.github/workflows/weekly.yml`：`cron: 0 4 * * 1` + 手动触发 → 装 `jsonschema` → `fetch_models.py`（真实抓取 8 家官方定价页）→ **`ranking.py --verify`（校验已提交 rankings.json 自洽，不一致直接失败）** → `build_site.py`（校验/重算/校验/渲染 index 与归档）→ **显式判断暂存区 diff**，有变更才 `git commit` + `git push`（`permissions: contents: write`，bot 身份已 git config）。
 
 部署方式是 **GitHub Pages 的 branch 部署**（仓库 `Settings → Pages → Deploy from a branch: main / (root)`）：push 后 Pages 自动发布。workflow 只 commit/push，不做 deploy，不调用 `actions/deploy-pages`。
 
@@ -406,13 +413,13 @@ python -m http.server 8000          # 在仓库根目录执行
 
 ### 自动更新
 
-- 每周一北京时间 12:00（UTC `cron: 0 4 * * 1`）由 GitHub Actions 自动运行：`fetch_models.py`（真实抓取 3 家官方定价页）→ `ranking.py --verify` → `build_site.py` → 有 diff 才 commit / push。
+- 每周一北京时间 12:00（UTC `cron: 0 4 * * 1`）由 GitHub Actions 自动运行：`fetch_models.py`（真实抓取 8 家官方定价页）→ `ranking.py --verify` → `build_site.py` → 有 diff 才 commit / push。
 - 手动触发：GitHub 仓库 Actions 页 → weekly →「Run workflow」（`workflow_dispatch`）。
 - 每次更新都会生成当日快照 `archive/YYYY-MM-DD.html`，首页底部有入口。
 - `sw.js` 为空壳，不缓存 HTML/JSON；页面更新后刷新即可看到新版本，不会被旧缓存卡住。
 
 ## 下一步（待实现）
 
-1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为人工初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 11 榜 top1 全为 `kimi-k3.2-flash` 正是这一缺口的直接体现（人工初评与低价格共线，见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
-2. `fetch_models.py`：扩展抓取源（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱等）与订阅价
+1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为人工初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 10/11 榜 top1 为 `kimi-k3.2-flash`（cost 榜 top1 为占位分新模型 `claude-haiku-5.5`），正是这一缺口的直接体现（见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
+2. `fetch_models.py`：8 家 API 抓取源已接入（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱已补）；剩余：订阅价（`subscriptions.json`，方案 A，待做）、更多厂商、新增 25 个模型的人工六维评分与 `context_window`（价格页未给的 5 家，写 null 待补）
 3. `sw.js`：补预缓存清单与版本清理（当前为空壳，不缓存）

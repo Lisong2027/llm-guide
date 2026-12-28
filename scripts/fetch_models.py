@@ -155,8 +155,10 @@ def fetch_lmarena():
         items = data.get("rows") or []
         for item in items:
             row = item.get("row") or {}
-            if row.get("model_name") and row.get("rating") is not None:
-                rows[row["model_name"]] = float(row["rating"])
+            name, rating = row.get("model_name"), row.get("rating")
+            # 榜单按名次升序，同名条目保留首次出现（名次更高）的那条
+            if name and rating is not None and name not in rows:
+                rows[name] = float(rating)
         offset += len(items)
         total = int(data.get("num_rows_total") or 0)
         if not items or offset >= total:
@@ -819,7 +821,9 @@ def apply_parsed(model, parsed, src, now):
     if parsed.get("context") is not None:
         model["context_window"] = parsed["context"]
     model["currency"] = parsed["currency"]
-    model["sources"] = source_refs(parsed, src, now)
+    # 保留已有的 benchmark 来源（LMArena 抓取失败时不清掉溯源）
+    keep_sources = [s for s in (model.get("sources") or []) if s.get("type") == "benchmark"]
+    model["sources"] = source_refs(parsed, src, now) + keep_sources
     model["fetched_at"] = now
     complete = (
         parsed["input"] is not None

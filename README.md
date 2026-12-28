@@ -120,12 +120,13 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 
 - **当前口径：`cost_method = "price_index"`（0.4.0 起）**——`cost` 原始分由 API 价格公式派生，不再人工打分。公式在 `scripts/ranking.py` 的 `price_cost()`：
   - 混合价 `p = 输入价 + 3 × 输出价`（`COST_OUTPUT_MULTIPLIER = 3`，假设输出 token 约为输入的 3 倍；`pricing` 单位已是「每百万 tokens」），`currency = USD` 时按固定汇率 `FX_USD_CNY = 7.2` 折人民币，`CNY` 不折。
-  - `cost = 100 − 12 × log2(p / 25)`（`COST_PRICE_ANCHOR_CNY = 25`、`COST_POINTS_PER_DOUBLING = 12`），HALF_UP 保留 1 位小数并截断在 `[0, 100]`：混合价 25 元 → 100 分，每翻一倍降 12 分；越便宜分越高，与价格严格单调。
+  - `cost = 100 × (ln(500) − ln(p)) / (ln(500) − ln(2))`（`COST_PRICE_MIN_CNY = 2.0`、`COST_PRICE_MAX_CNY = 500.0`），HALF_UP 保留 1 位小数并截断在 `[0, 100]`：混合价 ≤2 元 → 100 分、≥500 元 → 0 分，中间区间对数等距（p 每翻一倍降约 11.56 分：`100 × ln2 / (ln500 − ln2)`）。
+  - 与旧锚点公式（`1.3.0`：`100 − 12 × log2(p / 25)`）的差异：旧公式在 `p ≤ 25` 全部触顶 100，导致 9 个模型并列性价比 100；新公式改用固定上下界 P_MIN=2 / P_MAX=500 做对数归一化，只有 `p ≤ 2` 才触顶，不再截断堆叠。代价是高端段被压到接近 0（如 `gpt-6.3-astra` 混合价 921.6 元 → 0.0 分），中低价段区分度明显提升。旧常量 `COST_PRICE_ANCHOR_CNY` / `COST_POINTS_PER_DOUBLING` 已删除，代码里只保留一套公式。
   - 缺输入价或输出价（任一项为 `null`）直接报错退出 1，不估算、不沿用旧值。
 - `ranking.py` 每次 `generate()` 先用 `price_cost()` 重算 `scores.cost` 并**写回 `data/models.json`**（其余五维不动；值有变化才写文件并刷新 `models.json` 的 `updated_at`），保证榜单里的 `raw.cost`、模型库展示的 `scores.cost`、公式三者一致。`build_site.py` 在 `ranking.generate()` 之后会重读一次 `models.json`。
 - 每条榜单都用 `cost_method: "price_index"` 标注口径；性价比榜（`scenario = "cost"`）同样带此字段。
 - 性价比榜 = `scenarios.json` 里的 `cost` 场景，`weights = {cost: 1.0, 其余 0.0}`，由 `scenarios.json` 驱动生成，`ranking.py` 不硬编码；排序仍是 `tie_breaker` 链（`total` 即 `cost` 分）。
-- 历史口径 `manual_score`（人工打分，取 `models.json` 的 `scores.cost`）保留在 schema 枚举里以便追溯旧归档；改公式常量（混合比、锚点、每倍降分、汇率）同样算口径变更，需递增 `schema_version` 与 `ALGORITHM_VERSION`。
+- 历史口径 `manual_score`（人工打分，取 `models.json` 的 `scores.cost`）保留在 schema 枚举里以便追溯旧归档；改公式常量（混合比、P_MIN / P_MAX、汇率）同样算口径变更，需递增 `ALGORITHM_VERSION`（`cost_method` 枚举不变时 rankings `schema_version` 不递增）。
 
 ### privacy 维度评分口径（2026-12-28 定）
 
@@ -154,7 +155,7 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 
 每条榜单（`rankings[]` 每项）自带以下字段，保证单条快照可独立自证：
 
-- `algorithm_version`：算法版本，`scripts/ranking.py` 的 `ALGORITHM_VERSION`（当前 `1.3.0`）。加分、取整、并列、权重归一化、排除/降权、cost 口径有任何变化时递增（`1.1.0`：并列改为 `tie_breaker` 链；`1.2.0`：权重改为补齐后归一化、`cost` 场景化、policy 默认不排除并支持降权；`1.3.0`：cost 改为 `price_index` 价格公式派生）。
+- `algorithm_version`：算法版本，`scripts/ranking.py` 的 `ALGORITHM_VERSION`（当前 `1.4.0`）。加分、取整、并列、权重归一化、排除/降权、cost 口径有任何变化时递增（`1.1.0`：并列改为 `tie_breaker` 链；`1.2.0`：权重改为补齐后归一化、`cost` 场景化、policy 默认不排除并支持降权；`1.3.0`：cost 改为 `price_index` 价格公式派生；`1.4.0`：cost 公式由锚点减分改为 log 归一化 P_MIN=2 / P_MAX=500）。
 - `weights_hash`：权重指纹 `sha256:<hex>`，只取决于**最终六维权重**（补齐/归一化后）数值本身，与场景名、模型、时间无关。算法：
 
   1. 取该榜完整六维权重对象（缺失维度按 0 补），键按字典序、紧凑 JSON（无空格）、ASCII 输出
@@ -223,7 +224,7 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
       "name": "综合",
       "weights": { "effect": 0.45, "cost": 0.3, "speed": 0.08, "stability": 0.08, "ecosystem": 0.06, "privacy": 0.03 },
       "weights_hash": "sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7",
-      "algorithm_version": "1.3.0",
+      "algorithm_version": "1.4.0",
       "tie_breaker": ["total:desc", "cost:desc", "effect:desc", "id:asc"],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
@@ -342,7 +343,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 - 顶层 `{schema_version（0.1.0）, updated_at, entries[]}`；每条 `{date（YYYY-MM-DD）, version（对应 rankings schema 版本）, type（权重 | 模型 | 分数 | 数据源）, summary（≤80 字）, detail}`。
 - 渲染：`render_changelog_block()` 按 `date` 倒序（同日保持文件顺序），每个场景面板附同一份全局日志。
-- 当前 4 条（2026-12-28 / `v0.4.0`）：①分数：cost 改 price_index 公式派生；②数据源：抓取源扩至 8 家、模型 37 个；③模型：方案 1 临时排除 25 个 low 占位；④模型：25 个模型补齐并升 medium、policy 恢复 `[]`。
+- 当前 5 条（2026-12-28 / `v0.4.0`）：①分数：cost 改 price_index 公式派生；②数据源：抓取源扩至 8 家、模型 37 个；③模型：方案 1 临时排除 25 个 low 占位；④模型：25 个模型补齐并升 medium、policy 恢复 `[]`；⑤分数：cost 公式改为 log 归一化（P_MIN=2 / P_MAX=500），消除截断并列。
 - 维护规则：改动 `scenarios.json`（权重）/ `models.json`（模型增删与评分）/ 公式 / 数据源时，同步追加一条；schema 或枚举不过 build 直接失败。
 
 ## 页面展示口径（置信度 / 状态 / MOCK）
@@ -356,11 +357,11 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
 - **每个场景面板的附加区**（排名与 excluded 下方，由数据渲染）：
   - `组合模型使用攻略`：读 `data/guides.json`，按当前场景渲染七类（路由分发 `routing` / 串联精修 `refine` / 并行投票 `vote` / 评审模型 `judge` / 失败降级 `fallback` / 成本控制 `budget` / 上下文压缩 `compress`），每条显示标题、模型徽章（`models.json` 里的模型名，`title` 为模型 id）、适合任务 / 用法 / 成本；头部固定 `AI 草稿 · 待复核` 徽章 + `disclaimer` 原文 + 可折叠的「成本估算假设」（`cost_assumptions`）。当前每场景 7 类共 8 条，11 场景共 88 条。
-  - `变更日志`：读 `data/changelog.json`，按 `date` 倒序（同日保持文件顺序）渲染 `date / type / version / summary / detail`；当前 4 条（price_index 口径、8 家扩展、方案 1 临时排除、恢复全量并补全 25 模型）。
+  - `变更日志`：读 `data/changelog.json`，按 `date` 倒序（同日保持文件顺序）渲染 `date / type / version / summary / detail`；当前 5 条（price_index 口径、8 家扩展、方案 1 临时排除、恢复全量并补全 25 模型、cost log 归一化）。
   - `归档入口`：链接到相对路径 `./archive/`，归档页为 `../archive/`。
 - **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略块）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
 - **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
-- **单模型通吃说明（2026-12-28，恢复 37 模型全量上榜后更新）**：`policy.exclude.confidence=[]` 恢复全量上榜后，11 条榜单 top1 仍为同一模型 `qwen3.8-flash`（`general` 90.8、`cost` 100.0、`coding` 90.5、`writing` 89.7、`image` 90.0、`video` 90.7、`office` 89.6、`study` 91.0、`search` 91.1、`agent` 89.8、`multimodal` 90.5）。两个原因叠加：①`cost` 榜 9 个模型并列 100.0（混合价 ≤25 元触顶），按 `tie_breaker` 的 `effect:desc` 由 `effect` 初评最高的 `qwen3.8-flash`（87）胜出；②其 `effect` 87 是 AI 初评，与前几名（`doubao-seed-2.0-lite` 86、`glm-5.3-flashx` 86、`glm-5.3-flash` 85）差距极小，而 `cost` 0.27–0.30 的权重让低价模型整体占优（`effect` 与 `cost` 在 25 个新模型上相关系数 -0.84，但 `effect` 初评与输入价正相关 +0.66，未按「便宜就给高 effect」打分）。这不代表真实效果差距，benchmarks 与人工校准后需重排；「方案 1 排除低置信模型」解决的是占位分问题，没有解决初评共线问题，页面「置信度与来源怎么看」面板在 11 榜 top1 全相同时仍显示「单模型通吃提示」。
+- **单模型通吃说明（2026-12-28，cost 改 log 归一化后更新）**：`price_cost()` 改为固定上下界 log 归一化（P_MIN=2 / P_MAX=500）后，性价比榜不再有截断并列（原 9 个模型并列 100.0 消失，最高 `qwen3.7-flash` 92.5、第二名 `doubao-seed-2.0-mini` 79.5，相差 13 分）。但 **11 条榜 top1 仍为同一模型，变为 `qwen3.7-flash`**（`general` 86.9、`cost` 92.5、`coding` 87.0、`writing` 86.3、`image` 86.4、`video` 86.9、`office` 86.2、`study` 87.2、`search` 87.1、`agent` 86.3、`multimodal` 86.8）——它的混合价最低（0.03 + 3×0.13 USD → 3.02 元），cost 92.5 领先所有模型一档，而 `effect` 84 又是 flash 档最高之一；默认权重 `effect 0.45 + cost 0.30` 合计 0.75 仍主导排序。也就是说，A 步只消除了「并列 100」这一处失真，没有解决「初评 effect/稳定性未校准 + 低价模型在 cost 维拿满」导致的通吃；2026-12-28 B 步计划按模型定位重校准 25 个模型的 `effect` / `stability`。绑定「方案 1 排除低置信模型」解决的是占位分问题，同样不解决共线问题；页面「置信度与来源怎么看」面板在 11 榜 top1 全相同时仍显示「单模型通吃提示」。
 
 ## 构建流程（build_site.py）
 
@@ -491,7 +492,7 @@ python -m http.server 8000          # 在仓库根目录执行
 
 ## 下一步（待实现）
 
-1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；新增 5 家 25 个的 `effect/speed/stability/ecosystem` 为 AI 初评待人工校准；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 11/11 榜 top1 均为 `qwen3.8-flash`（`general` 90.8，`cost` 榜 9 个并列 100.0 按 `effect` 初评取最高），正是这一缺口的直接体现（见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
+1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；新增 5 家 25 个的 `effect/speed/stability/ecosystem` 为 AI 初评待人工校准；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 11/11 榜 top1 均为 `qwen3.7-flash`（`general` 86.9，`cost` 榜 92.5，已无并列 100），正是这一缺口的直接体现（见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
 2. `fetch_models.py`：8 家 API 抓取源已接入（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱已补）；订阅价已独立为 `data/subscriptions.json`（方案 A，5 家 25 个套餐，人工核对，`guide.html` 已有「订阅对比」区）；25 个模型的 `context_window` 与 `privacy` 已补（见上节）；剩余：订阅价定期人工复核（或对稳定来源接自动抓取）、更多厂商、`benchmarks` 与四维人工校准
 3. `guides.json`（88 条，AI 草稿）与 `changelog.json`（4 条）待人工复核；`sw.js` 预缓存已上线，后续改静态资源记得递增 `CACHE_VERSION`。
-4. 单模型通吃风险（11/11 榜 top1 为 `qwen3.8-flash`）：下一轮二选一——重做 25 个模型的 `effect` 初评使其与价格解耦，或接 benchmark 替换人工分；本轮已确认 README 如实披露，不动分数与权重。
+4. 单模型通吃风险（11/11 榜 top1 现为 `qwen3.7-flash`）：A 步已把 cost 公式改 log 归一化（P_MIN=2 / P_MAX=500），消除 9 个并列 100；通吃仍在。B 步计划按模型定位（旗舰/中档/轻量）重校准 25 个模型的 `effect` 与 `stability`（如实反映旗舰贵、轻量便宜，不为解耦而打散）；benchmark 接入仍待做。

@@ -29,6 +29,13 @@
       "type": "模型",
       "summary": "25 个模型补齐 context/privacy/四维 AI 初评并升 medium，policy 恢复全量上榜",
       "detail": "context_window 按官方模型文档手填（无 null）；privacy 按 40+30+30 条款口径打分；effect/speed/stability/ecosystem 为 AI 初评（notes 带固定标注，fetch 周更保留）；confidence 升 medium、status 仍 pending；policy.exclude.confidence 改回 []，37 个模型全量上榜、11 榜各 37 条计分、excluded 0。"
+    },
+    {
+      "date": "2026-12-28",
+      "version": "0.4.0",
+      "type": "分数",
+      "summary": "cost 公式改为 log 归一化（P_MIN=2 / P_MAX=500），消除截断并列",
+      "detail": "旧公式 cost = 100 − 12 × log2(混合价 / 25)（p ≤ 25 全部触顶 100，9 个模型并列性价比 100）；新公式 cost = 100 × (ln(500) − ln(p)) / (ln(500) − ln(2))，p = 输入价 + 3 × 输出价（USD 按 7.2 折 CNY），p ≤ 2 → 100、p ≥ 500 → 0，HALF_UP 保留 1 位小数；旧常量 COST_PRICE_ANCHOR_CNY / COST_POINTS_PER_DOUBLING 删除。cost_method 仍为 price_index、rankings schema_version 仍 0.4.0，ALGORITHM_VERSION 1.3.0 → 1.4.0。结果：性价比榜不再有并列 100，top1 为 qwen3.7-flash 92.5；11 榜 top1 由 qwen3.8-flash 变为 qwen3.7-flash。"
     }
   ]
 }

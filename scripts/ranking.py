@@ -38,14 +38,14 @@ DEFAULT_WEIGHTS = {
 }
 SOURCES = ["data/models.json", "data/scenarios.json"]
 RANKINGS_SCHEMA_VERSION = "0.4.0"  # rankings.json 数据契约版本（与 models.json 的 schema_version 各自独立）
-ALGORITHM_VERSION = "1.3.0"  # 加权/取整/并列/权重归一化/降权/cost 口径有变时递增
+ALGORITHM_VERSION = "1.4.0"  # 加权/取整/并列/权重归一化/降权/cost 口径有变时递增
 TIE_BREAKER = ["total:desc", "cost:desc", "effect:desc", "id:asc"]  # 并列时按此链逐级比较
 DIMENSION_SCALE = "0-100"  # 原始分/加权分/总分的取值标尺
 COST_METHOD = "price_index"  # cost 维原始分来源：由 API 价格按固定公式派生（见 price_cost），不再取人工打分
 FX_USD_CNY = 7.2  # 固定汇率：1 USD = 7.2 CNY（写死不联网，与 build_site.py 共用）
 COST_OUTPUT_MULTIPLIER = 3  # 混合价 = 输入价 + 3 × 输出价（假设输出 token 用量约为输入的 3 倍）
-COST_PRICE_ANCHOR_CNY = 25.0  # 混合价 25 元/百万 tokens 对应 cost = 100
-COST_POINTS_PER_DOUBLING = 12.0  # 混合价每翻一倍，cost 降 12 分
+COST_PRICE_MIN_CNY = 2.0  # 混合价 ≤2 元/百万 tokens 对应 cost = 100
+COST_PRICE_MAX_CNY = 500.0  # 混合价 ≥500 元/百万 tokens 对应 cost = 0
 CONFIDENCE_ORDER = {"low": 0, "medium": 1, "high": 2}  # 榜单置信度取最低档（保守口径）
 STATUSES = ("verified", "pending")
 
@@ -183,8 +183,9 @@ def price_cost(model: dict) -> float:
     """cost 维 price_index 口径：由 API 价格派生的 0-100 分，越高越便宜。
 
     混合价 p = 输入价 + 3 × 输出价（USD 按 FX_USD_CNY 折算，单位 元/百万 tokens）；
-    cost = 100 − 12 × log2(p / 25)，保留 1 位小数并截断在 [0, 100]。
-    价格越便宜分越高，且与价格严格单调；同为 25 元时 p 翻倍则分降 12。
+    cost = 100 × (ln(P_MAX) − ln(p)) / (ln(P_MAX) − ln(P_MIN))，其中 P_MIN = 2、P_MAX = 500，
+    保留 1 位小数并截断在 [0, 100]。固定上下界做 log 归一化：p ≤ 2 触顶 100、p ≥ 500 归零，
+    中间区间近似对数等距，不再像旧锚点公式（100 − 12 × log2(p / 25)）那样 p ≤ 25 全部顶格并列。
     """
     api = ((model.get("pricing") or {}).get("api")) or {}
     inp, out = api.get("input_per_mtok"), api.get("output_per_mtok")
@@ -200,8 +201,10 @@ def price_cost(model: dict) -> float:
     blended = (Decimal(str(inp)) + Decimal(str(COST_OUTPUT_MULTIPLIER)) * Decimal(str(out))) * fx
     if blended <= 0:
         raise ValueError(f"模型 {model.get('id')} 的价格必须大于 0，实际混合价 {blended}")
-    doublings = (blended.log10() - Decimal(str(COST_PRICE_ANCHOR_CNY)).log10()) / Decimal(2).log10()
-    score = (Decimal("100") - Decimal(str(COST_POINTS_PER_DOUBLING)) * doublings).quantize(
+    p_min = Decimal(str(COST_PRICE_MIN_CNY))
+    p_max = Decimal(str(COST_PRICE_MAX_CNY))
+    span = p_max.ln() - p_min.ln()
+    score = (Decimal("100") * (p_max.ln() - blended.ln()) / span).quantize(
         Decimal("0.1"), ROUND_HALF_UP
     )
     return float(min(Decimal("100"), max(Decimal("0"), score)))

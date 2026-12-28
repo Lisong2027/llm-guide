@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3.0",
-  "updated_at": "2026-12-28T20:39:49+08:00",
+  "updated_at": "2026-12-28T21:02:07+08:00",
   "models": [
     {
       "id": "deepseek-flash",
@@ -19,7 +19,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 87,
-        "cost": 98.0,
+        "cost": 52.2,
         "speed": 82,
         "stability": 80,
         "ecosystem": 78,
@@ -57,7 +57,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 94,
-        "cost": 76.9,
+        "cost": 30.1,
         "speed": 76,
         "stability": 84,
         "ecosystem": 82,
@@ -95,7 +95,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 88,
-        "cost": 99.3,
+        "cost": 53.5,
         "speed": 82,
         "stability": 80,
         "ecosystem": 76,
@@ -133,7 +133,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 94,
-        "cost": 62.6,
+        "cost": 15.1,
         "speed": 76,
         "stability": 84,
         "ecosystem": 80,
@@ -171,7 +171,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 94,
-        "cost": 50.6,
+        "cost": 2.6,
         "speed": 88,
         "stability": 84,
         "ecosystem": 80,
@@ -209,7 +209,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 93,
-        "cost": 55.9,
+        "cost": 8.1,
         "speed": 78,
         "stability": 82,
         "ecosystem": 78,
@@ -247,7 +247,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 97,
-        "cost": 49.6,
+        "cost": 1.5,
         "speed": 72,
         "stability": 86,
         "ecosystem": 92,
@@ -292,7 +292,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 95,
-        "cost": 54.5,
+        "cost": 6.7,
         "speed": 74,
         "stability": 86,
         "ecosystem": 92,
@@ -337,7 +337,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 90,
-        "cost": 66.5,
+        "cost": 19.2,
         "speed": 80,
         "stability": 85,
         "ecosystem": 92,
@@ -382,7 +382,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 90,
-        "cost": 66.5,
+        "cost": 19.2,
         "speed": 80,
         "stability": 85,
         "ecosystem": 92,
@@ -427,7 +427,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 88,
-        "cost": 78.5,
+        "cost": 31.8,
         "speed": 84,
         "stability": 85,
         "ecosystem": 92,
@@ -472,7 +472,7 @@
       "context_window": 1048576,
       "scores": {
         "effect": 82,
-        "cost": 86.0,
+        "cost": 39.6,
         "speed": 88,
         "stability": 83,
         "ecosystem": 90,
@@ -517,7 +517,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 95,
-        "cost": 74.7,
+        "cost": 27.8,
         "speed": 74,
         "stability": 84,
         "ecosystem": 85,
@@ -555,7 +555,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 93,
-        "cost": 69.7,
+        "cost": 22.5,
         "speed": 76,
         "stability": 83,
         "ecosystem": 85,
@@ -593,7 +593,7 @@
       "context_window": 32000,
       "scores": {
         "effect": 86,
-        "cost": 69.0,
+        "cost": 21.8,
         "speed": 78,
         "stability": 80,
         "ecosystem": 83,
@@ -631,7 +631,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 90,
-        "cost": 93.0,
+        "cost": 46.9,
         "speed": 82,
         "stability": 83,
         "ecosystem": 84,
@@ -669,7 +669,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 88,
-        "cost": 82.6,
+        "cost": 36.0,
         "speed": 82,
         "stability": 81,
         "ecosystem": 83,
@@ -707,7 +707,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 86,
-        "cost": 97.6,
+        "cost": 51.7,
         "speed": 83,
         "stability": 80,
         "ecosystem": 83,
@@ -745,7 +745,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 87,
-        "cost": 100.0,
+        "cost": 68.7,
         "speed": 88,
         "stability": 82,
         "ecosystem": 84,
@@ -783,7 +783,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 84,
-        "cost": 100.0,
+        "cost": 92.5,
         "speed": 87,
         "stability": 81,
         "ecosystem": 82,
@@ -821,7 +821,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 81,
-        "cost": 100.0,
+        "cost": 72.8,
         "speed": 88,
         "stability": 80,
         "ecosystem": 82,
@@ -859,7 +859,7 @@
       "context_window": 256000,
       "scores": {
         "effect": 92,
-        "cost": 87.6,
+        "cost": 41.3,
         "speed": 76,
         "stability": 84,
         "ecosystem": 81,
@@ -897,7 +897,7 @@
       "context_window": 256000,
       "scores": {
         "effect": 86,
-        "cost": 100.0,
+        "cost": 68.5,
         "speed": 86,
         "stability": 83,
         "ecosystem": 80,
@@ -935,7 +935,7 @@
       "context_window": 256000,
       "scores": {
         "effect": 80,
-        "cost": 100.0,
+        "cost": 79.5,
         "speed": 89,
         "stability": 82,
         "ecosystem": 80,
@@ -973,7 +973,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 86,
-        "cost": 100.0,
+        "cost": 55.8,
         "speed": 89,
         "stability": 82,
         "ecosystem": 78,
@@ -1011,7 +1011,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 91,
-        "cost": 77.4,
+        "cost": 30.7,
         "speed": 77,
         "stability": 83,
         "ecosystem": 79,
@@ -1049,7 +1049,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 85,
-        "cost": 100.0,
+        "cost": 72.4,
         "speed": 87,
         "stability": 82,
         "ecosystem": 78,
@@ -1087,7 +1087,7 @@
       "context_window": 1050000,
       "scores": {
         "effect": 96,
-        "cost": 37.6,
+        "cost": 0.0,
         "speed": 72,
         "stability": 85,
         "ecosystem": 91,
@@ -1125,7 +1125,7 @@
       "context_window": 1050000,
       "scores": {
         "effect": 92,
-        "cost": 61.6,
+        "cost": 14.0,
         "speed": 78,
         "stability": 85,
         "ecosystem": 91,
@@ -1163,7 +1163,7 @@
       "context_window": 1050000,
       "scores": {
         "effect": 89,
-        "cost": 73.6,
+        "cost": 26.6,
         "speed": 84,
         "stability": 84,
         "ecosystem": 90,
@@ -1201,7 +1201,7 @@
       "context_window": 1050000,
       "scores": {
         "effect": 84,
-        "cost": 100.0,
+        "cost": 68.3,
         "speed": 88,
         "stability": 83,
         "ecosystem": 90,
@@ -1239,7 +1239,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 96,
-        "cost": 49.6,
+        "cost": 1.5,
         "speed": 71,
         "stability": 85,
         "ecosystem": 88,
@@ -1277,7 +1277,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 95,
-        "cost": 49.6,
+        "cost": 1.5,
         "speed": 72,
         "stability": 85,
         "ecosystem": 88,
@@ -1315,7 +1315,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 93,
-        "cost": 61.6,
+        "cost": 14.0,
         "speed": 79,
         "stability": 84,
         "ecosystem": 88,
@@ -1353,7 +1353,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 92,
-        "cost": 61.6,
+        "cost": 14.0,
         "speed": 79,
         "stability": 84,
         "ecosystem": 87,
@@ -1391,7 +1391,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 90,
-        "cost": 61.6,
+        "cost": 14.0,
         "speed": 80,
         "stability": 83,
         "ecosystem": 87,
@@ -1429,7 +1429,7 @@
       "context_window": 1000000,
       "scores": {
         "effect": 84,
-        "cost": 100.0,
+        "cost": 68.3,
         "speed": 88,
         "stability": 82,
         "ecosystem": 87,

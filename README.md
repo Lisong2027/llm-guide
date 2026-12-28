@@ -1,54 +1,71 @@
 # 大模型使用指南
 
-个人用的静态站点 / PWA：收录国内外主流大模型，API 与订阅价格同页对比，按固定权重自动排名，每周一自动更新并归档。零依赖，纯 Node 脚本构建，直接跑在 GitHub Pages。
+个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：框架 + mock 数据。** `data/models.json` 里 `meta.mode = "mock"`，页面顶部有演示横幅，所有卡片带 MOCK 标记。没有任何真实抓取。
-
-## 规则（已写进代码）
-
-| 项 | 规则 |
-| --- | --- |
-| 收录范围 | 国内 + 国外模型都收（`region: "cn" \| "global"`） |
-| 价格 | API（输入/输出，每百万 tokens）与订阅（月费）都要标，拿不到 → `null` → 显示「待核实」 |
-| 排名权重 | 效果 45% · 性价比 30% · 速度 8% · 稳定性 8% · 生态 6% · 隐私 3%（`scripts/score.mjs` 唯一事实源） |
-| 自动更新 | GitHub Actions `cron: 0 4 * * 1`（北京时间周一 12:00） |
-| 归档 | 每次更新把当日快照写到 `archive/YYYY-MM-DD.html`（自包含，可离线打开） |
-| 数据来源 | 只抓公开网页，遵守 robots.txt；每条记录带 `source` + `confidence`；拿不到标 `待核实` |
+> **当前阶段：仓库骨架。** 只有目录、占位文件、数据契约（JSON Schema）与 3 条 mock 数据，没有业务逻辑。`scripts/fetch_models.py` 与 `scripts/build_site.py` 只做占位/校验。
 
 ## 目录
 
 ```
-data/models.json            模型数据（mock；未来由 update.mjs 写入）
-scripts/score.mjs           六维权重 + 加权总分（build 与前端规则同源）
-scripts/template.mjs        HTML 模板（骨架 + 静态文案）
-scripts/build.mjs           构建：index.html / archive/YYYY-MM-DD.html / archive/index.html / sw.js
-scripts/update.mjs          每周更新入口（mock 模式下空跑；文件头是真实抓取的契约）
-scripts/serve.mjs           本地预览服务器
-scripts/make-icons.py       重新生成 PWA 图标 PNG（Pillow）
-assets/css/style.css        深空黑 + 青蓝紫霓虹 + 玻璃拟态，移动优先
-assets/js/app.js            读内嵌 JSON → 筛选 / 排序 / 渲染卡片 / 注册 SW
-manifest.webmanifest        PWA 清单
-index.html / archive/ / sw.js   构建产物（提交进仓库，供 Pages 直接托管）
+index.html                     占位首页（后续由 build_site.py 生成）
+manifest.json                  PWA 清单
+icons/                         占位图标（icon.svg / icon-192.png / icon-512.png）
+archive/                       历史版本快照，命名 archive/YYYY-MM-DD.html（当前仅 .gitkeep）
+data/
+  models.json                  模型数据（3 条 MOCK 占位）
+  models.schema.json           模型数据契约（JSON Schema draft 2020-12）
+  rankings.json                排名占位（scenario / weights / scores / rank / computed_at / sources）
+  scenarios.json               场景占位（general 默认场景 + 默认权重）
+scripts/
+  fetch_models.py              抓取入口（占位；文件头写明 robots.txt / 来源 / 置信度等契约）
+  build_site.py                构建入口（占位；目前只做 schema 校验）
+.github/workflows/weekly.yml   每周一 04:00 UTC（北京时间 12:00）触发
 ```
 
-## 本地
+## 校验与运行
 
 ```bash
-node scripts/build.mjs        # 生成站点（幂等；同一天重复构建覆盖当天归档）
-node scripts/serve.mjs        # http://127.0.0.1:4173/
-node scripts/update.mjs       # mock 模式下只打印提示，不改数据
+pip install jsonschema                  # 本地需要（GitHub Actions 里已自动安装）
+python scripts/build_site.py            # 读 schema 校验 models.json，通过则退出 0
+python scripts/fetch_models.py          # 占位：打印跳过，退出 0
 ```
 
-## 部署到 GitHub Pages
+## data/models.json 字段契约
 
-1. 仓库推到 GitHub，`Settings → Pages → Source` 选 `Deploy from a branch`，分支 `main`，目录 `/ (root)`。
-2. 站点地址为 `https://<user>.github.io/<repo>/`，所有路径都是相对路径，子路径部署直接可用。
-3. `weekly-update` workflow 默认就有 `contents: write` 权限（本文件已声明）；若仓库要求 PR 流程，在 `Settings → Actions → General` 允许 Actions 创建提交。
-4. 也可以手动触发：`Actions → weekly-update → Run workflow`。
+完整定义见 `data/models.schema.json`（`additionalProperties: false`，多写未声明字段会校验失败）。
 
-## 接真实数据时
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `id` | string | 唯一 slug，`^[a-z0-9]+(-[a-z0-9]+)*$` |
+| `name` / `vendor` | string | 模型名 / 厂商 |
+| `country` | string | ISO 3166-1 alpha-2，`CN` 为国内，其余为国外 |
+| `type` | `api` \| `subscription` \| `both` | 计费形态；schema 用 if/then 约束 `pricing` 对应部分必须存在、其余为 `null` |
+| `pricing.api.input_per_mtok` / `output_per_mtok` | number \| null | 每百万 tokens 输入/输出价，≥0 |
+| `pricing.subscription.monthly` | number \| null | 订阅月费 |
+| `currency` | string | ISO 4217，作用于该模型 pricing 内全部金额（USD/CNY…） |
+| `context_window` | integer \| null | 上下文窗口（tokens） |
+| `benchmarks` | object | `{基准名: 分数\|null}`，可为空对象 `{}` |
+| `sources` | array | `[{url, title?}]`，`url` 必填且为 http(s) |
+| `fetched_at` | date-time \| null | 抓取时间，ISO 8601 带时区 |
+| `confidence` | `high` \| `medium` \| `low` | 置信度 |
+| `status` | `verified` \| `pending` | `pending` = 存在待核实字段（对应「待核实」） |
+| `notes` | string（可选） | 备注 |
 
-1. 在 `scripts/update.mjs` 里按文件头契约实现抓取（robots.txt → 限速 → 解析 → 写 `data/models.json` → 更新 `meta.updatedAt`）。
-2. 把 `meta.mode` 改为 `"live"`，页面演示横幅自动消失。
-3. 跑 `node scripts/build.mjs`，检查 `archive/` 是否生成新快照。
-4. 字段缺失/拿不到一律 `null`，`confidence` 标 `unverified`，前端自动显示「待核实」——不要估算。
+顶层结构：`{ schema_version, updated_at, models[] }`。
+
+已知取舍：`currency` 是模型级单一币种；以后若同一模型 API 与订阅币种不同，需要把 `currency` 下移到 `pricing` 各分支（改 schema 的版本号即可）。
+
+## rankings.json 约定（占位）
+
+`{ rankings: [{ scenario, weights{}, scores{model_id: 分数}, rank{model_id: 名次}, computed_at, sources[] }] }`。
+当前只有一条 `scenario = "general"` 的空占位；`scenarios.json` 里的 `general` 带默认权重（效果 0.45 / 性价比 0.30 / 速度 0.08 / 稳定性 0.08 / 生态 0.06 / 隐私 0.03）。
+
+## 自动更新
+
+`.github/workflows/weekly.yml`：`cron: 0 4 * * 1` + 手动触发 → 装 `jsonschema` → 跑 `fetch_models.py` → 跑 `build_site.py` → 有变更才 commit & push。部署走 GitHub Pages（`main` 分支根目录）。
+
+## 下一步（待实现）
+
+1. `fetch_models.py`：按文件头契约抓取公开页面（robots.txt、限速、来源、置信度、缺失→`pending`）并写回 `data/models.json`。
+2. `build_site.py`：生成 `index.html` 与当日 `archive/YYYY-MM-DD.html` 快照。
+3. 评分与排名：读 `scenarios.json` / `models.json` 计算并写入 `rankings.json`。

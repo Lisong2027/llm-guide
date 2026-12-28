@@ -1,4 +1,4 @@
-name: weekly-update
+name: weekly
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: weekly-update
+  group: weekly
   cancel-in-progress: false
 
 jobs:
@@ -19,17 +19,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: 20
+          python-version: "3.12"
 
-      - name: Update data
-        run: node scripts/update.mjs
+      - name: Install deps
+        run: pip install jsonschema
 
-      - name: Build site
-        run: node scripts/build.mjs
+      - name: Fetch models (placeholder)
+        run: python scripts/fetch_models.py
 
-      - name: Commit & push if changed
+      - name: Build site (placeholder)
+        run: python scripts/build_site.py
+
+      - name: Commit changes if any
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

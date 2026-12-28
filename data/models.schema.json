@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大模型使用指南 · data/models.json",
+  "description": "模型数据的契约。所有金额单位由顶层 currency 决定：API 为每百万 tokens，订阅为每月。不可得的字段写 null 且 status 置为 pending（前端显示「待核实」），禁止估算或编造。",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "数据契约版本，遵循 semver"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/datetime",
+      "description": "整份数据的最近更新时间（ISO 8601，带时区）"
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/model" }
+    }
+  },
+  "$defs": {
+    "datetime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO 8601 日期时间，必须带时区"
+    },
+    "nullable_datetime": {
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/datetime" }]
+    },
+    "nullable_number": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "vendor",
+        "country",
+        "type",
+        "pricing",
+        "currency",
+        "context_window",
+        "benchmarks",
+        "sources",
+        "fetched_at",
+        "confidence",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "全局唯一 slug，如 openai-gpt-5-2"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2 国家/地区代码：CN=国内，其余=国外"
+        },
+        "type": {
+          "enum": ["api", "subscription", "both"],
+          "description": "计费形态：仅 API / 仅订阅 / 两者都有"
+        },
+        "pricing": {
+          "type": "object",
+          "required": ["api", "subscription"],
+          "additionalProperties": false,
+          "properties": {
+            "api": {
+              "oneOf": [
+                { "type": "null" },
+                {
+                  "type": "object",
+                  "required": ["input_per_mtok", "output_per_mtok"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_per_mtok": {
+                      "$ref": "#/$defs/nullable_number",
+                      "description": "输入价格，每百万 tokens"
+                    },
+                    "output_per_mtok": {
+                      "$ref": "#/$defs/nullable_number",
+                      "description": "输出价格，每百万 tokens"
+                    }
+                  }
+                }
+              ]
+            },
+            "subscription": {
+              "oneOf": [
+                { "type": "null" },
+                {
+                  "type": "object",
+                  "required": ["monthly"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "monthly": {
+                      "$ref": "#/$defs/nullable_number",
+                      "description": "订阅月费"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 币种代码，作用于该模型 pricing 内所有金额，如 USD / CNY"
+        },
+        "context_window": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "上下文窗口（tokens）"
+        },
+        "benchmarks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["number", "null"]
+          },
+          "description": "基准测试得分字典，键为基准名（如 mmlu_pro / gpqa_diamond），值为 0-100 分；无数据时为空对象"
+        },
+        "sources": {
+          "type": "array",
+          "description": "数据来源列表；每项至少含 url，抓取时禁止编造",
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "fetched_at": {
+          "$ref": "#/$defs/nullable_datetime",
+          "description": "本条记录最近抓取时间；未抓取为 null"
+        },
+        "confidence": {
+          "enum": ["high", "medium", "low"],
+          "description": "数据置信度：high=有官方来源且可交叉验证，low=单一非官方来源或部分缺失"
+        },
+        "status": {
+          "enum": ["verified", "pending"],
+          "description": "verified=关键字段齐全已核实；pending=存在待核实字段（前端显示「待核实」）"
+        },
+        "notes": {
+          "type": "string",
+          "description": "可选备注，如缺失字段说明"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "api" } }, "required": ["type"] },
+          "then": {
+            "properties": {
+              "pricing": {
+                "properties": {
+                  "api": { "type": "object" },
+                  "subscription": { "type": "null" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "subscription" } }, "required": ["type"] },
+          "then": {
+            "properties": {
+              "pricing": {
+                "properties": {
+                  "api": { "type": "null" },
+                  "subscription": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "both" } }, "required": ["type"] },
+          "then": {
+            "properties": {
+              "pricing": {
+                "properties": {
+                  "api": { "type": "object" },
+                  "subscription": { "type": "object" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

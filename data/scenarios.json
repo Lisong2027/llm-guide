@@ -1,0 +1,17 @@
+{
+  "scenarios": [
+    {
+      "id": "general",
+      "name": "综合",
+      "description": "默认场景，不针对特定用途，使用全局权重。",
+      "weights": {
+        "effect": 0.45,
+        "cost": 0.30,
+        "speed": 0.08,
+        "stability": 0.08,
+        "ecosystem": 0.06,
+        "privacy": 0.03
+      }
+    }
+  ]
+}

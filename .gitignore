@@ -1,5 +1,7 @@
-node_modules/
+.workbuddy/
+__pycache__/
+*.pyc
+.venv/
 .DS_Store
 Thumbs.db
 *.log
-.workbuddy/

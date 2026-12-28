@@ -4,17 +4,21 @@
 每次运行依次：
   1. 读 data/models.schema.json 校验 data/models.json，不通过直接退出 1；
   2. 读 data/sources.schema.json 校验 data/sources.json，不通过退出 1；
-  3. 调用 scripts/ranking.py 复算排名并写入 data/rankings.json；
-  4. 读 data/rankings.schema.json 校验刚生成的排名数据，不通过退出 1；
-  5. 用 models.json + rankings.json 渲染 index.html 与 archive/YYYY-MM-DD.html（北京时间日期）：
+  3. 读 data/sources.schema.json 校验 data/sources.json，不过退出 1；
+  4. 读 data/guides.schema.json / data/changelog.schema.json 校验 data/guides.json / data/changelog.json，
+     并校验攻略覆盖（11 场景 × 7 类、每类 1-3 条、模型 id 必须存在于 models.json），不过退出 1；
+  5. 调用 scripts/ranking.py 复算排名并写入 data/rankings.json；
+  6. 读 data/rankings.schema.json 校验刚生成的排名数据，不通过退出 1；
+  7. 用 models.json + rankings.json 渲染 index.html 与 archive/YYYY-MM-DD.html（北京时间日期）：
      - 顶部 sticky bar：版本号、最后成功更新时间（取 rankings.json 的 updated_at）、搜索框、国内/国外筛选；
      - Hero 区：综合榜 Top1 与性价比榜 Top1 推荐卡（取 general / cost 场景第 1 名）；
      - 榜单头部写明「榜单置信度：low（含 N 个低置信模型）」并解释保守口径；
      - 每个模型卡片单独标出自己的 confidence 与 status（pending 标「待核实」）；
      - 来源 URL 命中 example.com 或 /mock/ 路径时标注「MOCK 占位」；
-     - 每个场景面板在排名下方有「组合模型使用攻略」「变更日志」「归档入口」三个占位区；
+     - 每个场景面板在排名下方有「组合模型使用攻略」（读 guides.json，标「AI 草稿 · 待复核」）、
+       「变更日志」（读 changelog.json）、「归档入口」三块；
      - 底部导航：榜单 / 攻略 / 指南（guide.html）/ 归档 / 关于；
-  6. 渲染 guide.html（二级页）：选型建议、API 价格对比（USD 按固定汇率折 CNY）、模型库、场景权重说明。
+  8. 渲染 guide.html（二级页）：选型建议、API 价格对比（USD 按固定汇率折 CNY）、模型库、场景权重说明。
 """
 from __future__ import annotations
 
@@ -36,6 +40,10 @@ SOURCES_FILE = ROOT / "data" / "sources.json"
 SUBSCRIPTIONS_SCHEMA_FILE = ROOT / "data" / "subscriptions.schema.json"
 SUBSCRIPTIONS_FILE = ROOT / "data" / "subscriptions.json"
 RANKINGS_SCHEMA_FILE = ROOT / "data" / "rankings.schema.json"
+GUIDES_SCHEMA_FILE = ROOT / "data" / "guides.schema.json"
+GUIDES_FILE = ROOT / "data" / "guides.json"
+CHANGELOG_SCHEMA_FILE = ROOT / "data" / "changelog.schema.json"
+CHANGELOG_FILE = ROOT / "data" / "changelog.json"
 INDEX_FILE = ROOT / "index.html"
 GUIDE_FILE = ROOT / "guide.html"
 ARCHIVE_DIR = ROOT / "archive"
@@ -231,6 +239,27 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .todo-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;}
 .todo-list li{font-size:11.5px;line-height:1.5;color:var(--muted);padding:3px 9px;border-radius:8px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);}
 .extra-link{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(103,232,249,.3);}
+.badge-ai{color:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4);}
+.gd-cats{margin-top:8px;display:grid;gap:10px;}
+.gd-cat h4{margin:0;font-size:12.5px;color:var(--cyan);letter-spacing:.02em;}
+.gd-desc{margin:2px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.gd-items{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;}
+.gd-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+.gd-title{display:block;font-size:12.5px;line-height:1.5;}
+.gd-models{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;}
+.gd-model{font-size:10.5px;line-height:1.5;padding:1px 7px;border-radius:999px;color:#a5b4fc;background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.3);}
+.gd-line{margin:5px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;}
+.gd-k{display:inline-block;margin-right:5px;font-size:10.5px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:0 4px;}
+.gd-cost{color:#fcd34d;}
+.gd-assume{margin-top:8px;font-size:11px;color:var(--faint);line-height:1.65;}
+.gd-assume summary{cursor:pointer;color:var(--muted);}
+.gd-assume ul{margin:5px 0 0;padding-left:16px;}
+.cl-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;}
+.cl-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+.cl-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--faint);}
+.cl-type{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
+.cl-sum{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;}
+.cl-detail{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;}
 .anchor{display:block;height:0;scroll-margin-top:128px;}
 .about{margin-top:22px;padding:14px 16px;scroll-margin-top:128px;}
 .about h2{margin:0 0 6px;font-size:14px;}
@@ -404,8 +433,6 @@ TABS_JS = """
 })();
 """.strip()
 
-STRATEGY_TODOS = ["路由分发", "串联精修", "并行投票", "评审模型", "失败降级", "成本控制", "上下文压缩"]
-
 def render_bottom_nav(base: str, mode: str) -> str:
     """底部固定导航（榜单 / 攻略 / 指南 / 归档 / 关于）。指南是指向 guide.html 的独立页。"""
     if mode == "guide":
@@ -430,6 +457,20 @@ def render_bottom_nav(base: str, mode: str) -> str:
 
 SW_JS = """
   if ("serviceWorker" in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    function showReloadHint() {
+      if (document.getElementById("sw-update")) return;
+      var btn = document.createElement("button");
+      btn.id = "sw-update";
+      btn.type = "button";
+      btn.textContent = "有新版本，点此刷新";
+      btn.setAttribute("style", "position:fixed;right:12px;bottom:76px;z-index:60;padding:8px 12px;border-radius:999px;border:1px solid rgba(103,232,249,.45);background:rgba(5,6,13,.92);color:#67e8f9;font:inherit;font-size:12px;line-height:1.4;cursor:pointer;");
+      btn.addEventListener("click", function () { window.location.reload(); });
+      document.body.appendChild(btn);
+    }
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController) showReloadHint();
+    });
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("./sw.js").catch(function () {});
     });
@@ -635,22 +676,121 @@ def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights:
 </li>"""
 
 
-def render_extras(is_first: bool, base: str) -> str:
+def validate_guides_coverage(guides_doc: dict, scenarios: list[dict], models: list[dict]) -> list[str]:
+    """schema 表达不了的约束：11 场景各一条、七类每类 1-3 条、models 必须存在于 models.json。"""
+    problems: list[str] = []
+    scenario_ids = [s.get("id") for s in scenarios]
+    model_ids = {m.get("id") for m in models}
+    category_ids = [c.get("id") for c in guides_doc.get("categories") or []]
+    if len(set(category_ids)) != len(category_ids):
+        problems.append("categories 存在重复 id")
+    seen: set = set()
+    for g in guides_doc.get("guides") or []:
+        sid = g.get("scenario")
+        if sid not in scenario_ids:
+            problems.append(f"guides.scenario={sid} 不在 scenarios.json 中")
+            continue
+        if sid in seen:
+            problems.append(f"guides.scenario={sid} 重复出现")
+        seen.add(sid)
+        per_cat = {cid: 0 for cid in category_ids}
+        for it in g.get("items") or []:
+            cid = it.get("category")
+            if cid not in per_cat:
+                problems.append(f"{sid}: 未知 category={cid}")
+                continue
+            per_cat[cid] += 1
+            for mid in it.get("models") or []:
+                if mid not in model_ids:
+                    problems.append(f"{sid}/{cid}: 模型 id 不存在于 models.json：{mid}")
+        for cid, n in per_cat.items():
+            if not 1 <= n <= 3:
+                problems.append(f"{sid}/{cid}: 条目数={n}，要求 1-3 条")
+    for sid in scenario_ids:
+        if sid not in seen:
+            problems.append(f"缺少场景 {sid} 的攻略")
+    return problems
+
+
+def render_strategy_block(guides_doc: dict, scenario: str, model_by_id: dict, anchor: str) -> str:
+    """读 guides.json 渲染当前场景的七类组合用法；标「AI 草稿 · 待复核」。"""
+    categories = guides_doc.get("categories") or []
+    guide = next((g for g in guides_doc.get("guides") or [] if g.get("scenario") == scenario), None)
+    by_cat: dict = {}
+    for it in (guide or {}).get("items") or []:
+        by_cat.setdefault(it.get("category"), []).append(it)
+
+    groups = []
+    for c in categories:
+        items = by_cat.get(c.get("id")) or []
+        if not items:
+            continue
+        cards = []
+        for it in items:
+            names = []
+            for mid in it.get("models") or []:
+                m = model_by_id.get(mid) or {}
+                names.append(f'<span class="gd-model" title="{esc(mid)}">{esc(m.get("name") or mid)}</span>')
+            cards.append(
+                f'<li class="gd-item"><b class="gd-title">{esc(it.get("title"))}</b>'
+                f'<span class="gd-models">{"".join(names)}</span>'
+                f'<p class="gd-line"><span class="gd-k">适合</span>{esc(it.get("fit"))}</p>'
+                f'<p class="gd-line"><span class="gd-k">用法</span>{esc(it.get("how"))}</p>'
+                f'<p class="gd-line gd-cost"><span class="gd-k">成本</span>{esc(it.get("cost"))}</p></li>'
+            )
+        groups.append(
+            f'<div class="gd-cat"><h4>{esc(c.get("name"))} <span class="scenario-id">{esc(c.get("id"))}</span></h4>'
+            f'<p class="gd-desc">{esc(c.get("desc"))}</p>'
+            f'<ul class="gd-items">{"".join(cards)}</ul></div>'
+        )
+
+    assumptions = "".join(f"<li>{esc(x)}</li>" for x in guides_doc.get("cost_assumptions") or [])
+    assumption_note = (
+        f'<details class="gd-assume"><summary>成本估算假设（{len(guides_doc.get("cost_assumptions") or [])} 条）</summary>'
+        f'<ul>{assumptions}</ul></details>'
+        if assumptions
+        else ""
+    )
+    return f"""
+  <section class="extra glass strategy-block">{anchor}
+    <div class="extra-head"><h3>组合模型使用攻略</h3><span class="badge badge-ai">AI 草稿 · 待复核</span></div>
+    <p class="extra-note">{esc(guides_doc.get("disclaimer"))}</p>
+    <div class="gd-cats">{"".join(groups)}</div>
+    {assumption_note}
+  </section>"""
+
+
+def render_changelog_block(changelog_doc: dict) -> str:
+    """读 changelog.json 渲染变更日志（date 倒序，同日保持文件顺序）。"""
+    entries = sorted(changelog_doc.get("entries") or [], key=lambda e: e.get("date") or "", reverse=True)
+    items = "".join(
+        f'<li class="cl-item"><div class="cl-head"><span class="cl-date">{esc(e.get("date"))}</span>'
+        f'<span class="cl-type">{esc(e.get("type"))}</span>'
+        f'<span class="cl-ver">v{esc(e.get("version"))}</span></div>'
+        f'<b class="cl-sum">{esc(e.get("summary"))}</b>'
+        f'<p class="cl-detail">{esc(e.get("detail"))}</p></li>'
+        for e in entries
+    )
+    return f"""
+  <section class="extra glass changelog-block">
+    <div class="extra-head"><h3>变更日志</h3><span class="badge badge-ai">数据源 data/changelog.json</span></div>
+    <ul class="cl-list">{items}</ul>
+  </section>"""
+
+
+def render_extras(
+    is_first: bool,
+    base: str,
+    *,
+    guides_doc: dict,
+    changelog_doc: dict,
+    scenario: str,
+    model_by_id: dict,
+) -> str:
     strategy_anchor = '<span class="anchor" id="strategy"></span>' if is_first else ""
     archive_anchor = '<span class="anchor" id="archive"></span>' if is_first else ""
-    todos = "".join(f"<li>{esc(x)}</li>" for x in STRATEGY_TODOS)
     return f"""
-<div class="extras">
-  <section class="extra glass strategy-block">{strategy_anchor}
-    <div class="extra-head"><h3>组合模型使用攻略</h3><span class="badge badge-todo">占位 · TODO</span></div>
-    <p class="extra-note">占位卡，不生成真实攻略内容；后续按场景补齐组合用法。</p>
-    <p class="extra-todo">TODO：</p>
-    <ul class="todo-list">{todos}</ul>
-  </section>
-  <section class="extra glass changelog-block">
-    <div class="extra-head"><h3>变更日志</h3><span class="badge badge-todo">占位 · TODO</span></div>
-    <p class="extra-note">TODO：读 changelog（后续接入 changelog 数据源，展示权重、模型、分数变更）。</p>
-  </section>
+<div class="extras">{render_strategy_block(guides_doc, scenario, model_by_id, strategy_anchor)}{render_changelog_block(changelog_doc)}
   <section class="extra glass archive-block">{archive_anchor}
     <div class="extra-head"><h3>归档入口</h3><span class="badge badge-todo">占位</span></div>
     <p class="extra-note">每个版本归档到 <code>archive/YYYY-MM-DD.html</code>。</p>
@@ -689,7 +829,15 @@ def render_top_card(rankings: list[dict], scenario: str, label: str, model_by_id
 </a>"""
 
 
-def render_panel(r: dict, model_by_id: dict, is_first: bool, base: str) -> str:
+def render_panel(
+    r: dict,
+    model_by_id: dict,
+    is_first: bool,
+    base: str,
+    *,
+    guides_doc: dict,
+    changelog_doc: dict,
+) -> str:
     sid = r["scenario"]
     name = r.get("name") or sid
     weights = r.get("weights") or {}
@@ -756,7 +904,7 @@ def render_panel(r: dict, model_by_id: dict, is_first: bool, base: str) -> str:
   </ol>
   <p class="empty-filter" hidden>当前筛选下没有匹配的模型</p>
   {excluded_html}
-  {render_extras(is_first, base)}
+  {render_extras(is_first, base, guides_doc=guides_doc, changelog_doc=changelog_doc, scenario=sid, model_by_id=model_by_id)}
 </section>"""
 
 
@@ -1125,7 +1273,7 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
     picks = f"""
 <section class="g-sec glass" id="picks">
   <h2>选型建议</h2>
-  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（已排除低置信占位模型）；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
+  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（只取榜单内模型，被 policy 排除的不参与）；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
   <div class="rec-grid">{render_rec_cards(models, ranked_ids)}</div>
   <h3>按场景推荐的榜首</h3>
   {render_scene_table(rankings, model_by_id)}
@@ -1186,7 +1334,17 @@ def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenar
     )
 
 
-def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, now: datetime, archive_date: str) -> str:
+def render_body(
+    *,
+    base: str,
+    mode: str,
+    models_doc: dict,
+    rankings_doc: dict,
+    now: datetime,
+    archive_date: str,
+    guides_doc: dict,
+    changelog_doc: dict,
+) -> str:
     models = models_doc.get("models") or []
     rankings = rankings_doc.get("rankings") or []
     model_by_id = {m["id"]: m for m in models}
@@ -1281,7 +1439,10 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
         )
     tabs_html = f'<nav class="tabs" role="tablist" aria-label="场景榜单">{"".join(tab_buttons)}</nav>'
 
-    panels_html = "".join(render_panel(r, model_by_id, i == 0, base) for i, r in enumerate(rankings))
+    panels_html = "".join(
+        render_panel(r, model_by_id, i == 0, base, guides_doc=guides_doc, changelog_doc=changelog_doc)
+        for i, r in enumerate(rankings)
+    )
     rankings_html = f'<div class="rankings" id="rankings">{tabs_html}<main>{panels_html}</main></div>'
 
     about = f"""
@@ -1307,7 +1468,17 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
     return "\n".join([hero, guide, rankings_html, about, footer])
 
 
-def render_page(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, now: datetime, archive_date: str) -> str:
+def render_page(
+    *,
+    base: str,
+    mode: str,
+    models_doc: dict,
+    rankings_doc: dict,
+    now: datetime,
+    archive_date: str,
+    guides_doc: dict,
+    changelog_doc: dict,
+) -> str:
     if mode == "archive":
         title = f"归档快照 {archive_date} · 大模型使用指南"
         meta_desc = f"大模型使用指南 {archive_date} 归档快照：场景榜单、权重与置信度标注。"
@@ -1324,7 +1495,14 @@ def render_page(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
         scripts.append(f"<script>\n{SW_JS}\n</script>")
     topbar = render_topbar(mode=mode, rankings_doc=rankings_doc, now=now)
     body = render_body(
-        base=base, mode=mode, models_doc=models_doc, rankings_doc=rankings_doc, now=now, archive_date=archive_date
+        base=base,
+        mode=mode,
+        models_doc=models_doc,
+        rankings_doc=rankings_doc,
+        now=now,
+        archive_date=archive_date,
+        guides_doc=guides_doc,
+        changelog_doc=changelog_doc,
     )
     return PAGE_TEMPLATE.substitute(
         title=esc(title),
@@ -1369,6 +1547,34 @@ def main() -> int:
         return 1
     print(f"[build] subscriptions schema 校验通过：{len(subscriptions_doc['subscriptions'])} 个套餐")
 
+    guides_doc = load_json(GUIDES_FILE)
+    messages = validate(guides_doc, load_json(GUIDES_SCHEMA_FILE))
+    if messages:
+        print(f"[build] data/guides.json 未通过 schema 校验（{len(messages)} 处）：", file=sys.stderr)
+        for line in messages[:20]:
+            print("  -", line, file=sys.stderr)
+        return 1
+    scenarios_doc = load_json(SCENARIOS_FILE)
+    problems = validate_guides_coverage(guides_doc, scenarios_doc.get("scenarios") or [], models)
+    if problems:
+        print(f"[build] data/guides.json 未通过覆盖校验（{len(problems)} 处）：", file=sys.stderr)
+        for line in problems[:20]:
+            print("  -", line, file=sys.stderr)
+        return 1
+    print(
+        f"[build] guides schema 校验通过：{len(guides_doc['guides'])} 个场景 × {len(guides_doc['categories'])} 类，"
+        f"共 {sum(len(g['items']) for g in guides_doc['guides'])} 条用法"
+    )
+
+    changelog_doc = load_json(CHANGELOG_FILE)
+    messages = validate(changelog_doc, load_json(CHANGELOG_SCHEMA_FILE))
+    if messages:
+        print(f"[build] data/changelog.json 未通过 schema 校验（{len(messages)} 处）：", file=sys.stderr)
+        for line in messages[:20]:
+            print("  -", line, file=sys.stderr)
+        return 1
+    print(f"[build] changelog schema 校验通过：{len(changelog_doc['entries'])} 条变更")
+
     # 1) 复算排名（内部写入 data/rankings.json）
     try:
         rankings_doc = ranking.generate()
@@ -1395,7 +1601,14 @@ def main() -> int:
     date_str = now.strftime("%Y-%m-%d")
     now_short = now.strftime("%Y-%m-%d %H:%M")
 
-    page_kwargs = dict(models_doc=document, rankings_doc=rankings_doc, now=now, archive_date=date_str)
+    page_kwargs = dict(
+        models_doc=document,
+        rankings_doc=rankings_doc,
+        now=now,
+        archive_date=date_str,
+        guides_doc=guides_doc,
+        changelog_doc=changelog_doc,
+    )
 
     ARCHIVE_DIR.mkdir(exist_ok=True)
     archive_file = ARCHIVE_DIR / f"{date_str}.html"
@@ -1407,7 +1620,6 @@ def main() -> int:
     INDEX_FILE.write_text(index_html, encoding="utf-8", newline="\n")
     print(f"[build] index.html 已生成：排名面板已渲染，时间戳 -> {now_short} (+08:00)")
 
-    scenarios_doc = load_json(SCENARIOS_FILE)
     guide_html = render_guide_page(
         base="./",
         models_doc=document,

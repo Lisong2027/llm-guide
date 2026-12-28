@@ -1,0 +1,165 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-12-28T21:10:00+08:00",
+  "disclaimer": "AI 草稿，待复核：以下组合用法由 AI 依据各场景权重与公开模型定位草拟，未做实测；模型名均取自 data/models.json，成本为相对估算（假设见 cost_assumptions），上线前需人工复核。",
+  "cost_assumptions": [
+    "基线 = 用该场景榜首模型（当前 11 榜均为 Qwen3.8 Flash，混合价 1.08 + 3×3.38 ≈ 11.2 元/百万 tokens）完成同一任务的单次调用费用。",
+    "token 量假设：单次调用按 输入 3k + 输出 1k tokens 估算；长文、代码、批量任务按比例放大倍数。",
+    "成本倍数按混合价（输入 + 3×输出，与 price_index 同口径）折算：便宜档（Flash/Lite/mini）约 0.2–1× 基线，中档（Plus / Doubao-Pro / Gemini 3.8 Flash）约 3–8×，强档（Sonnet 5.6 / GPT-6.2 Sol / Kimi K3.1 Pro / DeepSeek-V4-Pro）约 8–20×，顶配（Opus 5.6 / Gemini Carbon / Neon / GPT-6.3 Astra）约 30–80×。",
+    "未计入缓存命中折扣、批量折扣、失败重试与人工复核成本；价格随 models.json 周更变化，倍数只是相对量级。"
+  ],
+  "categories": [
+    { "id": "routing", "name": "路由分发", "desc": "按任务难度/类型先分流：简单任务走便宜快模型，难题再升级到强模型。" },
+    { "id": "refine", "name": "串联精修", "desc": "便宜模型出初稿，强模型只负责改写、校对或收尾，避免全程用贵模型。" },
+    { "id": "vote", "name": "并行投票", "desc": "同一问题发给 2–3 家不同厂商的模型，取多数一致或交叉验证，降低单家偏差。" },
+    { "id": "judge", "name": "评审模型", "desc": "生成与评审分离：强模型按明确清单给多个候选打分或挑错，再回填修改。" },
+    { "id": "fallback", "name": "失败降级", "desc": "主模型超时、限流、拒答或输出不合规时，按预设顺序切到备用模型并保留原结果。" },
+    { "id": "budget", "name": "成本控制", "desc": "限制输出长度、固定系统提示、批量走小模型、只在最后一步用强模型。" },
+    { "id": "compress", "name": "上下文压缩", "desc": "长材料先摘要/抽取结构化要点再喂强模型；超长输入分块 map-reduce，或换 1M 上下文模型。" }
+  ],
+  "guides": [
+    {
+      "scenario": "general",
+      "items": [
+        { "category": "routing", "title": "先便宜模型分流，难题再升级", "fit": "日常问答、摘要、格式转换 vs 需要多步推理的难题", "models": ["qwen3.8-flash", "claude-sonnet-5.6"], "how": "按「是否涉及多约束/长链推理」分两档：单轮问答与整理直接交 Qwen3.8 Flash；两轮内未解决或需专业判断再转 Claude Sonnet 5.6。", "cost": "简单档 ≈0.2–1× 基线；升级档 ≈20× 基线" },
+        { "category": "routing", "title": "按厂商盲区交叉分流", "fit": "涉及国内/海外资料差异的问题", "models": ["doubao-seed-2.0-lite", "gpt-6-luna"], "how": "国内资讯与中文语料问题走 Doubao-Seed-2.0-lite，英文/海外技术问题走 GPT-6 Luna，两边都便宜且快。", "cost": "≈1× 基线（两家单价相近）" },
+        { "category": "refine", "title": "Flash 出稿 + 强模型收尾", "fit": "需要成篇输出的报告、说明、邮件", "models": ["qwen3.8-flash", "claude-sonnet-5.6"], "how": "Flash 按提纲一次性出完整草稿，Sonnet 只做事实校验、语气统一和结构微调，不让强模型从零写。", "cost": "≈1×（草稿）+ 20×（精修）= 21× 基线" },
+        { "category": "vote", "title": "两家中档模型交叉核对", "fit": "事实性问答、数字核对、结论有风险的任务", "models": ["qwen3.7-plus", "doubao-seed-2.0-pro"], "how": "同一问题并行发两家，答案一致才直接采信；不一致时进入评审模型裁决。", "cost": "≈3× + 5× = 8× 基线（按 3k/1k token）" },
+        { "category": "judge", "title": "廉价候选池 + 强模型当裁判", "fit": "营销文案、标题、方案等多候选取一", "models": ["qwen3.8-flash", "glm-5.3-flashx", "gpt-6.2-sol"], "how": "先让两个便宜模型各出 3 个候选，再让 GPT-6.2 Sol 按「准确、可执行、无夸大」三条清单打分选 1。", "cost": "≈1× + 1× + 20× = 22× 基线" },
+        { "category": "fallback", "title": "同厂主备 + 跨厂兜底", "fit": "生产环境的单点调用", "models": ["qwen3.8-flash", "qwen3.7-flash", "doubao-seed-2.0-lite"], "how": "主用 Qwen3.8 Flash，限流/超时切同厂 Qwen3.7 Flash（协议兼容、改动小），再失败切 Doubao-Seed-2.0-lite。", "cost": "正常路径 ≈1× 基线；重试一次约翻倍" },
+        { "category": "budget", "title": "输出限长 + 系统提示固定", "fit": "高频的批量问答、分类、抽取", "models": ["qwen3.8-flash"], "how": "系统提示固定放前部以便缓存命中，输出设上限（如 400 tokens），把「先想后答」的展开留给人工按需触发。", "cost": "≈0.5–1× 基线（省在输出 token）" },
+        { "category": "compress", "title": "长材料先摘要再说", "fit": "几十页文档、会议记录、长网页", "models": ["qwen3.8-flash", "gpt-6-luna"], "how": "先让便宜的 1M 上下文模型分块抽取要点与引用位置，只把要点和问题一起交给下游模型。", "cost": "≈2–3× 基线（分块调用一次 + 主问答一次）" }
+      ]
+    },
+    {
+      "scenario": "coding",
+      "items": [
+        { "category": "routing", "title": "补全/小改走 Flash，设计/排障走强档", "fit": "单函数补全、改错别字 vs 架构设计、跨文件 bug", "models": ["qwen3.8-flash", "deepseek-v4-pro"], "how": "单文件内的补全与格式化给 Qwen3.8 Flash；涉及多文件追踪、并发或协议问题给 DeepSeek-V4-Pro。", "cost": "简单 ≈1× 基线；升级 ≈8–9× 基线" },
+        { "category": "routing", "title": "按语言/栈分流", "fit": "混合技术栈的团队", "models": ["glm-5.3-flashx", "claude-sonnet-5.6"], "how": "常规脚本与 SQL 走 GLM-5.3-FlashX（速度快、价格低）；前端框架细节、TypeScript 类型体操走 Claude Sonnet 5.6。", "cost": "≈1× / ≈20× 基线" },
+        { "category": "refine", "title": "便宜模型写、强模型审 diff", "fit": "单元测试、重构、迁移脚本", "models": ["qwen3.8-flash", "claude-sonnet-5.6"], "how": "Flash 生成补丁或测试，只把 diff 与报错栈送给 Sonnet 5.6 审，要求按行指出风险再改。", "cost": "≈1× + 20×（输入仅 diff，未放大）" },
+        { "category": "vote", "title": "两家并行出补丁，跑测试定胜负", "fit": "关键模块、难以人工一眼判断对错的改动", "models": ["deepseek-flash", "claude-sonnet-5.6"], "how": "同一 issue 让两家各出一版，无论谁先，直接跑单测/类型检查，用结果而非模型自评决定采用。", "cost": "≈2.5× + 20× 基线" },
+        { "category": "judge", "title": "强模型按 CheckList 评审", "fit": "Code Review、安全审计", "models": ["kimi-k3.1-pro", "gpt-6.2-sol"], "how": "Kimi K3.1 Pro 审可读性与边界条件，GPT-6.2 Sol 审安全与并发；两份意见合并后再让人拍板。", "cost": "≈19× + 20× = 39× 基线（只送 diff）" },
+        { "category": "fallback", "title": "超时/截断时降级到高速档", "fit": "交互式 IDE 补全、CI 里的自动修复", "models": ["kimi-k3.1-pro-highspeed", "qwen3.8-flash"], "how": "长链路任务用 Kimi K3.1 Pro Highspeed，超过响应时限自动切 Qwen3.8 Flash 先给可用版本，之后再补齐。", "cost": "≈14×（highspeed）→ 1× 基线" },
+        { "category": "budget", "title": "上下文裁剪：只给相关文件", "fit": "仓库级问答、代码审查", "models": ["qwen3.8-flash", "glm-5.3-flashx"], "how": "先用 grep/符号索引定位相关文件再拼上下文，禁止把整仓库塞给强模型；重复的样板代码不进提示。", "cost": "输入降到 1/5–1/10，强模型单次仍 ≈20× 但总额可控" },
+        { "category": "compress", "title": "长日志先聚簇再判因", "fit": "几千行构建日志、线上异常", "models": ["qwen3.7-flash", "deepseek-v4-pro"], "how": "Qwen3.7 Flash 把日志按错误类型聚簇+计数，只保留首条样例与堆栈，再交 DeepSeek-V4-Pro 判根因。", "cost": "≈0.3× + 8.5× 基线" }
+      ]
+    },
+    {
+      "scenario": "writing",
+      "items": [
+        { "category": "routing", "title": "初稿走 Flash，定稿走强模型", "fit": "公众号、周报、营销长文", "models": ["qwen3.8-flash", "claude-sonnet-5.6"], "how": "提纲、素材整理、第一版交给 Qwen3.8 Flash；终稿的节奏、语气和删改交给 Claude Sonnet 5.6。", "cost": "≈1× + 20× 基线" },
+        { "category": "routing", "title": "短文案与长文分路", "fit": "标题/短帖 vs 深度长文", "models": ["glm-5.3-flash", "kimi-k3.2-flash"], "how": "短文案用 GLM-5.3-Flash 批量出；中长篇结构稿用 Kimi K3.2 Flash（价格低、长上下文）。", "cost": "≈0.7× / ≈1.3× 基线" },
+        { "category": "refine", "title": "草稿 → 风格改写 → 事实校对", "fit": "有事实要求的行业稿、教程", "models": ["qwen3.7-plus", "gemini-4-neon"], "how": "Qwen3.7 Plus 先写出信息完整但语气平的版本，Gemini Neon 只负责风格与删冗；事实由人工对照来源核对。", "cost": "≈3× + 30× 基线" },
+        { "category": "vote", "title": "两家同题各写一版再合并", "fit": "观点文、选题讨论", "models": ["qwen3.8-flash", "kimi-k3.2-flash"], "how": "同一命题两家各 300 字，人工挑出双方不同角度，合并成一篇而非二选一。", "cost": "≈2× 基线" },
+        { "category": "judge", "title": "强模型审「读者会不会划走」", "fit": "开头、标题、结尾钩子", "models": ["claude-sonnet-5.6", "gpt-6-luna"], "how": "先让便宜模型出 5 个开头，再让 Sonnet 5.6 按「首句是否给结论、有无信息增量」逐条打分，只改不改写。", "cost": "≈20×（仅审 5 段短文本，input 很小）" },
+        { "category": "fallback", "title": "拒稿/超长时切换与拆段", "fit": "长篇连载、系列稿件", "models": ["qwen3.8-flash", "qwen3.7-plus"], "how": "单次超长被截断时按章节拆段交给 Qwen3.7 Plus 分别续写，并人工统一人称与时间线。", "cost": "≈3×/段，总价取决于段数" },
+        { "category": "budget", "title": "素材压缩成卡片再写", "fit": "采访稿、资料汇编", "models": ["qwen3.7-flash", "qwen3.8-flash"], "how": "访谈逐字稿先让 Qwen3.7 Flash 压成「观点/金句/数据」卡片，写作阶段只带卡片不带全文。", "cost": "压缩 ≈0.3×，写作 ≈1× 基线" },
+        { "category": "compress", "title": "多份参考稿的差异表", "fit": "同题材多篇对标、爆款拆解", "models": ["kimi-k3.2-flash", "claude-sonnet-5.6"], "how": "Kimi K3.2 Flash 对多篇参考稿逐篇抽「结构/钩子/论据」成表，Sonnet 5.6 只看表给复刻建议。", "cost": "≈1–2×（表）+ 20×（建议）" }
+      ]
+    },
+    {
+      "scenario": "image",
+      "items": [
+        { "category": "routing", "title": "提示词起草与批量变体", "fit": "文生图/图生图的提示词工程（本榜单为文本模型按图像场景权重排序，不含图像生成模型）", "models": ["qwen3.8-flash", "gpt-6-luna"], "how": "常规提示词与 20 个变体交给 Qwen3.8 Flash 批量生成，英文提示词与风格词润色走 GPT-6 Luna。", "cost": "≈1× 基线" },
+        { "category": "routing", "title": "复杂画面描述升级强模型", "fit": "多主体、构图/光影关系复杂的需求", "models": ["claude-sonnet-5.6"], "how": "三主体以上或有明确镜头语言的描述，先让 Sonnet 5.6 改写为结构化提示词（主体/构图/光线/材质），再交生成工具。", "cost": "≈20× 基线（单次短输入）" },
+        { "category": "refine", "title": "先出短提示词，再扩写细部", "fit": "海报、封面、产品图", "models": ["qwen3.8-flash", "glm-5.3-flashx"], "how": "Flash 出主体 30 字提示，GLM-5.3-FlashX 扩写材质与风格词；生成后再把不满意处回填修改。", "cost": "≈2× 基线" },
+        { "category": "vote", "title": "三家各出提示词，人工挑", "fit": "对风格没把握的新题材", "models": ["qwen3.8-flash", "doubao-seed-2.0-lite", "gpt-6-luna"], "how": "三家各出 3 条，保底能有不同风格方向，人工只做选择不做从零构思。", "cost": "≈3× 基线" },
+        { "category": "judge", "title": "评审模型做「生成前检查」", "fit": "避免图里出现文字、手部、品牌等常见翻车", "models": ["claude-sonnet-5.6", "gemini-4-neon"], "how": "生成前让强模型按「是否含文字、是否多手指、是否有商标」清单审提示词，先改词再出图，省多次重生成。", "cost": "≈20–30× 基线/单条提示词；相对重生成更划算" },
+        { "category": "fallback", "title": "风格漂移时换模型重写", "fit": "同一组图要保持一致风格", "models": ["qwen3.8-flash", "qwen3.7-plus"], "how": "同一风格连出几张后偏移，用 Qwen3.7 Plus 固化为可复用的模板提示词，再回到 Qwen3.8 Flash 批量出。", "cost": "≈3× 模板，之后 ≈1×" },
+        { "category": "budget", "title": "模板化提示词库替代反复调用", "fit": "电商主图、节日海报等重复题材", "models": ["qwen3.8-flash"], "how": "一次性让 Flash 产出 10 套模板（主体+背景+光线+参数），以后只替换变量，不再每次调用模型。", "cost": "一次性 ≈1× 基线" },
+        { "category": "compress", "title": "长参考文案只留画面要素", "fit": "从长文/产品页提炼图需", "models": ["qwen3.7-flash", "qwen3.8-flash"], "how": "Qwen3.7 Flash 从长文中只抽「主体、场景、配色、情绪」四项，再喂给提示词模型，避免整页文案进提示。", "cost": "≈0.3× + 1× 基线" }
+      ]
+    },
+    {
+      "scenario": "video",
+      "items": [
+        { "category": "routing", "title": "脚本走 Flash，分镜走强档", "fit": "短视频脚本、口播稿 vs 多镜头分镜", "models": ["qwen3.8-flash", "kimi-k3.2-flash"], "how": "口播稿与标题交给 Qwen3.8 Flash 批量出；多镜头分镜与画面表交给 Kimi K3.2 Flash（长上下文）。", "cost": "≈1× + 1.3× 基线" },
+        { "category": "routing", "title": "按平台时长分流", "fit": "15–60 秒短视频 vs 5 分钟以上的中长视频", "models": ["doubao-seed-2.0-lite", "gpt-6-luna"], "how": "60 秒以内走 Doubao-Seed-2.0-lite（中文口播自然），中长视频解说走 GPT-6 Luna（英文资料多时）。", "cost": "≈1× 基线" },
+        { "category": "refine", "title": "逐字稿 → 口语化 → 字幕断句", "fit": "口播视频制作流水线", "models": ["qwen3.8-flash", "deepseek-flash", "glm-5.3-flashx"], "how": "Flash 出逐字稿，DeepSeek-Flash 改口语节奏，GLM-5.3-FlashX 做字幕断句，每步只改一个维度。", "cost": "≈1× + 2.5× + 1× ≈ 4.5× 基线" },
+        { "category": "vote", "title": "两家各写一版开头 3 秒", "fit": "完播率取决于前 3 秒的短视频", "models": ["qwen3.8-flash", "glm-5.3-flashx"], "how": "同一题目两家各写 3 个开头，人工挑最不像广告的那个，再补全正文。", "cost": "≈2× 基线" },
+        { "category": "judge", "title": "强模型的「反常识检查」", "fit": "避免脚本里出现明显胡编的事实", "models": ["gemini-4-neon", "claude-sonnet-5.6"], "how": "Gemini Neon 只做事实质疑（列出所有需要核实的陈述），Sonnet 5.6 只做风险表述改写；两者都不动结构。", "cost": "≈30× + 20× 基线（仅对脚本短文本）" },
+        { "category": "fallback", "title": "长文案切段与备用配音稿", "fit": "多集剧本、连载", "models": ["qwen3.7-plus", "kimi-k3.1-pro-highspeed"], "how": "长集脚本按场切段给 Qwen3.7 Plus，赶工时用 Kimi K3.1 Pro Highspeed 先输出可录版本。", "cost": "≈3× / ≈14× 基线" },
+        { "category": "budget", "title": "同系列复用结构模板", "fit": "系列化账号的稳定栏目", "models": ["qwen3.8-flash"], "how": "把已跑通的开头/中段/结尾结构固化为提示模板，每期只换主题与素材，单次调用量控制在 1k 输出以内。", "cost": "≈0.5–1× 基线/条" },
+        { "category": "compress", "title": "长素材压成「一屏分镜卡」", "fit": "长文改编短视频、直播切片", "models": ["qwen3.7-flash", "doubao-seed-2.0-pro"], "how": "Qwen3.7 Flash 把原始素材压成每 10 秒一张的分镜卡，Doubao-Seed-2.0-pro 负责卡与卡之间的连贯性检查。", "cost": "≈0.3× + 4.6× 基线" }
+      ]
+    },
+    {
+      "scenario": "office",
+      "items": [
+        { "category": "routing", "title": "文档整理/表格走 Flash，公文走强档", "fit": "会议纪要、表格清洗 vs 对外正式函件", "models": ["qwen3.8-flash", "doubao-seed-2.0-pro"], "how": "内部整理与表格转换交给 Qwen3.8 Flash；对外函件、合同要点用 Doubao-Seed-2.0-pro 起草再人工盖章。", "cost": "≈1× / ≈5× 基线" },
+        { "category": "routing", "title": "按办公套件生态分流", "fit": "深度集成 Office/飞书/企微的团队", "models": ["gpt-6.1-terra", "qwen3.8-flash"], "how": "需要插件、函数调用与表格工具的流程走 GPT-6.1 Terra（生态 90）；纯文本流转仍用 Qwen3.8 Flash。", "cost": "≈10× / ≈1× 基线" },
+        { "category": "refine", "title": "会议纪要两段式", "fit": "1 小时录音转写的长纪要", "models": ["qwen3.8-flash", "claude-sonnet-5.6"], "how": "Flash 先把转写稿整理成「议题/决议/待办」三段，Sonnet 5.6 只校对责任人与期限是否明确。", "cost": "≈1× + 20×（短输入）" },
+        { "category": "vote", "title": "金额与日期双模型核对", "fit": "报销、订票、合同金额", "models": ["qwen3.8-flash", "doubao-seed-2.0-lite"], "how": "涉及金额、日期、编号的抽取，两家分别输出结构化 JSON，字段完全一致才落库，不一致转人工。", "cost": "≈2× 基线" },
+        { "category": "judge", "title": "强模型当「合规审稿」", "fit": "对外公告、HR 通知、合同摘要", "models": ["gemini-4-neon", "gpt-6.2-sol"], "how": "Neon 按「事实、口径、风险词」审，Sol 按「格式与对称性」审，两次都只出问题清单不出改稿。", "cost": "≈30× + 20× 基线" },
+        { "category": "fallback", "title": "表格任务降级保留人工兜底", "fit": "批量发票、台账整理、OCR 后结构化", "models": ["qwen3.8-flash", "glm-5.3-flashx"], "how": "批量走 Flash，校验失败行转 GLM-5.3-FlashX 二次解析，仍失败则标记人工处理，不硬猜。", "cost": "≈1× 正常；异常行 ≈2×" },
+        { "category": "budget", "title": "批量任务切小模型 + 只回表", "fit": "上百封邮件的分类与要点提取", "models": ["doubao-seed-2.0-mini", "qwen3.7-flash"], "how": "分类用 Doubao-Seed-2.0-mini（0.2 元输入价），要点用 Qwen3.7 Flash；输出限定为固定列名，不写自然段。", "cost": "≈0.2–0.4× 基线/条" },
+        { "category": "compress", "title": "附件先摘要再进流程", "fit": "几十页的招投标文件、制度汇编", "models": ["qwen3.8-flash", "gpt-6.1-terra"], "how": "1M 上下文的 Flash 先按章节索引与摘要，后续任何问答只带命中章节原文，不重复塞全文。", "cost": "一次性索引 ≈2–3×，之后每次 ≈1× 基线" }
+      ]
+    },
+    {
+      "scenario": "study",
+      "items": [
+        { "category": "routing", "title": "即时答疑走 Flash，专题讲解走强档", "fit": "概念解释、作业题 vs 系统性专题", "models": ["qwen3.8-flash", "qwen3.7-plus"], "how": "一问一答用 Qwen3.8 Flash；需要串联多个概念时用 Qwen3.7 Plus 一次讲透，避免碎片化追问。", "cost": "≈1× / ≈3× 基线" },
+        { "category": "routing", "title": "数理/代码题分路", "fit": "数学推导、编程作业", "models": ["deepseek-flash", "qwen3.7-plus"], "how": "数学与算法推导走 DeepSeek-Flash（推理强且便宜），人文阅读与写作题走 Qwen3.7 Plus。", "cost": "≈2.5× / ≈3× 基线" },
+        { "category": "refine", "title": "先自己做再对照改错", "fit": "备考刷题、错题本", "models": ["qwen3.8-flash", "claude-haiku-5.5"], "how": "学习者先给出自己的解答，Flash 只批改与指出错因，Haiku 5.5 负责英文题面翻译与口语化重讲。", "cost": "≈2× 基线" },
+        { "category": "vote", "title": "同一题两家各解一次", "fit": "答案对错直接影响理解的题", "models": ["deepseek-flash", "qwen3.7-plus"], "how": "两家独立解题后对比中间步骤，步骤一致才视为正确；不一致时把分歧点交给人工或更强模型。", "cost": "≈5.5× 基线" },
+        { "category": "judge", "title": "强模型当阅卷人", "fit": "主观题、论文提纲、面试模拟回答", "models": ["claude-sonnet-5.6", "gpt-6-luna"], "how": "Sonnet 5.6 按评分点给出分档与缺分原因，GPT-6 Luna 负责英文表达纠错，两者分工不重叠。", "cost": "≈20× + 1× 基线" },
+        { "category": "fallback", "title": "长解释被截断时切换分段讲", "fit": "需要配图/例题的复杂概念", "models": ["qwen3.8-flash", "doubao-seed-2.0-lite"], "how": "主模型输出被截断时按「定义→例子→易错点」拆成三次短问，由 Doubao-Seed-2.0-lite 补例子。", "cost": "≈2–3× 基线，但质量比一次长输出稳" },
+        { "category": "budget", "title": "个人学习最省的用法", "fit": "长期自学的日常投入", "models": ["qwen3.7-flash", "gpt-6-luna"], "how": "日常提问用 Qwen3.7 Flash（输入 0.22 元），只在英文资料精读时切 GPT-6 Luna；提示里不带整本书。", "cost": "≈0.3–1× 基线/次" },
+        { "category": "compress", "title": "教材按章建「知识卡」", "fit": "整本教材、长篇讲义", "models": ["qwen3.7-flash", "qwen3.8-flash"], "how": "Qwen3.7 Flash 逐章抽定义、公式、例题成卡片，答疑时只带相关卡片与原文片段。", "cost": "建卡一次性 ≈0.3×/章，答疑 ≈1×" }
+      ]
+    },
+    {
+      "scenario": "search",
+      "items": [
+        { "category": "routing", "title": "快答案走低延迟 Flash，深挖走 Plus", "fit": "定义、翻译、查事实 vs 多源比较", "models": ["qwen3.8-flash", "glm-5.3-flashx"], "how": "一步可答的问题走 Qwen3.8 Flash（速度 88），需要串联多源信息的问题走 GLM-5.3-FlashX 或 Qwen3.7 Plus。", "cost": "≈1× / ≈3× 基线" },
+        { "category": "routing", "title": "带检索结果的问答走强模型", "fit": "RAG、联网检索后的总结", "models": ["gemini-3.5-flash-lite", "qwen3.7-plus"], "how": "Gemini 3.5 Flash-Lite 速度 88 且生态好，适合做检索前置筛选；最终整合答案交 Qwen3.7 Plus 统一口径。", "cost": "≈0.9× + 3× 基线" },
+        { "category": "refine", "title": "先宽召回再精排摘要", "fit": "内部知识库搜索", "models": ["qwen3.8-flash", "claude-sonnet-5.6"], "how": "Flash 对候选片段逐条打分给一句话摘要，Sonnet 5.6 只对 Top3 做最终合并与引用标注。", "cost": "≈1×（每条）+ 20×（仅 Top3）" },
+        { "category": "vote", "title": "双模型答案一致性检查", "fit": "时效性强、易错的资讯查询", "models": ["qwen3.8-flash", "doubao-seed-2.0-lite"], "how": "同一问题两家分别搜答，关键事实（数字、日期、人名）不一致时在回复里显式标「存疑」并给出各自来源。", "cost": "≈2× 基线" },
+        { "category": "judge", "title": "强模型审引用是否支持结论", "fit": "研究性检索、竞品调研", "models": ["claude-sonnet-5.6"], "how": "只把「结论 + 引用摘录」给 Sonnet 5.6，要求逐条回答「引用能否支持结论」，不能支持就删。", "cost": "≈20× 基线（短文本）" },
+        { "category": "fallback", "title": "检索为空时降级为直接回答", "fit": "长尾问题", "models": ["qwen3.8-flash", "gpt-6-luna"], "how": "检索无命中时自动切到无 RAG 模式，明确告知「未找到来源，以下为模型知识」，避免编造引用。", "cost": "≈1× 基线" },
+        { "category": "budget", "title": "查询重写压缩到 10 词内", "fit": "高并发搜索入口", "models": ["doubao-seed-2.0-mini", "qwen3.8-flash"], "how": "用 Doubao-Seed-2.0-mini 把口语问题改写成检索式（≤10 词），减少检索噪声与后续上下文长度。", "cost": "≈0.2× + 1× 基线" },
+        { "category": "compress", "title": "只送命中段落不送整页", "fit": "长网页、PDF 检索", "models": ["qwen3.8-flash"], "how": "按段落切分并只把命中段落（≤3 段）交给模型，长文档先做段落索引而非全文入提示。", "cost": "输入降到 1/4–1/8，单次 ≈0.3–1× 基线" }
+      ]
+    },
+    {
+      "scenario": "agent",
+      "items": [
+        { "category": "routing", "title": "规划走强档，执行步骤走 Flash", "fit": "多步任务：先拆解再逐步工具调用", "models": ["qwen3.8-flash", "gpt-6.1-terra"], "how": "任务拆解与工具选择给 GPT-6.1 Terra（生态 90，工具调用成熟）；每步的参数填充、结果回传处理交 Qwen3.8 Flash。", "cost": "规划 ≈10× + 执行每步 ≈1× 基线" },
+        { "category": "routing", "title": "长链路任务走强模型常驻", "fit": "持续数十步、状态复杂的自动化", "models": ["claude-sonnet-5.6", "gemini-3.8-flash"], "how": "需要长期保持状态与自纠错时，用 Claude Sonnet 5.6 或 Gemini 3.8 Flash 主循环，避免中途换模型丢上下文。", "cost": "≈7.7×–20× 基线/轮" },
+        { "category": "refine", "title": "便宜模型调工具，强模型做最后检查", "fit": "浏览器操作、表单填写、文件整理", "models": ["qwen3.8-flash", "deepseek-v4-pro"], "how": "执行阶段全程 Qwen3.8 Flash，关键节点（提交前、付款前、删除前）由 DeepSeek-V4-Pro 复核动作清单。", "cost": "≈1×（多步）+ 8.5×（单次复核）" },
+        { "category": "vote", "title": "双模型各自规划，取约束更全的", "fit": "有硬约束（预算、权限、截止时间）的自动化", "models": ["gpt-6.1-terra", "claude-sonnet-5.6"], "how": "两家各自给执行计划，人工只比较约束满足情况（权限、预算、依赖顺序），不比较文采。", "cost": "≈10× + 20× 基线（各一次规划）" },
+        { "category": "judge", "title": "评审模型守「危险动作」闸门", "fit": "会改动外部系统的 agent", "models": ["claude-sonnet-5.6", "gpt-6.2-sol"], "how": "所有写操作（发邮件、下单、删文件）先由评审模型按「是否可逆、是否越权、是否有确认」三问放行。", "cost": "≈20× 每次拦截（输入仅动作描述）" },
+        { "category": "fallback", "title": "工具失败/循环时切换与熔断", "fit": "API 超时、工具报错、死循环", "models": ["gpt-6.1-terra", "qwen3.8-flash", "kimi-k3.1-pro-highspeed"], "how": "主循环 Terra 连续 2 次工具失败后切 Kimi K3.1 Pro Highspeed 重试；同一动作重复 3 次直接熔断并报告人工。", "cost": "正常 ≈10×；切档 ≈14× 基线/轮" },
+        { "category": "budget", "title": "每步输出结构化 + 轮次预算", "fit": "长链自动化", "models": ["qwen3.8-flash", "gemini-3.5-flash-lite"], "how": "每步只允许输出 JSON 动作 + ≤100 字理由，设最大轮次（如 15 轮）与预算上限，超出即停并交总结。", "cost": "单步 ≈0.3–1× 基线；总价看轮数" },
+        { "category": "compress", "title": "工具结果只回传「变化量」", "fit": "多步检索、文件系统操作", "models": ["qwen3.8-flash", "gemini-3.8-flash"], "how": "工具返回的整页 HTML/大文件不进上下文，只保留 diff、字段与关键摘录；每 5 轮让模型把历史压成 3 行进度。", "cost": "上下文 ≈1/3–1/5，单轮 ≈0.4–1× 基线" }
+      ]
+    },
+    {
+      "scenario": "multimodal",
+      "items": [
+        { "category": "routing", "title": "图文理解走 Gemini Flash 档，纯文本走 Flash", "fit": "截图/图表问答 vs 纯文本处理", "models": ["gemini-3.8-flash", "qwen3.8-flash"], "how": "含图片、图表、截图的请求走 Gemini 3.8 Flash（生态 92），纯文本继续 Qwen3.8 Flash。", "cost": "≈7.7× / ≈1× 基线" },
+        { "category": "routing", "title": "文档解析按复杂度分流", "fit": "扫描 PDF、表格截图 vs 纯文字 PDF", "models": ["gpt-6.1-terra", "gemini-3.5-flash-lite"], "how": "复杂版面（多栏、表格）走 GPT-6.1 Terra；简单版面和低价值批量件交 Gemini 3.5 Flash-Lite。", "cost": "≈10× / ≈0.9× 基线" },
+        { "category": "refine", "title": "先 OCR/描述，再推理", "fit": "长图表、复杂截图", "models": ["gemini-3.5-flash-lite", "qwen3.7-plus"], "how": "先用轻模型把图像转成结构化文字（坐标/数据/文本），推理与结论交 Qwen3.7 Plus，避免长图反复进视觉模型。", "cost": "≈0.9× + 3× 基线" },
+        { "category": "vote", "title": "两家看图交叉确认", "fit": "票据、证件、药品等高风险识别", "models": ["gemini-3.8-flash", "gpt-6.1-terra"], "how": "两家分别抽取关键字段，一致才通过；不一致时人工复核，不设第三家兜底。", "cost": "≈7.7× + 10× 基线" },
+        { "category": "judge", "title": "评审模型审「抽取有没有脑补」", "fit": "合同/报告图像中的字段抽取", "models": ["claude-sonnet-5.6"], "how": "把抽取结果与原文摘录一起交给 Sonnet 5.6，要求标注哪些字段是无原文依据的推断。", "cost": "≈20× 基线" },
+        { "category": "fallback", "title": "识别失败转纯文本路径", "fit": "图像质量差、模糊、遮挡", "models": ["qwen3.8-flash", "claude-haiku-5.5"], "how": "视觉模型置信低或解析失败时，让用户补文字描述，切换到纯文本流程并保留原图链接。", "cost": "≈1× 基线" },
+        { "category": "budget", "title": "图片先缩放/裁剪再送", "fit": "高频批量截图处理", "models": ["gemini-3.5-flash-lite", "qwen-flash"], "how": "送入前裁掉无关区域并降分辨率，单图只保留题干/表格区域，可显著减少视觉 token。", "cost": "≈0.3–0.9× 基线/张" },
+        { "category": "compress", "title": "多图先压缩成文本索引", "fit": "几十页扫描件、整套图册", "models": ["gemini-3.8-flash", "qwen3.8-flash"], "how": "Gemini 3.8 Flash 逐页产出「标题/关键数字/一句话」，后续问答只带索引与命中页原图。", "cost": "索引 ≈7.7×/页，问答 ≈1×" }
+      ]
+    },
+    {
+      "scenario": "cost",
+      "items": [
+        { "category": "routing", "title": "能便宜就不升级", "fit": "一切非关键任务", "models": ["qwen3.7-flash", "qwen3.8-flash"], "how": "默认走全表最低价档之一 Qwen3.7 Flash（输入 0.22 元/百万），确认答不好再升级 Qwen3.8 Flash。", "cost": "≈0.2–0.3× 基线" },
+        { "category": "routing", "title": "按输出占比选模型", "fit": "长输出任务（摘要、翻译、扩写）", "models": ["glm-5.3-flash", "doubao-seed-2.0-mini"], "how": "输出长时优先选输出便宜的 GLM-5.3-Flash（输出 2.8 元）与 Doubao-Seed-2.0-mini（输出 2.0 元），混合价更低。", "cost": "≈0.3–0.7× 基线" },
+        { "category": "refine", "title": "全流程只用一档，最后人工过一遍", "fit": "预算极紧的个人/小团队", "models": ["qwen3.8-flash"], "how": "不引入强模型，靠「模板 + 少样本 + 人工复核」把 Qwen3.8 Flash 用到上限。", "cost": "≈1× 基线" },
+        { "category": "vote", "title": "只在金额差错代价高的地方双跑", "fit": "结算、报价、报销核对", "models": ["qwen3.8-flash", "doubao-seed-2.0-lite"], "how": "只对涉及金额的少数条目做两家并行，其余单跑；用「抽检比例」控制总成本。", "cost": "抽检 10% → 总价 ≈1.1× 基线" },
+        { "category": "judge", "title": "把评审当抽检而不是全检", "fit": "批量产出的质控", "models": ["claude-haiku-5.5", "qwen3.8-flash"], "how": "用便宜且快的 Claude Haiku 5.5 只抽检 5% 输出，问题率高再扩大抽检，而不是每篇都过强模型。", "cost": "抽检 5% ≈ 1× + 0.05×20× ≈ 2× 基线" },
+        { "category": "fallback", "title": "不可用时的同价备选", "fit": "价格敏感且要求可用性", "models": ["qwen3.7-flash", "qwen-flash", "doubao-seed-2.0-mini"], "how": "三家低价档互为备选，任一限流即切换，协议层做统一封装，不因单家涨价被锁死。", "cost": "≈0.2–0.3× 基线" },
+        { "category": "budget", "title": "压输出 + 去冗余输入 + 缓存提示", "fit": "高频调用场景", "models": ["qwen3.7-flash"], "how": "系统提示固定置前、重复示例只留 1 条、输出给硬上限；每周核对输出 token 占比，输出往往是成本大头。", "cost": "≈0.2× 或更低" },
+        { "category": "compress", "title": "长输入先删再送", "fit": "长对话、长文档的重复问答", "models": ["qwen3.7-flash", "glm-5.3-flash"], "how": "历史对话超 10 轮时由 Qwen3.7 Flash 压成要点清单，后续只带清单与新问题。", "cost": "压缩步骤 ≈0.2×，主流程输入降到 1/3" }
+      ]
+    }
+  ]
+}

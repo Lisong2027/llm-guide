@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-12-28T21:10:00+08:00",
+  "entries": [
+    {
+      "date": "2026-12-28",
+      "version": "0.4.0",
+      "type": "分数",
+      "summary": "cost 维度改口径：由人工打分改为 price_index 价格公式派生",
+      "detail": "cost = 100 − 12 × log2(混合价 / 25)，混合价 = 输入价 + 3 × 输出价（USD 按 7.2 折 CNY）；ranking.py 每次生成时重算并回写 models.json 的 scores.cost，rankings 与 models 不再可能不一致。rankings schema 0.4.0 / 算法 1.3.0。"
+    },
+    {
+      "date": "2026-12-28",
+      "version": "0.4.0",
+      "type": "数据源",
+      "summary": "API 抓取源扩至 8 家，模型增至 37 个",
+      "detail": "新增 OpenAI 4 / Anthropic 6 / 阿里云百炼 9 / 火山方舟 3 / 智谱 3，共 25 个模型；9 个抓取源（含 Gemini 文档源）在 GitHub Actions 上全部 robots_ok=true。订阅价另立 data/subscriptions.json（5 家 25 个个人套餐，人工核对，不参与排名）。"
+    },
+    {
+      "date": "2026-12-28",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "方案 1：policy 临时排除 25 个 confidence=low 占位模型",
+      "detail": "新增 25 个模型当时六维 50 占位、confidence=low，scenarios.json 设 policy.exclude.confidence=[\"low\"]，每条榜只留 12 个 medium 模型，页面用 excluded 折叠块列出被排除模型。"
+    },
+    {
+      "date": "2026-12-28",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "25 个模型补齐 context/privacy/四维 AI 初评并升 medium，policy 恢复全量上榜",
+      "detail": "context_window 按官方模型文档手填（无 null）；privacy 按 40+30+30 条款口径打分；effect/speed/stability/ecosystem 为 AI 初评（notes 带固定标注，fetch 周更保留）；confidence 升 medium、status 仍 pending；policy.exclude.confidence 改回 []，37 个模型全量上榜、11 榜各 37 条计分、excluded 0。"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：排名页面已上线，8 家厂商 API 价格已接入（第 6 步-扩展）。** `fetch_models.py` 从 8 家官方定价页 / 文档站抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个、OpenAI 4 个（gpt-6.3-astra / 6.2-sol / 6.1-terra / 6-luna）、Anthropic 6 个（Claude Opus 5.6 / 5.5、Sonnet 5.6 / 5.5 / 5、Haiku 5.5）、阿里云百炼 9 个（Qwen Max / Plus / Flash 系）、火山方舟 3 个（Doubao-Seed-2.0 pro / lite / mini）、智谱 3 个（GLM-5.4 / 5.3-Flash / 5.3-FlashX），共 37 个模型（2026-12-28）。37 个模型 `confidence` 均为 `medium`（价格/上下文来自官方页，其中新增 5 家 25 个模型的 `context_window` 已按官方模型文档补齐、`privacy` 按公开条款打分、`effect/speed/stability/ecosystem` 为 AI 初评待人工校准），`status` 均为 `pending`（benchmarks 待补、四维待校准）。`scenarios.json` 的 `policy.exclude.confidence=[]`，37 个模型全量上榜，每条榜 `excluded` 为 0。六维分中 `cost` 由 API 价格公式派生（`price_index`，每周随价格自动重算并回写 `models.json`），其余五维为初评、未接实测基准，`benchmarks` 为空（待人工补）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、订阅对比、模型库、场景权重说明），Hero 与底部导航均有入口。包月订阅价单列 `data/subscriptions.json`（方案 A：5 家厂商 25 个个人套餐，人工按官方页核对），`guide.html` 新增「订阅对比」区；订阅额度单位（Credits / 积分 / AFP）与 API 按量计费互不换算，不参与排名。
+> **当前阶段：排名页面已上线，8 家厂商 API 价格已接入（第 6 步-扩展）。** `fetch_models.py` 从 8 家官方定价页 / 文档站抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个、OpenAI 4 个（gpt-6.3-astra / 6.2-sol / 6.1-terra / 6-luna）、Anthropic 6 个（Claude Opus 5.6 / 5.5、Sonnet 5.6 / 5.5 / 5、Haiku 5.5）、阿里云百炼 9 个（Qwen Max / Plus / Flash 系）、火山方舟 3 个（Doubao-Seed-2.0 pro / lite / mini）、智谱 3 个（GLM-5.4 / 5.3-Flash / 5.3-FlashX），共 37 个模型（2026-12-28）。37 个模型 `confidence` 均为 `medium`（价格/上下文来自官方页，其中新增 5 家 25 个模型的 `context_window` 已按官方模型文档补齐、`privacy` 按公开条款打分、`effect/speed/stability/ecosystem` 为 AI 初评待人工校准），`status` 均为 `pending`（benchmarks 待补、四维待校准）。`scenarios.json` 的 `policy.exclude.confidence=[]`，37 个模型全量上榜，每条榜 `excluded` 为 0。六维分中 `cost` 由 API 价格公式派生（`price_index`，每周随价格自动重算并回写 `models.json`），其余五维为初评、未接实测基准，`benchmarks` 为空（待人工补）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / subscriptions / guides / changelog 五份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注，每个场景面板附组合模型使用攻略（`guides.json`，AI 草稿待复核）与变更日志（`changelog.json`））；`sw.js` 已开预缓存（HTML 网络优先回退缓存，静态资源缓存优先，版本化清理旧缓存）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、订阅对比、模型库、场景权重说明），Hero 与底部导航均有入口。包月订阅价单列 `data/subscriptions.json`（方案 A：5 家厂商 25 个个人套餐，人工按官方页核对），`guide.html` 新增「订阅对比」区；订阅额度单位（Credits / 积分 / AFP）与 API 按量计费互不换算，不参与排名。
 
 ## 目录
 
@@ -10,7 +10,7 @@
 index.html                     由 build_site.py 生成的排名页面（11 条场景榜单 + 置信度说明，含 manifest/SW 注册）
 guide.html                     由 build_site.py 生成的使用指南二级页（选型建议 / API 价格对比 / 订阅对比 / 模型库 / 场景说明）
 manifest.json                  PWA 清单
-sw.js                          Service Worker 空壳（不缓存 HTML/JSON）
+sw.js                          Service Worker（预缓存 index/guide/manifest/图标；HTML 网络优先回退缓存，静态资源缓存优先；版本化清理旧缓存）
 icons/                         icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png（180×180）
 archive/                       YYYY-MM-DD.html 归档快照（与当日首页同内容，相对路径 ../）
 data/
@@ -23,9 +23,13 @@ data/
   sources.schema.json          抓取源清单契约（JSON Schema draft 2020-12）
   subscriptions.json           订阅套餐清单（5 家厂商 25 个个人套餐，人工按官方页核对；不参与 API 价格与排名）
   subscriptions.schema.json    订阅套餐清单契约（JSON Schema draft 2020-12）
+  guides.json                  组合模型使用攻略（11 场景 × 7 类，AI 草稿待复核；成本为相对估算，含 cost_assumptions）
+  guides.schema.json           攻略数据契约（JSON Schema draft 2020-12）
+  changelog.json               变更日志（权重 / 模型 / 分数 / 数据源 四类）
+  changelog.schema.json        变更日志契约（JSON Schema draft 2020-12）
 scripts/
   ranking.py                   读 scenarios.json 全量场景复算综合分 → rankings.json；--verify 自洽校验
-  build_site.py                校验 models/sources → ranking → 校验 rankings → 渲染 index / 归档 / guide.html
+  build_site.py                校验 models/sources/subscriptions/guides/changelog → ranking → 校验 rankings → 渲染 index / 归档 / guide.html
   fetch_models.py              真实抓取：robots.txt → 限速/重试 → 解析 8 家定价页/文档 → 写回 models.json / sources.json
 .github/workflows/weekly.yml   每周一 04:00 UTC（北京时间 12:00）触发
 ```
@@ -324,17 +328,37 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 顶层 `updated_at`：清单最近更新时间（带时区）或 `null`。
 
+## data/guides.json 与 data/guides.schema.json（组合模型使用攻略）
+
+- 定位：每个场景的「七类组合用法」草稿，页面固定标 `AI 草稿 · 待复核`；只给用法，不改排名、不改评分。
+- 顶层字段：`schema_version`（当前 `0.1.0`）/ `updated_at` / `disclaimer`（须写明 AI 草稿待复核）/ `cost_assumptions[]` / `categories[]`（固定 7 类：`routing` 路由分发、`refine` 串联精修、`vote` 并行投票、`judge` 评审模型、`fallback` 失败降级、`budget` 成本控制、`compress` 上下文压缩）/ `guides[]`。
+- `guides[]` 每项 `{scenario, items[]}`：`scenario` 对应 `scenarios.json` 场景 id；`items[]` 每条 `{category, title, fit, models, how, cost}`——`category` ∈ `categories[].id`，`models` 为 1–3 个 `models.json` 里的模型 id（页面显示模型名，`title` 为 id）。
+- 覆盖约束（schema 管不了，由 `build_site.py` 的 `validate_guides_coverage()` 强制，不过退出 1）：11 场景各一条；每场景七类每类 1–3 条；`models` 必须存在于 `models.json`。当前 **11 场景 × 7 类，共 88 条**（每场景 8 条：routing 2 条，其余 6 类各 1 条）。
+- 成本口径：全是**相对基线的倍数估算**，不是报价，页面折叠在「成本估算假设」里。基线 = 当前各场景榜首 `Qwen3.8 Flash`（混合价 1.08 + 3×3.38 ≈ 11.2 元/百万 tokens）单次调用；token 假设 3k 输入 + 1k 输出；档次：便宜档 0.2–1× / 中档 3–8× / 强档 8–20× / 顶配（Opus 5.6 / Gemini Carbon / Neon / GPT-6.3 Astra）30–80×；未计入缓存折扣、批量折扣、重试与人工复核。价格周更后倍数只是量级，需人工复核。
+- 页面渲染：`render_strategy_block()` 按当前面板场景取对应 guides 条目，按 `categories` 顺序分组输出；无条目的类别不渲染；`disclaimer` 做成 `AI 草稿 · 待复核` 徽章 + 正文提示。
+- 维护：改 `guides.json` → `python scripts/build_site.py`（不触碰 ranking）。
+
+## data/changelog.json 与 data/changelog.schema.json（变更日志）
+
+- 顶层 `{schema_version（0.1.0）, updated_at, entries[]}`；每条 `{date（YYYY-MM-DD）, version（对应 rankings schema 版本）, type（权重 | 模型 | 分数 | 数据源）, summary（≤80 字）, detail}`。
+- 渲染：`render_changelog_block()` 按 `date` 倒序（同日保持文件顺序），每个场景面板附同一份全局日志。
+- 当前 4 条（2026-12-28 / `v0.4.0`）：①分数：cost 改 price_index 公式派生；②数据源：抓取源扩至 8 家、模型 37 个；③模型：方案 1 临时排除 25 个 low 占位；④模型：25 个模型补齐并升 medium、policy 恢复 `[]`。
+- 维护规则：改动 `scenarios.json`（权重）/ `models.json`（模型增删与评分）/ 公式 / 数据源时，同步追加一条；schema 或枚举不过 build 直接失败。
+
 ## 页面展示口径（置信度 / 状态 / MOCK）
 
-页面由 `build_site.py` 用 `models.json` + `rankings.json` 静态渲染，`index.html` 与 `archive/YYYY-MM-DD.html` 内容同源：
+页面由 `build_site.py` 用 `models.json` + `rankings.json` + `guides.json` + `changelog.json` 静态渲染，`index.html` 与 `archive/YYYY-MM-DD.html` 内容同源：
 
 - **榜单头部**：固定文案 `榜单置信度：<level>（含 N 个低置信模型）`。`level` 取榜单的 `confidence`（上榜模型最低档，保守口径）；`N` 是该榜 `scores` 里模型自身 `confidence = low` 的个数（被排除的模型不算）。N 为 0 时括号写「不含低置信模型」。下一行小字点名是哪几个模型把榜单压到 low，并提示去看卡片上的模型置信度徽章。当前 37 个模型全为 `medium`，11 条榜均为「榜单置信度：medium（不含低置信模型）」，各榜 37 条计分。`policy` 排除数为 0 时面板底部不渲染 `excluded` 折叠块；需要排除时（>5 个）用 `<details class="excluded">` 折叠列出「已排除 N 个…」明细（≤5 个全文平铺），每条格式「模型名（confidence=low，status=pending）」。
 - **模型卡片**：每张卡片单独显示 `<模型名> · 模型置信度：high|medium|low` 徽章（取 `models.json` 该模型自己的 `confidence`，不随榜单变）和状态徽章：`pending` 显示 `status=pending · 待核实`，`verified` 显示 `status=verified`。当前 37 个模型均为 `pending` + `medium`：原 3 家 12 个 notes 尾句为「价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补」，新增 5 家 25 个 notes 尾句为「scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补」（`fetch_models.py` 的 `AI_NOTE` 会在周更时保留这条标注，不被通用尾注覆盖）。
 - **来源 MOCK 占位**：`build_site.py` 的 `is_mock_url()` 判定——URL host 为 `example.com` 或 `*.example.com`，或路径含 `/mock/`。命中的来源行加「MOCK 占位」徽章，所在模型卡片再加「来源：MOCK 占位」徽章（原 Hero 区「MOCK 数据」标签已随真实数据接入移除）；真实抓取把 `sources[].url` 换成真实网址后，这些标注自动消失，无需改模板。当前 37 个模型来源均为真实 URL，页面已无 MOCK 徽章。
 - **顶部 sticky bar**：版本号（`v{rankings.json 的 schema_version}`，当前 `v0.4.0`，悬停提示含算法版本）、最后成功更新时间（`<time id="last-updated">`，取 `rankings.json` 的 `updated_at`，不是 build 时间）、搜索框（按模型名 / 厂商过滤**当前场景**卡片，忽略大小写与首尾空格）、国家/地区筛选（全部 / 国内 `country=CN` / 国外 = 其余）。筛选状态在切换场景 tab 后保留并作用于新场景；无匹配时显示「当前筛选下没有匹配的模型」。
 - **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
-- **每个场景面板的占位区**（排名与 excluded 下方，不生成真实内容）：`组合模型使用攻略`（TODO：路由分发 / 串联精修 / 并行投票 / 评审模型 / 失败降级 / 成本控制 / 上下文压缩）、`变更日志`（TODO：读 changelog）、`归档入口`（链接到相对路径 `./archive/`，归档页为 `../archive/`）。
-- **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略占位）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应占位块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
+- **每个场景面板的附加区**（排名与 excluded 下方，由数据渲染）：
+  - `组合模型使用攻略`：读 `data/guides.json`，按当前场景渲染七类（路由分发 `routing` / 串联精修 `refine` / 并行投票 `vote` / 评审模型 `judge` / 失败降级 `fallback` / 成本控制 `budget` / 上下文压缩 `compress`），每条显示标题、模型徽章（`models.json` 里的模型名，`title` 为模型 id）、适合任务 / 用法 / 成本；头部固定 `AI 草稿 · 待复核` 徽章 + `disclaimer` 原文 + 可折叠的「成本估算假设」（`cost_assumptions`）。当前每场景 7 类共 8 条，11 场景共 88 条。
+  - `变更日志`：读 `data/changelog.json`，按 `date` 倒序（同日保持文件顺序）渲染 `date / type / version / summary / detail`；当前 4 条（price_index 口径、8 家扩展、方案 1 临时排除、恢复全量并补全 25 模型）。
+  - `归档入口`：链接到相对路径 `./archive/`，归档页为 `../archive/`。
+- **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略块）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
 - **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
 - **单模型通吃说明（2026-12-28，恢复 37 模型全量上榜后更新）**：`policy.exclude.confidence=[]` 恢复全量上榜后，11 条榜单 top1 仍为同一模型 `qwen3.8-flash`（`general` 90.8、`cost` 100.0、`coding` 90.5、`writing` 89.7、`image` 90.0、`video` 90.7、`office` 89.6、`study` 91.0、`search` 91.1、`agent` 89.8、`multimodal` 90.5）。两个原因叠加：①`cost` 榜 9 个模型并列 100.0（混合价 ≤25 元触顶），按 `tie_breaker` 的 `effect:desc` 由 `effect` 初评最高的 `qwen3.8-flash`（87）胜出；②其 `effect` 87 是 AI 初评，与前几名（`doubao-seed-2.0-lite` 86、`glm-5.3-flashx` 86、`glm-5.3-flash` 85）差距极小，而 `cost` 0.27–0.30 的权重让低价模型整体占优（`effect` 与 `cost` 在 25 个新模型上相关系数 -0.84，但 `effect` 初评与输入价正相关 +0.66，未按「便宜就给高 effect」打分）。这不代表真实效果差距，benchmarks 与人工校准后需重排；「方案 1 排除低置信模型」解决的是占位分问题，没有解决初评共线问题，页面「置信度与来源怎么看」面板在 11 榜 top1 全相同时仍显示「单模型通吃提示」。
 
@@ -343,16 +367,18 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 1. 读 `data/models.schema.json` 校验 `data/models.json`，不过直接退出 1（此时不写任何文件）
 2. 读 `data/sources.schema.json` 校验 `data/sources.json`，不过退出 1
 3. 读 `data/subscriptions.schema.json` 校验 `data/subscriptions.json`，不过退出 1
-4. 调用 `ranking.py` 复算并写入 `data/rankings.json`（权重归一化日志输出到 stderr）
-5. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过退出 1（不生成任何页面）
-6. 以 `rankings.json` 的 `updated_at` 作为构建时刻，用 `models.json` + `rankings.json` 渲染 `index.html` 与 `archive/YYYY-MM-DD.html`（北京日期；原占位模板已移除）：
+4. 读 `data/guides.schema.json` 校验 `data/guides.json`，再跑 `validate_guides_coverage()`（11 场景各一条、七类每类 1–3 条、`models[].id` 必须存在于 `models.json`），不过退出 1
+5. 读 `data/changelog.schema.json` 校验 `data/changelog.json`，不过退出 1
+6. 调用 `ranking.py` 复算并写入 `data/rankings.json`（权重归一化日志输出到 stderr）
+7. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过退出 1（不生成任何页面）
+8. 以 `rankings.json` 的 `updated_at` 作为构建时刻，用 `models.json` + `rankings.json` + `guides.json` + `changelog.json` 渲染 `index.html` 与 `archive/YYYY-MM-DD.html`（北京日期；原占位模板已移除）：
    - 顶部 sticky bar（版本号 / 最后成功更新时间 / 搜索框 / 国内国外筛选）——时间取 `rankings.json` 的 `updated_at`
    - Hero 区：综合榜 Top1 与性价比榜 Top1 推荐卡（`general` / `cost` 第 1 名）
    - 「置信度与来源怎么看」说明面板
-   - 场景 tabs + 11 个场景面板（头部文案、权重、技术字段、模型卡片、excluded、攻略/变更日志/归档三个占位区）
+   - 场景 tabs + 11 个场景面板（头部文案、权重、技术字段、模型卡片、excluded、攻略/变更日志/归档三个附加区）
    - 「关于」区块与底部固定导航（榜单 / 攻略 / 指南 / 归档 / 关于）
-7. 渲染 `guide.html`（二级页，位于仓库根，`base="./"`）：选型建议、API 价格对比、订阅对比、模型库、场景与权重说明；纯静态不加 JS，`archive/` 不生成指南副本，归档页/首页的「指南」入口都指向这份当前版本
-8. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档
+9. 渲染 `guide.html`（二级页，位于仓库根，`base="./"`）：选型建议、API 价格对比、订阅对比、模型库、场景与权重说明；纯静态不加 JS，`archive/` 不生成指南副本，归档页/首页的「指南」入口都指向这份当前版本
+10. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档
 
 ## 使用指南页（guide.html）
 
@@ -459,10 +485,13 @@ python -m http.server 8000          # 在仓库根目录执行
 - 每周一北京时间 12:00（UTC `cron: 0 4 * * 1`）由 GitHub Actions 自动运行：`fetch_models.py`（真实抓取 8 家官方定价页）→ `ranking.py --verify` → `build_site.py` → 有 diff 才 commit / push。
 - 手动触发：GitHub 仓库 Actions 页 → weekly →「Run workflow」（`workflow_dispatch`）。
 - 每次更新都会生成当日快照 `archive/YYYY-MM-DD.html`，首页底部有入口。
-- `sw.js` 为空壳，不缓存 HTML/JSON；页面更新后刷新即可看到新版本，不会被旧缓存卡住。
+- `sw.js` 已开预缓存：`CACHE_VERSION = "v0.4.0-2026-12-28"`，预缓存 `./`、`./index.html`、`./guide.html`、`./manifest.json` 与 4 个图标（`archive/` 不预缓存）；activate 时删除同前缀旧缓存。HTML 导航网络优先、失败回退缓存（再回退 `./index.html`）；静态资源缓存优先。首页注册处监听 `controllerchange`，检测到新版本时弹出「有新版本，点此刷新」按钮（不自动刷新）。
+- 发版或改静态资源时**必须递增 `sw.js` 的 `CACHE_VERSION`**，否则手机端会继续用旧缓存；`index.html`/`guide.html` 本身是网络优先，更新后刷新即可看到新版。
+- 本地验证（Edge + Playwright，2026-12-28）：`python -m http.server 8123` 下加载首页→预缓存 8 项齐全（`caches.keys()` 仅 `llm-guide-v0.4.0-2026-12-28`）；断网 reload 首页与 `guide.html` 均从缓存渲染（Hero、攻略 7 类×11 面板、变更日志 4 条都在）；伪造 `llm-guide-v0.0.1-old` 后重装 SW，旧缓存被清、`other-app-cache` 等其他前缀缓存保留。
 
 ## 下一步（待实现）
 
 1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；新增 5 家 25 个的 `effect/speed/stability/ecosystem` 为 AI 初评待人工校准；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 11/11 榜 top1 均为 `qwen3.8-flash`（`general` 90.8，`cost` 榜 9 个并列 100.0 按 `effect` 初评取最高），正是这一缺口的直接体现（见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
 2. `fetch_models.py`：8 家 API 抓取源已接入（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱已补）；订阅价已独立为 `data/subscriptions.json`（方案 A，5 家 25 个套餐，人工核对，`guide.html` 已有「订阅对比」区）；25 个模型的 `context_window` 与 `privacy` 已补（见上节）；剩余：订阅价定期人工复核（或对稳定来源接自动抓取）、更多厂商、`benchmarks` 与四维人工校准
-3. `sw.js`：补预缓存清单与版本清理（当前为空壳，不缓存）
+3. `guides.json`（88 条，AI 草稿）与 `changelog.json`（4 条）待人工复核；`sw.js` 预缓存已上线，后续改静态资源记得递增 `CACHE_VERSION`。
+4. 单模型通吃风险（11/11 榜 top1 为 `qwen3.8-flash`）：下一轮二选一——重做 25 个模型的 `effect` 初评使其与价格解耦，或接 benchmark 替换人工分；本轮已确认 README 如实披露，不动分数与权重。

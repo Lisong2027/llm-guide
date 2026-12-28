@@ -142,6 +142,27 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .todo-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;}
 .todo-list li{font-size:11.5px;line-height:1.5;color:var(--muted);padding:3px 9px;border-radius:8px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);}
 .extra-link{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(103,232,249,.3);}
+.badge-ai{color:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4);}
+.gd-cats{margin-top:8px;display:grid;gap:10px;}
+.gd-cat h4{margin:0;font-size:12.5px;color:var(--cyan);letter-spacing:.02em;}
+.gd-desc{margin:2px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.gd-items{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;}
+.gd-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+.gd-title{display:block;font-size:12.5px;line-height:1.5;}
+.gd-models{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;}
+.gd-model{font-size:10.5px;line-height:1.5;padding:1px 7px;border-radius:999px;color:#a5b4fc;background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.3);}
+.gd-line{margin:5px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;}
+.gd-k{display:inline-block;margin-right:5px;font-size:10.5px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:0 4px;}
+.gd-cost{color:#fcd34d;}
+.gd-assume{margin-top:8px;font-size:11px;color:var(--faint);line-height:1.65;}
+.gd-assume summary{cursor:pointer;color:var(--muted);}
+.gd-assume ul{margin:5px 0 0;padding-left:16px;}
+.cl-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;}
+.cl-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+.cl-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--faint);}
+.cl-type{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
+.cl-sum{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;}
+.cl-detail{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;}
 .anchor{display:block;height:0;scroll-margin-top:128px;}
 .about{margin-top:22px;padding:14px 16px;scroll-margin-top:128px;}
 .about h2{margin:0 0 6px;font-size:14px;}
@@ -230,7 +251,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 
 <section class="g-sec glass" id="picks">
   <h2>选型建议</h2>
-  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（已排除低置信占位模型）；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
+  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（只取榜单内模型，被 policy 排除的不参与）；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
   <div class="rec-grid"><a class="rec-card" href="./index.html#general"><span class="rec-kicker">效果最强</span><b class="rec-name">Gemini Carbon</b><span class="rec-val">效果 97 分</span><span class="rec-link">看综合榜 →</span></a><a class="rec-card" href="./index.html#cost"><span class="rec-kicker">性价比最高</span><b class="rec-name">Qwen3.8 Flash 等 9 个</b><span class="rec-val">性价比 100 分</span><span class="rec-link">看性价比榜 →</span></a><a class="rec-card" href="#price-table"><span class="rec-kicker">输入价最低</span><b class="rec-name">Doubao-Seed-2.0-mini</b><span class="rec-val">¥0.2 / 百万 tokens</span><span class="rec-link">看价格对比 ↓</span></a><a class="rec-card" href="#models"><span class="rec-kicker">上下文最长</span><b class="rec-name">GPT-6.3 Astra 等 4 个</b><span class="rec-val">1,050,000 tokens</span><span class="rec-link">看模型库 ↓</span></a><a class="rec-card" href="./index.html#search"><span class="rec-kicker">速度最快</span><b class="rec-name">Doubao-Seed-2.0-mini / GLM-5.3-FlashX</b><span class="rec-val">速度 89 分</span><span class="rec-link">看搜索榜 →</span></a><a class="rec-card" href="./index.html#writing"><span class="rec-kicker">稳定性最好</span><b class="rec-name">Gemini Carbon / Gemini Neon</b><span class="rec-val">稳定性 86 分</span><span class="rec-link">看写作榜 →</span></a><a class="rec-card" href="./index.html#agent"><span class="rec-kicker">生态最好</span><b class="rec-name">Gemini Carbon 等 5 个</b><span class="rec-val">生态 92 分</span><span class="rec-link">看智能体榜 →</span></a><a class="rec-card" href="./index.html#study"><span class="rec-kicker">隐私最佳</span><b class="rec-name">Qwen4 Max 等 22 个</b><span class="rec-val">隐私 100 分</span><span class="rec-link">看学习榜 →</span></a></div>
   <h3>按场景推荐的榜首</h3>
   <div class="table-wrap"><table class="g-table"><thead><tr><th>场景（点击看榜）</th><th>榜首模型</th><th class="num">总分</th></tr></thead><tbody><tr><td><a href="./index.html#general">综合</a><span class="td-sub">general</span></td><td>Qwen3.8 Flash</td><td class="num">90.8</td></tr><tr><td><a href="./index.html#coding">编码</a><span class="td-sub">coding</span></td><td>Qwen3.8 Flash</td><td class="num">90.5</td></tr><tr><td><a href="./index.html#writing">写作</a><span class="td-sub">writing</span></td><td>Qwen3.8 Flash</td><td class="num">89.7</td></tr><tr><td><a href="./index.html#image">图像</a><span class="td-sub">image</span></td><td>Qwen3.8 Flash</td><td class="num">90.0</td></tr><tr><td><a href="./index.html#video">视频</a><span class="td-sub">video</span></td><td>Qwen3.8 Flash</td><td class="num">90.7</td></tr><tr><td><a href="./index.html#office">办公</a><span class="td-sub">office</span></td><td>Qwen3.8 Flash</td><td class="num">89.6</td></tr><tr><td><a href="./index.html#study">学习</a><span class="td-sub">study</span></td><td>Qwen3.8 Flash</td><td class="num">91.0</td></tr><tr><td><a href="./index.html#search">搜索</a><span class="td-sub">search</span></td><td>Qwen3.8 Flash</td><td class="num">91.1</td></tr><tr><td><a href="./index.html#agent">智能体</a><span class="td-sub">agent</span></td><td>Qwen3.8 Flash</td><td class="num">89.8</td></tr><tr><td><a href="./index.html#multimodal">多模态</a><span class="td-sub">multimodal</span></td><td>Qwen3.8 Flash</td><td class="num">90.5</td></tr><tr><td><a href="./index.html#cost">性价比</a><span class="td-sub">cost</span></td><td>Qwen3.8 Flash</td><td class="num">100.0</td></tr></tbody></table></div>

@@ -1,13 +1,92 @@
-// Service Worker 空壳：不拦截请求、不缓存 HTML/JSON，避免旧页面卡缓存。
-// 后续再接预缓存清单、离线回退与版本化清理。
+// Service Worker：预缓存壳资源 + 版本化清理；HTML 网络优先（回退缓存），静态资源缓存优先。
+// 改 index/guide/manifest/图标 或发布新版时，递增 CACHE_VERSION（旧缓存会在 activate 时清掉）。
+var CACHE_PREFIX = "llm-guide-";
+var CACHE_VERSION = "v0.4.0-2026-12-28";
+var CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
+
+// 预缓存清单：archive/ 归档快照不预缓存（按需走网络）。
+var PRECACHE = [
+  "./",
+  "./index.html",
+  "./guide.html",
+  "./manifest.json",
+  "./icons/icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/apple-touch-icon.png"
+];
+
 self.addEventListener("install", function (e) {
-  self.skipWaiting();
+  e.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then(function (cache) {
+        return cache.addAll(
+          PRECACHE.map(function (url) {
+            return new Request(url, { cache: "reload" });
+          })
+        );
+      })
+      .then(function () {
+        return self.skipWaiting();
+      })
+  );
 });
 
 self.addEventListener("activate", function (e) {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    caches
+      .keys()
+      .then(function (keys) {
+        return Promise.all(
+          keys.map(function (key) {
+            if (key.indexOf(CACHE_PREFIX) === 0 && key !== CACHE_NAME) {
+              return caches.delete(key);
+            }
+          })
+        );
+      })
+      .then(function () {
+        return self.clients.claim();
+      })
+  );
 });
 
 self.addEventListener("fetch", function (e) {
-  /* 空壳：不拦截，交给网络 */
+  var req = e.request;
+  if (req.method !== "GET") return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  var accept = req.headers.get("accept") || "";
+  if (req.mode === "navigate" || accept.indexOf("text/html") !== -1) {
+    e.respondWith(networkFirst(req));
+  } else {
+    e.respondWith(cacheFirst(req));
+  }
 });
+
+// HTML：网络优先，失败时回退到本页缓存，再回退到预缓存的首页。
+function networkFirst(req) {
+  return fetch(req).catch(function () {
+    return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      return hit || caches.match("./index.html");
+    });
+  });
+}
+
+// 静态资源（图标 / manifest 等）：缓存优先，未命中走网络并写入当前版本缓存。
+function cacheFirst(req) {
+  return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+    if (hit) return hit;
+    return fetch(req).then(function (res) {
+      if (res && res.ok && res.type === "basic") {
+        var copy = res.clone();
+        caches.open(CACHE_NAME).then(function (cache) {
+          cache.put(req, copy);
+        });
+      }
+      return res;
+    });
+  });
+}

@@ -2,7 +2,7 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：骨架 + 第 2 步（排名计算）。** 数据仍是 3 条 MOCK 占位，无真实指南内容。`ranking.py` 已能按场景权重复算排名；`build_site.py` 会校验数据、调 ranking、生成归档占位并更新时间戳；`fetch_models.py` 仍是占位。
+> **当前阶段：骨架 + 排名框架修补完成。** 数据仍是 3 条 MOCK 占位，无真实指南内容。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking、生成归档占位并更新时间戳；`fetch_models.py` 仍是占位。
 
 ## 目录
 
@@ -15,13 +15,14 @@ archive/                       YYYY-MM-DD.html 归档（build_site.py 生成的�
 data/
   models.json                  模型数据（3 条 MOCK，含六维 scores）
   models.schema.json           模型数据契约（JSON Schema draft 2020-12）
-  scenarios.json               场景 + 权重（general 默认；coding 演示覆盖）
-  rankings.json                ranking.py 产出（rankings = 场景综合榜；cost_board = 性价比榜；excluded = 未上榜）
+  scenarios.json               全量场景（10 个使用场景 + cost）+ 权重覆盖 + policy
+  rankings.json                ranking.py 产出（schema_version/updated_at + rankings[]）
   rankings.schema.json         榜单数据契约（JSON Schema draft 2020-12）
-  sources.json                 抓取源清单（占位）
+  sources.json                 抓取源清单（占位：空数组）
+  sources.schema.json          抓取源清单契约（JSON Schema draft 2020-12）
 scripts/
-  ranking.py                   按场景权重复算综合分 → rankings.json
-  build_site.py                校验 models → ranking → 校验 rankings → 归档占位 → 更新时间戳
+  ranking.py                   读 scenarios.json 全量场景复算综合分 → rankings.json
+  build_site.py                校验 models/sources → ranking → 校验 rankings → 归档占位 → 更新时间戳
   fetch_models.py              抓取入口（占位；文件头写明 robots.txt 等契约）
 .github/workflows/weekly.yml   每周一 04:00 UTC（北京时间 12:00）触发
 ```
@@ -30,11 +31,37 @@ scripts/
 
 ```bash
 pip install jsonschema                     # 本地需要（Actions 里自动装）
-python scripts/ranking.py                  # 全部：各场景综合榜 + cost_board
-python scripts/ranking.py --only cost      # rankings 为空，只生成 cost_board（可空格/逗号分隔多个）
+python scripts/ranking.py                  # 全量场景（11 条榜）
+python scripts/ranking.py --only general   # 只生成指定场景（可空格/逗号分隔多个）
+python scripts/ranking.py --only cost      # 只生成性价比场景
 python scripts/build_site.py               # 校验 → 排名 → 归档占位 → 更新 index 时间戳
 python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 ```
+
+## 场景清单（data/scenarios.json）
+
+`rankings[]` 的顺序与 `scenarios.json` 的 `scenarios` 数组一致。表中权重为补齐 / 归一化后的最终权重，六列顺序固定为 **effect / cost / speed / stability / ecosystem / privacy**：
+
+| 场景 id | 名称 | 最终权重（effect / cost / speed / stability / ecosystem / privacy） | 备注 |
+| --- | --- | --- | --- |
+| `general` | 综合 | 0.45 / 0.30 / 0.08 / 0.08 / 0.06 / 0.03 | 不写权重，完全用默认 |
+| `coding` | 编码 | 0.38 / 0.27 / 0.18 / 0.08 / 0.06 / 0.03 | 只写 3 维，补齐后恰好合计 1 |
+| `writing` | 写作 | 0.48 / 0.22 / 0.08 / 0.10 / 0.08 / 0.04 | 写全六维 |
+| `image` | 图像 | 0.52 / 0.24 / 0.10 / 0.07 / 0.05 / 0.02 | 写全六维 |
+| `video` | 视频 | 0.50 / 0.28 / 0.09 / 0.06 / 0.04 / 0.03 | 写全六维 |
+| `office` | 办公 | 0.35 / 0.25 / 0.10 / 0.15 / 0.12 / 0.03 | 写全六维 |
+| `study` | 学习 | 0.40 / 0.30 / 0.06 / 0.10 / 0.08 / 0.06 | 写全六维 |
+| `search` | 搜索 | 0.44 / 0.32 / 0.104 / 0.064 / 0.048 / 0.024 | 只写 3 维，补齐后合计 1.25 → 归一化 |
+| `agent` | 智能体 | 0.42 / 0.24 / 0.10 / 0.10 / 0.11 / 0.03 | 写全六维 |
+| `multimodal` | 多模态 | 0.45 / 0.27 / 0.08 / 0.07 / 0.09 / 0.04 | 写全六维 |
+| `cost` | 性价比 | 0.00 / 1.00 / 0.00 / 0.00 / 0.00 / 0.00 | 只看 cost 维度，写全六维 |
+
+> 需求原话写「完整场景清单（10 个）」但列了 11 个名字：前 10 个是使用场景，`cost` 是性价比场景，一并放进 `scenarios.json`，共 11 条，全部由 `scenarios.json` 驱动生成，`ranking.py` 里没有任何硬编码的 cost 榜逻辑。
+
+`data/scenarios.json` 顶层结构：`{ policy, scenarios[] }`。
+
+- `scenarios[]` 每项：`id`（slug，必填，唯一）、`name`（必填）、`description`（可选）、`weights`（可选，可只写要覆盖的维度；不写或 `{}` 等于全用默认）
+- `policy`：排除与降权配置，**默认全空 = 不排除、不降权**，详见下方「排除与降权（policy）」
 
 ## 评分与排名公式
 
@@ -49,14 +76,51 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 对每个场景、每个模型：
 
 1. 加权分 `weighted[d] = round(raw[d] × w[d], 4)`（Decimal 计算，HALF_UP 四舍五入）
-2. 综合分 `total = round(Σ_d weighted[d], 1)`（六维加权分求和后保留 1 位小数）
-3. 排名：按 `tie_breaker` 链逐级比较——`total` 降序 → `cost` 原始分降序 → `effect` 原始分降序 → `id` 字典序升序；`rank` 从 1 连续编号
-4. `computed_at`：本次计算时刻（北京时间 ISO 8601）
+2. 基础总分 `base_total = round(Σ_d weighted[d], 1)`；若该模型命中降权系数 `f`，最终 `total = round(base_total × f, 1)`，未命中时 `f = 1` 即 `total = base_total`
+3. 排名：按 `tie_breaker` 链逐级比较（见下），`rank` 从 1 连续编号
+4. `computed_at`：本次计算时刻（北京时间 ISO 8601，同一次生成所有榜单共用）
 
-**算法与可复现性字段**（`rankings[]` 每条榜单自带；顶层 `cost_board` 不带这些字段，它固定权重 `{cost: 1.0}`，排序仍走同一条 `tie_breaker` 链）：
+### 权重补齐与归一化规则
 
-- `algorithm_version`：算法版本，`scripts/ranking.py` 的 `ALGORITHM_VERSION`（当前 `1.1.0`）。加权、取整、并列或排名规则有任何变化时递增（1.1.0：并列规则由「仅 id 升序」改为 `tie_breaker` 链）。
-- `weights_hash`：权重指纹 `sha256:<hex>`，只取决于权重数值本身（与场景名、模型、时间无关），用于核对两条榜是否用了同一套权重、以及历史榜单权重是否被改过。算法：
+1. 取默认权重，用场景 `weights` 里写出的维度覆盖对应项，**未写的维度沿用默认权重**（`general` 的 `weights: {}` 即全默认）。
+2. 校验：未知维度、负权重、六维合计 ≤ 0 直接报错、退出 1、不写文件。
+3. 合并后用 Decimal 求六维合计 `S`：
+   - `|S − 1| ≤ 1e-6`：直接使用，不写日志；
+   - `|S − 1| > 1e-6`：每一项除以 `S` 做比例归一化，结果量化到 9 位小数（HALF_UP），并向 stderr 写日志：`[ranking] WARNING 场景 search 权重合计=1.25，与 1 相差超过 1e-6，已按比例归一化`。
+4. 归一化后再断言 `sum(weights) == 1`（容差 1e-6），仍不满足则报错退出 1。
+5. `weights_hash` 基于**补齐/归一化之后**的最终权重计算。
+
+注意：`cost` 场景必须把六维写全（`cost: 1.0`，其余 `0.0`）。如果只写 `{"cost": 1.0}`，其余五维会被默认权重补齐，合计 1.45 再归一化后 `cost` 只剩约 0.69，不再是纯性价比榜。
+
+例（`search`）：写 `{effect: 0.55, cost: 0.40, speed: 0.13}`，补齐默认的 stability 0.08 / ecosystem 0.06 / privacy 0.03，合计 1.25 → 各项 ÷ 1.25 → `0.44 / 0.32 / 0.104 / 0.064 / 0.048 / 0.024`。
+
+### tie_breaker 规则
+
+`tie_breaker` 是并列时的排序键链，按顺序逐级比较，前一级分出胜负即停止。当前固定为：
+
+```json
+["total:desc", "cost:desc", "effect:desc", "id:asc"]
+```
+
+- 先比 `total` 降序；相同则比 `cost` **原始分** 降序；再相同比 `effect` 原始分降序；最后按模型 `id` 字典序升序。
+- 规则格式 `字段:方向`：字段可以是 `total`、`id` 或任一维度名（`effect` / `cost` / `speed` / `stability` / `ecosystem` / `privacy`，取该维度的 `raw` 原始分）；方向只能是 `asc` 或 `desc`。
+- 实现：`ranking.py` 的 `sort_rows()` 从链尾往链头逐轮做稳定排序，等价于多关键字排序；非法规则（未知字段、缺方向、方向拼错）抛 `ValueError`。
+- 适用范围：每一条榜单（含 `cost` 场景）都用同一条链。`cost` 场景 `total` 就等于 `cost` 原始分，实际较量为 `cost` 降序 → `effect` 降序 → `id` 升序。
+- 每条榜单自带同名的 `tie_breaker` 字段（schema 约束为 `^(total|effect|cost|speed|stability|ecosystem|privacy|id):(asc|desc)$` 的非空去重数组）。改动并列规则时必须同步递增 `ALGORITHM_VERSION`。
+
+### cost 维度口径说明
+
+- `cost` 维度的原始分是**人工评分**：直接取 `data/models.json` 的 `scores.cost`（0-100），不是由 API 价格 / 订阅月费做公式换算或归一化得来的。价格字段目前只作展示和人工打分参考。
+- 每条榜单都用 `cost_method: "manual_score"` 明确标注这一口径；性价比榜（`scenario = "cost"`）同样带此字段。
+- 性价比榜 = `scenarios.json` 里的 `cost` 场景，`weights = {cost: 1.0, 其余 0.0}`，由 `scenarios.json` 驱动生成，`ranking.py` 不硬编码；排序仍是 `tie_breaker` 链（`total` 即 `cost` 分）。
+- 以后若要改成「按价格公式换算 cost 分」，属于口径变更：需新增 `cost_method` 取值（如 `price_derived`）、更新 schema 枚举并递增 `schema_version` 与 `ALGORITHM_VERSION`；历史归档里的 `manual_score` 仍可区分追溯。
+
+### 算法与可复现性字段
+
+每条榜单（`rankings[]` 每项）自带以下字段，保证单条快照可独立自证：
+
+- `algorithm_version`：算法版本，`scripts/ranking.py` 的 `ALGORITHM_VERSION`（当前 `1.2.0`）。加分、取整、并列、权重归一化、排除/降权规则有任何变化时递增（`1.1.0`：并列改为 `tie_breaker` 链；`1.2.0`：权重改为补齐后归一化、`cost` 场景化、policy 默认不排除并支持降权）。
+- `weights_hash`：权重指纹 `sha256:<hex>`，只取决于**最终六维权重**（补齐/归一化后）数值本身，与场景名、模型、时间无关。算法：
 
   1. 取该榜完整六维权重对象（缺失维度按 0 补），键按字典序、紧凑 JSON（无空格）、ASCII 输出
   2. 对 UTF-8 字节取 SHA-256，加前缀 `sha256:`
@@ -64,15 +128,34 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 
   核对：`python -c "import hashlib,json;w=json.load(open('data/rankings.json',encoding='utf-8'))['rankings'][0]['weights'];print('sha256:'+hashlib.sha256(json.dumps(w,sort_keys=True,separators=(',',':')).encode()).hexdigest())"`
 
-- `tie_breaker`：并列排序键链，当前固定为 `["total:desc","cost:desc","effect:desc","id:asc"]`（`ranking.py` 的 `TIE_BREAKER`）。规则形如 `字段:asc|desc`，字段可为 `total`、`id` 或任一维度（取 `raw` 原始分）；按顺序逐级比较，前一级分出胜负即止。
-- `dimension_scale`：分值标尺，当前 `"0-100"`，表示 `raw`、`weighted`、`total` 都落在 0–100。
-- `cost_method`：`cost` 维原始分的来源，当前 `"manual_score"`，即直接取 `models.json` 的 `scores.cost`（人工打分，mock 阶段为示例值），**不是**由 API/订阅价格公式换算出来的。
+- `tie_breaker`：并列排序键链，当前 `["total:desc","cost:desc","effect:desc","id:asc"]`（见上方「tie_breaker 规则」）
+- `dimension_scale`：分值标尺，固定 `"0-100"`，表示 `raw`、`weighted`、`total` 都落在 0–100
+- `cost_method`：`cost` 维原始分口径，固定 `"manual_score"`（见上方「cost 维度口径说明」）
 
-**场景权重覆盖**：`data/scenarios.json` 里场景的 `weights` 只写要覆盖的维度，未写的维度用默认权重补齐；合并后六维之和必须等于 1（容差 0.0001），否则报错、不写文件。未知维度、负权重同样报错。
+### 排除与降权（policy）
 
-**性价比榜（顶层 `cost_board`）**：不在 `rankings` 数组里，单独作为顶层块 `{rank, scores}`，等价于权重 `{cost: 1.0}`（其余维度 0）的加权榜，按 `cost` 原始分排序；`scores.<id>` 只保留 `{cost: cost 原始分, total: round(cost × 1.0, 1)}`。`cost` 是保留名，场景 id 不能取 `cost`（schema 也会拒绝 `rankings[].scenario = "cost"`）。
+`scenarios.json` 顶层 `policy` 控制是否把部分模型排除出榜或降权，**默认全部关闭**：
 
-**排除规则（顶层 `excluded`）**：`confidence = low` 的模型**不进入任何榜**（场景榜与 `cost_board`），记入顶层 `excluded`，每项 `{ id, reason: "confidence=low", status }`（`status` 取模型自身状态 `verified` / `pending`）。`model_sources`、`confidence` 只汇总上榜模型；若全部模型都是 low，`ranking.py` 报错退出 1、不写文件。当前 mock 里 Kimi K2.5 是 low，因此榜上 2 个模型、`excluded` 1 条。
+```json
+"policy": {
+  "exclude": { "status": [], "confidence": [] },
+  "downweight": { "status": {}, "confidence": {} }
+}
+```
+
+- **排除**：`exclude.status` 写 `verified` / `pending`，`exclude.confidence` 写 `high` / `medium` / `low`。模型命中任一条件即不进任何榜：不参与 `scores`/`rank`、不计入榜单的 `model_sources` 与 `confidence`，并在每条榜单自带的 `excluded` 数组里记一条 `{id, reason, status}`。`reason` 如 `"confidence=low"`、`"status=pending"`，同时命中多项写作 `"status=pending, confidence=low"`；`status` 取模型自身状态。
+- **降权**：`downweight.status` / `downweight.confidence` 是「取值 → 系数」映射，系数范围 `(0, 1]`（>1、≤0、非数字都报错退出 1）。命中条件的模型把**总分**乘系数：`total = round(round(Σ weighted, 1) × 系数, 1)`，`raw`/`weighted` 保持原值；同时命中 status 与 confidence 时系数相乘。被降权且系数 < 1 时，该模型 `scores` 条目会多一个 `downweight` 字段（等于该系数）；系数 = 1 时不出该字段。
+- 默认配置下不排除也不降权：当前 3 条 mock 模型全部上榜（每条榜 3 个模型、`excluded: []`）。因为 Kimi K2.5 的 `confidence = low` 在榜，每条榜单的榜单级 `confidence`（未排除模型最低档）为 `low`。榜单里不保留单模型 confidence 字段，单模型置信度看 `data/models.json` 的 `confidence`。
+- 若全部模型都被排除，`ranking.py` 报错退出 1、不写文件。
+
+配置示例（需要时改 `scenarios.json` 即可，默认不要动）：
+
+```jsonc
+// 排除 confidence=low 的模型
+"policy": { "exclude": { "status": [], "confidence": ["low"] }, "downweight": { "status": {}, "confidence": {} } }
+// status=pending 的总分 ×0.9
+"policy": { "exclude": { "status": [], "confidence": [] }, "downweight": { "status": { "pending": 0.9 }, "confidence": {} } }
+```
 
 > 例（general 场景，DeepSeek-V4）：
 > total = 91×0.45 + 95×0.30 + 74×0.08 + 82×0.08 + 80×0.06 + 70×0.03
@@ -82,25 +165,27 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 
 ```json
 {
-  "schema_version": "0.2.0",
-  "updated_at": "2026-12-28T10:02:07+08:00",
+  "schema_version": "0.3.0",
+  "updated_at": "2026-12-28T10:48:00+08:00",
   "rankings": [
     {
       "scenario": "general",
       "name": "综合",
       "weights": { "effect": 0.45, "cost": 0.3, "speed": 0.08, "stability": 0.08, "ecosystem": 0.06, "privacy": 0.03 },
       "weights_hash": "sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7",
-      "algorithm_version": "1.1.0",
+      "algorithm_version": "1.2.0",
       "tie_breaker": ["total:desc", "cost:desc", "effect:desc", "id:asc"],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:02:07+08:00",
+      "computed_at": "2026-12-28T10:48:00+08:00",
       "sources": ["data/models.json", "data/scenarios.json"],
       "model_sources": [
         "https://example.com/mock/openai-gpt-5-2/pricing",
-        "https://example.com/mock/deepseek-v4/pricing"
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
       ],
-      "confidence": "medium",
+      "confidence": "low",
+      "excluded": [],
       "scores": {
         "deepseek-v4": {
           "raw": { "effect": 91, "cost": 95, "speed": 74, "stability": 82, "ecosystem": 80, "privacy": 70 },
@@ -108,53 +193,41 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
           "total": 88.8
         }
       },
-      "rank": { "deepseek-v4": 1, "openai-gpt-5-2": 2 }
+      "rank": { "deepseek-v4": 1, "openai-gpt-5-2": 2, "moonshot-kimi-k2-5": 3 }
     }
-  ],
-  "cost_board": {
-    "rank": { "deepseek-v4": 1, "openai-gpt-5-2": 2 },
-    "scores": {
-      "deepseek-v4": { "cost": 95, "total": 95.0 },
-      "openai-gpt-5-2": { "cost": 70, "total": 70.0 }
-    }
-  },
-  "excluded": [
-    { "id": "moonshot-kimi-k2-5", "reason": "confidence=low", "status": "pending" }
   ]
 }
 ```
 
-顶层是 `{ schema_version, updated_at, rankings, cost_board, excluded }` 五个必填键。
+顶层只有 `{ schema_version, updated_at, rankings }` 三个必填键（原顶层 `cost_board` 与顶层 `excluded` 已移除：cost 作为 scenarios 里的场景进 `rankings[]`，excluded 改为每条榜单自带）。
 
-- `schema_version`：`rankings.json` 数据契约版本（semver，当前 `0.2.0`，`ranking.py` 的 `RANKINGS_SCHEMA_VERSION`）；与 `models.json` 的 `schema_version` 各自独立演进，字段或结构有变时递增
+- `schema_version`：`rankings.json` 数据契约版本（semver，当前 `0.3.0`，`ranking.py` 的 `RANKINGS_SCHEMA_VERSION`）；与 `models.json` 的 `schema_version` 各自独立演进
 - `updated_at`：整份榜单数据的生成时间（北京时间 ISO 8601，带时区），与本次生成所有榜单的 `computed_at` 相同
-- `rankings[]` 顺序：`scenarios.json` 中的场景（保持原顺序）；**不再包含性价比榜**（已移到顶层 `cost_board`）
-- `scores` 键按当前榜单名次顺序排列；每个模型含 `raw` 原始分、`weighted` 加权分、`total` 总分
-- `weights` 始终输出完整六维（`cost_board` 没有 `weights` 字段，固定 `cost: 1.0`）
-- `algorithm_version` / `weights_hash` / `tie_breaker` / `dimension_scale` / `cost_method` 每条榜单自带（见上方「算法与可复现性字段」），权重不同则 hash 不同（general / coding 各不相同）
-- `rank` 键顺序与 `scores` 键顺序都按 `tie_breaker` 链排出的名次顺序
-- `sources` 为输入文件路径（溯源到具体网页看 `model_sources`）
-- `model_sources`：上榜模型在 `data/models.json` 里 `sources[].url` 的并集，去重、保持出现顺序；空数组表示上榜模型没有来源链接。schema 要求每项是 http(s) URL 且不重复
-- `confidence`：榜单整体置信度 `high` | `medium` | `low`，取上榜模型 `confidence` 的**最低档**（high > medium > low，保守口径；当前上榜的是 GPT-5.2 high + DeepSeek-V4 medium，故为 `medium`；Kimi K2.5 是 low 已被排除，不参与汇总）
-- `cost_board`：顶层性价比榜，`rank` 为模型 id → 名次，`scores` 为模型 id → `{cost, total}`（`cost` 原始分，`total = round(cost × 1.0, 1)`），键均按名次顺序；只有 `rank`、`scores` 两个键
-- `excluded`：未上榜模型数组，每项 `{ id, reason, status }`——`id` 为模型 slug，`reason` 如 `"confidence=low"`，`status` 为模型自身状态（`verified` / `pending`）；无排除时为空数组，`id` 不重复
+- `rankings[]`：11 条，顺序与 `scenarios.json` 一致（`general`、`coding`、`writing`、`image`、`video`、`office`、`study`、`search`、`agent`、`multimodal`、`cost`）；每条 15 个必填字段
+- `weights`：最终完整六维权重（补齐 + 必要时归一化后），六项之和为 1；`cost` 场景固定 `cost: 1.0` 其余 `0.0`（schema 用 `if/then` 强制）
+- `weights_hash` / `algorithm_version` / `tie_breaker` / `dimension_scale` / `cost_method`：每条榜单自带（见上方「算法与可复现性字段」），权重不同则 hash 不同
+- `sources`：输入文件路径（溯源到具体网页看 `model_sources`）
+- `model_sources`：未排除模型在 `data/models.json` 里 `sources[].url` 的并集，去重、保持出现顺序；空数组表示没有来源链接
+- `confidence`：榜单整体置信度 `high` | `medium` | `low`，取未排除模型 `confidence` 的**最低档**（默认不排除时 3 个模型全在，含 low 的 Kimi，故 11 条榜均为 `low`）
+- `excluded`：被 policy 排除、未进入该榜的模型数组，每项 `{ id, reason, status }`；默认不排除时为空数组 `[]`，`id` 不重复；当前 policy 是全局的，所以各榜 `excluded` 相同
+- `scores` 键按名次顺序排列；每个模型含 `raw` 原始分、`weighted` 加权分、`total` 总分，若命中降权且系数 <1 还含 `downweight` 系数
+- `rank`：模型 id → 名次（从 1 连续编号），键顺序与 `scores` 相同
 
-完整定义见 `data/rankings.schema.json`（`additionalProperties: false`；顶层 `schema_version` + `updated_at` + `rankings` + `cost_board` + `excluded` 均必填：`schema_version` 为 semver，`updated_at` 为带时区的 ISO 8601，`rankings` 与 `excluded` 可为空数组（`--only cost` / 无 low 模型）；`rankings[]` 每条榜单 14 个字段全部必填：`weights` 六维齐全且 0-1，`scores.<id>` 含 `raw`/`weighted`/`total` 均 0-100，`rank.<id>` 为 ≥1 整数，`weights_hash` 匹配 `^sha256:[0-9a-f]{64}$`，`algorithm_version` 为 semver，`tie_breaker` 为非空去重数组且每项匹配 `^(total|effect|cost|speed|stability|ecosystem|privacy|id):(asc|desc)$`，`dimension_scale` 固定 `"0-100"`，`cost_method` 为 `manual_score`，`computed_at` 为带时区的 ISO 8601，`scenario` 与模型 id 均为 slug `^[a-z0-9]+(-[a-z0-9]+)*$` 且 `scenario ≠ "cost"`，`model_sources` 为去重的 http(s) URL 数组，`confidence` 为 high/medium/low；`cost_board` 的 `rank`/`scores` 均非空，`scores.<id>` 只有 `cost`、`total` 且 0-100；`excluded[]` 每项 `id` 为 slug、`reason` 非空、`status` 为 verified/pending，全部必填）。
+完整定义见 `data/rankings.schema.json`（`additionalProperties: false`；顶层 `schema_version` + `updated_at` + `rankings` 均必填，`schema_version` 为 semver，`updated_at` 为带时区 ISO 8601；`rankings[]` 每条 15 个字段全部必填：`weights` 六维齐全且 0-1，`scores.<id>` 含 `raw`/`weighted`/`total` 均 0-100、可选 `downweight` ∈ (0,1]，`rank.<id>` 为 ≥1 整数，`weights_hash` 匹配 `^sha256:[0-9a-f]{64}$`，`algorithm_version` 为 semver，`tie_breaker` 非空去重且每项匹配 `^(total|effect|cost|speed|stability|ecosystem|privacy|id):(asc|desc)$`，`dimension_scale` 固定 `"0-100"`，`cost_method` 为 `manual_score`，`computed_at` 为带时区 ISO 8601，`scenario` 与模型 id 均为 slug，`model_sources` 为去重 http(s) URL 数组，`confidence` 为 high/medium/low，`excluded[]` 每项 `id` 为 slug、`reason` 非空、`status` 为 verified/pending；`scenario = "cost"` 时 `weights` 必须恰为 `cost:1` 其余 `0`）。
 
-schema 表达不了、由 `ranking.py` 保证的一致性（schema 只校验单条记录的结构与取值）：
+schema 表达不了、由 `ranking.py` 保证的一致性：
 
-- `updated_at` 等于本次生成所有榜单的 `computed_at`；`schema_version` 等于 `ranking.py` 的 `RANKINGS_SCHEMA_VERSION`
-- `weights` 六维之和 = 1（容差 0.0001）
+- `updated_at` 等于本次生成所有榜单的 `computed_at`；`schema_version` 等于 `RANKINGS_SCHEMA_VERSION`（当前 `0.3.0`）
+- `weights` 是补齐后（必要时归一化）的六维权重，之和 = 1（容差 1e-6）
 - `weights_hash` 与 `weights` 实际匹配
-- `rank` 的键集合与 `scores` 相同，名次从 1 连续编号，且严格按 `tie_breaker` 链排序：`total` 降序 → `cost` 原始分降序 → `effect` 原始分降序 → `id` 升序
-- `total = round(Σ weighted, 1)`，`weighted[d] = round(raw[d] × w[d], 4)`
+- `rank` 键集合与 `scores` 相同，名次从 1 连续编号，且严格按 `tie_breaker` 链排序：`total` 降序 → `cost` 原始分降序 → `effect` 原始分降序 → `id` 升序
+- `total = round(round(Σ weighted, 1) × downweight, 1)`，`downweight` 缺省为 1；`weighted[d] = round(raw[d] × w[d], 4)`；`downweight` 仅在系数 <1 时出现，且等于 policy 中命中系数的乘积
 - `scores` 键顺序即名次顺序
-- `tie_breaker` 等于 `ranking.py` 的 `TIE_BREAKER`，`dimension_scale` 等于 `"0-100"`，`cost_method` 等于 `"manual_score"`（三个是写入时常量，schema 只能校验格式，校验不了语义）
-- `model_sources` 等于**上榜模型** `sources[].url` 的去重并集；`confidence` 等于上榜模型 `confidence` 的最低档
-- `cost_board`：按 `cost` 原始分降序（同样走 `tie_breaker` 链，`total` 即 `cost` 分，并列时先比 `effect` 再比 `id`），`total = round(cost × 1.0, 1)`，`rank` 与 `scores` 键集合相同且键顺序即名次顺序
-- `excluded` 恰为 `models.json` 中 `confidence=low` 的模型（`id` 不重复、`status` 取自模型）；其余模型全部出现在每条场景榜的 `scores`/`rank` 与 `cost_board` 中
-
-> 注意：`scenario` 是 slug，所以 `data/scenarios.json` 里的场景 `id` 必须用小写字母/数字/连字符（如 `general`、`coding`），不能含大写或下划线——否则 `build_site.py` 的 rankings 校验会直接拦下。
+- `tie_breaker` / `dimension_scale` / `cost_method` 等于 `ranking.py` 中的常量 `TIE_BREAKER` / `DIMENSION_SCALE` / `COST_METHOD`
+- `model_sources` 等于未排除模型 `sources[].url` 去重并集；`confidence` 等于未排除模型 `confidence` 的最低档
+- `excluded` 恰为按 policy 应排除的模型（`reason` 由命中的 `status=` / `confidence=` 条件组成，`status` 取自模型）；其余模型全部出现在每条榜的 `scores`/`rank` 中
+- `rankings` 的场景集合与顺序等于 `scenarios.json` 的 `scenarios`（`--only` 时为其子集）
+- `cost` 场景的权重来自 `scenarios.json` 中 `id = "cost"` 的条目，`ranking.py` 不硬编码
 
 ## data/models.json 字段契约
 
@@ -171,33 +244,45 @@ schema 表达不了、由 `ranking.py` 保证的一致性（schema 只校验单�
 | `currency` | string | ISO 4217，作用于该模型 pricing 内全部金额（USD/CNY…） |
 | `context_window` | integer \| null | 上下文窗口（tokens） |
 | `scores` | object | 六维原始分 0-100，六维全部必填：`effect` `cost` `speed` `stability` `ecosystem` `privacy` |
-| `benchmarks` | object | `{基准名: 分数\|null}`，可为空对象 `{}` |
-| `sources` | array | `[{url, title?}]`，`url` 必填且为 http(s) |
+| `benchmarks` | object | `{基准名: 分数\|null}`，分数范围 **0-100**（schema 有 minimum/maximum），可为空对象 `{}` |
+| `sources` | array | `[{url, title?, type?, fetched_at?, confidence?}]`：`url` 必填且为 http(s)；`title`、`type`、`fetched_at`、`confidence` 可选 |
 | `fetched_at` | date-time \| null | 抓取时间，ISO 8601 带时区 |
 | `confidence` | `high` \| `medium` \| `low` | 置信度 |
 | `status` | `verified` \| `pending` | `pending` = 存在待核实字段（对应「待核实」） |
 | `notes` | string（可选） | 备注 |
 
+`sources[]` 每项的可选字段：`type` ∈ `official` / `pricing` / `docs` / `benchmark` / `news` / `other`；`fetched_at` 为 ISO 8601 带时区或 `null`；`confidence` ∈ `high` / `medium` / `low`（均可不写）。
+
 顶层结构：`{ schema_version, updated_at, models[] }`。
 
 已知取舍：`currency` 是模型级单一币种；以后若同一模型 API 与订阅币种不同，需要把 `currency` 下移到 `pricing` 各分支（改 schema 的版本号即可）。
 
-## data/sources.json
+## data/sources.json 与 data/sources.schema.json
 
-抓取源清单，`fetch_models.py` 实现后读写此文件。当前占位：`{ "sources": [], "updated_at": null }`。
+抓取源清单，`fetch_models.py` 实现后读写此文件。当前占位保持空数组并已通过 schema 校验：`{ "sources": [], "updated_at": null }`。
+
+完整定义见 `data/sources.schema.json`（`additionalProperties: false`；顶层 `sources` + `updated_at` 必填）。`sources[]` 每项 7 个字段全部必填：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `sources` | array | 源列表；每项约定 `{ id, name, url, kind, enabled, last_fetched_at }`，可选 `notes`。`kind` ∈ `official` / `pricing` / `docs` / `news`；`enabled=false` 的源不抓；`last_fetched_at` 为 ISO 8601 或 null |
-| `updated_at` | date-time \| null | 清单最近更新时间；未更新为 `null` |
+| `id` | string | 源唯一 slug，`^[a-z0-9]+(-[a-z0-9]+)*$`（唯一性由 `fetch_models.py` 保证） |
+| `name` | string | 抓取源名称 |
+| `url` | string | 抓取入口 URL，http(s) |
+| `type` | string | `official` / `pricing` / `docs` / `benchmark` / `news` / `other` |
+| `robots_ok` | boolean \| null | 最近一次 robots.txt 检查是否允许抓取；`null` = 尚未检查 |
+| `last_fetched_at` | date-time \| null | 最近一次成功抓取时间（带时区）；未抓取为 `null` |
+| `confidence` | `high` \| `medium` \| `low` \| null | 该源整体置信度；尚未评估为 `null` |
+
+顶层 `updated_at`：清单最近更新时间（带时区）或 `null`。
 
 ## 构建流程（build_site.py）
 
 1. 读 `data/models.schema.json` 校验 `data/models.json`，不过直接退出 1（此时不写任何文件）
-2. 调用 `ranking.py` 复算并写入 `data/rankings.json`
-3. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过直接退出 1（不生成归档、不改 index 时间戳）
-4. 生成 `archive/YYYY-MM-DD.html` 占位快照（北京日期；摘要含模型数、综合榜首、榜单数）
-5. 更新 `index.html` 里的 `<time id="last-updated">`（「最后成功更新」时间，北京时间）
+2. 读 `data/sources.schema.json` 校验 `data/sources.json`，不过退出 1
+3. 调用 `ranking.py` 复算并写入 `data/rankings.json`（权重归一化日志输出到 stderr）
+4. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过退出 1（不生成归档、不改 index 时间戳）
+5. 生成 `archive/YYYY-MM-DD.html` 占位快照（北京日期；摘要含模型数、上榜/排除数、综合榜首、榜单数）
+6. 更新 `index.html` 里的 `<time id="last-updated">`（「最后成功更新」时间，北京时间）
 
 ## 自动更新与部署
 

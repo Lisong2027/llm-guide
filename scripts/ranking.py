@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """按场景权重复算综合分，输出 data/rankings.json。
 
-读取：data/models.json（每条含六维 scores）、data/scenarios.json（每场景可覆盖权重）
-输出：data/rankings.json（schema_version/updated_at + rankings = 各场景综合榜；cost_board = 顶层性价比榜；excluded = 因 confidence=low 未上榜的模型）
+读取：data/models.json（每条含六维 scores）、data/scenarios.json（场景清单 + 可选权重覆盖 + policy）
+输出：data/rankings.json（schema_version/updated_at 信封 + rankings = scenarios.json 全量场景榜；cost 场景同样由 scenarios.json 驱动）
 
 用法：
-  python scripts/ranking.py                  # 全部：所有场景综合榜 + cost_board
-  python scripts/ranking.py --only general   # rankings 只保留指定场景（cost_board 始终生成）
-  python scripts/ranking.py --only cost      # rankings 为空数组，只生成 cost_board
+  python scripts/ranking.py                  # 全部场景
+  python scripts/ranking.py --only general   # 只生成指定场景（可空格/逗号分隔多个）
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import logging
 import sys
 from datetime import datetime, timedelta, timezone
 from decimal import ROUND_HALF_UP, Decimal
@@ -34,18 +34,27 @@ DEFAULT_WEIGHTS = {
     "ecosystem": 0.06,
     "privacy": 0.03,
 }
-COST_RANKING_ID = "cost"  # 保留名：性价比榜顶层块 cost_board；场景 id 不能取 cost
 SOURCES = ["data/models.json", "data/scenarios.json"]
-RANKINGS_SCHEMA_VERSION = "0.2.0"  # rankings.json 数据契约版本（与 models.json 的 schema_version 各自独立）
-ALGORITHM_VERSION = "1.1.0"  # 加权/取整/并列规则有变时递增（1.1.0：并列改为 tie_breaker 链）
+RANKINGS_SCHEMA_VERSION = "0.3.0"  # rankings.json 数据契约版本（与 models.json 的 schema_version 各自独立）
+ALGORITHM_VERSION = "1.2.0"  # 加权/取整/并列/权重归一化/降权规则有变时递增
 TIE_BREAKER = ["total:desc", "cost:desc", "effect:desc", "id:asc"]  # 并列时按此链逐级比较
 DIMENSION_SCALE = "0-100"  # 原始分/加权分/总分的取值标尺
 COST_METHOD = "manual_score"  # cost 维原始分来源：人工打分（models.json 的 scores.cost），非按价格换算
 CONFIDENCE_ORDER = {"low": 0, "medium": 1, "high": 2}  # 榜单置信度取最低档（保守口径）
+STATUSES = ("verified", "pending")
 
 Q_WEIGHTED = Decimal("0.0001")
 Q_TOTAL = Decimal("0.1")
-WEIGHT_SUM_TOLERANCE = Decimal("0.0001")
+Q_WEIGHT = Decimal("0.000000001")
+WEIGHT_SUM_TOLERANCE = Decimal("0.000001")  # 1e-6
+
+logger = logging.getLogger("ranking")
+if not logger.handlers:
+    _handler = logging.StreamHandler(sys.stderr)
+    _handler.setFormatter(logging.Formatter("[ranking] %(levelname)s %(message)s"))
+    logger.addHandler(_handler)
+logger.setLevel(logging.INFO)
+logger.propagate = False
 
 
 def load_json(path: Path) -> dict:
@@ -58,18 +67,110 @@ def now_bjt() -> datetime:
 
 
 def resolve_weights(scenario_id: str, override: dict | None) -> dict[str, float]:
-    """场景权重覆盖默认权重：给出某维即覆盖该维，未给的用默认；合并后合计必须为 1。"""
+    """权重补齐 + 归一化：未写维度沿用默认权重；合计与 1 相差超过 1e-6 时按比例归一化并写日志。"""
     override = override or {}
     unknown = sorted(set(override) - set(DIMS))
     if unknown:
         raise ValueError(f"场景 {scenario_id} 含未知维度: {', '.join(unknown)}（允许: {', '.join(DIMS)}）")
-    merged = {**DEFAULT_WEIGHTS, **override}
-    if any(Decimal(str(v)) < 0 for v in merged.values()):
+    merged = {d: Decimal(str(override.get(d, DEFAULT_WEIGHTS[d]))) for d in DIMS}
+    if any(v < 0 for v in merged.values()):
         raise ValueError(f"场景 {scenario_id} 的权重不能为负数")
-    total = sum(Decimal(str(v)) for v in merged.values())
+    total = sum(merged.values(), Decimal("0"))
+    if total <= 0:
+        raise ValueError(f"场景 {scenario_id} 的权重合计必须大于 0")
+
     if abs(total - Decimal("1")) > WEIGHT_SUM_TOLERANCE:
-        raise ValueError(f"场景 {scenario_id} 的权重合计为 {total}，必须等于 1")
-    return {d: float(merged[d]) for d in DIMS}
+        logger.warning("场景 %s 权重合计=%s，与 1 相差超过 1e-6，已按比例归一化", scenario_id, total)
+        merged = {d: (merged[d] / total).quantize(Q_WEIGHT, ROUND_HALF_UP) for d in DIMS}
+
+    out = {d: float(merged[d]) for d in DIMS}
+    check = sum(Decimal(str(v)) for v in out.values())
+    if abs(check - Decimal("1")) > WEIGHT_SUM_TOLERANCE:
+        raise ValueError(f"场景 {scenario_id} 归一化后权重合计={check}，断言 sum(weights)==1 失败")
+    return out
+
+
+def parse_policy(raw: dict | None) -> dict:
+    """校验 scenarios.json 顶层 policy；缺省 = 不排除、不降权。
+
+    结构：{"exclude": {"status": [...], "confidence": [...]},
+           "downweight": {"status": {status: 系数}, "confidence": {confidence: 系数}}}
+    降权系数作用于总分（total × 系数），取值范围 (0, 1]。
+    """
+    raw = raw or {}
+    if not isinstance(raw, dict):
+        raise ValueError("scenarios.json 的 policy 必须是对象")
+    unknown = sorted(set(raw) - {"exclude", "downweight"})
+    if unknown:
+        raise ValueError(f"policy 含未知字段: {', '.join(unknown)}")
+    exclude_raw = raw.get("exclude") or {}
+    downweight_raw = raw.get("downweight") or {}
+    if not isinstance(exclude_raw, dict) or not isinstance(downweight_raw, dict):
+        raise ValueError("policy.exclude 与 policy.downweight 必须是对象")
+    for key, val in (("exclude", exclude_raw), ("downweight", downweight_raw)):
+        extra = sorted(set(val) - {"status", "confidence"})
+        if extra:
+            raise ValueError(f"policy.{key} 含未知字段: {', '.join(extra)}")
+
+    exc_status = list(exclude_raw.get("status") or [])
+    exc_conf = list(exclude_raw.get("confidence") or [])
+    for s in exc_status:
+        if s not in STATUSES:
+            raise ValueError(f"policy.exclude.status 含非法值: {s!r}（允许: {', '.join(STATUSES)}）")
+    for c in exc_conf:
+        if c not in CONFIDENCE_ORDER:
+            raise ValueError(f"policy.exclude.confidence 含非法值: {c!r}（允许: high/medium/low）")
+
+    def parse_factors(kind: str, allowed: tuple[str, ...]) -> dict[str, Decimal]:
+        src = downweight_raw.get(kind) or {}
+        if not isinstance(src, dict):
+            raise ValueError(f"policy.downweight.{kind} 必须是对象")
+        out: dict[str, Decimal] = {}
+        for k, v in src.items():
+            if k not in allowed:
+                raise ValueError(f"policy.downweight.{kind} 含非法键: {k!r}")
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                raise ValueError(f"policy.downweight.{kind}.{k} 必须是数字")
+            f = Decimal(str(v))
+            if not (Decimal("0") < f <= Decimal("1")):
+                raise ValueError(f"policy.downweight.{kind}.{k}={v} 超出范围，降权系数必须在 (0, 1]")
+            out[k] = f
+        return out
+
+    return {
+        "exclude": {"status": tuple(dict.fromkeys(exc_status)), "confidence": tuple(dict.fromkeys(exc_conf))},
+        "downweight": {
+            "status": parse_factors("status", STATUSES),
+            "confidence": parse_factors("confidence", ("high", "medium", "low")),
+        },
+    }
+
+
+def apply_policy(models: list[dict], policy: dict) -> tuple[list[dict], list[dict], dict[str, Decimal]]:
+    """按 policy 把模型拆成（上榜模型, excluded 列表, 降权系数 {模型 id: Decimal}）。"""
+    eligible: list[dict] = []
+    excluded: list[dict] = []
+    factors: dict[str, Decimal] = {}
+    for m in models:
+        status, confidence = m.get("status"), m.get("confidence")
+        reasons = []
+        if status in policy["exclude"]["status"]:
+            reasons.append(f"status={status}")
+        if confidence in policy["exclude"]["confidence"]:
+            reasons.append(f"confidence={confidence}")
+        if reasons:
+            excluded.append({"id": m["id"], "reason": ", ".join(reasons), "status": status})
+            continue
+        factor = Decimal("1")
+        if status in policy["downweight"]["status"]:
+            factor *= policy["downweight"]["status"][status]
+        if confidence in policy["downweight"]["confidence"]:
+            factor *= policy["downweight"]["confidence"][confidence]
+        eligible.append(m)
+        factors[m["id"]] = factor
+    if not eligible:
+        raise ValueError("没有可参与排名的模型：全部模型都被 policy 排除")
+    return eligible, excluded, factors
 
 
 def read_scores(model: dict) -> dict[str, float]:
@@ -88,7 +189,7 @@ def read_scores(model: dict) -> dict[str, float]:
 def weights_hash(weights: dict[str, float]) -> str:
     """权重指纹：展开为六维固定顺序 → 紧凑 JSON（无空格、键排序）→ UTF-8 → sha256。
 
-    只取决于权重数值，与场景名、模型、时间无关；同样的权重必得同样的 hash。
+    只取决于权重数值（补齐/归一化后的结果），与场景名、模型、时间无关。
     """
     canonical = {d: float(weights.get(d, 0)) for d in DIMS}
     payload = json.dumps(canonical, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
@@ -143,9 +244,12 @@ def compute_ranking(
     name: str,
     weights: dict[str, float],
     computed_at: str,
+    excluded: list[dict] | None = None,
+    factors: dict[str, Decimal] | None = None,
 ) -> dict:
-    """单条榜单：raw 原始分 → weighted 加权分 → total 总分（四舍五入到 0.1）→ rank。"""
+    """单条榜单：raw → weighted → total（四舍五入到 0.1，必要时乘降权系数）→ rank。"""
     w = {d: float(weights.get(d, 0)) for d in DIMS}
+    factors = factors or {}
     rows = []
     for m in models:
         raw = read_scores(m)
@@ -153,8 +257,10 @@ def compute_ranking(
             d: float((Decimal(str(raw[d])) * Decimal(str(w[d]))).quantize(Q_WEIGHTED, ROUND_HALF_UP))
             for d in DIMS
         }
-        total = sum(Decimal(str(weighted[d])) for d in DIMS).quantize(Q_TOTAL, ROUND_HALF_UP)
-        rows.append({"id": m["id"], "raw": raw, "weighted": weighted, "total": total})
+        base_total = sum(Decimal(str(weighted[d])) for d in DIMS).quantize(Q_TOTAL, ROUND_HALF_UP)
+        factor = factors.get(m["id"], Decimal("1"))
+        total = (base_total * factor).quantize(Q_TOTAL, ROUND_HALF_UP) if factor != Decimal("1") else base_total
+        rows.append({"id": m["id"], "raw": raw, "weighted": weighted, "total": total, "downweight": factor})
 
     # 按 tie_breaker 链排序（total 降序 → cost 降序 → effect 降序 → id 升序），名次从 1 连续编号
     rows = sort_rows(rows)
@@ -162,7 +268,10 @@ def compute_ranking(
     scores_out = {}
     rank_out = {}
     for i, r in enumerate(rows, start=1):
-        scores_out[r["id"]] = {"raw": r["raw"], "weighted": r["weighted"], "total": float(r["total"])}
+        entry = {"raw": r["raw"], "weighted": r["weighted"], "total": float(r["total"])}
+        if r["downweight"] != Decimal("1"):
+            entry["downweight"] = float(r["downweight"])
+        scores_out[r["id"]] = entry
         rank_out[r["id"]] = i
 
     model_sources, confidence = summarize_model_evidence(models)
@@ -180,43 +289,13 @@ def compute_ranking(
         "sources": list(SOURCES),
         "model_sources": model_sources,
         "confidence": confidence,
+        "excluded": [dict(e) for e in (excluded or [])],
         "scores": scores_out,
         "rank": rank_out,
     }
 
 
-def split_excluded(models: list[dict]) -> tuple[list[dict], list[dict]]:
-    """排除规则：confidence=low 的模型不进入任何榜（场景榜与 cost_board），记入 excluded。
-
-    excluded 每项为 {id, reason: "confidence=low", status: 模型自身 status}。
-    返回 (可参与排名的模型, excluded 列表)。
-    """
-    eligible: list[dict] = []
-    excluded: list[dict] = []
-    for m in models:
-        if m.get("confidence") == "low":
-            excluded.append({"id": m["id"], "reason": "confidence=low", "status": m.get("status")})
-        else:
-            eligible.append(m)
-    return eligible, excluded
-
-
-def compute_cost_board(models: list[dict], computed_at: str) -> dict:
-    """性价比榜（顶层 cost_board）：等价于权重 {cost: 1.0}，输出紧致结构 {rank, scores}。
-
-    scores 每项只有 {cost: cost 原始分, total: 该榜总分}。
-    """
-    full = compute_ranking(models, COST_RANKING_ID, "性价比榜", {"cost": 1.0}, computed_at)
-    return {
-        "rank": full["rank"],
-        "scores": {
-            mid: {"cost": full["scores"][mid]["raw"]["cost"], "total": full["scores"][mid]["total"]}
-            for mid in full["scores"]
-        },
-    }
-
-
-def load_scenarios() -> list[dict]:
+def load_scenarios() -> tuple[list[dict], dict]:
     doc = load_json(SCENARIOS_FILE)
     scenarios = doc.get("scenarios")
     if not isinstance(scenarios, list) or not scenarios:
@@ -226,36 +305,27 @@ def load_scenarios() -> list[dict]:
         sid = s.get("id")
         if not isinstance(sid, str) or not sid:
             raise ValueError("scenarios.json 中存在缺少 id 的场景")
-        if sid == COST_RANKING_ID:
-            raise ValueError(f'场景 id "{COST_RANKING_ID}" 是保留名，请改名')
         if sid in seen:
             raise ValueError(f"场景 id 重复: {sid}")
         seen.add(sid)
-    return scenarios
+    return scenarios, parse_policy(doc.get("policy"))
 
 
 def generate(only: list[str] | None = None) -> dict:
-    """计算并写入 data/rankings.json，返回写入的文档。
-
-    only 为场景 id 列表（可含 cost：表示只生成 cost_board，rankings 为空数组），None 表示全部场景。
-    cost_board 始终生成，与 only 无关。
-    """
+    """计算并写入 data/rankings.json，返回写入的文档。only 为场景 id 列表，None 表示全部场景。"""
     models_doc = load_json(MODELS_FILE)
     models = models_doc.get("models")
     if not isinstance(models, list) or not models:
         raise ValueError("data/models.json 缺少 models 数组")
-    eligible, excluded = split_excluded(models)
-    if not eligible:
-        raise ValueError("没有可参与排名的模型：所有模型的 confidence 均为 low")
-    scenarios = load_scenarios()
+    scenarios, policy = load_scenarios()
+    eligible, excluded, factors = apply_policy(models, policy)
 
     computed_at = now_bjt().isoformat()
-    available = [s["id"] for s in scenarios] + [COST_RANKING_ID]
-
+    available = [s["id"] for s in scenarios]
     if only:
         unknown = [x for x in only if x not in available]
         if unknown:
-            raise ValueError(f"未知的榜单: {', '.join(unknown)}（可选: {', '.join(available)}）")
+            raise ValueError(f"未知的场景 id: {', '.join(unknown)}（可选: {', '.join(available)}）")
         wanted = set(only)
     else:
         wanted = set(available)
@@ -265,14 +335,16 @@ def generate(only: list[str] | None = None) -> dict:
         if s["id"] not in wanted:
             continue
         weights = resolve_weights(s["id"], s.get("weights"))
-        rankings.append(compute_ranking(eligible, s["id"], s.get("name", s["id"]), weights, computed_at))
+        rankings.append(
+            compute_ranking(eligible, s["id"], s.get("name", s["id"]), weights, computed_at, excluded, factors)
+        )
+    if not rankings:
+        raise ValueError("没有生成任何榜单")
 
     doc = {
         "schema_version": RANKINGS_SCHEMA_VERSION,
         "updated_at": computed_at,
         "rankings": rankings,
-        "cost_board": compute_cost_board(eligible, computed_at),
-        "excluded": excluded,
     }
     with RANKINGS_FILE.open("w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
@@ -286,7 +358,7 @@ def main(argv: list[str] | None = None) -> int:
         "--only",
         nargs="+",
         metavar="ID",
-        help="rankings 只保留指定场景 id（可含 cost 表示只生成 cost_board），可空格或逗号分隔多个；不传则生成全部场景",
+        help="只生成指定场景 id，可空格或逗号分隔多个；不传则生成全部场景",
     )
     args = parser.parse_args(argv)
     only = None
@@ -301,22 +373,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[ranking] 失败: {e}", file=sys.stderr)
         return 1
 
+    excluded = doc["rankings"][0]["excluded"] if doc["rankings"] else []
     print(
-        f"[ranking] 写入 {RANKINGS_FILE.relative_to(ROOT)}：{len(doc['rankings'])} 条场景榜 + cost_board + excluded {len(doc['excluded'])} 个"
+        f"[ranking] 写入 {RANKINGS_FILE.relative_to(ROOT)}：{len(doc['rankings'])} 条榜单"
+        f"（schema_version {doc['schema_version']}，excluded {len(excluded)} 个模型）"
     )
     for r in doc["rankings"]:
         top_id = next(iter(r["rank"]), None)
         if top_id:
-            print(f"  - {r['scenario']:<8} {r['name']}：{len(r['scores'])} 个模型，第 1 名 {top_id} ({r['scores'][top_id]['total']})")
+            print(f"  - {r['scenario']:<10} {r['name']}：{len(r['scores'])} 个模型，第 1 名 {top_id} ({r['scores'][top_id]['total']})")
         else:
-            print(f"  - {r['scenario']:<8} {r['name']}：空")
-    cb = doc["cost_board"]
-    top_id = next(iter(cb["rank"]), None)
-    if top_id:
-        print(f"  - cost_board 性价比榜：{len(cb['scores'])} 个模型，第 1 名 {top_id} ({cb['scores'][top_id]['total']})")
-    else:
-        print("  - cost_board 性价比榜：空")
-    for e in doc["excluded"]:
+            print(f"  - {r['scenario']:<10} {r['name']}：空")
+    for e in excluded:
         print(f"  - excluded {e['id']}：{e['reason']}（status={e['status']}）")
     return 0
 

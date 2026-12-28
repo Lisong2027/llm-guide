@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大模型使用指南 · data/sources.json",
+  "description": "抓取源清单的契约。sources 为空数组表示尚未登记抓取源（当前占位即空数组）；每项记录一个抓取源的元信息与 robots.txt 检查结果。id 不重复由 fetch_models.py 保证（schema 只能校验单条结构）。",
+  "type": "object",
+  "required": ["sources", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" },
+      "description": "抓取源列表；无源时为空数组"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/nullable_datetime",
+      "description": "清单最近更新时间；尚未更新为 null"
+    }
+  },
+  "$defs": {
+    "datetime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO 8601 日期时间，必须带时区"
+    },
+    "nullable_datetime": {
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/datetime" }]
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "name", "url", "type", "robots_ok", "last_fetched_at", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug",
+          "description": "抓取源唯一 slug，如 openai-pricing"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "抓取源名称"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "抓取入口 URL（http/https）"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["official", "pricing", "docs", "benchmark", "news", "other"],
+          "description": "来源类型：official=官方站点/公告，pricing=定价页，docs=文档，benchmark=评测/榜单，news=新闻，other=其他"
+        },
+        "robots_ok": {
+          "type": ["boolean", "null"],
+          "description": "最近一次 robots.txt 检查是否允许抓取；null=尚未检查"
+        },
+        "last_fetched_at": {
+          "$ref": "#/$defs/nullable_datetime",
+          "description": "最近一次成功抓取时间；未抓取为 null"
+        },
+        "confidence": {
+          "type": ["string", "null"],
+          "enum": ["high", "medium", "low", null],
+          "description": "该源整体的置信度评估；尚未评估为 null"
+        }
+      }
+    }
+  }
+}

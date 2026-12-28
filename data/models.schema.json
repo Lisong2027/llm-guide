@@ -40,6 +40,11 @@
       "minimum": 0,
       "maximum": 100
     },
+    "source_type": {
+      "type": "string",
+      "enum": ["official", "pricing", "docs", "benchmark", "news", "other"],
+      "description": "来源类型：official=官方站点/公告，pricing=定价页，docs=文档，benchmark=评测/榜单，news=新闻，other=其他"
+    },
     "model": {
       "type": "object",
       "required": [
@@ -152,13 +157,15 @@
         "benchmarks": {
           "type": "object",
           "additionalProperties": {
-            "type": ["number", "null"]
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 100
           },
-          "description": "基准测试得分字典，键为基准名（如 mmlu_pro / gpqa_diamond），值为 0-100 分；无数据时为空对象"
+          "description": "基准测试得分字典，键为基准名（如 mmlu_pro / gpqa_diamond），值为 0-100 分或 null；无数据时为空对象"
         },
         "sources": {
           "type": "array",
-          "description": "数据来源列表；每项至少含 url，抓取时禁止编造",
+          "description": "数据来源列表；每项至少含 url，可选 type/fetched_at/confidence；抓取时禁止编造",
           "items": {
             "type": "object",
             "required": ["url"],
@@ -171,6 +178,15 @@
               },
               "title": {
                 "type": "string"
+              },
+              "type": { "$ref": "#/$defs/source_type" },
+              "fetched_at": {
+                "$ref": "#/$defs/nullable_datetime",
+                "description": "该来源页面最近抓取时间；未抓取为 null"
+              },
+              "confidence": {
+                "enum": ["high", "medium", "low"],
+                "description": "该来源的置信度"
               }
             }
           }

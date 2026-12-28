@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""站点构建入口（校验 models → 排名 → 校验 rankings → 归档占位 → 更新时间戳）。
+"""站点构建入口（校验 models → 校验 sources → 排名 → 校验 rankings → 归档占位 → 更新时间戳）。
 
 每次运行依次：
   1. 读 data/models.schema.json 校验 data/models.json，不通过直接退出 1；
-  2. 调用 scripts/ranking.py 复算排名并写入 data/rankings.json；
-  3. 读 data/rankings.schema.json 校验刚生成的排名数据，不通过退出 1；
-  4. 生成 archive/YYYY-MM-DD.html 占位快照（北京时间日期）；
-  5. 更新 index.html 的「最后成功更新」时间（<time id="last-updated">）。
+  2. 读 data/sources.schema.json 校验 data/sources.json，不通过退出 1；
+  3. 调用 scripts/ranking.py 复算排名并写入 data/rankings.json；
+  4. 读 data/rankings.schema.json 校验刚生成的排名数据，不通过退出 1；
+  5. 生成 archive/YYYY-MM-DD.html 占位快照（北京时间日期）；
+  6. 更新 index.html 的「最后成功更新」时间（<time id="last-updated">）。
 """
 from __future__ import annotations
 
@@ -19,6 +20,8 @@ from string import Template
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_FILE = ROOT / "data" / "models.schema.json"
 MODELS_FILE = ROOT / "data" / "models.json"
+SOURCES_SCHEMA_FILE = ROOT / "data" / "sources.schema.json"
+SOURCES_FILE = ROOT / "data" / "sources.json"
 RANKINGS_SCHEMA_FILE = ROOT / "data" / "rankings.schema.json"
 INDEX_FILE = ROOT / "index.html"
 ARCHIVE_DIR = ROOT / "archive"
@@ -120,14 +123,23 @@ def main() -> int:
     models = document["models"]
     print(f"[build] schema 校验通过：{len(models)} 个模型")
 
+    sources_doc = load_json(SOURCES_FILE)
+    messages = validate(sources_doc, load_json(SOURCES_SCHEMA_FILE))
+    if messages:
+        print(f"[build] data/sources.json 未通过 schema 校验（{len(messages)} 处）：", file=sys.stderr)
+        for line in messages[:20]:
+            print("  -", line, file=sys.stderr)
+        return 1
+    print(f"[build] sources schema 校验通过：{len(sources_doc['sources'])} 个源")
+
     # 1) 复算排名（内部写入 data/rankings.json）
     try:
         rankings_doc = ranking.generate()
     except (ValueError, OSError, json.JSONDecodeError) as e:
         print(f"[build] ranking 失败: {e}", file=sys.stderr)
         return 1
-    ranking_count = len(rankings_doc["rankings"]) + 1  # 场景榜 + 顶层 cost_board
-    print(f"[build] data/rankings.json 已更新：{ranking_count} 条榜单（{len(rankings_doc['rankings'])} 条场景榜 + cost_board）")
+    ranking_count = len(rankings_doc["rankings"])
+    print(f"[build] data/rankings.json 已更新：{ranking_count} 条榜单")
 
     messages = validate(rankings_doc, load_json(RANKINGS_SCHEMA_FILE))
     if messages:
@@ -152,7 +164,7 @@ def main() -> int:
 
     ARCHIVE_DIR.mkdir(exist_ok=True)
     archive_file = ARCHIVE_DIR / f"{date_str}.html"
-    excluded_count = len(rankings_doc.get("excluded", []))
+    excluded_count = len(rankings_doc["rankings"][0]["excluded"]) if rankings_doc["rankings"] else 0
     ranked_count = len(models) - excluded_count
     archive_file.write_text(
         build_archive_html(date_str, now_short, len(models), ranked_count, excluded_count, top, ranking_count),

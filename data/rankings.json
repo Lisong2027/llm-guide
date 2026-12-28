@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.2.0",
-  "updated_at": "2026-12-28T10:44:32+08:00",
+  "schema_version": "0.3.0",
+  "updated_at": "2026-12-28T10:48:53+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -14,7 +14,7 @@
         "privacy": 0.03
       },
       "weights_hash": "sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7",
-      "algorithm_version": "1.1.0",
+      "algorithm_version": "1.2.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -23,16 +23,18 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:44:32+08:00",
+      "computed_at": "2026-12-28T10:48:53+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://example.com/mock/openai-gpt-5-2/pricing",
-        "https://example.com/mock/deepseek-v4/pricing"
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
       ],
-      "confidence": "medium",
+      "confidence": "low",
+      "excluded": [],
       "scores": {
         "deepseek-v4": {
           "raw": {
@@ -71,11 +73,31 @@
             "privacy": 1.74
           },
           "total": 84.9
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 39.6,
+            "cost": 25.8,
+            "speed": 6.08,
+            "stability": 6.4,
+            "ecosystem": 4.44,
+            "privacy": 2.04
+          },
+          "total": 84.4
         }
       },
       "rank": {
         "deepseek-v4": 1,
-        "openai-gpt-5-2": 2
+        "openai-gpt-5-2": 2,
+        "moonshot-kimi-k2-5": 3
       }
     },
     {
@@ -90,7 +112,7 @@
         "privacy": 0.03
       },
       "weights_hash": "sha256:72ec135c81d0370e1641d932c2e3a6335ddca002b2fcb4f062e2a39968f29c7a",
-      "algorithm_version": "1.1.0",
+      "algorithm_version": "1.2.0",
       "tie_breaker": [
         "total:desc",
         "cost:desc",
@@ -99,16 +121,18 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:44:32+08:00",
+      "computed_at": "2026-12-28T10:48:53+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://example.com/mock/openai-gpt-5-2/pricing",
-        "https://example.com/mock/deepseek-v4/pricing"
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
       ],
-      "confidence": "medium",
+      "confidence": "low",
+      "excluded": [],
       "scores": {
         "deepseek-v4": {
           "raw": {
@@ -147,35 +171,914 @@
             "privacy": 1.74
           },
           "total": 83.9
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 33.44,
+            "cost": 23.22,
+            "speed": 13.68,
+            "stability": 6.4,
+            "ecosystem": 4.44,
+            "privacy": 2.04
+          },
+          "total": 83.2
         }
       },
       "rank": {
         "deepseek-v4": 1,
-        "openai-gpt-5-2": 2
+        "openai-gpt-5-2": 2,
+        "moonshot-kimi-k2-5": 3
       }
-    }
-  ],
-  "cost_board": {
-    "rank": {
-      "deepseek-v4": 1,
-      "openai-gpt-5-2": 2
     },
-    "scores": {
-      "deepseek-v4": {
-        "cost": 95,
-        "total": 95.0
-      },
-      "openai-gpt-5-2": {
-        "cost": 70,
-        "total": 70.0
-      }
-    }
-  },
-  "excluded": [
     {
-      "id": "moonshot-kimi-k2-5",
-      "reason": "confidence=low",
-      "status": "pending"
+      "scenario": "writing",
+      "name": "写作",
+      "weights": {
+        "effect": 0.48,
+        "cost": 0.22,
+        "speed": 0.08,
+        "stability": 0.1,
+        "ecosystem": 0.08,
+        "privacy": 0.04
+      },
+      "weights_hash": "sha256:1f51aac05dbdd117c27b4533fb5299213cf48acf81a471f0fb7de868b4ef795c",
+      "algorithm_version": "1.2.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:48:53+08:00",
+      "sources": [
+        "data/models.json",
+        "data/scenarios.json"
+      ],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
+      "excluded": [],
+      "scores": {
+        "deepseek-v4": {
+          "raw": {
+            "effect": 91,
+            "cost": 95,
+            "speed": 74,
+            "stability": 82,
+            "ecosystem": 80,
+            "privacy": 70
+          },
+          "weighted": {
+            "effect": 43.68,
+            "cost": 20.9,
+            "speed": 5.92,
+            "stability": 8.2,
+            "ecosystem": 6.4,
+            "privacy": 2.8
+          },
+          "total": 87.9
+        },
+        "openai-gpt-5-2": {
+          "raw": {
+            "effect": 95,
+            "cost": 70,
+            "speed": 78,
+            "stability": 92,
+            "ecosystem": 96,
+            "privacy": 58
+          },
+          "weighted": {
+            "effect": 45.6,
+            "cost": 15.4,
+            "speed": 6.24,
+            "stability": 9.2,
+            "ecosystem": 7.68,
+            "privacy": 2.32
+          },
+          "total": 86.4
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 42.24,
+            "cost": 18.92,
+            "speed": 6.08,
+            "stability": 8.0,
+            "ecosystem": 5.92,
+            "privacy": 2.72
+          },
+          "total": 83.9
+        }
+      },
+      "rank": {
+        "deepseek-v4": 1,
+        "openai-gpt-5-2": 2,
+        "moonshot-kimi-k2-5": 3
+      }
+    },
+    {
+      "scenario": "image",
+      "name": "图像",
+      "weights": {
+        "effect": 0.52,
+        "cost": 0.24,
+        "speed": 0.1,
+        "stability": 0.07,
+        "ecosystem": 0.05,
+        "privacy": 0.02
+      },
+      "weights_hash": "sha256:89749b2c01903107790973b7806d996b9e4d063c23183591b79d9bfeb21c5cb4",
+      "algorithm_version": "1.2.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:48:53+08:00",
+      "sources": [
+        "data/models.json",
+        "data/scenarios.json"
+      ],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
+      "excluded": [],
+      "scores": {
+        "deepseek-v4": {
+          "raw": {
+            "effect": 91,
+            "cost": 95,
+            "speed": 74,
+            "stability": 82,
+            "ecosystem": 80,
+            "privacy": 70
+          },
+          "weighted": {
+            "effect": 47.32,
+            "cost": 22.8,
+            "speed": 7.4,
+            "stability": 5.74,
+            "ecosystem": 4.0,
+            "privacy": 1.4
+          },
+          "total": 88.7
+        },
+        "openai-gpt-5-2": {
+          "raw": {
+            "effect": 95,
+            "cost": 70,
+            "speed": 78,
+            "stability": 92,
+            "ecosystem": 96,
+            "privacy": 58
+          },
+          "weighted": {
+            "effect": 49.4,
+            "cost": 16.8,
+            "speed": 7.8,
+            "stability": 6.44,
+            "ecosystem": 4.8,
+            "privacy": 1.16
+          },
+          "total": 86.4
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 45.76,
+            "cost": 20.64,
+            "speed": 7.6,
+            "stability": 5.6,
+            "ecosystem": 3.7,
+            "privacy": 1.36
+          },
+          "total": 84.7
+        }
+      },
+      "rank": {
+        "deepseek-v4": 1,
+        "openai-gpt-5-2": 2,
+        "moonshot-kimi-k2-5": 3
+      }
+    },
+    {
+      "scenario": "video",
+      "name": "视频",
+      "weights": {
+        "effect": 0.5,
+        "cost": 0.28,
+        "speed": 0.09,
+        "stability": 0.06,
+        "ecosystem": 0.04,
+        "privacy": 0.03
+      },
+      "weights_hash": "sha256:042e8c3c05b087f4ff1d7b43564352a48d9940e0ef5f17fc514dc66a2100a2a2",
+      "algorithm_version": "1.2.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:48:53+08:00",
+      "sources": [
+        "data/models.json",
+        "data/scenarios.json"
+      ],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
+      "excluded": [],
+      "scores": {
+        "deepseek-v4": {
+          "raw": {
+            "effect": 91,
+            "cost": 95,
+            "speed": 74,
+            "stability": 82,
+            "ecosystem": 80,
+            "privacy": 70
+          },
+          "weighted": {
+            "effect": 45.5,
+            "cost": 26.6,
+            "speed": 6.66,
+            "stability": 4.92,
+            "ecosystem": 3.2,
+            "privacy": 2.1
+          },
+          "total": 89.0
+        },
+        "openai-gpt-5-2": {
+          "raw": {
+            "effect": 95,
+            "cost": 70,
+            "speed": 78,
+            "stability": 92,
+            "ecosystem": 96,
+            "privacy": 58
+          },
+          "weighted": {
+            "effect": 47.5,
+            "cost": 19.6,
+            "speed": 7.02,
+            "stability": 5.52,
+            "ecosystem": 3.84,
+            "privacy": 1.74
+          },
+          "total": 85.2
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 44.0,
+            "cost": 24.08,
+            "speed": 6.84,
+            "stability": 4.8,
+            "ecosystem": 2.96,
+            "privacy": 2.04
+          },
+          "total": 84.7
+        }
+      },
+      "rank": {
+        "deepseek-v4": 1,
+        "openai-gpt-5-2": 2,
+        "moonshot-kimi-k2-5": 3
+      }
+    },
+    {
+      "scenario": "office",
+      "name": "办公",
+      "weights": {
+        "effect": 0.35,
+        "cost": 0.25,
+        "speed": 0.1,
+        "stability": 0.15,
+        "ecosystem": 0.12,
+        "privacy": 0.03
+      },
+      "weights_hash": "sha256:120db4e3a8eaff31c984b7d6c9a8e314de42267195f5878fbae5df55d96854cc",
+      "algorithm_version": "1.2.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:48:53+08:00",
+      "sources": [
+        "data/models.json",
+        "data/scenarios.json"
+      ],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
+      "excluded": [],
+      "scores": {
+        "deepseek-v4": {
+          "raw": {
+            "effect": 91,
+            "cost": 95,
+            "speed": 74,
+            "stability": 82,
+            "ecosystem": 80,
+            "privacy": 70
+          },
+          "weighted": {
+            "effect": 31.85,
+            "cost": 23.75,
+            "speed": 7.4,
+            "stability": 12.3,
+            "ecosystem": 9.6,
+            "privacy": 2.1
+          },
+          "total": 87.0
+        },
+        "openai-gpt-5-2": {
+          "raw": {
+            "effect": 95,
+            "cost": 70,
+            "speed": 78,
+            "stability": 92,
+            "ecosystem": 96,
+            "privacy": 58
+          },
+          "weighted": {
+            "effect": 33.25,
+            "cost": 17.5,
+            "speed": 7.8,
+            "stability": 13.8,
+            "ecosystem": 11.52,
+            "privacy": 1.74
+          },
+          "total": 85.6
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 30.8,
+            "cost": 21.5,
+            "speed": 7.6,
+            "stability": 12.0,
+            "ecosystem": 8.88,
+            "privacy": 2.04
+          },
+          "total": 82.8
+        }
+      },
+      "rank": {
+        "deepseek-v4": 1,
+        "openai-gpt-5-2": 2,
+        "moonshot-kimi-k2-5": 3
+      }
+    },
+    {
+      "scenario": "study",
+      "name": "学习",
+      "weights": {
+        "effect": 0.4,
+        "cost": 0.3,
+        "speed": 0.06,
+        "stability": 0.1,
+        "ecosystem": 0.08,
+        "privacy": 0.06
+      },
+      "weights_hash": "sha256:a32e15d438b2750a75730df36691f3862d6576e4d683d40e823a85685328fced",
+      "algorithm_version": "1.2.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:48:53+08:00",
+      "sources": [
+        "data/models.json",
+        "data/scenarios.json"
+      ],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
+      "excluded": [],
+      "scores": {
+        "deepseek-v4": {
+          "raw": {
+            "effect": 91,
+            "cost": 95,
+            "speed": 74,
+            "stability": 82,
+            "ecosystem": 80,
+            "privacy": 70
+          },
+          "weighted": {
+            "effect": 36.4,
+            "cost": 28.5,
+            "speed": 4.44,
+            "stability": 8.2,
+            "ecosystem": 6.4,
+            "privacy": 4.2
+          },
+          "total": 88.1
+        },
+        "openai-gpt-5-2": {
+          "raw": {
+            "effect": 95,
+            "cost": 70,
+            "speed": 78,
+            "stability": 92,
+            "ecosystem": 96,
+            "privacy": 58
+          },
+          "weighted": {
+            "effect": 38.0,
+            "cost": 21.0,
+            "speed": 4.68,
+            "stability": 9.2,
+            "ecosystem": 7.68,
+            "privacy": 3.48
+          },
+          "total": 84.0
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 35.2,
+            "cost": 25.8,
+            "speed": 4.56,
+            "stability": 8.0,
+            "ecosystem": 5.92,
+            "privacy": 4.08
+          },
+          "total": 83.6
+        }
+      },
+      "rank": {
+        "deepseek-v4": 1,
+        "openai-gpt-5-2": 2,
+        "moonshot-kimi-k2-5": 3
+      }
+    },
+    {
+      "scenario": "search",
+      "name": "搜索",
+      "weights": {
+        "effect": 0.44,
+        "cost": 0.32,
+        "speed": 0.104,
+        "stability": 0.064,
+        "ecosystem": 0.048,
+        "privacy": 0.024
+      },
+      "weights_hash": "sha256:ca3f4712feb583a61715235c7ad255675fa0a7d63b0682e9d4f645bd46b7fd55",
+      "algorithm_version": "1.2.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:48:53+08:00",
+      "sources": [
+        "data/models.json",
+        "data/scenarios.json"
+      ],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
+      "excluded": [],
+      "scores": {
+        "deepseek-v4": {
+          "raw": {
+            "effect": 91,
+            "cost": 95,
+            "speed": 74,
+            "stability": 82,
+            "ecosystem": 80,
+            "privacy": 70
+          },
+          "weighted": {
+            "effect": 40.04,
+            "cost": 30.4,
+            "speed": 7.696,
+            "stability": 5.248,
+            "ecosystem": 3.84,
+            "privacy": 1.68
+          },
+          "total": 88.9
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 38.72,
+            "cost": 27.52,
+            "speed": 7.904,
+            "stability": 5.12,
+            "ecosystem": 3.552,
+            "privacy": 1.632
+          },
+          "total": 84.4
+        },
+        "openai-gpt-5-2": {
+          "raw": {
+            "effect": 95,
+            "cost": 70,
+            "speed": 78,
+            "stability": 92,
+            "ecosystem": 96,
+            "privacy": 58
+          },
+          "weighted": {
+            "effect": 41.8,
+            "cost": 22.4,
+            "speed": 8.112,
+            "stability": 5.888,
+            "ecosystem": 4.608,
+            "privacy": 1.392
+          },
+          "total": 84.2
+        }
+      },
+      "rank": {
+        "deepseek-v4": 1,
+        "moonshot-kimi-k2-5": 2,
+        "openai-gpt-5-2": 3
+      }
+    },
+    {
+      "scenario": "agent",
+      "name": "智能体",
+      "weights": {
+        "effect": 0.42,
+        "cost": 0.24,
+        "speed": 0.1,
+        "stability": 0.1,
+        "ecosystem": 0.11,
+        "privacy": 0.03
+      },
+      "weights_hash": "sha256:41b334700bed153c65ba0fadd2384752f9580af1bc08b91c5ccb6114c3717cb6",
+      "algorithm_version": "1.2.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:48:53+08:00",
+      "sources": [
+        "data/models.json",
+        "data/scenarios.json"
+      ],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
+      "excluded": [],
+      "scores": {
+        "deepseek-v4": {
+          "raw": {
+            "effect": 91,
+            "cost": 95,
+            "speed": 74,
+            "stability": 82,
+            "ecosystem": 80,
+            "privacy": 70
+          },
+          "weighted": {
+            "effect": 38.22,
+            "cost": 22.8,
+            "speed": 7.4,
+            "stability": 8.2,
+            "ecosystem": 8.8,
+            "privacy": 2.1
+          },
+          "total": 87.5
+        },
+        "openai-gpt-5-2": {
+          "raw": {
+            "effect": 95,
+            "cost": 70,
+            "speed": 78,
+            "stability": 92,
+            "ecosystem": 96,
+            "privacy": 58
+          },
+          "weighted": {
+            "effect": 39.9,
+            "cost": 16.8,
+            "speed": 7.8,
+            "stability": 9.2,
+            "ecosystem": 10.56,
+            "privacy": 1.74
+          },
+          "total": 86.0
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 36.96,
+            "cost": 20.64,
+            "speed": 7.6,
+            "stability": 8.0,
+            "ecosystem": 8.14,
+            "privacy": 2.04
+          },
+          "total": 83.4
+        }
+      },
+      "rank": {
+        "deepseek-v4": 1,
+        "openai-gpt-5-2": 2,
+        "moonshot-kimi-k2-5": 3
+      }
+    },
+    {
+      "scenario": "multimodal",
+      "name": "多模态",
+      "weights": {
+        "effect": 0.45,
+        "cost": 0.27,
+        "speed": 0.08,
+        "stability": 0.07,
+        "ecosystem": 0.09,
+        "privacy": 0.04
+      },
+      "weights_hash": "sha256:b71c07df2e8636810c04b7e63ff15b0d6a2ed248b98f014ae46cd7a181d4d0d9",
+      "algorithm_version": "1.2.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:48:53+08:00",
+      "sources": [
+        "data/models.json",
+        "data/scenarios.json"
+      ],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
+      "excluded": [],
+      "scores": {
+        "deepseek-v4": {
+          "raw": {
+            "effect": 91,
+            "cost": 95,
+            "speed": 74,
+            "stability": 82,
+            "ecosystem": 80,
+            "privacy": 70
+          },
+          "weighted": {
+            "effect": 40.95,
+            "cost": 25.65,
+            "speed": 5.92,
+            "stability": 5.74,
+            "ecosystem": 7.2,
+            "privacy": 2.8
+          },
+          "total": 88.3
+        },
+        "openai-gpt-5-2": {
+          "raw": {
+            "effect": 95,
+            "cost": 70,
+            "speed": 78,
+            "stability": 92,
+            "ecosystem": 96,
+            "privacy": 58
+          },
+          "weighted": {
+            "effect": 42.75,
+            "cost": 18.9,
+            "speed": 6.24,
+            "stability": 6.44,
+            "ecosystem": 8.64,
+            "privacy": 2.32
+          },
+          "total": 85.3
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 39.6,
+            "cost": 23.22,
+            "speed": 6.08,
+            "stability": 5.6,
+            "ecosystem": 6.66,
+            "privacy": 2.72
+          },
+          "total": 83.9
+        }
+      },
+      "rank": {
+        "deepseek-v4": 1,
+        "openai-gpt-5-2": 2,
+        "moonshot-kimi-k2-5": 3
+      }
+    },
+    {
+      "scenario": "cost",
+      "name": "性价比",
+      "weights": {
+        "effect": 0.0,
+        "cost": 1.0,
+        "speed": 0.0,
+        "stability": 0.0,
+        "ecosystem": 0.0,
+        "privacy": 0.0
+      },
+      "weights_hash": "sha256:322ffd49c25b43ad88116eee0792d9314c469b2b9f1bcc87a5b32aad52c86261",
+      "algorithm_version": "1.2.0",
+      "tie_breaker": [
+        "total:desc",
+        "cost:desc",
+        "effect:desc",
+        "id:asc"
+      ],
+      "dimension_scale": "0-100",
+      "cost_method": "manual_score",
+      "computed_at": "2026-12-28T10:48:53+08:00",
+      "sources": [
+        "data/models.json",
+        "data/scenarios.json"
+      ],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
+      "excluded": [],
+      "scores": {
+        "deepseek-v4": {
+          "raw": {
+            "effect": 91,
+            "cost": 95,
+            "speed": 74,
+            "stability": 82,
+            "ecosystem": 80,
+            "privacy": 70
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 95.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 95.0
+        },
+        "moonshot-kimi-k2-5": {
+          "raw": {
+            "effect": 88,
+            "cost": 86,
+            "speed": 76,
+            "stability": 80,
+            "ecosystem": 74,
+            "privacy": 68
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 86.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 86.0
+        },
+        "openai-gpt-5-2": {
+          "raw": {
+            "effect": 95,
+            "cost": 70,
+            "speed": 78,
+            "stability": 92,
+            "ecosystem": 96,
+            "privacy": 58
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 70.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 70.0
+        }
+      },
+      "rank": {
+        "deepseek-v4": 1,
+        "moonshot-kimi-k2-5": 2,
+        "openai-gpt-5-2": 3
+      }
     }
   ]
 }

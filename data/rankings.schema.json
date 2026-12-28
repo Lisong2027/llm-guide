@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "大模型使用指南 · data/rankings.json",
-  "description": "榜单数据的契约，由 scripts/ranking.py 产出：顶层 schema_version/updated_at 为文档信封，rankings = 各场景综合榜，cost_board = 顶层性价比榜（rankings 里不再出现 scenario=cost），excluded = 因 confidence=low 被排除出所有榜的模型。schema 只校验结构、取值范围与嵌套；跨字段一致性（updated_at 等于各榜单 computed_at、schema_version 等于 ranking.py 的 RANKINGS_SCHEMA_VERSION、weights 合计=1、weights_hash 与 weights 匹配、rank 严格按 tie_breaker 链排序且键集合与 scores 相同并从 1 连续、total 与 weighted 求和一致、cost_board 按 cost 原始分排序且 total=cost×1.0、excluded 恰为 confidence=low 的模型）以及 model_sources/confidence 是否与 models.json 一致，均由 ranking.py 保证。",
+  "description": "榜单数据的契约，由 scripts/ranking.py 产出：顶层只有 schema_version / updated_at 信封与 rankings 数组；scenarios.json 里的每个场景（含 cost 性价比场景）各产出 rankings[] 中的一条，不再有顶层 cost_board 与顶层 excluded，excluded 改为每条榜单自带。schema 只校验结构、取值范围与嵌套；跨字段一致性（updated_at 等于各榜单 computed_at、schema_version 等于 ranking.py 的 RANKINGS_SCHEMA_VERSION、weights 补齐归一后合计=1、weights_hash 与 weights 匹配、rank 严格按 tie_breaker 链排序且键集合与 scores 相同并从 1 连续、total = round(round(Σweighted, 1) × downweight, 1) 且 downweight 缺省为 1、cost 场景 weights 固定为 cost:1 其余 0、excluded 与 models.json 及 policy 一致、downweight 仅在系数<1 时出现、model_sources/confidence 由未排除模型汇总）均由 ranking.py 保证。",
   "type": "object",
-  "required": ["schema_version", "updated_at", "rankings", "cost_board", "excluded"],
+  "required": ["schema_version", "updated_at", "rankings"],
   "additionalProperties": false,
   "properties": {
     "schema_version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "description": "rankings.json 数据契约版本，遵循 semver（当前 0.2.0；与 models.json 的 schema_version 各自独立演进）"
+      "description": "rankings.json 数据契约版本，遵循 semver（当前 0.3.0；与 models.json 的 schema_version 各自独立演进）"
     },
     "updated_at": {
       "$ref": "#/$defs/datetime",
@@ -17,14 +17,9 @@
     },
     "rankings": {
       "type": "array",
+      "minItems": 1,
       "items": { "$ref": "#/$defs/ranking" },
-      "description": "各场景综合榜（只含未被排除的模型）；--only cost 时为空数组"
-    },
-    "cost_board": { "$ref": "#/$defs/cost_board" },
-    "excluded": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/excluded_item" },
-      "description": "被排除出排名的模型（confidence=low）；无排除时为空数组；id 不重复"
+      "description": "scenarios.json 里全量场景各一条（含 cost 性价比场景），顺序与 scenarios.json 一致"
     }
   },
   "$defs": {
@@ -45,7 +40,7 @@
     },
     "dims_raw": {
       "type": "object",
-      "description": "六维原始分（0-100），取自 data/models.json 的 scores",
+      "description": "六维原始分（0-100），取自 data/models.json 的 scores（人工评分，见 cost_method）",
       "required": ["effect", "cost", "speed", "stability", "ecosystem", "privacy"],
       "additionalProperties": false,
       "properties": {
@@ -73,7 +68,7 @@
     },
     "weights": {
       "type": "object",
-      "description": "该榜实际使用的完整六维权重，每项 0-1，六项之和须为 1（由 ranking.py 校验）",
+      "description": "该榜实际使用的完整六维权重（补齐默认 + 必要时归一化之后），每项 0-1，六项之和须为 1（由 ranking.py 保证）",
       "required": ["effect", "cost", "speed", "stability", "ecosystem", "privacy"],
       "additionalProperties": false,
       "properties": {
@@ -85,6 +80,20 @@
         "privacy": { "type": "number", "minimum": 0, "maximum": 1 }
       }
     },
+    "cost_weights": {
+      "type": "object",
+      "description": "cost 场景固定权重：cost:1.0，其余五维 0.0",
+      "required": ["effect", "cost", "speed", "stability", "ecosystem", "privacy"],
+      "additionalProperties": false,
+      "properties": {
+        "effect": { "const": 0 },
+        "cost": { "const": 1 },
+        "speed": { "const": 0 },
+        "stability": { "const": 0 },
+        "ecosystem": { "const": 0 },
+        "privacy": { "const": 0 }
+      }
+    },
     "model_score": {
       "type": "object",
       "required": ["raw", "weighted", "total"],
@@ -94,53 +103,19 @@
         "weighted": { "$ref": "#/$defs/dims_weighted" },
         "total": {
           "$ref": "#/$defs/score100",
-          "description": "综合分 = round(Σ weighted, 1)"
-        }
-      }
-    },
-    "cost_board_score": {
-      "type": "object",
-      "required": ["cost", "total"],
-      "additionalProperties": false,
-      "properties": {
-        "cost": {
-          "$ref": "#/$defs/score100",
-          "description": "性价比维度原始分（取自 models.json 的 scores.cost）"
+          "description": "综合分：未降权时 = round(Σ weighted, 1)；降权时 = round(round(Σ weighted, 1) × downweight, 1)"
         },
-        "total": {
-          "$ref": "#/$defs/score100",
-          "description": "性价比榜总分 = round(cost × 1.0, 1)"
-        }
-      }
-    },
-    "cost_board": {
-      "type": "object",
-      "description": "性价比榜：按 cost 原始分排序（等价于权重 {cost: 1.0}），不存在于 rankings 数组中",
-      "required": ["rank", "scores"],
-      "additionalProperties": false,
-      "properties": {
-        "rank": {
-          "type": "object",
-          "minProperties": 1,
-          "propertyNames": { "$ref": "#/$defs/slug" },
-          "additionalProperties": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "description": "模型 id → 名次（从 1 连续编号）；键集合须与 scores 相同"
-        },
-        "scores": {
-          "type": "object",
-          "minProperties": 1,
-          "propertyNames": { "$ref": "#/$defs/slug" },
-          "additionalProperties": { "$ref": "#/$defs/cost_board_score" },
-          "description": "模型 id → {cost, total}；键按名次顺序排列"
+        "downweight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "降权系数（仅 policy 命中且系数 <1 时出现）；未出现即视为 1"
         }
       }
     },
     "excluded_item": {
       "type": "object",
-      "description": "未进入任何榜的模型及原因",
+      "description": "被 policy 排除、未进入该榜的模型及原因",
       "required": ["id", "reason", "status"],
       "additionalProperties": false,
       "properties": {
@@ -151,7 +126,7 @@
         "reason": {
           "type": "string",
           "minLength": 1,
-          "description": "排除原因，如 confidence=low"
+          "description": "排除原因，如 confidence=low、status=pending；多项命中用逗号空格连接"
         },
         "status": {
           "enum": ["verified", "pending"],
@@ -174,6 +149,7 @@
         "sources",
         "model_sources",
         "confidence",
+        "excluded",
         "scores",
         "rank"
       ],
@@ -181,8 +157,7 @@
       "properties": {
         "scenario": {
           "$ref": "#/$defs/slug",
-          "not": { "const": "cost" },
-          "description": "场景 id（slug）；保留名 cost 不可用——性价比榜在顶层 cost_board"
+          "description": "场景 id（slug），对应 scenarios.json 的 id，含保留语义的 cost 场景"
         },
         "name": {
           "type": "string",
@@ -192,7 +167,7 @@
         "weights_hash": {
           "type": "string",
           "pattern": "^sha256:[0-9a-f]{64}$",
-          "description": "权重指纹：六维 weights 紧凑 JSON（键排序）的 SHA-256，小写 hex"
+          "description": "权重指纹：补齐/归一化后的六维 weights 紧凑 JSON（键排序）的 SHA-256，小写 hex"
         },
         "algorithm_version": {
           "type": "string",
@@ -207,7 +182,7 @@
             "type": "string",
             "pattern": "^(?:total|effect|cost|speed|stability|ecosystem|privacy|id):(?:asc|desc)$"
           },
-          "description": "并列时的排序键链（按优先级从高到低，如 total:desc → cost:desc → effect:desc → id:asc）；字段可为 total、id 或任一维度（取 raw 原始分）。实际排序严格按此链执行，由 ranking.py 保证"
+          "description": "并列时的排序键链（按优先级从高到低）；实际排序严格按此链执行，由 ranking.py 保证"
         },
         "dimension_scale": {
           "type": "string",
@@ -237,11 +212,16 @@
             "format": "uri",
             "pattern": "^https?://"
           },
-          "description": "上榜模型在 data/models.json 中 sources[].url 的并集（去重，保持出现顺序）；空数组表示没有模型级来源"
+          "description": "未排除模型在 data/models.json 中 sources[].url 的并集（去重，保持出现顺序）；空数组表示没有模型级来源"
         },
         "confidence": {
           "enum": ["high", "medium", "low"],
-          "description": "榜单整体置信度：上榜模型 confidence 的最低档（保守口径）"
+          "description": "榜单整体置信度：未排除模型 confidence 的最低档（保守口径）"
+        },
+        "excluded": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/excluded_item" },
+          "description": "被 policy 排除、未进入该榜的模型；默认 policy 不排除，此时为空数组；id 不重复"
         },
         "scores": {
           "type": "object",
@@ -260,7 +240,13 @@
           },
           "description": "模型 id → 名次（从 1 连续编号）；键集合须与 scores 相同"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "scenario": { "const": "cost" } }, "required": ["scenario"] },
+          "then": { "properties": { "weights": { "$ref": "#/$defs/cost_weights" } } }
+        }
+      ]
     }
   }
 }

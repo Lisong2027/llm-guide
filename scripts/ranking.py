@@ -2,12 +2,12 @@
 """按场景权重复算综合分，输出 data/rankings.json。
 
 读取：data/models.json（每条含六维 scores）、data/scenarios.json（每场景可覆盖权重）
-输出：data/rankings.json（每个场景一条综合榜 + 一条性价比榜）
+输出：data/rankings.json（rankings = 各场景综合榜；cost_board = 顶层性价比榜）
 
 用法：
-  python scripts/ranking.py                  # 全部：所有场景综合榜 + 性价比榜
-  python scripts/ranking.py --only general   # 只生成指定榜（场景 id 或 cost，可空格/逗号分隔多个）
-  python scripts/ranking.py --only cost      # 只生成性价比榜
+  python scripts/ranking.py                  # 全部：所有场景综合榜 + cost_board
+  python scripts/ranking.py --only general   # rankings 只保留指定场景（cost_board 始终生成）
+  python scripts/ranking.py --only cost      # rankings 为空数组，只生成 cost_board
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ DEFAULT_WEIGHTS = {
     "ecosystem": 0.06,
     "privacy": 0.03,
 }
-COST_RANKING_ID = "cost"  # 保留名：性价比榜（按 cost 原始分排序）
+COST_RANKING_ID = "cost"  # 保留名：性价比榜顶层块 cost_board；场景 id 不能取 cost
 SOURCES = ["data/models.json", "data/scenarios.json"]
 ALGORITHM_VERSION = "1.0.0"  # 加权/取整/并列规则有变时递增
 CONFIDENCE_ORDER = {"low": 0, "medium": 1, "high": 2}  # 榜单置信度取最低档（保守口径）
@@ -157,6 +157,21 @@ def compute_ranking(
     }
 
 
+def compute_cost_board(models: list[dict], computed_at: str) -> dict:
+    """性价比榜（顶层 cost_board）：等价于权重 {cost: 1.0}，输出紧致结构 {rank, scores}。
+
+    scores 每项只有 {cost: cost 原始分, total: 该榜总分}。
+    """
+    full = compute_ranking(models, COST_RANKING_ID, "性价比榜", {"cost": 1.0}, computed_at)
+    return {
+        "rank": full["rank"],
+        "scores": {
+            mid: {"cost": full["scores"][mid]["raw"]["cost"], "total": full["scores"][mid]["total"]}
+            for mid in full["scores"]
+        },
+    }
+
+
 def load_scenarios() -> list[dict]:
     doc = load_json(SCENARIOS_FILE)
     scenarios = doc.get("scenarios")
@@ -176,7 +191,11 @@ def load_scenarios() -> list[dict]:
 
 
 def generate(only: list[str] | None = None) -> dict:
-    """计算并写入 data/rankings.json，返回写入的文档。only 为场景 id 列表（可含 cost），None 表示全部。"""
+    """计算并写入 data/rankings.json，返回写入的文档。
+
+    only 为场景 id 列表（可含 cost：表示只生成 cost_board，rankings 为空数组），None 表示全部场景。
+    cost_board 始终生成，与 only 无关。
+    """
     models_doc = load_json(MODELS_FILE)
     models = models_doc.get("models")
     if not isinstance(models, list) or not models:
@@ -201,12 +220,7 @@ def generate(only: list[str] | None = None) -> dict:
         weights = resolve_weights(s["id"], s.get("weights"))
         rankings.append(compute_ranking(models, s["id"], s.get("name", s["id"]), weights, computed_at))
 
-    if COST_RANKING_ID in wanted:
-        rankings.append(
-            compute_ranking(models, COST_RANKING_ID, "性价比榜", {"cost": 1.0}, computed_at)
-        )
-
-    doc = {"rankings": rankings}
+    doc = {"rankings": rankings, "cost_board": compute_cost_board(models, computed_at)}
     with RANKINGS_FILE.open("w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -219,7 +233,7 @@ def main(argv: list[str] | None = None) -> int:
         "--only",
         nargs="+",
         metavar="ID",
-        help="只生成指定榜（场景 id 或 cost），可空格或逗号分隔多个；不传则生成全部",
+        help="rankings 只保留指定场景 id（可含 cost 表示只生成 cost_board），可空格或逗号分隔多个；不传则生成全部场景",
     )
     args = parser.parse_args(argv)
     only = None
@@ -234,13 +248,19 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[ranking] 失败: {e}", file=sys.stderr)
         return 1
 
-    print(f"[ranking] 写入 {RANKINGS_FILE.relative_to(ROOT)}：{len(doc['rankings'])} 条榜单")
+    print(f"[ranking] 写入 {RANKINGS_FILE.relative_to(ROOT)}：{len(doc['rankings'])} 条场景榜 + cost_board")
     for r in doc["rankings"]:
         top_id = next(iter(r["rank"]), None)
         if top_id:
             print(f"  - {r['scenario']:<8} {r['name']}：{len(r['scores'])} 个模型，第 1 名 {top_id} ({r['scores'][top_id]['total']})")
         else:
             print(f"  - {r['scenario']:<8} {r['name']}：空")
+    cb = doc["cost_board"]
+    top_id = next(iter(cb["rank"]), None)
+    if top_id:
+        print(f"  - cost_board 性价比榜：{len(cb['scores'])} 个模型，第 1 名 {top_id} ({cb['scores'][top_id]['total']})")
+    else:
+        print("  - cost_board 性价比榜：空")
     return 0
 
 

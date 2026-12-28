@@ -116,8 +116,8 @@ def main() -> int:
     except (ValueError, OSError, json.JSONDecodeError) as e:
         print(f"[build] ranking 失败: {e}", file=sys.stderr)
         return 1
-    ranking_count = len(rankings_doc["rankings"])
-    print(f"[build] data/rankings.json 已更新：{ranking_count} 条榜单")
+    ranking_count = len(rankings_doc["rankings"]) + 1  # 场景榜 + 顶层 cost_board
+    print(f"[build] data/rankings.json 已更新：{ranking_count} 条榜单（{len(rankings_doc['rankings'])} 条场景榜 + cost_board）")
 
     messages = validate(rankings_doc, load_json(RANKINGS_SCHEMA_FILE))
     if messages:

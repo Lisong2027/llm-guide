@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "大模型使用指南 · data/rankings.json",
-  "description": "榜单数据的契约，由 scripts/ranking.py 产出。schema 只校验单条记录的结构与取值范围；跨字段一致性（weights 合计=1、weights_hash 与 weights 匹配、rank 键集合与 scores 相同且从 1 连续、total 与 weighted 求和一致）由 ranking.py 保证。",
+  "description": "榜单数据的契约，由 scripts/ranking.py 产出。schema 只校验单条记录的结构与取值范围；跨字段一致性（weights 合计=1、weights_hash 与 weights 匹配、rank 键集合与 scores 相同且从 1 连续、total 与 weighted 求和一致）以及 model_sources/confidence 是否与 models.json 一致，均由 ranking.py 保证。",
   "type": "object",
   "required": ["rankings"],
   "additionalProperties": false,
@@ -93,6 +93,8 @@
         "algorithm_version",
         "computed_at",
         "sources",
+        "model_sources",
+        "confidence",
         "scores",
         "rank"
       ],
@@ -126,6 +128,20 @@
             "minLength": 1
           },
           "description": "输入文件路径（相对仓库根），如 data/models.json"
+        },
+        "model_sources": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "description": "上榜模型在 data/models.json 中 sources[].url 的并集（去重，保持出现顺序）；空数组表示没有模型级来源"
+        },
+        "confidence": {
+          "enum": ["high", "medium", "low"],
+          "description": "榜单整体置信度：上榜模型 confidence 的最低档（保守口径）"
         },
         "scores": {
           "type": "object",

@@ -37,6 +37,7 @@ DEFAULT_WEIGHTS = {
 COST_RANKING_ID = "cost"  # 保留名：性价比榜（按 cost 原始分排序）
 SOURCES = ["data/models.json", "data/scenarios.json"]
 ALGORITHM_VERSION = "1.0.0"  # 加权/取整/并列规则有变时递增
+CONFIDENCE_ORDER = {"low": 0, "medium": 1, "high": 2}  # 榜单置信度取最低档（保守口径）
 
 Q_WEIGHTED = Decimal("0.0001")
 Q_TOTAL = Decimal("0.1")
@@ -90,6 +91,27 @@ def weights_hash(weights: dict[str, float]) -> str:
     return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def summarize_model_evidence(models: list[dict]) -> tuple[list[str], str]:
+    """汇总榜单的证据：model_sources = 上榜模型 sources[].url 去重（保持出现顺序）；
+    confidence = 模型 confidence 的最低档（high > medium > low，保守取最弱一环）。
+    """
+    urls: list[str] = []
+    seen: set[str] = set()
+    levels: list[str] = []
+    for m in models:
+        for s in m.get("sources") or []:
+            url = s.get("url") if isinstance(s, dict) else None
+            if isinstance(url, str) and url and url not in seen:
+                seen.add(url)
+                urls.append(url)
+        c = m.get("confidence")
+        if c not in CONFIDENCE_ORDER:
+            raise ValueError(f"模型 {m.get('id')} 的 confidence 非法: {c!r}（允许: high/medium/low）")
+        levels.append(c)
+    confidence = min(levels, key=lambda c: CONFIDENCE_ORDER[c]) if levels else "low"
+    return urls, confidence
+
+
 def compute_ranking(
     models: list[dict],
     scenario: str,
@@ -118,6 +140,8 @@ def compute_ranking(
         scores_out[r["id"]] = {"raw": r["raw"], "weighted": r["weighted"], "total": float(r["total"])}
         rank_out[r["id"]] = i
 
+    model_sources, confidence = summarize_model_evidence(models)
+
     return {
         "scenario": scenario,
         "name": name,
@@ -126,6 +150,8 @@ def compute_ranking(
         "algorithm_version": ALGORITHM_VERSION,
         "computed_at": computed_at,
         "sources": list(SOURCES),
+        "model_sources": model_sources,
+        "confidence": confidence,
         "scores": scores_out,
         "rank": rank_out,
     }

@@ -85,6 +85,12 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
       "algorithm_version": "1.0.0",
       "computed_at": "2026-12-28T10:02:07+08:00",
       "sources": ["data/models.json", "data/scenarios.json"],
+      "model_sources": [
+        "https://example.com/mock/openai-gpt-5-2/pricing",
+        "https://example.com/mock/deepseek-v4/pricing",
+        "https://example.com/mock/kimi-k2-5/membership"
+      ],
+      "confidence": "low",
       "scores": {
         "deepseek-v4": {
           "raw": { "effect": 91, "cost": 95, "speed": 74, "stability": 82, "ecosystem": 80, "privacy": 70 },
@@ -102,9 +108,11 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 - `scores` 键按当前榜单名次顺序排列；每个模型含 `raw` 原始分、`weighted` 加权分、`total` 总分
 - `weights` 始终输出完整六维（性价比榜为 `cost: 1.0`、其余 `0.0`）
 - `weights_hash` / `algorithm_version` 每条榜单自带（见上方「可复现性字段」），权重不同则 hash 不同（general / coding / cost 各不相同）
-- `sources` 为输入文件路径（溯源到具体网页看 `models.json` 各模型的 `sources`）
+- `sources` 为输入文件路径（溯源到具体网页看 `model_sources`）
+- `model_sources`：上榜模型在 `data/models.json` 里 `sources[].url` 的并集，去重、保持出现顺序；空数组表示模型数据没有来源链接。schema 要求每项是 http(s) URL 且不重复
+- `confidence`：榜单整体置信度 `high` | `medium` | `low`，取上榜模型 `confidence` 的**最低档**（high > medium > low，保守口径：有任一模型是 low，整榜就是 low；当前 mock 含 low 的 Kimi，所以三条榜均为 `low`）
 
-完整定义见 `data/rankings.schema.json`（`additionalProperties: false`；每条榜单 9 个字段全部必填，`weights` 六维齐全且 0-1，`scores.<id>` 含 `raw`/`weighted`/`total` 均 0-100，`rank.<id>` 为 ≥1 整数，`weights_hash` 匹配 `^sha256:[0-9a-f]{64}$`，`algorithm_version` 为 semver，`computed_at` 为带时区的 ISO 8601，`scenario` 与模型 id 均为 slug `^[a-z0-9]+(-[a-z0-9]+)*$`）。
+完整定义见 `data/rankings.schema.json`（`additionalProperties: false`；每条榜单 11 个字段全部必填，`weights` 六维齐全且 0-1，`scores.<id>` 含 `raw`/`weighted`/`total` 均 0-100，`rank.<id>` 为 ≥1 整数，`weights_hash` 匹配 `^sha256:[0-9a-f]{64}$`，`algorithm_version` 为 semver，`computed_at` 为带时区的 ISO 8601，`scenario` 与模型 id 均为 slug `^[a-z0-9]+(-[a-z0-9]+)*$`，`model_sources` 为去重的 http(s) URL 数组，`confidence` 为 high/medium/low）。
 
 schema 表达不了、由 `ranking.py` 保证的一致性（schema 只校验单条记录的结构与取值）：
 
@@ -113,6 +121,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性（schema 只校验单�
 - `rank` 的键集合与 `scores` 相同，名次从 1 连续编号
 - `total = round(Σ weighted, 1)`，`weighted[d] = round(raw[d] × w[d], 4)`
 - `scores` 键顺序即名次顺序
+- `model_sources` 等于 `models.json` 全部模型 `sources[].url` 的去重并集；`confidence` 等于全部模型 `confidence` 的最低档
 
 > 注意：`scenario` 是 slug，所以 `data/scenarios.json` 里的场景 `id` 必须用小写字母/数字/连字符（如 `general`、`coding`），不能含大写或下划线——否则 `build_site.py` 的 rankings 校验会直接拦下。
 

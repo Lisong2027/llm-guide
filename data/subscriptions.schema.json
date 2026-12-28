@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大模型使用指南 · data/subscriptions.json",
+  "description": "厂商包月订阅（对话 / 编程 / 办公套餐）的契约。与 API 按量计费是两套体系：额度单位（Credits / 积分 / AFP / 用量窗口）各不相同，不做跨厂商换算、不折算进 API 价格与排名。本文件由人工按官方定价页核对维护（非自动抓取），每条必须带 source_url 与 fetched_at；查不到的套餐价格写 null、status 置为 pending。",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "subscriptions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "契约版本；字段结构变化时递增"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/datetime",
+      "description": "最近一次人工核对更新时间（ISO 8601，带时区）"
+    },
+    "subscriptions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/subscription" },
+      "description": "订阅套餐列表；同一厂商可有多个产品线（如阿里云 Token Plan 与千问办公）"
+    }
+  },
+  "$defs": {
+    "datetime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO 8601 日期时间，必须带时区"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "subscription": {
+      "type": "object",
+      "required": [
+        "id",
+        "vendor",
+        "product",
+        "plan",
+        "price",
+        "currency",
+        "period",
+        "credits",
+        "notes",
+        "source_url",
+        "fetched_at",
+        "confidence",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug",
+          "description": "套餐唯一 slug，如 aliyun-tokenplan-lite"
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "厂商名，如 OpenAI / Anthropic / 阿里云 / 火山引擎 / 智谱"
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "description": "订阅产品线，如 ChatGPT / Claude / 百炼 Token Plan / 千问办公 / 方舟 Agent Plan / 方舟 Coding Plan / GLM Coding Plan"
+        },
+        "plan": {
+          "type": "string",
+          "minLength": 1,
+          "description": "套餐档位名，如 Go / Plus / Pro / Lite / Max"
+        },
+        "price": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "标准月费（原币种）。null=未核实；促销价、年付折扣写到 notes，不写进本字段"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["CNY", "USD"],
+          "description": "price 的币种；CNY 与 USD 不混算，页面按固定汇率折算仅作展示"
+        },
+        "period": {
+          "type": "string",
+          "enum": ["month", "quarter", "year"],
+          "description": "price 对应的计费周期；本文件默认统一记录月付标准价，即 month"
+        },
+        "credits": {
+          "type": ["string", "null"],
+          "description": "额度说明（原文口径：Credits / 积分 / AFP / 用量窗口），不换算成 token；未公布写 null"
+        },
+        "notes": {
+          "type": ["string", "null"],
+          "description": "补充说明：促销价与截止日、年付/季付折扣、地区差异、国际站口径等"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "核对所用的官方定价页 / 官方文档 URL"
+        },
+        "fetched_at": {
+          "$ref": "#/$defs/datetime",
+          "description": "该条价格人工核对时间"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "单条价格的可信度：high=官方页直接读到原币种数值；medium=官方页结构确认但币种/地区/档位存在口径差异；low=仅第三方来源"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["verified", "pending"],
+          "description": "verified=价格与额度已按官方页核对；pending=有字段待核实（如 price 为 null）"
+        }
+      }
+    }
+  }
+}

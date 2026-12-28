@@ -2,13 +2,13 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：排名页面已上线，8 家厂商 API 价格已接入（第 6 步-扩展）。** `fetch_models.py` 从 8 家官方定价页 / 文档站抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个、OpenAI 4 个（gpt-6.3-astra / 6.2-sol / 6.1-terra / 6-luna）、Anthropic 6 个（Claude Opus 5.6 / 5.5、Sonnet 5.6 / 5.5 / 5、Haiku 5.5）、阿里云百炼 9 个（Qwen Max / Plus / Flash 系）、火山方舟 3 个（Doubao-Seed-2.0 pro / lite / mini）、智谱 3 个（GLM-5.4 / 5.3-Flash / 5.3-FlashX），共 37 个模型（2026-12-28）。原 3 家 12 个模型 `confidence=medium`；新增 5 家 25 个模型六维为 50 占位、`confidence=low`；37 个模型 `status` 均为 `pending`。六维分中 `cost` 由 API 价格公式派生（`price_index`，每周随价格自动重算并回写 `models.json`），其余五维为人工初评、未接实测基准，`benchmarks` 为空（待人工补）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、模型库、场景权重说明），Hero 与底部导航均有入口。
+> **当前阶段：排名页面已上线，8 家厂商 API 价格已接入（第 6 步-扩展）。** `fetch_models.py` 从 8 家官方定价页 / 文档站抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个、OpenAI 4 个（gpt-6.3-astra / 6.2-sol / 6.1-terra / 6-luna）、Anthropic 6 个（Claude Opus 5.6 / 5.5、Sonnet 5.6 / 5.5 / 5、Haiku 5.5）、阿里云百炼 9 个（Qwen Max / Plus / Flash 系）、火山方舟 3 个（Doubao-Seed-2.0 pro / lite / mini）、智谱 3 个（GLM-5.4 / 5.3-Flash / 5.3-FlashX），共 37 个模型（2026-12-28）。原 3 家 12 个模型 `confidence=medium`；新增 5 家 25 个模型六维为 50 占位、`confidence=low`；37 个模型 `status` 均为 `pending`。六维分中 `cost` 由 API 价格公式派生（`price_index`，每周随价格自动重算并回写 `models.json`），其余五维为人工初评、未接实测基准，`benchmarks` 为空（待人工补）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、订阅对比、模型库、场景权重说明），Hero 与底部导航均有入口。包月订阅价单列 `data/subscriptions.json`（方案 A：5 家厂商 25 个个人套餐，人工按官方页核对），`guide.html` 新增「订阅对比」区；订阅额度单位（Credits / 积分 / AFP）与 API 按量计费互不换算，不参与排名。
 
 ## 目录
 
 ```
 index.html                     由 build_site.py 生成的排名页面（11 条场景榜单 + 置信度说明，含 manifest/SW 注册）
-guide.html                     由 build_site.py 生成的使用指南二级页（选型建议 / 价格对比 / 模型库 / 场景说明）
+guide.html                     由 build_site.py 生成的使用指南二级页（选型建议 / API 价格对比 / 订阅对比 / 模型库 / 场景说明）
 manifest.json                  PWA 清单
 sw.js                          Service Worker 空壳（不缓存 HTML/JSON）
 icons/                         icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png（180×180）
@@ -21,6 +21,8 @@ data/
   rankings.schema.json         榜单数据契约（JSON Schema draft 2020-12）
   sources.json                 抓取源清单（9 个源：8 个定价/文档抓取源 + Gemini 模型文档）
   sources.schema.json          抓取源清单契约（JSON Schema draft 2020-12）
+  subscriptions.json           订阅套餐清单（5 家厂商 25 个个人套餐，人工按官方页核对；不参与 API 价格与排名）
+  subscriptions.schema.json    订阅套餐清单契约（JSON Schema draft 2020-12）
 scripts/
   ranking.py                   读 scenarios.json 全量场景复算综合分 → rankings.json；--verify 自洽校验
   build_site.py                校验 models/sources → ranking → 校验 rankings → 渲染 index / 归档 / guide.html
@@ -332,27 +334,29 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 1. 读 `data/models.schema.json` 校验 `data/models.json`，不过直接退出 1（此时不写任何文件）
 2. 读 `data/sources.schema.json` 校验 `data/sources.json`，不过退出 1
-3. 调用 `ranking.py` 复算并写入 `data/rankings.json`（权重归一化日志输出到 stderr）
-4. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过退出 1（不生成任何页面）
-5. 以 `rankings.json` 的 `updated_at` 作为构建时刻，用 `models.json` + `rankings.json` 渲染 `index.html` 与 `archive/YYYY-MM-DD.html`（北京日期；原占位模板已移除）：
+3. 读 `data/subscriptions.schema.json` 校验 `data/subscriptions.json`，不过退出 1
+4. 调用 `ranking.py` 复算并写入 `data/rankings.json`（权重归一化日志输出到 stderr）
+5. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过退出 1（不生成任何页面）
+6. 以 `rankings.json` 的 `updated_at` 作为构建时刻，用 `models.json` + `rankings.json` 渲染 `index.html` 与 `archive/YYYY-MM-DD.html`（北京日期；原占位模板已移除）：
    - 顶部 sticky bar（版本号 / 最后成功更新时间 / 搜索框 / 国内国外筛选）——时间取 `rankings.json` 的 `updated_at`
    - Hero 区：综合榜 Top1 与性价比榜 Top1 推荐卡（`general` / `cost` 第 1 名）
    - 「置信度与来源怎么看」说明面板
    - 场景 tabs + 11 个场景面板（头部文案、权重、技术字段、模型卡片、excluded、攻略/变更日志/归档三个占位区）
    - 「关于」区块与底部固定导航（榜单 / 攻略 / 指南 / 归档 / 关于）
-6. 渲染 `guide.html`（二级页，位于仓库根，`base="./"`）：选型建议、API 价格对比、模型库、场景与权重说明；纯静态不加 JS，`archive/` 不生成指南副本，归档页/首页的「指南」入口都指向这份当前版本
-7. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档
+7. 渲染 `guide.html`（二级页，位于仓库根，`base="./"`）：选型建议、API 价格对比、订阅对比、模型库、场景与权重说明；纯静态不加 JS，`archive/` 不生成指南副本，归档页/首页的「指南」入口都指向这份当前版本
+8. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档
 
 ## 使用指南页（guide.html）
 
-由 `build_site.py` 的 `render_guide_page()` 生成，数据全部来自 `models.json` + `rankings.json` + `scenarios.json`，不手写模型数据；入口：Hero 区「使用指南 →」pill、底部导航「指南」、场景说明卡「看榜 →」/ 选型卡跳回 `index.html#<场景>`。
+由 `build_site.py` 的 `render_guide_page()` 生成，数据全部来自 `models.json` + `rankings.json` + `scenarios.json` + `subscriptions.json`，不手写模型数据；入口：Hero 区「使用指南 →」pill、底部导航「指南」、场景说明卡「看榜 →」/ 选型卡跳回 `index.html#<场景>`。
 
-四块内容：
+五块内容：
 
 1. **选型建议**（`#picks`）：8 张自动计算卡——效果最强 / 性价比最高（取六维单维最高分）/ 输入价最低（折算人民币后最小）/ 上下文最长 / 速度最快 / 稳定性最好 / 生态最好 / 隐私最佳；并列时全部列出（2 个写 `A / B`，3 个以上写 `A 等 N 个`）。下方「按场景推荐的榜首」表取每条榜单 `rank` 第 1 名。
 2. **API 价格对比**（`#price-table`）：按折算后输入价升序；列：模型 / 输入价 ¥/百万 tokens（USD 模型下方小字标原价 $）/ 输出价 ¥（同）/ 输出÷输入 / 上下文 / 置信度。金额为每百万 tokens，`¥` 为折算人民币。
-3. **模型库**（`#models`）：按厂商分组（声明顺序），每个模型列 id、置信度与状态徽章、类型与上下文、原币价格（USD 模型附折算 ¥）、六维评分、备注、来源链接；`id="model-<id>"` 供价格表跳转。
-4. **场景与权重说明**（`#scenarios`）：11 个场景各一张卡——说明文案（`SCENARIO_GUIDE_TEXT`，只写定性，权重百分比实时取自 `rankings.json` 的 `weights`）、权重 chips、当前榜首与总分、`看榜 →` 跳 `index.html#<场景>`。
+3. **订阅对比**（`#subscriptions`）：按 `subscriptions.json` 原始顺序（厂商 → 产品线 → 套餐档位）；列：厂商 / 产品 / 套餐 / 月费（原币，USD 下方标折合 ¥）/ 额度与备注 / 官方定价页 + 单条置信度与 `status` 徽章。说明注明「订阅与 API 按量计费是两套体系，额度单位不换算、不参与排名」。
+4. **模型库**（`#models`）：按厂商分组（声明顺序），每个模型列 id、置信度与状态徽章、类型与上下文、原币价格（USD 模型附折算 ¥）、六维评分、备注、来源链接；`id="model-<id>"` 供价格表跳转。
+5. **场景与权重说明**（`#scenarios`）：11 个场景各一张卡——说明文案（`SCENARIO_GUIDE_TEXT`，只写定性，权重百分比实时取自 `rankings.json` 的 `weights`）、权重 chips、当前榜首与总分、`看榜 →` 跳 `index.html#<场景>`。
 
 **固定汇率**：`scripts/ranking.py` 顶部 `FX_USD_CNY = 7.2`（1 USD = 7.2 CNY），`build_site.py` 直接引用同一常量（`FX_USD_CNY = ranking.FX_USD_CNY`），写死不联网；Hero 元信息、价格表注释、USD 模型卡片的价格行都写明「固定汇率」。改汇率：改 `ranking.py` 的常量后重跑 `python scripts/build_site.py`（会同时影响 cost 折算价与价格表）。
 
@@ -378,6 +382,37 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - 缺失写 `null` + `pending`，不估算；单个源失败保留旧数据；全部源失败退出 1 且不写文件；写回前校验 `models.schema.json` 与 `sources.schema.json`。
 - 新增 25 个模型（OpenAI 4 / Anthropic 6 / 阿里云 9 / 火山 3 / 智谱 3）：六维先 50 占位、`confidence=low`、`status=pending`、`context_window=null`（价格页未给），`scores.cost` 同次由 `price_index` 覆盖；页面「选型建议」等由数据自动计算，故这 25 个在人工评分前只具占位意义。
 - 促销价按抓取当日页面价记：Gemini 3.8 Flash 当前为 $0.75 / $3.75（截至 2026-12-31，2027-01-01 起 $1.50 / $7.50）。
+- 订阅价不在抓取范围内：`fetch_models.py` 只把 `data/subscriptions.json` 当作校验入口（按 `subscriptions.schema.json` 校验，不改写、不估算），订阅价由人工维护，口径见下节。
+
+## 订阅价口径（data/subscriptions.json）
+
+**方案 A（已采用）**：订阅价独立成 `data/subscriptions.json`，不塞进 `models.json` 的 `pricing.subscription` 字段。原因：订阅是「厂商 × 产品线 × 套餐档位」的维度（ChatGPT / Claude / 百炼 Token Plan / 千问办公 / 方舟 Agent Plan / 方舟 Coding Plan / GLM Coding Plan 各有 3-4 档），一个模型对不上一个套餐，且额度单位（Credits / 积分 / AFP / 用量窗口）互不通用。
+
+字段契约（`data/subscriptions.schema.json`，draft 2020-12）：顶层 `{schema_version, updated_at, subscriptions[]}`；每条必填 `id`（slug）/ `vendor` / `product` / `plan` / `price`（number 或 null）/ `currency`（CNY | USD）/ `period`（month | quarter | year）/ `credits`（额度原文或 null）/ `notes` / `source_url` / `fetched_at`（带时区 ISO 8601）/ `confidence`（high | medium | low）/ `status`（verified | pending）。
+
+维护规则：
+
+- **人工核对，非自动抓取**：这些定价页多为 JS 渲染 / 按访问地区切币种 / 带登录态，自动抓容易错价；每条必须带官方 `source_url` 与 `fetched_at`，可回溯核对时间。`fetch_models.py` 与 `build_site.py` 都只做 schema 校验。
+- **价格取官网月付标准价**（`period=month`）：新客首购、双 11、连续包月/季/年折扣只写 `notes`，不写进 `price`；`price` 查不到写 `null`、`status=pending`（不允许估算）。
+- **范围**：只收个人版付费档（Free 档、团队版、企业版不进）；同一厂商多产品线（阿里云：百炼 Token Plan / 千问办公；火山引擎：Agent Plan / Coding Plan；智谱：国内站 / Z.AI 国际站）各自成条，`product` 字段区分。
+- **不参与排名与 cost**：订阅额度不能换算成 token，不折算进 API 价格，页面只做「订阅对比」并注记与 API 是两套体系；USD 仅在展示时按 `FX_USD_CNY` 折人民币参考。
+- **单条可信度**：`high`=官方页直接读到原币种数值；`medium`=官方页结构确认但存在地区币种 / 档位口径差异（如 OpenAI 页面按访问地区显示 SGD/SAR，USD 档位本次未直读；Z.AI 国际站页面与第三方对比页存在口径差）；`low`=仅第三方来源（当前无）。
+
+2026-12-28 首版覆盖（25 条 / 5 家厂商）：
+
+| 厂商 | 产品线 | 套餐（月付标准价） | 核对来源 |
+| --- | --- | --- | --- |
+| OpenAI | ChatGPT | Go $8、Plus $20、Pro $100 起（100 / 200 / 500 三档，含每月 $100 / $200 / $500 API credits）；`confidence=medium` | chatgpt.com/pricing |
+| Anthropic | Claude | Pro $20（年付折合 $17/月）、Max $100（5× Pro）、Ultra $200（10× Pro、无 5 小时限制） | claude.com/pricing |
+| 阿里云 | 百炼 Token Plan | Lite ¥39、Essential ¥79、Standard ¥139、Pro ¥312；首购首月 ¥19.5 / ¥39.5（截止 2026-12-31，写 notes）；Credits 20,000 / 45,000 / 80,000 / 200,000 | aliyun.com/benefit/scene/tokenplan |
+| 阿里云 | 千问办公 | 个人基础版 ¥28、个人标准版 ¥98、个人高级版 ¥198；积分 500 / 2,000 / 4,000 每月 | help.aliyun.com/zh/qwenwork/personal-benefits |
+| 火山引擎 | 方舟 Agent Plan | Small ¥40、Medium ¥200、Large ¥500、Max ¥1000；AFP 月额度 20,000 / 100,000 / 250,000 / 500,000 | volcengine.com/docs/82379/2366394 |
+| 火山引擎 | 方舟 Coding Plan | Lite ¥40、Pro ¥200（刊例价；首购特惠 9.9 / 49.9 已于 2026-03-17 暂停）；官网未列固定积分额度，`credits=null` | docs.volcengine.com/docs/ark/coding-plan-personal-new-user-promotion |
+| 智谱 | GLM Coding Plan | Lite ¥118、Pro ¥538、Max ¥1078（连续包月价；连包季 8 折、连包年 7 折写 notes）；每周积分 10,000 / 60,000 / 140,000 | bigmodel.cn/glm-coding/ |
+| 智谱 | GLM Coding Plan（Z.AI 国际站） | Lite $18、Pro $72、Max $160（年付 7 折写 notes）；`confidence=medium` | z.ai/subscribe |
+
+- 页面渲染：`guide.html` 的「订阅对比」区由 `render_subscription_table()` 生成，表格列 = 厂商 / 产品、套餐、月费（原币）、折合 ¥、额度与备注、官方定价页 + 单条置信度与 status 徽章；不排序（按清单原始顺序），不改写数据。
+- 更新方式：改 `data/subscriptions.json` 对应条目 + 刷新 `updated_at` → `python scripts/build_site.py`。
 
 ## 自动更新与部署
 
@@ -421,5 +456,5 @@ python -m http.server 8000          # 在仓库根目录执行
 ## 下一步（待实现）
 
 1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为人工初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 10/11 榜 top1 为 `kimi-k3.2-flash`（cost 榜 top1 为占位分新模型 `claude-haiku-5.5`），正是这一缺口的直接体现（见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
-2. `fetch_models.py`：8 家 API 抓取源已接入（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱已补）；剩余：订阅价（`subscriptions.json`，方案 A，待做）、更多厂商、新增 25 个模型的人工六维评分与 `context_window`（价格页未给的 5 家，写 null 待补）
+2. `fetch_models.py`：8 家 API 抓取源已接入（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱已补）；订阅价已独立为 `data/subscriptions.json`（方案 A，5 家 25 个套餐，人工核对，`guide.html` 已有「订阅对比」区）；剩余：订阅价定期人工复核（或对稳定来源接自动抓取）、更多厂商、新增 25 个模型的人工六维评分与 `context_window`（价格页未给的 5 家，写 null 待补）
 3. `sw.js`：补预缓存清单与版本清理（当前为空壳，不缓存）

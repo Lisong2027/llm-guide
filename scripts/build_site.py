@@ -33,6 +33,8 @@ SCHEMA_FILE = ROOT / "data" / "models.schema.json"
 MODELS_FILE = ROOT / "data" / "models.json"
 SOURCES_SCHEMA_FILE = ROOT / "data" / "sources.schema.json"
 SOURCES_FILE = ROOT / "data" / "sources.json"
+SUBSCRIPTIONS_SCHEMA_FILE = ROOT / "data" / "subscriptions.schema.json"
+SUBSCRIPTIONS_FILE = ROOT / "data" / "subscriptions.json"
 RANKINGS_SCHEMA_FILE = ROOT / "data" / "rankings.schema.json"
 INDEX_FILE = ROOT / "index.html"
 GUIDE_FILE = ROOT / "guide.html"
@@ -262,6 +264,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .g-table a{text-decoration:none;color:var(--text);}
 .g-table a:hover{color:var(--cyan);}
 .td-sub{display:block;font-size:11px;color:var(--faint);line-height:1.5;}
+.g-table td.wrap{white-space:normal;min-width:220px;}
 .lib-vendor{margin:16px 0 0;font-size:13.5px;}
 .lib-vendor .muted{font-weight:400;font-size:12px;margin-left:6px;}
 .lib-grid{display:grid;gap:10px;margin-top:8px;}
@@ -912,6 +915,64 @@ def render_price_table(models: list[dict]) -> str:
     )
 
 
+SUB_PERIOD_LABELS = {"month": "月", "quarter": "季", "year": "年"}
+
+
+def subscription_cny(price, currency: str):
+    """订阅月费折人民币（仅展示用）：CNY 原值，USD 按 FX_USD_CNY 折算，其余返回 None。"""
+    if price is None:
+        return None
+    if currency == "CNY":
+        return float(price)
+    if currency == "USD":
+        return float(price) * FX_USD_CNY
+    return None
+
+
+def render_subscription_table(subscriptions: list[dict]) -> str:
+    rows = []
+    for s in subscriptions:
+        cur = s.get("currency") or ""
+        price = s.get("price")
+        cny = subscription_cny(price, cur)
+        period = SUB_PERIOD_LABELS.get(s.get("period"), s.get("period") or "")
+        price_html = (
+            f'<b>{esc(fmt_money_orig(price, cur))}</b><span class="td-sub">/{esc(period)}</span>'
+            if price is not None
+            else '<b>待核实</b>'
+        )
+        conf = s.get("confidence") if s.get("confidence") in CONF_LABELS else "low"
+        status = s.get("status") or "pending"
+        src = str(s.get("source_url") or "")
+        src_link = (
+            f'<a href="{esc(src)}" target="_blank" rel="noopener noreferrer">官方定价页</a>'
+            if src.startswith(("http://", "https://"))
+            else "—"
+        )
+        note_bits = []
+        if s.get("credits"):
+            note_bits.append(esc(s["credits"]))
+        if s.get("notes"):
+            note_bits.append(f'<span class="td-sub">{esc(s["notes"])}</span>')
+        message = "<br>".join(note_bits) if note_bits else "—"
+        rows.append(
+            f'<tr><td><b>{esc(s.get("vendor") or "—")}</b>'
+            f'<span class="td-sub">{esc(s.get("product") or "—")}</span></td>'
+            f'<td>{esc(s.get("plan") or "—")}</td>'
+            f'<td class="num">{price_html}</td>'
+            f'<td class="num">{esc(fmt_cny(cny))}</td>'
+            f'<td class="wrap">{message}</td>'
+            f'<td class="wrap">{src_link}<span class="td-sub"><span class="badge conf-{conf}">{conf}</span>'
+            f' {status_badge_html(status)}</span></td></tr>'
+        )
+    return (
+        '<div class="table-wrap"><table class="g-table">'
+        '<thead><tr><th>厂商 / 产品</th><th>套餐</th><th class="num">月费（原币）</th><th class="num">折合 ¥</th>'
+        '<th>额度与备注</th><th>来源与状态</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+    )
+
+
 def render_lib_card(m: dict) -> str:
     mid = m.get("id") or ""
     name = m.get("name") or mid
@@ -1023,20 +1084,24 @@ def render_guide_topbar(*, rankings_doc: dict, now: datetime) -> str:
 </header>"""
 
 
-def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[dict], now: datetime) -> str:
+def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, now: datetime) -> str:
     models = models_doc.get("models") or []
     rankings = rankings_doc.get("rankings") or []
     model_by_id = {m["id"]: m for m in models}
     now_short = now.strftime("%Y-%m-%d %H:%M")
+    subs = (subscriptions_doc or {}).get("subscriptions") or []
+    subs_vendors = sorted({s.get("vendor") for s in subs if s.get("vendor")})
+    subs_updated = str((subscriptions_doc or {}).get("updated_at") or "")[:10] or "—"
 
     hero = f"""
 <header class="hero">
   <div class="eyebrow"><span class="pill">使用指南</span><a class="pill" href="./index.html">← 返回榜单</a></div>
   <h1>大模型<span class="grad">选型指南</span></h1>
-  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；六维分中 cost 由 API 价格公式派生（price_index），其余五维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
+  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；包月订阅套餐（ChatGPT / Claude / Coding Plan 等）单列「订阅对比」，为人工按官方页核对。六维分中 cost 由 API 价格公式派生（price_index），其余五维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
   <div class="meta-row">
     <span><b>模型</b> {len(models)}</span>
     <span><b>榜单</b> {len(rankings)}</span>
+    <span><b>订阅套餐</b> {len(subs)}</span>
     <span><b>数据更新</b> {esc(now_short)}</span>
     <span><b>固定汇率</b> 1 USD = {FX_USD_CNY:g} CNY</span>
   </div>
@@ -1059,6 +1124,14 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
   <p class="g-foot">输出÷输入 = 输出价 ÷ 输入价，越接近 1 说明输出越便宜；点击模型名跳到下方模型库对应条目。</p>
 </section>"""
 
+    subs_html = f"""
+<section class="g-sec glass" id="subscriptions">
+  <h2>订阅对比<span class="g-sub">{len(subs_vendors)} 家厂商 · {len(subs)} 个套餐 · 月付标准价</span></h2>
+  <p class="g-note">厂商面向个人用户的包月订阅（对话 / 编程 / 办公套餐），与上方按量计费的 API 是两套体系：额度单位各不相同（Credits / 积分 / AFP / 用量窗口），不能换算成 token，也不参与排名。价格取官网月付标准价（人工核对，非自动抓取），促销价与年付折扣写在备注里；官方未列明固定额度的写「—」；USD 按固定汇率 1 USD = {FX_USD_CNY:g} CNY 折算，仅作横向参考，实际以官方结算页为准。</p>
+  {render_subscription_table(subs)}
+  <p class="g-foot">订阅价核对更新于 {esc(subs_updated)}；每条附官方定价页链接与核对时间；未核实项标 pending。</p>
+</section>"""
+
     library = f"""
 <section class="g-sec glass" id="models">
   <h2>模型库<span class="g-sub">{len(models)} 个模型</span></h2>
@@ -1077,10 +1150,10 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
         f'<footer class="footer">使用指南 · 数据更新 {esc(now_short)}（北京时间） · '
         '<a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>'
     )
-    return "\n".join([hero, picks, price, library, scenes, footer])
+    return "\n".join([hero, picks, price, subs_html, library, scenes, footer])
 
 
-def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenarios: list[dict], now: datetime) -> str:
+def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, now: datetime) -> str:
     head_links = (
         f'<link rel="manifest" href="{base}manifest.json">\n'
         f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
@@ -1088,11 +1161,11 @@ def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenar
     )
     return PAGE_TEMPLATE.substitute(
         title=esc("使用指南 · 大模型使用指南"),
-        meta_desc=esc("大模型使用指南：选型建议、API 价格对比（按固定汇率折算人民币）、模型库与场景权重说明。"),
+        meta_desc=esc("大模型使用指南：选型建议、API 价格对比（按固定汇率折算人民币）、订阅套餐对比、模型库与场景权重说明。"),
         head_links=head_links,
         css=PAGE_CSS,
         topbar=render_guide_topbar(rankings_doc=rankings_doc, now=now),
-        body=render_guide_body(models_doc=models_doc, rankings_doc=rankings_doc, scenarios=scenarios, now=now),
+        body=render_guide_body(models_doc=models_doc, rankings_doc=rankings_doc, scenarios=scenarios, subscriptions_doc=subscriptions_doc, now=now),
         bottom_nav=render_bottom_nav(base, "guide"),
         script="",
     )
@@ -1272,6 +1345,15 @@ def main() -> int:
         return 1
     print(f"[build] sources schema 校验通过：{len(sources_doc['sources'])} 个源")
 
+    subscriptions_doc = load_json(SUBSCRIPTIONS_FILE)
+    messages = validate(subscriptions_doc, load_json(SUBSCRIPTIONS_SCHEMA_FILE))
+    if messages:
+        print(f"[build] data/subscriptions.json 未通过 schema 校验（{len(messages)} 处）：", file=sys.stderr)
+        for line in messages[:20]:
+            print("  -", line, file=sys.stderr)
+        return 1
+    print(f"[build] subscriptions schema 校验通过：{len(subscriptions_doc['subscriptions'])} 个套餐")
+
     # 1) 复算排名（内部写入 data/rankings.json）
     try:
         rankings_doc = ranking.generate()
@@ -1316,10 +1398,11 @@ def main() -> int:
         models_doc=document,
         rankings_doc=rankings_doc,
         scenarios=scenarios_doc.get("scenarios") or [],
+        subscriptions_doc=subscriptions_doc,
         now=now,
     )
     GUIDE_FILE.write_text(guide_html, encoding="utf-8", newline="\n")
-    print(f"[build] guide.html 已生成：{len(document['models'])} 个模型 · 选型建议 / 价格对比 / 模型库 / 场景说明")
+    print(f"[build] guide.html 已生成：{len(document['models'])} 个模型 · 选型建议 / API 价格对比 / 订阅对比 / 模型库 / 场景说明")
 
     excluded_count = count_excluded(rankings_doc["rankings"])
     ranked_count = len(models) - excluded_count

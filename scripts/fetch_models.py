@@ -19,7 +19,8 @@
      不改动已有模型的 confidence，仅在价格或上下文缺失时把 status 置 pending）；
   4. 拿不到的价格或参数写 null，status 置为 "pending"（页面显示「待核实」），禁止估算或编造；
   5. 写回前必须通过 data/models.schema.json 与 data/sources.schema.json 校验；
-  6. scores 六维是人工评分，不由本脚本生成：已有模型保留原值，新模型以 50 占位并置 pending（confidence=low）。
+  6. scores 六维是人工评分，不由本脚本生成：已有模型保留原值，新模型以 50 占位并置 pending（confidence=low）；
+  7. 订阅价清单 data/subscriptions.json 为人工维护（官方页人工核对），本脚本只做 schema 校验入口，不抓取也不改写。
 """
 import json
 import re
@@ -890,20 +891,22 @@ def main():
     if sources_doc.get("sources"):
         sources_doc["updated_at"] = now
 
-    # 写回前 schema 校验
+    # 写回前 schema 校验（含人工维护的订阅价清单）
     try:
         import jsonschema
     except ImportError:
         print("[fetch] 缺少依赖 jsonschema，请先 pip install jsonschema", file=sys.stderr)
         return 1
+    subs_doc = load_json(DATA / "subscriptions.json")
     for doc, schema_name in (
         (models_doc, "models.schema.json"),
         (sources_doc, "sources.schema.json"),
+        (subs_doc, "subscriptions.schema.json"),
     ):
         schema = load_json(DATA / schema_name)
         errors = sorted(jsonschema.Draft202012Validator(schema).iter_errors(doc), key=lambda e: list(e.path))
         if errors:
-            print(f"[fetch] 写回前校验失败：{schema_name}（未写入）", file=sys.stderr)
+            print(f"[fetch] 校验失败（未写入任何文件）：{schema_name}", file=sys.stderr)
             for e in errors[:10]:
                 print(f"  - {list(e.path)}: {e.message}", file=sys.stderr)
             return 1
@@ -917,6 +920,7 @@ def main():
         + f" · 更新 {len(updated)} 个模型 · 新增 {len(added)} 个模型"
     )
     print(f"[fetch] models.json 已写入：{len(models_doc['models'])} 个模型；sources.json 已写入：{len(sources_doc['sources'])} 个源")
+    print(f"[fetch] 订阅价清单校验通过：{len(subs_doc['subscriptions'])} 个套餐（人工维护，未改写）")
     return 0
 
 

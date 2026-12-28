@@ -138,6 +138,7 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 - **Google（Gemini API）80 = 40 + 10 + 30**：Gemini API 条款 Paid Services 明示「不会用你的 prompts 或 responses 改进产品」、按 Data Processing Addendum 处理（https://ai.google.dev/gemini-api/terms）；同一页写明月度用量日志为防违规有限期留存，且「可能存储于 Google 或其代理有设施的任意国家」，故存储地 10。
 - **DeepSeek 45 = 0 + 30 + 15**：隐私政策写明为「train and improve our technology, such as our machine learning models and algorithms」使用个人数据，且「collect, process and store your Personal Data in People's Republic of China」（https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html）。
 - **月之暗面 Kimi 45 = 0 + 30 + 15**：Kimi 开放平台隐私政策写明对话信息「有助于我们优化模型」，并「将您的个人信息存储于中华人民共和国境内」（https://platform.moonshot.cn/docs/agreement/userprivacy）。
+- **新增 5 家 25 个模型（OpenAI / Anthropic / 阿里云 / 火山引擎 / 智谱）**：`scores.privacy` 暂为 **50 占位**（`confidence=low / status=pending`），待按上述三项条款逐家人工复评。
 
 注意：三项判分依据是公开条款的定性表述，条款更新后需人工复评（`notes` 会被 `fetch_models.py` 覆盖，所以依据写在本节，不写进 `models.json`）；免费层/未绑定计费的 AI Studio 属于 Unpaid Services，Google 会用于改进产品并可能人工审核，不适用上面的 40 分。
 

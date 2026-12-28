@@ -4,6 +4,8 @@
 读取：data/models.json（每条含六维 scores）、data/scenarios.json（场景清单 + 可选权重覆盖 + policy）
 输出：data/rankings.json（schema_version/updated_at 信封 + rankings = scenarios.json 全量场景榜；cost 场景同样由 scenarios.json 驱动）
       另：cost_method=price_index 时，cost 维由 API 价格公式派生（price_cost），并把这些分数写回 data/models.json 的 scores.cost
+      effect 维：模型有 benchmarks.lmarena 时用与初评同量纲对齐后的 benchmark 分（aligned_effect），否则沿用 scores.effect；
+                models.json 的 scores.effect 保留 AI 初评不覆盖（派生值只进 rankings）
 
 用法：
   python scripts/ranking.py                  # 全部场景
@@ -38,7 +40,7 @@ DEFAULT_WEIGHTS = {
 }
 SOURCES = ["data/models.json", "data/scenarios.json"]
 RANKINGS_SCHEMA_VERSION = "0.4.0"  # rankings.json 数据契约版本（与 models.json 的 schema_version 各自独立）
-ALGORITHM_VERSION = "1.4.0"  # 加权/取整/并列/权重归一化/降权/cost 口径有变时递增
+ALGORITHM_VERSION = "1.5.0"  # 加权/取整/并列/权重归一化/降权/cost 与 effect 口径有变时递增
 TIE_BREAKER = ["total:desc", "cost:desc", "effect:desc", "id:asc"]  # 并列时按此链逐级比较
 DIMENSION_SCALE = "0-100"  # 原始分/加权分/总分的取值标尺
 COST_METHOD = "price_index"  # cost 维原始分来源：由 API 价格按固定公式派生（见 price_cost），不再取人工打分
@@ -46,6 +48,11 @@ FX_USD_CNY = 7.2  # 固定汇率：1 USD = 7.2 CNY（写死不联网，与 build
 COST_OUTPUT_MULTIPLIER = 3  # 混合价 = 输入价 + 3 × 输出价（假设输出 token 用量约为输入的 3 倍）
 COST_PRICE_MIN_CNY = 2.0  # 混合价 ≤2 元/百万 tokens 对应 cost = 100
 COST_PRICE_MAX_CNY = 500.0  # 混合价 ≥500 元/百万 tokens 对应 cost = 0
+# effect 口径：有 benchmarks.lmarena 的模型用线性对齐后的 benchmark 分替代 scores.effect（同量纲，未匹配沿用初评）
+EFFECT_BENCH_KEY = "lmarena"
+EFFECT_ALIGN_MEAN = 87.9  # 对齐基准 = 匹配 LMArena 的 26 个模型（2026-12-28）的 scores.effect 均值（实算 87.92）
+EFFECT_ALIGN_BENCH_MEAN = 58.2  # 同组 benchmarks.lmarena 均值（实算 58.20）
+EFFECT_ALIGN_SLOPE = 1.036  # 同组 初评标准差 / benchmark 标准差（5.20 / 5.02 ≈ 1.0363）
 CONFIDENCE_ORDER = {"low": 0, "medium": 1, "high": 2}  # 榜单置信度取最低档（保守口径）
 STATUSES = ("verified", "pending")
 
@@ -210,6 +217,27 @@ def price_cost(model: dict) -> float:
     return float(min(Decimal("100"), max(Decimal("0"), score)))
 
 
+def aligned_effect(benchmark: float) -> float:
+    """benchmarks.lmarena（0-100 归一化分）→ 与 AI 初评同量纲的 effect（线性对齐，1 位小数，截断 [0,100]）。
+
+    对齐公式：effect = 87.9 + (benchmark − 58.2) × 1.036（常量取 2026-12-28 匹配 LMArena 的 26 个模型标定：
+    初评均值 87.9 / benchmark 均值 58.2 / 标准差比 5.20:5.02）。直接替换会因量纲差约 30 分让未匹配模型通吃，故先对齐。
+    """
+    value = Decimal(str(EFFECT_ALIGN_MEAN)) + (
+        Decimal(str(benchmark)) - Decimal(str(EFFECT_ALIGN_BENCH_MEAN))
+    ) * Decimal(str(EFFECT_ALIGN_SLOPE))
+    score = value.quantize(Q_TOTAL, ROUND_HALF_UP)
+    return float(min(Decimal("100"), max(Decimal("0"), score)))
+
+
+def effective_effect(model: dict) -> float | None:
+    """参与排名的 effect：有 benchmarks.lmarena 时取 aligned_effect，否则取 scores.effect（AI 初评）。"""
+    raw = (model.get("benchmarks") or {}).get(EFFECT_BENCH_KEY)
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)) or not (0 <= raw <= 100):
+        return (model.get("scores") or {}).get("effect")
+    return aligned_effect(raw)
+
+
 def read_scores(model: dict) -> dict[str, float]:
     scores = model.get("scores")
     if not isinstance(scores, dict):
@@ -220,6 +248,7 @@ def read_scores(model: dict) -> dict[str, float]:
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not (0 <= v <= 100):
             raise ValueError(f"模型 {model.get('id')} 的 scores.{d} 必须是 0-100 的数字")
         out[d] = v
+    out["effect"] = effective_effect(model)
     if COST_METHOD == "price_index":
         out["cost"] = price_cost(model)
     return out
@@ -570,7 +599,8 @@ def main(argv: list[str] | None = None) -> int:
             "weights_hash 与 weighted/total 全部一致"
         )
         print(
-            "[ranking] verify 范围：只读 rankings.json，不复算 raw.cost（price_index 由 build_site.py 重算覆盖）"
+            "[ranking] verify 范围：只读 rankings.json，不复算 raw.cost / raw.effect"
+            "（price_index 与 LMArena 对齐 effect 在 generate 时重算覆盖）"
         )
         return 0
 

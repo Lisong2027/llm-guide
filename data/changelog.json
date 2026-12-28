@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-28T22:06:21+08:00",
+  "updated_at": "2026-12-28T22:20:09+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -57,6 +57,13 @@
       "type": "数据源",
       "summary": "接入 LMArena benchmark（证据层，26/37，不驱动评分）",
       "detail": "fetch_models.py 第 9 步从 HuggingFace 数据集 lmarena-ai/leaderboard-dataset（CC-BY-4.0）的 text 主榜 overall 读取 Elo，归一化 elo_norm = round(max(0,min(100,(elo-1000)/8)),1) 写入 benchmarks.lmarena；原始 Elo 记在 notes 尾句「LMArena Elo 1547.5 → 归一化 68.4」，数据集 URL 以 type=benchmark 追加到模型 sources[]；sources.json 新增 lmarena-leaderboard（confidence=medium）。LMARENA_ALIASES 人工核对 26 个别名（qwen3.8-max / claude-* / gemini-* / gpt-* / kimi-k3* / deepseek-v4-pro / doubao-seed-2.0-pro→Dola Seed 2.0 Pro 等），未匹配 11 个（kimi-k3.1-pro-highspeed、qwen4-max、qwen-max、qwen-plus、qwen3.8-flash、qwen3.7-flash、qwen-flash、doubao-seed-2.0-lite、doubao-seed-2.0-mini、glm-5.4、glm-5.3-flashx），未匹配保持 benchmarks={}。本轮 benchmarks 只作证据展示：不改 scores / effect / confidence / status，不改 ranking 算法与 scenarios 权重，11 榜排名不变（top1 仍 qwen3.7-flash 5 / claude-haiku-5.5 4 / qwen4-max 1 / deepseek-v4-pro 1）。页面 index 模型卡与 guide 模型库各增一行 benchmarks（无数据不渲染）。Artificial Analysis 主源（key 命名 aa_intelligence）留待下一轮。"
+    },
+    {
+      "date": "2026-12-28",
+      "version": "0.4.0",
+      "type": "分数",
+      "summary": "effect 对匹配 LMArena 的 26 个模型改用线性对齐后的 benchmark 分（ALGORITHM_VERSION 1.5.0）",
+      "detail": "ranking.py 新增 effective_effect()/aligned_effect()：模型有 benchmarks.lmarena 时 raw.effect = round(clamp(87.9 + (lmarena − 58.2) × 1.036, 0, 100), 1)，未匹配的 11 个模型沿用 scores.effect（AI 初评）。对齐常量由 26 个匹配模型标定（初评均值 87.92 / benchmark 均值 58.2 / 标准差比 5.20:5.02≈1.036）；先对齐量纲再替换，因为直接替换会让未匹配模型因两把尺差约 30 分而通吃 11 榜（实跑 qwen3.7-flash 8 榜 + qwen4-max 3 榜）。models.json 的 scores.effect 保留 AI 初评不覆盖（gpt-6.3-astra 存 94、榜单 raw.effect 98.5；glm-5.3-flash 存 77、88.5），派生值只进 rankings.json；build_site 的模型卡、选型建议、模型库「效果」分同步用对齐值。结果：11 榜 top1 变为 glm-5.3-flash 10 榜 + qwen3.7-flash 1 榜（cost），general 84.3 / 次席 gemini-3.8-flash 81.7；ALGORITHM_VERSION 1.4.0→1.5.0，weights/算法其余未动。"
     }
   ]
 }

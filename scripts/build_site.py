@@ -915,7 +915,7 @@ def render_panel(
     <h2>{esc(name)} <span class="scenario-id">{esc(sid)}</span></h2>
     <p class="conf-line">榜单置信度：<span class="badge conf-{conf}">{conf}</span>{conf_suffix}</p>
     <p class="conf-note">{conf_note}</p>
-    <p class="conf-note">维度原始分：cost 由 API 价格公式派生（price_index），其余五维为人工初评（未接实测基准），不是统一基准的实测分。</p>
+    <p class="conf-note">维度原始分：cost 由 API 价格公式派生（price_index）；effect 有 LMArena 时用线性对齐后的 LMArena 分（匹配 26/37），未匹配模型与其余四维为人工初评（未接实测基准），不是统一基准的实测分。</p>
     <div class="weights">{''.join(chips)}</div>
     {render_tech_details(r)}
   </header>
@@ -1009,6 +1009,8 @@ def render_rec_cards(models: list[dict], ranked_ids: set[str] | None = None) -> 
         models = [m for m in models if m.get("id") in ranked_ids]
 
     def score(m, dim):
+        if dim == "effect":
+            return ranking.effective_effect(m)
         return (m.get("scores") or {}).get(dim)
 
     def names(winners):
@@ -1176,8 +1178,9 @@ def render_lib_card(m: dict) -> str:
         price_bits.append(f"≈ {fmt_cny(cny_in)} / {fmt_cny(cny_out)}（固定汇率折算）")
     price_line = " · ".join(price_bits) if price_bits else "价格待核实"
     scores = m.get("scores") or {}
+    display_scores = {d: (ranking.effective_effect(m) if d == "effect" else scores.get(d)) for d in ranking.DIMS}
     dims = " · ".join(
-        f"{DIM_LABELS[d]} {esc(fmt_num(scores.get(d)))}" for d in ranking.DIMS if scores.get(d) is not None
+        f"{DIM_LABELS[d]} {esc(fmt_num(display_scores.get(d)))}" for d in ranking.DIMS if display_scores.get(d) is not None
     )
     notes = m.get("notes")
     notes_html = f'<p class="lib-note">备注：{esc(notes)}</p>' if notes else ""
@@ -1280,7 +1283,7 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
 <header class="hero">
   <div class="eyebrow"><span class="pill">使用指南</span><a class="pill" href="./index.html">← 返回榜单</a></div>
   <h1>大模型<span class="grad">选型指南</span></h1>
-  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；包月订阅套餐（ChatGPT / Claude / Coding Plan 等）单列「订阅对比」，为人工按官方页核对。六维分中 cost 由 API 价格公式派生（price_index），其余五维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
+  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；包月订阅套餐（ChatGPT / Claude / Coding Plan 等）单列「订阅对比」，为人工按官方页核对。六维分中 cost 由 API 价格公式派生（price_index），effect 有 LMArena 时用对齐后的 LMArena 分（26/37）、其余四维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
   <div class="meta-row">
     <span><b>模型</b> {len(models)}</span>
     <span><b>榜单</b> {len(rankings)}</span>
@@ -1293,7 +1296,7 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
     picks = f"""
 <section class="g-sec glass" id="picks">
   <h2>选型建议</h2>
-  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（只取榜单内模型，被 policy 排除的不参与）；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
+  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（只取榜单内模型，被 policy 排除的不参与）；并列时全部列出。cost 为价格派生分，effect 有 LMArena 时用对齐后的 LMArena 分（26/37），其余四维为人工初评（未接实测基准），仅作参考。</p>
   <div class="rec-grid">{render_rec_cards(models, ranked_ids)}</div>
   <h3>按场景推荐的榜首</h3>
   {render_scene_table(rankings, model_by_id)}
@@ -1318,7 +1321,7 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
     library = f"""
 <section class="g-sec glass" id="models">
   <h2>模型库<span class="g-sub">{len(models)} 个模型</span></h2>
-  <p class="g-note">六维分 0–100：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高）；其余五维为人工初评（未接实测基准）；隐私分按「训练用途 40 + 存储地 30 + 合规合同 30」口径打分（见 README）。价格与上下文为抓取到的官方数值。</p>
+  <p class="g-note">六维分 0–100：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高）；effect 有 LMArena 时用线性对齐后的 LMArena 分（匹配 26/37）、其余四维为人工初评（未接实测基准）；隐私分按「训练用途 40 + 存储地 30 + 合规合同 30」口径打分（见 README）。价格与上下文为抓取到的官方数值。</p>
   {render_lib_groups(models)}
 </section>"""
 
@@ -1381,13 +1384,13 @@ def render_body(
         )
         lead = (
             f"本页是 {archive_date} 的归档快照，保存当日排名、权重与置信度标注；"
-            "价格与上下文由官方定价页抓取，cost 由价格公式派生，其余五维为人工初评（未接实测基准）。"
+            "价格与上下文由官方定价页抓取，cost 由价格公式派生，effect 有 LMArena 时用对齐后的 LMArena 分（26/37），其余四维为人工初评（未接实测基准）。"
         )
     else:
         eyebrow = f'<span class="pill">每周一 12:00 自动更新</span><a class="pill" href="{base}guide.html">使用指南 →</a>'
         lead = (
             "按场景查看模型排名、权重、置信度与来源。"
-            f"{model_count} 个模型的价格与上下文由官方定价页自动抓取，cost 由 API 价格公式派生，其余五维为人工初评（未接实测基准）；"
+            f"{model_count} 个模型的价格与上下文由官方定价页自动抓取，cost 由 API 价格公式派生，effect 有 LMArena 时用对齐后的 LMArena 分（26/37），其余四维为人工初评（未接实测基准）；"
             "选型建议与 API 价格对比见使用指南。"
         )
 
@@ -1426,24 +1429,24 @@ def render_body(
         only_name = (model_by_id.get(only_id) or {}).get("name") or only_id
         sweep_li = (
             f'<li><b>单模型通吃提示</b>：当前 {len(top1_ids)} 条榜单 top1 均为 {esc(only_name)}——'
-            "effect 等四维为人工初评、与 price_index 低价共线，默认权重 effect 0.45 + cost 0.30 主导排序；"
-            "不代表真实效果差距，benchmarks 接入后需重排。</li>"
+            "effect 已按 LMArena 对齐（匹配 26/37 模型），其余四维为人工初评、与 price_index 低价共线，默认权重 effect 0.45 + cost 0.30 主导排序；"
+            "不代表真实效果差距。</li>"
         )
     else:
         sweep_li = (
-            '<li><b>维度口径提示</b>：各场景 top1 不全相同；但 effect 等四维仍为人工初评（未接实测基准），'
-            "榜首不代表真实效果差距。</li>"
+            '<li><b>维度口径提示</b>：各场景 top1 不全相同；effect 已按 LMArena 对齐（匹配 26/37 模型），'
+            "speed / stability / ecosystem / privacy 仍为人工初评（未接实测基准），榜首不代表真实效果差距。</li>"
         )
     guide = f"""
 <section class="guide glass" aria-label="置信度与来源说明">
   <h2>置信度与来源怎么看</h2>
   <ul>
     <li><b>榜单置信度</b>是保守口径：取该榜上榜模型置信度的最低档。榜里只要有 1 个 low 模型，整条榜单就是 low；括号里直接写明有几个低置信模型。</li>
-    <li><b>模型置信度</b>（high / medium / low）是模型自己的，标在每张模型卡片上，反映整体数据可信度：价格/上下文来自官方页、cost 可由公式复算，但其余五维为人工初评且未接实测基准（benchmarks 待补）时最高只到 medium；当前 {conf_summary}。</li>
-    <li><b>模型状态</b>：<span class="badge status-pending">status=pending · 待核实</span> 表示还有字段待核实（五维评分待校准 / benchmarks 待补）；<span class="badge status-verified">status=verified</span> 表示关键字段均已人工核实；当前 pending {pending_n} 个 / verified {verified_n} 个。</li>
+    <li><b>模型置信度</b>（high / medium / low）是模型自己的，标在每张模型卡片上，反映整体数据可信度：价格/上下文来自官方页、cost 可由公式复算，但 speed / stability / ecosystem / privacy 仍为人工初评且未接实测基准（benchmarks 仅 LMArena，26/37）时最高只到 medium；当前 {conf_summary}。</li>
+    <li><b>模型状态</b>：<span class="badge status-pending">status=pending · 待核实</span> 表示还有字段待核实（四维评分待校准 / benchmarks 仅 LMArena）；<span class="badge status-verified">status=verified</span> 表示关键字段均已人工核实；当前 pending {pending_n} 个 / verified {verified_n} 个。</li>
     {sweep_li}
     <li><b>来源 MOCK 占位</b>：来源 URL 指向 example.com 或 /mock/ 占位地址，不是真实网页；真实抓取替换后该标注自动消失。</li>
-    <li><b>维度原始分</b>：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高，可复算）；其余五维为人工初评，未接实测基准。</li>
+    <li><b>维度原始分</b>：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高，可复算）；effect 有 benchmarks.lmarena 时用线性对齐后的 LMArena 分（匹配 26/37），未匹配模型与 speed / stability / ecosystem / privacy 为人工初评，未接实测基准。</li>
   </ul>
 </section>"""
 

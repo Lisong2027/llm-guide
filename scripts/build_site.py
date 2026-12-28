@@ -457,7 +457,7 @@ def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights:
     badges = [f'<span class="badge conf-{conf}">模型置信度：{conf}</span>', status_badge_html(status)]
     if any_mock:
         badges.append('<span class="badge badge-mock">来源：MOCK 占位</span>')
-    if "downweight" in entry:
+    if entry.get("downweight") is not None:
         badges.append(f'<span class="badge badge-down">总分降权 ×{esc(fmt_num(entry["downweight"]))}</span>')
 
     raw_map = entry.get("raw") or {}
@@ -663,12 +663,22 @@ def render_topbar(*, mode: str, rankings_doc: dict, now: datetime) -> str:
 </header>"""
 
 
+def count_excluded(rankings: list[dict]) -> int:
+    """所有榜单 excluded 的模型 id 并集计数（不只看第一条榜）。"""
+    ids = set()
+    for r in rankings:
+        for e in r.get("excluded") or []:
+            if isinstance(e, dict) and e.get("id"):
+                ids.add(e["id"])
+    return len(ids)
+
+
 def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, now: datetime, archive_date: str) -> str:
     models = models_doc.get("models") or []
     rankings = rankings_doc.get("rankings") or []
     model_by_id = {m["id"]: m for m in models}
     model_count = len(models)
-    excluded_count = len(rankings[0].get("excluded") or []) if rankings else 0
+    excluded_count = count_excluded(rankings)
     ranked_count = model_count - excluded_count
     ranking_count = len(rankings)
 
@@ -841,7 +851,7 @@ def main() -> int:
     INDEX_FILE.write_text(index_html, encoding="utf-8", newline="\n")
     print(f"[build] index.html 已生成：排名面板已渲染，时间戳 -> {now_short} (+08:00)")
 
-    excluded_count = len(rankings_doc["rankings"][0].get("excluded") or []) if rankings_doc["rankings"] else 0
+    excluded_count = count_excluded(rankings_doc["rankings"])
     ranked_count = len(models) - excluded_count
     print(f"[build] 完成：{len(models)} 个模型（上榜 {ranked_count} / 排除 {excluded_count}）· {ranking_count} 条榜单 · 归档 {date_str}.html")
     return 0

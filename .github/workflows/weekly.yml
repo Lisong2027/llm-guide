@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -56,4 +58,4 @@ jobs:
           echo "changed=true: 变更如下"
           git diff --cached --stat
           git commit -m "chore: weekly update $(TZ=Asia/Shanghai date +%F)"
-          git push
+          git push origin HEAD:main

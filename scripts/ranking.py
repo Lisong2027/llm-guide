@@ -320,8 +320,25 @@ def load_scenarios() -> tuple[list[dict], dict]:
     return scenarios, parse_policy(doc.get("policy"))
 
 
+def content_without_times(doc: dict) -> dict:
+    """去掉时间字段（computed_at / updated_at）的内容快照，用于判断数据是否有实质变化。"""
+    rankings = doc.get("rankings") if isinstance(doc.get("rankings"), list) else []
+    return {
+        "schema_version": doc.get("schema_version"),
+        "rankings": [
+            {k: v for k, v in r.items() if k != "computed_at"} if isinstance(r, dict) else r
+            for r in rankings
+        ],
+    }
+
+
 def generate(only: list[str] | None = None) -> dict:
-    """计算并写入 data/rankings.json，返回写入的文档。only 为场景 id 列表，None 表示全部场景。"""
+    """计算并写入 data/rankings.json，返回写入（或沿用）的文档。
+
+    数据无实质变化（schema_version 与各榜内容除 computed_at 外完全相同）时不重写文件、
+    保持原 updated_at / computed_at，避免每次运行都产生无意义的 diff 提交。
+    only 为场景 id 列表，None 表示全部场景。
+    """
     models_doc = load_json(MODELS_FILE)
     models = models_doc.get("models")
     if not isinstance(models, list) or not models:
@@ -355,6 +372,14 @@ def generate(only: list[str] | None = None) -> dict:
         "updated_at": computed_at,
         "rankings": rankings,
     }
+    existing = None
+    if RANKINGS_FILE.exists():
+        try:
+            existing = load_json(RANKINGS_FILE)
+        except (OSError, json.JSONDecodeError):
+            existing = None
+    if isinstance(existing, dict) and content_without_times(existing) == content_without_times(doc):
+        return existing
     with RANKINGS_FILE.open("w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
         f.write("\n")

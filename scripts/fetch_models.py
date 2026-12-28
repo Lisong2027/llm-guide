@@ -351,7 +351,8 @@ def load_json(path):
 
 
 def dump_json(path, obj):
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
 
 
 def source_refs(parsed, src, now):

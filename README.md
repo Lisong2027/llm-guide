@@ -277,8 +277,8 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
       "scores": {
         "deepseek-v4": {
           "raw": { "effect": 91, "cost": 95, "speed": 74, "stability": 82, "ecosystem": 80, "privacy": 70 },
-          "weighted": { "effect": 40.95, "cost": 28.5, "speed": 5.92, "stability": 6.56, "ecosystem": 4.8, "privacy": 2.1 },
-          "total": 88.8
+          "weighted": { "effect": 54.6, "cost": 14.25, "speed": 5.92, "stability": 6.56, "ecosystem": 4.8, "privacy": 2.1 },
+          "total": 88.2
         }
       },
       "rank": { "deepseek-v4": 1, "openai-gpt-5-2": 2, "moonshot-kimi-k2-5": 3 }

@@ -1,4 +1,4 @@
-# 每周自动更新：抓取数据（占位）→ 校验 rankings 自洽 → 校验/排名/渲染页面 → 有变更才 commit & push。
+# 每周自动更新：抓取 3 家官方定价页 → 校验 rankings 自洽 → 校验/排名/渲染页面 → 有变更才 commit & push。
 #
 # 部署方式：GitHub Pages 的 branch 部署
 #   Settings → Pages → Source: Deploy from a branch → main / (root)
@@ -35,7 +35,7 @@ jobs:
       - name: Install deps
         run: pip install jsonschema
 
-      - name: Fetch models (placeholder)
+      - name: Fetch models (DeepSeek / Moonshot / Gemini pricing pages)
         run: python scripts/fetch_models.py
 
       # build 前先校验已提交的 rankings.json 自洽（weights_hash / weighted / total 与 weights、raw 对得上），手改 JSON 不一致直接拦住

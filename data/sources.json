@@ -1,4 +1,41 @@
 {
-  "sources": [],
-  "updated_at": null
+  "sources": [
+    {
+      "id": "deepseek-pricing",
+      "name": "DeepSeek 官方定价页",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "type": "pricing",
+      "robots_ok": true,
+      "last_fetched_at": "2026-12-28T17:27:18+08:00",
+      "confidence": "high"
+    },
+    {
+      "id": "moonshot-pricing",
+      "name": "Moonshot Kimi 官方定价页",
+      "url": "https://platform.moonshot.cn/docs/pricing/chat",
+      "type": "pricing",
+      "robots_ok": true,
+      "last_fetched_at": "2026-12-28T17:27:18+08:00",
+      "confidence": "high"
+    },
+    {
+      "id": "gemini-pricing",
+      "name": "Google Gemini API 定价页",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "type": "pricing",
+      "robots_ok": true,
+      "last_fetched_at": "2026-12-28T17:27:18+08:00",
+      "confidence": "high"
+    },
+    {
+      "id": "gemini-models-docs",
+      "name": "Gemini API 模型文档",
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "type": "docs",
+      "robots_ok": true,
+      "last_fetched_at": "2026-12-28T17:27:18+08:00",
+      "confidence": "high"
+    }
+  ],
+  "updated_at": "2026-12-28T17:27:18+08:00"
 }

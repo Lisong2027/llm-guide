@@ -67,8 +67,8 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-          "description": "全局唯一 slug，如 openai-gpt-5-2"
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+          "description": "全局唯一 slug，如 openai-gpt-5-2；允许 . 以保留官方模型 id（如 kimi-k3.2-flash）"
         },
         "name": {
           "type": "string",

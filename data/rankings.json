@@ -1,6 +1,6 @@
 {
   "schema_version": "0.4.0",
-  "updated_at": "2026-12-28T21:11:17+08:00",
+  "updated_at": "2026-12-28T22:08:43+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -23,13 +23,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -812,13 +813,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -1601,13 +1603,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -2390,13 +2393,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -3179,13 +3183,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -3968,13 +3973,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -4757,13 +4763,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -5546,13 +5553,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -6335,13 +6343,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -7124,13 +7133,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
@@ -7913,13 +7923,14 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T21:11:17+08:00",
+      "computed_at": "2026-12-28T22:08:43+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
       ],
       "model_sources": [
         "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "https://platform.moonshot.cn/docs/pricing/chat",
         "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",

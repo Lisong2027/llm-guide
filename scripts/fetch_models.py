@@ -11,6 +11,8 @@
   - 阿里云百炼模型价格页（国际/新加坡地域）  https://www.alibabacloud.com/help/zh/model-studio/model-pricing
   - 火山方舟模型价格页（在线推理常规）      https://docs.volcengine.com/docs/82379/1544106
   - 智谱 BigModel 价格页（页面数据接口）    https://open.bigmodel.cn/pricing
+  - LMArena 排行榜（HuggingFace 数据集 text overall 主榜，仅写 benchmarks.lmarena，不改评分与排名）
+    https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
 
 规则：
   1. 只抓取公开网页；抓取前读取并遵守目标站点的 robots.txt，被禁止的路径直接跳过；
@@ -20,7 +22,8 @@
   4. 拿不到的价格或参数写 null，status 置为 "pending"（页面显示「待核实」），禁止估算或编造；
   5. 写回前必须通过 data/models.schema.json 与 data/sources.schema.json 校验；
   6. scores 六维是人工评分，不由本脚本生成：已有模型保留原值，新模型以 50 占位并置 pending（confidence=low）；
-  7. 订阅价清单 data/subscriptions.json 为人工维护（官方页人工核对），本脚本只做 schema 校验入口，不抓取也不改写。
+  7. 订阅价清单 data/subscriptions.json 为人工维护（官方页人工核对），本脚本只做 schema 校验入口，不抓取也不改写；
+  8. LMArena benchmark 只作证据层：写 benchmarks.lmarena 与 sources[]，不改 scores / confidence / status，失败保留旧值。
 """
 import json
 import re
@@ -44,6 +47,49 @@ MIN_GAP = 1.0  # 相邻请求最小间隔（秒）
 TZ_CN = timezone(timedelta(hours=8))
 NOTE_CAVEAT = "价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
 AI_NOTE = "scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
+
+# LMArena（HuggingFace 数据集 lmarena-ai/leaderboard-dataset，CC-BY-4.0）：只用 text 主榜 overall
+LMARENA_DATASET_URL = "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+LMARENA_ROWS_API = (
+    "https://datasets-server.huggingface.co/filter?dataset=lmarena-ai%2Fleaderboard-dataset"
+    "&config=text&split=latest&where=%22category%22%3D%27overall%27&offset={offset}&length=100"
+)
+LMARENA_SOURCE = {
+    "id": "lmarena-leaderboard",
+    "name": "LMArena 排行榜（HuggingFace 数据集）",
+    "url": LMARENA_DATASET_URL,
+    "type": "benchmark",
+}
+# 人工核对过的别名映射（model_id -> 榜单 model_name）；未列出的模型不写 benchmarks.lmarena
+LMARENA_ALIASES = {
+    "deepseek-flash": "DeepSeek-V4-Flash",  # 与 deepseek-v4-pro 同代 Flash 档；榜单无泛称 DeepSeek-Flash
+    "deepseek-v4-pro": "DeepSeek-V4-Pro",
+    "kimi-k3.2-flash": "Kimi K3.2 Flash (Max)",
+    "kimi-k3.1-pro": "Kimi K3.1 Pro (Max)",
+    "kimi-k3": "Kimi K3 (Max)",
+    "gemini-4-carbon": "Gemini 4 Carbon (High)",
+    "gemini-4-neon": "Gemini 4 Neon (xHigh)",
+    "gemini-helium": "Gemini Helium (xHigh)",
+    "gemini-4-hydrogen": "Gemini 4 Hydrogen (xHigh)",
+    "gemini-3.8-flash": "Gemini 3.8 Flash (High)",
+    "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
+    "gpt-6.3-astra": "GPT-6.3 Astra (Max)",
+    "gpt-6.2-sol": "GPT-6.2 Sol (Max)",
+    "gpt-6.1-terra": "GPT-6.1 Terra (Max)",
+    "gpt-6-luna": "GPT-6 Luna (Max)",
+    "claude-opus-5.6": "Claude Opus 5.6 (Medium)",
+    "claude-opus-5.5": "Claude Opus 5.5 (High)",
+    "claude-sonnet-5.6": "Claude Sonnet 5.6 (Medium)",
+    "claude-sonnet-5.5": "Claude Sonnet 5.5 (xHigh)",
+    "claude-sonnet-5": "Claude Sonnet 5 (High)",
+    "claude-haiku-5.5": "Claude Haiku 5.5 (High)",
+    "qwen3.8-max": "Qwen3.8-Max",
+    "qwen3.7-plus": "Qwen3.7-Plus",
+    "qwen3.6-plus": "Qwen3.6-Plus",
+    "doubao-seed-2.0-pro": "Dola Seed 2.0 Pro",  # 同源海外名 Dola-Seed-2.0-Pro
+    "glm-5.3-flash": "GLM-5.3-Flash",
+}
+LMARENA_NOTE_RE = re.compile(r"LMArena Elo [\d.]+ → 归一化 [\d.]+")
 
 
 def now_iso():
@@ -94,6 +140,27 @@ def robots_allows(url):
     rp = urllib.robotparser.RobotFileParser()
     rp.parse(body.splitlines())
     return rp.can_fetch(UA, url)
+
+
+def lmarena_norm(elo):
+    """Elo -> 0-100 归一化：(elo - 1000) / 8，截断 [0, 100]，保留 1 位小数。"""
+    return round(max(0.0, min(100.0, (float(elo) - 1000.0) / 8.0)), 1)
+
+
+def fetch_lmarena():
+    """读 datasets-server 的 text overall 主榜（分页），返回 {榜单 model_name: Elo}。"""
+    rows, offset = {}, 0
+    while True:
+        data = json.loads(http_get(LMARENA_ROWS_API.format(offset=offset)))
+        items = data.get("rows") or []
+        for item in items:
+            row = item.get("row") or {}
+            if row.get("model_name") and row.get("rating") is not None:
+                rows[row["model_name"]] = float(row["rating"])
+        offset += len(items)
+        total = int(data.get("num_rows_total") or 0)
+        if not items or offset >= total:
+            return rows
 
 
 def money(text):
@@ -763,7 +830,8 @@ def apply_parsed(model, parsed, src, now):
         model["status"] = "pending"
     # 已标注 AI 初评的模型保留该标注，避免每周抓取把 notes 覆盖成通用口径
     caveat = AI_NOTE if AI_NOTE in (model.get("notes") or "") else NOTE_CAVEAT
-    model["notes"] = f"{parsed['notes']}；{caveat}"
+    keep_bench = LMARENA_NOTE_RE.search(model.get("notes") or "")
+    model["notes"] = f"{parsed['notes']}；{caveat}" + (f"；{keep_bench.group(0)}" if keep_bench else "")
 
 
 def new_model(parsed, src, now):
@@ -889,6 +957,53 @@ def main():
     if not ok_sources:
         print("[fetch] 所有来源均失败，未写入任何文件（保留原数据）。", file=sys.stderr)
         return 1
+
+    # 第九步：LMArena benchmark（证据层；只写 benchmarks.lmarena / sources[] / notes 溯源，不改 scores / confidence / status）
+    if not robots_allows(LMARENA_DATASET_URL):
+        print("[fetch] robots.txt 不允许或无法确认，跳过：lmarena-leaderboard")
+        upsert_source(sources_doc, LMARENA_SOURCE, False, False, now)
+        fail_sources.append(LMARENA_SOURCE["id"])
+    else:
+        try:
+            larena_rows = fetch_lmarena()
+        except Exception as e:
+            print(f"[fetch] LMArena 抓取失败，保留旧 benchmarks：{e}")
+            larena_rows = None
+        if not larena_rows:
+            if larena_rows is not None:
+                print("[fetch] LMArena 榜单为空，保留旧 benchmarks：lmarena-leaderboard")
+            upsert_source(sources_doc, LMARENA_SOURCE, True, False, now)
+            fail_sources.append(LMARENA_SOURCE["id"])
+        else:
+            bench_written, bench_unmatched = 0, []
+            for model in models_doc["models"]:
+                lm_name = LMARENA_ALIASES.get(model["id"])
+                elo = larena_rows.get(lm_name) if lm_name else None
+                if elo is None:
+                    bench_unmatched.append(model["id"])
+                    continue
+                norm = lmarena_norm(elo)
+                model.setdefault("benchmarks", {})["lmarena"] = norm
+                token = f"LMArena Elo {elo:.1f} → 归一化 {norm}"
+                notes = model.get("notes") or ""
+                if LMARENA_NOTE_RE.search(notes):
+                    model["notes"] = LMARENA_NOTE_RE.sub(token, notes, count=1)
+                else:
+                    model["notes"] = f"{notes}；{token}" if notes else token
+                src_ref = {
+                    "url": LMARENA_DATASET_URL,
+                    "title": LMARENA_SOURCE["name"],
+                    "type": "benchmark",
+                    "fetched_at": now,
+                    "confidence": "medium",
+                }
+                model["sources"] = [s for s in (model.get("sources") or []) if s.get("type") != "benchmark"] + [src_ref]
+                bench_written += 1
+            upsert_source(sources_doc, LMARENA_SOURCE, True, True, now, "medium")
+            ok_sources.append(LMARENA_SOURCE["id"])
+            print(f"[fetch] lmarena-leaderboard：text overall 榜 {len(larena_rows)} 条，匹配 {bench_written} 个模型，未匹配 {len(bench_unmatched)} 个")
+            if bench_unmatched:
+                print(f"[fetch] LMArena 未匹配（不写 benchmarks.lmarena）：{', '.join(bench_unmatched)}")
 
     models_doc["updated_at"] = now
     if sources_doc.get("sources"):

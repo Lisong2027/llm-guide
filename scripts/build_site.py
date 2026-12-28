@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime
@@ -180,6 +181,8 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .dim-val b{display:block;font-size:12.5px;color:var(--text);font-weight:600;}
 .pricing{margin:12px 0 0;padding-top:10px;border-top:1px dashed rgba(255,255,255,.09);font-size:12px;color:var(--muted);line-height:1.7;}
 .model-note{margin:6px 0 0;font-size:12px;color:#fcd34d;line-height:1.65;}
+.bench{margin:6px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.bench b{color:var(--muted);font-weight:600;}
 .sources{margin-top:9px;font-size:12px;}
 .sources-label{display:block;color:var(--faint);margin-bottom:4px;}
 .sources ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;}
@@ -307,6 +310,8 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .lib-price{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;}
 .lib-dims{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.65;}
 .lib-note{margin:6px 0 0;font-size:11.5px;color:#fcd34d;line-height:1.6;}
+.bench{margin:6px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.bench b{color:var(--muted);font-weight:600;}
 .lib-src{margin:6px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
 .lib-src a{word-break:break-all;}
 .sc-grid{display:grid;gap:10px;margin-top:12px;}
@@ -604,6 +609,19 @@ def render_tech_details(r: dict) -> str:
     )
 
 
+_LMARENA_NOTE_RE = re.compile(r"LMArena Elo ([\d.]+) → 归一化 ([\d.]+)")
+
+
+def bench_html(model: dict) -> str:
+    """benchmarks 行（证据层，只展示 LMArena 归一化分；无数据不渲染）。原始 Elo 取自 notes 里的溯源标注。"""
+    val = (model.get("benchmarks") or {}).get("lmarena")
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return ""
+    m = _LMARENA_NOTE_RE.search(model.get("notes") or "")
+    raw = f"Elo {esc(m.group(1))}，" if m else ""
+    return f'\n  <p class="bench">benchmarks：LMArena <b>{esc(fmt_num(val))}</b>（{raw}归一化）</p>'
+
+
 def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights: dict) -> str:
     name = model.get("name") or mid
     vendor = model.get("vendor") or "—"
@@ -655,6 +673,7 @@ def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights:
 
     notes = model.get("notes")
     notes_html = f'<p class="model-note">备注：{esc(notes)}</p>' if notes else ""
+    bench = bench_html(model)
     total_text = f"{float(entry.get('total', 0)):.1f}"
     rank_cls = " r2" if rank_no == 2 else (" r3" if rank_no == 3 else "")
 
@@ -671,7 +690,7 @@ def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights:
   <div class="badges">{''.join(badges)}</div>
   <div class="dims">{''.join(dim_rows)}</div>
   <p class="pricing">{esc(pricing_text(model))}</p>
-  {notes_html}
+  {notes_html}{bench}
   {sources_html}
 </li>"""
 
@@ -1162,6 +1181,7 @@ def render_lib_card(m: dict) -> str:
     )
     notes = m.get("notes")
     notes_html = f'<p class="lib-note">备注：{esc(notes)}</p>' if notes else ""
+    bench = bench_html(m)
     src_links = []
     for s in m.get("sources") or []:
         if not isinstance(s, dict):
@@ -1179,7 +1199,7 @@ def render_lib_card(m: dict) -> str:
   <p class="lib-sub">{esc(vendor)} · {esc(country)} · {esc(mtype)} · 上下文 {esc(fmt_context(m.get('context_window')))}</p>
   <p class="lib-price">{esc(price_line)}</p>
   <p class="lib-dims">{dims}</p>
-  {notes_html}
+  {notes_html}{bench}
   <p class="lib-src">来源：{src_html}</p>
 </article>"""
 

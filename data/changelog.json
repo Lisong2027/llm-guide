@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-28T21:10:00+08:00",
+  "updated_at": "2026-12-28T22:06:21+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -50,6 +50,13 @@
       "type": "权重",
       "summary": "10 个使用场景 cost 权重减半（份额并入 effect），缓解单模型通吃",
       "detail": "路线 a：除 cost 榜外的 10 个场景（general/coding/writing/image/video/office/study/search/agent/multimodal）cost 权重统一 ×0.5，减掉的份额并入 effect，其余四维不变；10 个场景改为显式写全六维（原 general 用默认权重、coding/search 只写 3 维依赖补齐与归一化）。cost 榜仍为纯 cost（cost 1.0，未改）；算法仍 1.4.0（规则未变，权重数值变化体现在 weights_hash）；模型分数未动。减半后 cost 权重：general 0.30→0.15、study 0.30→0.15、search 0.32→0.16、video 0.28→0.14、coding 0.27→0.135、multimodal 0.27→0.135、office 0.25→0.125、image 0.24→0.12、agent 0.24→0.12、writing 0.22→0.11。结果：11 榜 top1 由 1 个模型变 4 个——qwen3.7-flash 5（general/coding/study/search/cost）、claude-haiku-5.5 4（video/office/agent/multimodal）、qwen4-max 1（writing）、deepseek-v4-pro 1（image）；general 榜首仍为 qwen3.7-flash 81.4，仅领先 claude-haiku-5.5（81.3）0.1 分。"
+    },
+    {
+      "date": "2026-12-28",
+      "version": "0.4.0",
+      "type": "数据源",
+      "summary": "接入 LMArena benchmark（证据层，26/37，不驱动评分）",
+      "detail": "fetch_models.py 第 9 步从 HuggingFace 数据集 lmarena-ai/leaderboard-dataset（CC-BY-4.0）的 text 主榜 overall 读取 Elo，归一化 elo_norm = round(max(0,min(100,(elo-1000)/8)),1) 写入 benchmarks.lmarena；原始 Elo 记在 notes 尾句「LMArena Elo 1547.5 → 归一化 68.4」，数据集 URL 以 type=benchmark 追加到模型 sources[]；sources.json 新增 lmarena-leaderboard（confidence=medium）。LMARENA_ALIASES 人工核对 26 个别名（qwen3.8-max / claude-* / gemini-* / gpt-* / kimi-k3* / deepseek-v4-pro / doubao-seed-2.0-pro→Dola Seed 2.0 Pro 等），未匹配 11 个（kimi-k3.1-pro-highspeed、qwen4-max、qwen-max、qwen-plus、qwen3.8-flash、qwen3.7-flash、qwen-flash、doubao-seed-2.0-lite、doubao-seed-2.0-mini、glm-5.4、glm-5.3-flashx），未匹配保持 benchmarks={}。本轮 benchmarks 只作证据展示：不改 scores / effect / confidence / status，不改 ranking 算法与 scenarios 权重，11 榜排名不变（top1 仍 qwen3.7-flash 5 / claude-haiku-5.5 4 / qwen4-max 1 / deepseek-v4-pro 1）。页面 index 模型卡与 guide 模型库各增一行 benchmarks（无数据不渲染）。Artificial Analysis 主源（key 命名 aa_intelligence）留待下一轮。"
     }
   ]
 }

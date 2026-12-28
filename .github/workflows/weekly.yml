@@ -38,9 +38,11 @@ jobs:
       - name: Fetch models (placeholder)
         run: python scripts/fetch_models.py
 
+      # TODO: 第 4 步实现 ranking.py --verify 后取消注释并恢复本步骤
+      # 说明：scripts/ranking.py 当前已有 --verify 实现且实测通过；按第 1 步要求先注释本步骤。
       # build 前先校验已提交的 rankings.json 自洽（weights_hash / weighted / total 与 weights、raw 对得上），手改 JSON 不一致直接拦住
-      - name: Verify rankings self-consistency
-        run: python scripts/ranking.py --verify
+      # - name: Verify rankings self-consistency
+      #   run: python scripts/ranking.py --verify
 
       - name: Build site (validate -> ranking -> render index & archive)
         run: python scripts/build_site.py

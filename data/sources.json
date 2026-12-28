@@ -6,7 +6,7 @@
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
       "type": "pricing",
       "robots_ok": true,
-      "last_fetched_at": "2026-12-28T22:06:53+08:00",
+      "last_fetched_at": "2026-12-28T22:36:34+08:00",
       "confidence": "high"
     },
     {
@@ -15,7 +15,7 @@
       "url": "https://platform.moonshot.cn/docs/pricing/chat",
       "type": "pricing",
       "robots_ok": true,
-      "last_fetched_at": "2026-12-28T22:06:53+08:00",
+      "last_fetched_at": "2026-12-28T22:36:34+08:00",
       "confidence": "high"
     },
     {
@@ -60,7 +60,7 @@
       "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
       "type": "pricing",
       "robots_ok": true,
-      "last_fetched_at": "2026-12-28T22:06:53+08:00",
+      "last_fetched_at": "2026-12-28T22:36:34+08:00",
       "confidence": "high"
     },
     {
@@ -69,7 +69,7 @@
       "url": "https://docs.volcengine.com/docs/82379/1544106",
       "type": "pricing",
       "robots_ok": true,
-      "last_fetched_at": "2026-12-28T22:06:53+08:00",
+      "last_fetched_at": "2026-12-28T22:36:34+08:00",
       "confidence": "high"
     },
     {
@@ -78,7 +78,7 @@
       "url": "https://open.bigmodel.cn/pricing",
       "type": "pricing",
       "robots_ok": true,
-      "last_fetched_at": "2026-12-28T22:06:53+08:00",
+      "last_fetched_at": "2026-12-28T22:36:34+08:00",
       "confidence": "high"
     },
     {
@@ -89,7 +89,16 @@
       "robots_ok": true,
       "last_fetched_at": "2026-12-28T22:06:53+08:00",
       "confidence": "medium"
+    },
+    {
+      "id": "artificial-analysis",
+      "name": "Artificial Analysis 排行榜（Intelligence Index）",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "type": "benchmark",
+      "robots_ok": true,
+      "last_fetched_at": "2026-12-28T22:36:34+08:00",
+      "confidence": "medium"
     }
   ],
-  "updated_at": "2026-12-28T22:06:53+08:00"
+  "updated_at": "2026-12-28T22:36:34+08:00"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-28T22:20:09+08:00",
+  "updated_at": "2026-12-28T22:40:00+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -64,6 +64,13 @@
       "type": "分数",
       "summary": "effect 对匹配 LMArena 的 26 个模型改用线性对齐后的 benchmark 分（ALGORITHM_VERSION 1.5.0）",
       "detail": "ranking.py 新增 effective_effect()/aligned_effect()：模型有 benchmarks.lmarena 时 raw.effect = round(clamp(87.9 + (lmarena − 58.2) × 1.036, 0, 100), 1)，未匹配的 11 个模型沿用 scores.effect（AI 初评）。对齐常量由 26 个匹配模型标定（初评均值 87.92 / benchmark 均值 58.2 / 标准差比 5.20:5.02≈1.036）；先对齐量纲再替换，因为直接替换会让未匹配模型因两把尺差约 30 分而通吃 11 榜（实跑 qwen3.7-flash 8 榜 + qwen4-max 3 榜）。models.json 的 scores.effect 保留 AI 初评不覆盖（gpt-6.3-astra 存 94、榜单 raw.effect 98.5；glm-5.3-flash 存 77、88.5），派生值只进 rankings.json；build_site 的模型卡、选型建议、模型库「效果」分同步用对齐值。结果：11 榜 top1 变为 glm-5.3-flash 10 榜 + qwen3.7-flash 1 榜（cost），general 84.3 / 次席 gemini-3.8-flash 81.7；ALGORITHM_VERSION 1.4.0→1.5.0，weights/算法其余未动。"
+    },
+    {
+      "date": "2026-12-28",
+      "version": "0.4.0",
+      "type": "数据源",
+      "summary": "接入 Artificial Analysis Intelligence Index（网页抓取 17/37）并为 effect 兜底（1.6.0）",
+      "detail": "fetch_models.py 新增第 10 步 fetch_aa()：抓 https://artificialanalysis.ai/leaderboards/models 页面（robots Allow；Next.js RSC 内嵌 JSON，反转义后按对象边界扫描 json.loads；页面标注 Intelligence Index v5.1.1；官方 API /api/v2/language/models 需 x-api-key，未用 key，走公开页面），按 release slug 聚合同 slug 多个 effort 变体取最高分（通常 Max），AA_ALIASES 人工核对 17 个（deepseek-flash→deepseek-v4-1-flash，价格 $0.3/$1.2 与本站一致；kimi-k3.2-flash / kimi-k3.1-pro、gemini-4-carbon / 4-neon / helium / 4-hydrogen、gpt-6.3-astra / 6.2-sol / 6.1-terra / 6-luna、claude-opus-5.6 / sonnet-5.6 / haiku-5.5、glm-5.3-flash、glm-5.4、qwen4-max）。写入 benchmarks.aa_intelligence = round(AA,1)、notes 尾句「AA Intelligence Index 65.2（v5.1.1，Max effort）」、sources[] 追加 type=benchmark；sources.json 新增 artificial-analysis（confidence=medium）。未写入 20 个：豆包 3 个（AA 无条目）、qwen-max / qwen-plus / qwen-flash、qwen3.8-max / qwen3.7-plus / qwen3.6-plus、qwen3.8-flash / qwen3.7-flash、glm-5.3-flashx、kimi-k3 / kimi-k3.1-pro-highspeed、gemini-3.8-flash / gemini-3.5-flash-lite、claude-opus-5.5 / sonnet-5.5 / sonnet-5、deepseek-v4-pro——其中 Qwen3.7 Plus、DeepSeek V4 Pro 0813、Gemini 3.5 Flash-Lite 在 AA 页面有条目但 Intelligence Index 为空（null），其余无对应条目。覆盖：LMArena 26 + AA 17，合计 28/37 有 benchmark 分；缺 LMArena 的 11 个里 AA 只补上 qwen4-max、glm-5.4 两个，剩 9 个（kimi-k3.1-pro-highspeed、qwen-max、qwen-plus、qwen3.8-flash、qwen3.7-flash、qwen-flash、doubao-seed-2.0-lite、doubao-seed-2.0-mini、glm-5.3-flashx）沿用初评。ranking.py 新增 aligned_aa_effect()：LMArena 优先，缺 LMArena 且有 aa_intelligence 时 raw.effect = round(clamp(88.8 + (aa − 46.8) × 0.464, 0, 100), 1)（17 个匹配模型标定：初评均值 88.82 / AA 均值 46.79 / 标准差比 5.51:11.88 ≈ 0.464）。结果：qwen4-max effect 92→85.4（general 第 4→26）、glm-5.4 90→84.3（16→30），10 个使用场景排名变化（cost 不变），11 榜 top1 仍 glm-5.3-flash 10 榜 + qwen3.7-flash 1 榜（cost）。index 模型卡与 guide 模型库 bench 行合并展示 LMArena · AA 两列，disclaimer 改 28/37；ALGORITHM_VERSION 1.5.0→1.6.0，scenarios 权重未动。"
     }
   ]
 }

@@ -13,6 +13,8 @@
   - 智谱 BigModel 价格页（页面数据接口）    https://open.bigmodel.cn/pricing
   - LMArena 排行榜（HuggingFace 数据集 text overall 主榜，仅写 benchmarks.lmarena，不改评分与排名）
     https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
+  - Artificial Analysis 排行榜（页面内嵌模型数据，取 Intelligence Index 写 benchmarks.aa_intelligence，作缺 LMArena 时的 effect 兜底）
+    https://artificialanalysis.ai/leaderboards/models
 
 规则：
   1. 只抓取公开网页；抓取前读取并遵守目标站点的 robots.txt，被禁止的路径直接跳过；
@@ -24,6 +26,8 @@
   6. scores 六维是人工评分，不由本脚本生成：已有模型保留原值，新模型以 50 占位并置 pending（confidence=low）；
   7. 订阅价清单 data/subscriptions.json 为人工维护（官方页人工核对），本脚本只做 schema 校验入口，不抓取也不改写；
   8. LMArena benchmark 只作证据层：写 benchmarks.lmarena 与 sources[]，不改 scores / confidence / status，失败保留旧值。
+  9. Artificial Analysis 只作证据层（缺 LMArena 时由 ranking.py 用作 effect 兜底）：写 benchmarks.aa_intelligence 与 sources[]，
+     不改 scores / confidence / status，失败保留旧值。
 """
 import json
 import re
@@ -90,6 +94,37 @@ LMARENA_ALIASES = {
     "glm-5.3-flash": "GLM-5.3-Flash",
 }
 LMARENA_NOTE_RE = re.compile(r"LMArena Elo [\d.]+ → 归一化 [\d.]+")
+
+# Artificial Analysis（排行榜页内嵌数据，指数版本记在 notes）：Intelligence Index 0-100，只写 benchmarks.aa_intelligence
+AA_LEADERBOARD_URL = "https://artificialanalysis.ai/leaderboards/models"
+AA_SOURCE = {
+    "id": "artificial-analysis",
+    "name": "Artificial Analysis 排行榜（Intelligence Index）",
+    "url": AA_LEADERBOARD_URL,
+    "type": "benchmark",
+}
+# 人工核对过的别名映射（model_id -> AA release slug）；同 slug 多个 effort 变体时取最高分；未列出的模型不写 benchmarks.aa_intelligence
+AA_ALIASES = {
+    "deepseek-flash": "deepseek-v4-1-flash",  # 榜单名 DeepSeek V4.1 Flash 1214：输入/输出 $0.3/$1.2 与本站一致
+    "kimi-k3.2-flash": "kimi-k3-2-flash",
+    "kimi-k3.1-pro": "kimi-k3-1-pro",
+    "gemini-4-carbon": "gemini-4-carbon",
+    "gemini-4-neon": "gemini-4-neon",
+    "gemini-helium": "gemini-helium",
+    "gemini-4-hydrogen": "gemini-4-hydrogen",
+    "glm-5.3-flash": "glm-5-3-flash",
+    "glm-5.4": "glm-5-4",
+    "gpt-6.3-astra": "gpt-6-3-astra",
+    "gpt-6.2-sol": "gpt-6-2-sol",
+    "gpt-6.1-terra": "gpt-6-1-terra",
+    "gpt-6-luna": "gpt-6-luna",
+    "claude-opus-5.6": "claude-opus-5-6",
+    "claude-sonnet-5.6": "claude-sonnet-5-6",
+    "claude-haiku-5.5": "claude-haiku-5-5",
+    "qwen4-max": "qwen4-max",
+}
+AA_NOTE_RE = re.compile(r"AA Intelligence Index [\d.]+（v[\d.]+[^）]*）")
+_AA_OBJ_START_RE = re.compile(r'\{"id":"[0-9a-f-]{36}","release":\{')
 
 
 def now_iso():
@@ -163,6 +198,55 @@ def fetch_lmarena():
         total = int(data.get("num_rows_total") or 0)
         if not items or offset >= total:
             return rows
+
+
+def fetch_aa():
+    """抓排行榜页内嵌的模型数据，返回 ({slug: {"score": float, "effort": str}}, 指数版本)。
+
+    页面是 Next.js RSC 流，模型对象被转义成 JSON 字符串；反转义后按起点做括号平衡截取，
+    每个 slug 取 intelligenceIndex 最高的 effort 变体（通常为 Max）。
+    """
+    html = http_get(AA_LEADERBOARD_URL)
+    m = re.search(r"Intelligence Index v([\d.]+)", html)
+    version = m.group(1) if m else ""
+    text = html.replace('\\"', '"')
+    rows = {}
+    for start in _AA_OBJ_START_RE.finditer(text):
+        i = start.start()
+        depth, in_str, esc, j = 0, False, False, i
+        while j < len(text):
+            c = text[j]
+            if in_str:
+                if esc:
+                    esc = False
+                elif c == "\\":
+                    esc = True
+                elif c == '"':
+                    in_str = False
+            elif c == '"':
+                in_str = True
+            elif c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        try:
+            obj = json.loads(text[i : j + 1])
+        except (json.JSONDecodeError, ValueError):
+            continue
+        ii = obj.get("intelligenceIndex")
+        slug = (obj.get("release") or {}).get("slug")
+        if not slug or isinstance(ii, bool) or not isinstance(ii, (int, float)):
+            continue
+        cur = rows.get(slug)
+        if cur is None or ii > cur["score"]:
+            rows[slug] = {
+                "score": float(ii),
+                "effort": (obj.get("suffix") or "").split(",")[0].strip(),
+            }
+    return rows, version
 
 
 def money(text):
@@ -835,7 +919,12 @@ def apply_parsed(model, parsed, src, now):
     # 已标注 AI 初评的模型保留该标注，避免每周抓取把 notes 覆盖成通用口径
     caveat = AI_NOTE if AI_NOTE in (model.get("notes") or "") else NOTE_CAVEAT
     keep_bench = LMARENA_NOTE_RE.search(model.get("notes") or "")
-    model["notes"] = f"{parsed['notes']}；{caveat}" + (f"；{keep_bench.group(0)}" if keep_bench else "")
+    keep_aa = AA_NOTE_RE.search(model.get("notes") or "")
+    model["notes"] = (
+        f"{parsed['notes']}；{caveat}"
+        + (f"；{keep_bench.group(0)}" if keep_bench else "")
+        + (f"；{keep_aa.group(0)}" if keep_aa else "")
+    )
 
 
 def new_model(parsed, src, now):
@@ -1008,6 +1097,59 @@ def main():
             print(f"[fetch] lmarena-leaderboard：text overall 榜 {len(larena_rows)} 条，匹配 {bench_written} 个模型，未匹配 {len(bench_unmatched)} 个")
             if bench_unmatched:
                 print(f"[fetch] LMArena 未匹配（不写 benchmarks.lmarena）：{', '.join(bench_unmatched)}")
+
+    # 第十步：Artificial Analysis（Intelligence Index；写 benchmarks.aa_intelligence / sources[] / notes 溯源，失败保留旧值）
+    if not robots_allows(AA_LEADERBOARD_URL):
+        print("[fetch] robots.txt 不允许或无法确认，跳过：artificial-analysis")
+        upsert_source(sources_doc, AA_SOURCE, False, False, now)
+        fail_sources.append(AA_SOURCE["id"])
+    else:
+        try:
+            aa_rows, aa_ver = fetch_aa()
+        except Exception as e:
+            print(f"[fetch] Artificial Analysis 抓取失败，保留旧 benchmarks：{e}")
+            aa_rows = None
+        if not aa_rows:
+            if aa_rows is not None:
+                print("[fetch] Artificial Analysis 数据为空，保留旧 benchmarks：artificial-analysis")
+            upsert_source(sources_doc, AA_SOURCE, True, False, now)
+            fail_sources.append(AA_SOURCE["id"])
+        else:
+            aa_written, aa_unmatched = 0, []
+            for model in models_doc["models"]:
+                slug = AA_ALIASES.get(model["id"])
+                row = aa_rows.get(slug) if slug else None
+                if row is None:
+                    aa_unmatched.append(model["id"])
+                    continue
+                val = round(row["score"], 1)
+                model.setdefault("benchmarks", {})["aa_intelligence"] = val
+                token = f"AA Intelligence Index {val}（v{aa_ver}" + (
+                    f"，{row['effort']} effort" if row["effort"] else ""
+                ) + "）"
+                notes = model.get("notes") or ""
+                if AA_NOTE_RE.search(notes):
+                    model["notes"] = AA_NOTE_RE.sub(token, notes, count=1)
+                else:
+                    model["notes"] = f"{notes}；{token}" if notes else token
+                src_ref = {
+                    "url": AA_LEADERBOARD_URL,
+                    "title": AA_SOURCE["name"],
+                    "type": "benchmark",
+                    "fetched_at": now,
+                    "confidence": "medium",
+                }
+                model["sources"] = [
+                    s
+                    for s in (model.get("sources") or [])
+                    if not (s.get("type") == "benchmark" and s.get("url") == AA_LEADERBOARD_URL)
+                ] + [src_ref]
+                aa_written += 1
+            upsert_source(sources_doc, AA_SOURCE, True, True, now, "medium")
+            ok_sources.append(AA_SOURCE["id"])
+            print(f"[fetch] artificial-analysis：Intelligence Index v{aa_ver}，匹配 {aa_written} 个模型，未匹配 {len(aa_unmatched)} 个")
+            if aa_unmatched:
+                print(f"[fetch] AA 未匹配（不写 benchmarks.aa_intelligence）：{', '.join(aa_unmatched)}")
 
     models_doc["updated_at"] = now
     if sources_doc.get("sources"):

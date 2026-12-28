@@ -233,8 +233,8 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="topbar-inner">
     <div class="topbar-row">
       <a class="brand-mini" href="./index.html">大模型<span class="grad">使用指南</span></a>
-      <span class="ver" title="数据契约 rankings 0.4.0 · 算法 1.5.0">v0.4.0</span>
-      <span class="updated">数据更新：<time datetime="2026-12-28T22:18:22+08:00">2026-12-28 22:18</time></span>
+      <span class="ver" title="数据契约 rankings 0.4.0 · 算法 1.6.0">v0.4.0</span>
+      <span class="updated">数据更新：<time datetime="2026-12-28T22:38:01+08:00">2026-12-28 22:38</time></span>
     </div>
   </div>
 </header>
@@ -243,19 +243,19 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <header class="hero">
   <div class="eyebrow"><span class="pill">使用指南</span><a class="pill" href="./index.html">← 返回榜单</a></div>
   <h1>大模型<span class="grad">选型指南</span></h1>
-  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；包月订阅套餐（ChatGPT / Claude / Coding Plan 等）单列「订阅对比」，为人工按官方页核对。六维分中 cost 由 API 价格公式派生（price_index），effect 有 LMArena 时用对齐后的 LMArena 分（26/37）、其余四维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
+  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；包月订阅套餐（ChatGPT / Claude / Coding Plan 等）单列「订阅对比」，为人工按官方页核对。六维分中 cost 由 API 价格公式派生（price_index），effect 有 LMArena 时用对齐后的 LMArena 分、缺 LMArena 有 AA 时用对齐后的 AA 分（合计 28/37）、其余四维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
   <div class="meta-row">
     <span><b>模型</b> 37</span>
     <span><b>榜单</b> 11</span>
     <span><b>订阅套餐</b> 25</span>
-    <span><b>数据更新</b> 2026-12-28 22:18</span>
+    <span><b>数据更新</b> 2026-12-28 22:38</span>
     <span><b>固定汇率</b> 1 USD = 7.2 CNY</span>
   </div>
 </header>
 
 <section class="g-sec glass" id="picks">
   <h2>选型建议</h2>
-  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（只取榜单内模型，被 policy 排除的不参与）；并列时全部列出。cost 为价格派生分，effect 有 LMArena 时用对齐后的 LMArena 分（26/37），其余四维为人工初评（未接实测基准），仅作参考。</p>
+  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（只取榜单内模型，被 policy 排除的不参与）；并列时全部列出。cost 为价格派生分，effect 有 LMArena 时用对齐后的 LMArena 分、缺 LMArena 有 AA 时用对齐后的 AA 分（合计 28/37），其余四维为人工初评（未接实测基准），仅作参考。</p>
   <div class="rec-grid"><a class="rec-card" href="./index.html#general"><span class="rec-kicker">效果最强</span><b class="rec-name">GPT-6.3 Astra</b><span class="rec-val">效果 98.5 分</span><span class="rec-link">看综合榜 →</span></a><a class="rec-card" href="./index.html#cost"><span class="rec-kicker">性价比最高</span><b class="rec-name">Qwen3.7 Flash</b><span class="rec-val">性价比 92.5 分</span><span class="rec-link">看性价比榜 →</span></a><a class="rec-card" href="#price-table"><span class="rec-kicker">输入价最低</span><b class="rec-name">Doubao-Seed-2.0-mini</b><span class="rec-val">¥0.2 / 百万 tokens</span><span class="rec-link">看价格对比 ↓</span></a><a class="rec-card" href="#models"><span class="rec-kicker">上下文最长</span><b class="rec-name">GPT-6.3 Astra 等 4 个</b><span class="rec-val">1,050,000 tokens</span><span class="rec-link">看模型库 ↓</span></a><a class="rec-card" href="./index.html#search"><span class="rec-kicker">速度最快</span><b class="rec-name">Doubao-Seed-2.0-mini / GLM-5.3-FlashX</b><span class="rec-val">速度 89 分</span><span class="rec-link">看搜索榜 →</span></a><a class="rec-card" href="./index.html#writing"><span class="rec-kicker">稳定性最好</span><b class="rec-name">Claude Opus 5.5</b><span class="rec-val">稳定性 90 分</span><span class="rec-link">看写作榜 →</span></a><a class="rec-card" href="./index.html#agent"><span class="rec-kicker">生态最好</span><b class="rec-name">Gemini Carbon 等 5 个</b><span class="rec-val">生态 92 分</span><span class="rec-link">看智能体榜 →</span></a><a class="rec-card" href="./index.html#study"><span class="rec-kicker">隐私最佳</span><b class="rec-name">Qwen4 Max 等 22 个</b><span class="rec-val">隐私 100 分</span><span class="rec-link">看学习榜 →</span></a></div>
   <h3>按场景推荐的榜首</h3>
   <div class="table-wrap"><table class="g-table"><thead><tr><th>场景（点击看榜）</th><th>榜首模型</th><th class="num">总分</th></tr></thead><tbody><tr><td><a href="./index.html#general">综合</a><span class="td-sub">general</span></td><td>GLM-5.3-Flash</td><td class="num">84.3</td></tr><tr><td><a href="./index.html#coding">编码</a><span class="td-sub">coding</span></td><td>GLM-5.3-Flash</td><td class="num">84.4</td></tr><tr><td><a href="./index.html#writing">写作</a><span class="td-sub">writing</span></td><td>GLM-5.3-Flash</td><td class="num">84.5</td></tr><tr><td><a href="./index.html#image">图像</a><span class="td-sub">image</span></td><td>GLM-5.3-Flash</td><td class="num">85.0</td></tr><tr><td><a href="./index.html#video">视频</a><span class="td-sub">video</span></td><td>GLM-5.3-Flash</td><td class="num">84.9</td></tr><tr><td><a href="./index.html#office">办公</a><span class="td-sub">office</span></td><td>GLM-5.3-Flash</td><td class="num">83.2</td></tr><tr><td><a href="./index.html#study">学习</a><span class="td-sub">study</span></td><td>GLM-5.3-Flash</td><td class="num">83.8</td></tr><tr><td><a href="./index.html#search">搜索</a><span class="td-sub">search</span></td><td>GLM-5.3-Flash</td><td class="num">84.4</td></tr><tr><td><a href="./index.html#agent">智能体</a><span class="td-sub">agent</span></td><td>GLM-5.3-Flash</td><td class="num">84.0</td></tr><tr><td><a href="./index.html#multimodal">多模态</a><span class="td-sub">multimodal</span></td><td>GLM-5.3-Flash</td><td class="num">84.3</td></tr><tr><td><a href="./index.html#cost">性价比</a><span class="td-sub">cost</span></td><td>Qwen3.7 Flash</td><td class="num">92.5</td></tr></tbody></table></div>
@@ -277,16 +277,16 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 
 <section class="g-sec glass" id="models">
   <h2>模型库<span class="g-sub">37 个模型</span></h2>
-  <p class="g-note">六维分 0–100：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高）；effect 有 LMArena 时用线性对齐后的 LMArena 分（匹配 26/37）、其余四维为人工初评（未接实测基准）；隐私分按「训练用途 40 + 存储地 30 + 合规合同 30」口径打分（见 README）。价格与上下文为抓取到的官方数值。</p>
+  <p class="g-note">六维分 0–100：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高）；effect 有 LMArena 时用线性对齐后的 LMArena 分、缺 LMArena 有 AA 时用对齐后的 AA Intelligence Index（合计匹配 28/37）、其余四维为人工初评（未接实测基准）；隐私分按「训练用途 40 + 存储地 30 + 合规合同 30」口径打分（见 README）。价格与上下文为抓取到的官方数值。</p>
   <h3 class="lib-vendor">DeepSeek<span class="muted">2 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-deepseek-flash">
   <div class="lib-head"><b>DeepSeek-Flash</b><span class="lib-id">deepseek-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">DeepSeek · CN · API · 上下文 1M</p>
   <p class="lib-price">API $0.3 / $1.2 每百万 tokens（入 / 出） · ≈ ¥2.16 / ¥8.64（固定汇率折算）</p>
   <p class="lib-dims">效果 83.5 · 性价比 52.2 · 速度 82 · 稳定性 80 · 生态 78 · 隐私 45</p>
-  <p class="lib-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1431.9 → 归一化 54.0</p>
-  <p class="bench">benchmarks：LMArena <b>54</b>（Elo 1431.9，归一化）</p>
-  <p class="lib-src">来源：<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1431.9 → 归一化 54.0；AA Intelligence Index 39.6（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>54</b>（Elo 1431.9，归一化） · AA <b>39.6</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-deepseek-v4-pro">
   <div class="lib-head"><b>DeepSeek-V4-Pro</b><span class="lib-id">deepseek-v4-pro</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
@@ -302,18 +302,18 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥2 / ¥8 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 87.2 · 性价比 53.5 · 速度 82 · 稳定性 80 · 生态 76 · 隐私 45</p>
-  <p class="lib-note">备注：Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1460.3 → 归一化 57.5</p>
-  <p class="bench">benchmarks：LMArena <b>57.5</b>（Elo 1460.3，归一化）</p>
-  <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1460.3 → 归一化 57.5；AA Intelligence Index 43.7（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>57.5</b>（Elo 1460.3，归一化） · AA <b>43.7</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-kimi-k3.1-pro">
   <div class="lib-head"><b>Kimi K3.1 Pro</b><span class="lib-id">kimi-k3.1-pro</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥13 / ¥68 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 86.8 · 性价比 15.1 · 速度 76 · 稳定性 84 · 生态 80 · 隐私 45</p>
-  <p class="lib-note">备注：Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1456.8 → 归一化 57.1</p>
-  <p class="bench">benchmarks：LMArena <b>57.1</b>（Elo 1456.8，归一化）</p>
-  <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1456.8 → 归一化 57.1；AA Intelligence Index 43.2（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>57.1</b>（Elo 1456.8，归一化） · AA <b>43.2</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-kimi-k3.1-pro-highspeed">
   <div class="lib-head"><b>Kimi K3.1 Pro Highspeed</b><span class="lib-id">kimi-k3.1-pro-highspeed</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
@@ -337,36 +337,36 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $4 / $20 每百万 tokens（入 / 出） · ≈ ¥28.8 / ¥144（固定汇率折算）</p>
   <p class="lib-dims">效果 97.4 · 性价比 1.5 · 速度 72 · 稳定性 86 · 生态 92 · 隐私 80</p>
-  <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1539.1 → 归一化 67.4</p>
-  <p class="bench">benchmarks：LMArena <b>67.4</b>（Elo 1539.1，归一化）</p>
-  <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1539.1 → 归一化 67.4；AA Intelligence Index 55.3（v5.1.1，High effort）</p>
+  <p class="bench">benchmarks：LMArena <b>67.4</b>（Elo 1539.1，归一化） · AA <b>55.3</b>（Intelligence Index v5.1.1，High effort）</p>
+  <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gemini-4-neon">
   <div class="lib-head"><b>Gemini Neon</b><span class="lib-id">gemini-4-neon</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $3 / $15 每百万 tokens（入 / 出） · ≈ ¥21.6 / ¥108（固定汇率折算）</p>
   <p class="lib-dims">效果 96 · 性价比 6.7 · 速度 74 · 稳定性 86 · 生态 92 · 隐私 80</p>
-  <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1527.9 → 归一化 66.0</p>
-  <p class="bench">benchmarks：LMArena <b>66</b>（Elo 1527.9，归一化）</p>
-  <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-neon" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1527.9 → 归一化 66.0；AA Intelligence Index 59.4（v5.1.1，Xhigh effort）</p>
+  <p class="bench">benchmarks：LMArena <b>66</b>（Elo 1527.9，归一化） · AA <b>59.4</b>（Intelligence Index v5.1.1，Xhigh effort）</p>
+  <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-neon" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gemini-helium">
   <div class="lib-head"><b>Gemini Helium</b><span class="lib-id">gemini-helium</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $1.5 / $7.5 每百万 tokens（入 / 出） · ≈ ¥10.8 / ¥54（固定汇率折算）</p>
   <p class="lib-dims">效果 92.9 · 性价比 19.2 · 速度 80 · 稳定性 85 · 生态 92 · 隐私 80</p>
-  <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1503.9 → 归一化 63.0</p>
-  <p class="bench">benchmarks：LMArena <b>63</b>（Elo 1503.9，归一化）</p>
-  <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-helium" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1503.9 → 归一化 63.0；AA Intelligence Index 55.3（v5.1.1，Xhigh effort）</p>
+  <p class="bench">benchmarks：LMArena <b>63</b>（Elo 1503.9，归一化） · AA <b>55.3</b>（Intelligence Index v5.1.1，Xhigh effort）</p>
+  <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-helium" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gemini-4-hydrogen">
   <div class="lib-head"><b>Gemini Hydrogen</b><span class="lib-id">gemini-4-hydrogen</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $1.5 / $7.5 每百万 tokens（入 / 出） · ≈ ¥10.8 / ¥54（固定汇率折算）</p>
   <p class="lib-dims">效果 93.2 · 性价比 19.2 · 速度 80 · 稳定性 85 · 生态 92 · 隐私 80</p>
-  <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1506.3 → 归一化 63.3</p>
-  <p class="bench">benchmarks：LMArena <b>63.3</b>（Elo 1506.3，归一化）</p>
-  <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补；LMArena Elo 1506.3 → 归一化 63.3；AA Intelligence Index 50.9（v5.1.1，Xhigh effort）</p>
+  <p class="bench">benchmarks：LMArena <b>63.3</b>（Elo 1506.3，归一化） · AA <b>50.9</b>（Intelligence Index v5.1.1，Xhigh effort）</p>
+  <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gemini-3.8-flash">
   <div class="lib-head"><b>Gemini 3.8 Flash</b><span class="lib-id">gemini-3.8-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
@@ -390,9 +390,10 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>Qwen4 Max</b><span class="lib-id">qwen4-max</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 1M</p>
   <p class="lib-price">API $1.5 / $4.5 每百万 tokens（入 / 出） · ≈ ¥10.8 / ¥32.4（固定汇率折算）</p>
-  <p class="lib-dims">效果 92 · 性价比 27.8 · 速度 74 · 稳定性 88 · 生态 85 · 隐私 100</p>
-  <p class="lib-note">备注：阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0&lt;Token≤1M）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补</p>
-  <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a></p>
+  <p class="lib-dims">效果 85.4 · 性价比 27.8 · 速度 74 · 稳定性 88 · 生态 85 · 隐私 100</p>
+  <p class="lib-note">备注：阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0&lt;Token≤1M）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；AA Intelligence Index 39.4（v5.1.1）</p>
+  <p class="bench">benchmarks：AA <b>39.4</b>（Intelligence Index v5.1.1）</p>
+  <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-qwen3.8-max">
   <div class="lib-head"><b>Qwen3.8 Max</b><span class="lib-id">qwen3.8-max</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
@@ -498,63 +499,64 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="lib-head"><b>GLM-5.4</b><span class="lib-id">glm-5.4</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">智谱 · CN · API · 上下文 1M</p>
   <p class="lib-price">API ¥8 / ¥28 每百万 tokens（入 / 出）</p>
-  <p class="lib-dims">效果 90 · 性价比 30.7 · 速度 77 · 稳定性 83 · 生态 79 · 隐私 85</p>
-  <p class="lib-note">备注：智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 2元 / M、缓存存储 限时免费 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补</p>
-  <p class="lib-src">来源：<a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">智谱 BigModel 价格页</a></p>
+  <p class="lib-dims">效果 84.3 · 性价比 30.7 · 速度 77 · 稳定性 83 · 生态 79 · 隐私 85</p>
+  <p class="lib-note">备注：智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 2元 / M、缓存存储 限时免费 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；AA Intelligence Index 37.2（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：AA <b>37.2</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">智谱 BigModel 价格页</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-glm-5.3-flash">
   <div class="lib-head"><b>GLM-5.3-Flash</b><span class="lib-id">glm-5.3-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">智谱 · CN · API · 上下文 1M</p>
   <p class="lib-price">API ¥0.8 / ¥2.8 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 88.5 · 性价比 72.4 · 速度 87 · 稳定性 77 · 生态 78 · 隐私 85</p>
-  <p class="lib-note">备注：智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.23元 / M、缓存存储 限时免费 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1470.4 → 归一化 58.8</p>
-  <p class="bench">benchmarks：LMArena <b>58.8</b>（Elo 1470.4，归一化）</p>
-  <p class="lib-src">来源：<a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">智谱 BigModel 价格页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.23元 / M、缓存存储 限时免费 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1470.4 → 归一化 58.8；AA Intelligence Index 25.9（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>58.8</b>（Elo 1470.4，归一化） · AA <b>25.9</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">智谱 BigModel 价格页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article></div><h3 class="lib-vendor">OpenAI<span class="muted">4 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-gpt-6.3-astra">
   <div class="lib-head"><b>GPT-6.3 Astra</b><span class="lib-id">gpt-6.3-astra</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">OpenAI · US · API · 上下文 1050K</p>
   <p class="lib-price">API $8 / $40 每百万 tokens（入 / 出） · ≈ ¥57.6 / ¥288（固定汇率折算）</p>
   <p class="lib-dims">效果 98.5 · 性价比 0 · 速度 72 · 稳定性 89 · 生态 91 · 隐私 100</p>
-  <p class="lib-note">备注：OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.4；Long context（&gt;272K 输入）$16/输出 $60 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1547.5 → 归一化 68.4</p>
-  <p class="bench">benchmarks：LMArena <b>68.4</b>（Elo 1547.5，归一化）</p>
-  <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.4；Long context（&gt;272K 输入）$16/输出 $60 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1547.5 → 归一化 68.4；AA Intelligence Index 61.5（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>68.4</b>（Elo 1547.5，归一化） · AA <b>61.5</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gpt-6.2-sol">
   <div class="lib-head"><b>GPT-6.2 Sol</b><span class="lib-id">gpt-6.2-sol</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">OpenAI · US · API · 上下文 1050K</p>
   <p class="lib-price">API $2 / $10 每百万 tokens（入 / 出） · ≈ ¥14.4 / ¥72（固定汇率折算）</p>
   <p class="lib-dims">效果 81.1 · 性价比 14 · 速度 78 · 稳定性 88 · 生态 91 · 隐私 100</p>
-  <p class="lib-note">备注：OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.1；Long context（&gt;272K 输入）$4/输出 $15 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1413.1 → 归一化 51.6</p>
-  <p class="bench">benchmarks：LMArena <b>51.6</b>（Elo 1413.1，归一化）</p>
-  <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.1；Long context（&gt;272K 输入）$4/输出 $15 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1413.1 → 归一化 51.6；AA Intelligence Index 53.8（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>51.6</b>（Elo 1413.1，归一化） · AA <b>53.8</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gpt-6.1-terra">
   <div class="lib-head"><b>GPT-6.1 Terra</b><span class="lib-id">gpt-6.1-terra</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">OpenAI · US · API · 上下文 1050K</p>
   <p class="lib-price">API $1 / $5 每百万 tokens（入 / 出） · ≈ ¥7.2 / ¥36（固定汇率折算）</p>
   <p class="lib-dims">效果 82.6 · 性价比 26.6 · 速度 84 · 稳定性 87 · 生态 90 · 隐私 100</p>
-  <p class="lib-note">备注：OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.05；Long context（&gt;272K 输入）$2/输出 $7.5 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1424.6 → 归一化 53.1</p>
-  <p class="bench">benchmarks：LMArena <b>53.1</b>（Elo 1424.6，归一化）</p>
-  <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.05；Long context（&gt;272K 输入）$2/输出 $7.5 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1424.6 → 归一化 53.1；AA Intelligence Index 47.1（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>53.1</b>（Elo 1424.6，归一化） · AA <b>47.1</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gpt-6-luna">
   <div class="lib-head"><b>GPT-6 Luna</b><span class="lib-id">gpt-6-luna</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">OpenAI · US · API · 上下文 1050K</p>
   <p class="lib-price">API $0.1 / $0.5 每百万 tokens（入 / 出） · ≈ ¥0.72 / ¥3.6（固定汇率折算）</p>
   <p class="lib-dims">效果 77.9 · 性价比 68.3 · 速度 88 · 稳定性 83 · 生态 90 · 隐私 100</p>
-  <p class="lib-note">备注：OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.01；Long context（&gt;272K 输入）$0.2/输出 $0.75 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1388.2 → 归一化 48.5</p>
-  <p class="bench">benchmarks：LMArena <b>48.5</b>（Elo 1388.2，归一化）</p>
-  <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.01；Long context（&gt;272K 输入）$0.2/输出 $0.75 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1388.2 → 归一化 48.5；AA Intelligence Index 24.4（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>48.5</b>（Elo 1388.2，归一化） · AA <b>24.4</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article></div><h3 class="lib-vendor">Anthropic<span class="muted">6 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-claude-opus-5.6">
   <div class="lib-head"><b>Claude Opus 5.6</b><span class="lib-id">claude-opus-5.6</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
   <p class="lib-sub">Anthropic · US · API · 上下文 1M</p>
   <p class="lib-price">API $4 / $20 每百万 tokens（入 / 出） · ≈ ¥28.8 / ¥144（固定汇率折算）</p>
   <p class="lib-dims">效果 88.2 · 性价比 1.5 · 速度 71 · 稳定性 89 · 生态 88 · 隐私 100</p>
-  <p class="lib-note">备注：Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $5、1h 缓存写入 $8、缓存命中 $0.2 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1467.9 → 归一化 58.5</p>
-  <p class="bench">benchmarks：LMArena <b>58.5</b>（Elo 1467.9，归一化）</p>
-  <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $5、1h 缓存写入 $8、缓存命中 $0.2 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1467.9 → 归一化 58.5；AA Intelligence Index 65.2（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>58.5</b>（Elo 1467.9，归一化） · AA <b>65.2</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-claude-opus-5.5">
   <div class="lib-head"><b>Claude Opus 5.5</b><span class="lib-id">claude-opus-5.5</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
@@ -570,9 +572,9 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-sub">Anthropic · US · API · 上下文 1M</p>
   <p class="lib-price">API $2 / $10 每百万 tokens（入 / 出） · ≈ ¥14.4 / ¥72（固定汇率折算）</p>
   <p class="lib-dims">效果 87 · 性价比 14 · 速度 79 · 稳定性 87 · 生态 88 · 隐私 100</p>
-  <p class="lib-note">备注：Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.1 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1458.4 → 归一化 57.3</p>
-  <p class="bench">benchmarks：LMArena <b>57.3</b>（Elo 1458.4，归一化）</p>
-  <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.1 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1458.4 → 归一化 57.3；AA Intelligence Index 59.3（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>57.3</b>（Elo 1458.4，归一化） · AA <b>59.3</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-claude-sonnet-5.5">
   <div class="lib-head"><b>Claude Sonnet 5.5</b><span class="lib-id">claude-sonnet-5.5</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
@@ -597,9 +599,9 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-sub">Anthropic · US · API · 上下文 1M</p>
   <p class="lib-price">API $0.1 / $0.5 每百万 tokens（入 / 出） · ≈ ¥0.72 / ¥3.6（固定汇率折算）</p>
   <p class="lib-dims">效果 79.4 · 性价比 68.3 · 速度 88 · 稳定性 82 · 生态 87 · 隐私 100</p>
-  <p class="lib-note">备注：Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $0.125、1h 缓存写入 $0.2、缓存命中 $0.01 不混入主价；≤100K prompts 档，&gt;100K prompts 为 $0.50 / $2.50；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1400.2 → 归一化 50.0</p>
-  <p class="bench">benchmarks：LMArena <b>50</b>（Elo 1400.2，归一化）</p>
-  <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
+  <p class="lib-note">备注：Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $0.125、1h 缓存写入 $0.2、缓存命中 $0.01 不混入主价；≤100K prompts 档，&gt;100K prompts 为 $0.50 / $2.50；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补；LMArena Elo 1400.2 → 归一化 50.0；AA Intelligence Index 34.2（v5.1.1，Max effort）</p>
+  <p class="bench">benchmarks：LMArena <b>50</b>（Elo 1400.2，归一化） · AA <b>34.2</b>（Intelligence Index v5.1.1，Max effort）</p>
+  <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article></div>
 </section>
 
@@ -674,7 +676,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="sc-top">当前榜首：<b>Qwen3.7 Flash</b> · 总分 92.5</p>
 </article></div>
 </section>
-<footer class="footer">使用指南 · 数据更新 2026-12-28 22:18（北京时间） · <a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>
+<footer class="footer">使用指南 · 数据更新 2026-12-28 22:38（北京时间） · <a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>
 </div>
 <nav class="bottom-nav" aria-label="页面导航"><div class="bottom-nav-inner"><a href="./index.html#rankings">榜单</a><a href="./index.html#strategy">攻略</a><a href="./guide.html" aria-current="page">指南</a><a href="./archive/">归档</a><a href="./index.html#about">关于</a></div></nav>
 

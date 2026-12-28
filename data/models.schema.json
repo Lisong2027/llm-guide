@@ -197,11 +197,11 @@
         },
         "confidence": {
           "enum": ["high", "medium", "low"],
-          "description": "数据置信度：high=有官方来源且可交叉验证，low=单一非官方来源或部分缺失"
+          "description": "整体数据置信度（覆盖价格/上下文与六维评分）：high=关键字段全部来自官方页且六维评分有实测基准支撑；medium=价格/上下文来自官方页、其余五维为人工初评且未接实测基准；low=评分为占位值或来源不可核/字段缺失"
         },
         "status": {
           "enum": ["verified", "pending"],
-          "description": "verified=关键字段齐全已核实；pending=存在待核实字段（前端显示「待核实」）"
+          "description": "verified=关键字段（含评分校准与 benchmarks）均已人工核实；pending=存在待核实字段（如评分待校准、benchmarks 待补）（前端显示「待核实」）"
         },
         "notes": {
           "type": "string",

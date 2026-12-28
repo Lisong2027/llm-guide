@@ -10,10 +10,11 @@
 规则：
   1. 只抓取公开网页；抓取前读取并遵守目标站点的 robots.txt，被禁止的路径直接跳过；
   2. 带明确 User-Agent、同源请求间隔 >= 1 秒、失败重试 2 次；单个来源失败不得清空已有数据；
-  3. 每条记录写入 sources[]、fetched_at、confidence（high / medium / low）；
+  3. 每条记录写入 sources[]、fetched_at；confidence/status 由人工维护（抓取只代表价格/上下文来自官方页，
+     不改动已有模型的 confidence，仅在价格或上下文缺失时把 status 置 pending）；
   4. 拿不到的价格或参数写 null，status 置为 "pending"（页面显示「待核实」），禁止估算或编造；
   5. 写回前必须通过 data/models.schema.json 与 data/sources.schema.json 校验；
-  6. scores 六维是人工评分，不由本脚本生成：已有模型保留原值，新模型以 50 占位并置 pending。
+  6. scores 六维是人工评分，不由本脚本生成：已有模型保留原值，新模型以 50 占位并置 pending（confidence=low）。
 """
 import json
 import re
@@ -35,6 +36,7 @@ TIMEOUT = 30
 RETRIES = 2
 MIN_GAP = 1.0  # 相邻请求最小间隔（秒）
 TZ_CN = timezone(timedelta(hours=8))
+NOTE_CAVEAT = "价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
 
 
 def now_iso():
@@ -392,14 +394,14 @@ def apply_parsed(model, parsed, src, now):
     model["currency"] = parsed["currency"]
     model["sources"] = source_refs(parsed, src, now)
     model["fetched_at"] = now
-    model["confidence"] = parsed["confidence"]
     complete = (
         parsed["input"] is not None
         and parsed["output"] is not None
         and model.get("context_window") is not None
     )
-    model["status"] = "verified" if complete else "pending"
-    model["notes"] = parsed["notes"]
+    if not complete:
+        model["status"] = "pending"
+    model["notes"] = f"{parsed['notes']}；{NOTE_CAVEAT}"
 
 
 def new_model(parsed, src, now):
@@ -430,9 +432,9 @@ def new_model(parsed, src, now):
         "benchmarks": {},
         "sources": source_refs(parsed, src, now),
         "fetched_at": now,
-        "confidence": parsed["confidence"],
+        "confidence": "low",  # scores 全 50 占位，整体置信度取 low
         "status": "pending",  # scores 占位待人工评分
-        "notes": "scores 为占位 50，待人工评分；" + parsed["notes"],
+        "notes": "scores 为占位 50，待人工评分；benchmarks 待补；" + parsed["notes"],
     }
 
 

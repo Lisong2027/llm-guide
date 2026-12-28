@@ -1,6 +1,6 @@
 {
   "schema_version": "0.4.0",
-  "updated_at": "2026-12-28T18:03:43+08:00",
+  "updated_at": "2026-12-28T18:14:33+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -23,7 +23,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -39,7 +39,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -307,7 +307,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -323,7 +323,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -591,7 +591,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -607,7 +607,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -875,7 +875,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -891,7 +891,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -1159,7 +1159,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1175,7 +1175,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -1443,7 +1443,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1459,7 +1459,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -1727,7 +1727,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1743,7 +1743,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -2011,7 +2011,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2027,7 +2027,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -2295,7 +2295,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2311,7 +2311,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -2579,7 +2579,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2595,7 +2595,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -2863,7 +2863,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:03:43+08:00",
+      "computed_at": "2026-12-28T18:14:33+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2879,7 +2879,7 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {

@@ -2,7 +2,7 @@
 
 个人用静态站点 / PWA：收录国内外大模型，API 与订阅价格同页对比，按权重排名，每周一 12:00（北京时间）自动更新并归档。
 
-> **当前阶段：排名页面已上线，首批真实数据已接入。** `fetch_models.py` 从 3 家官方定价页抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个，共 12 个模型（2026-12-28 首次抓取）；六维分中 `cost` 由 API 价格公式派生（`price_index`，每周随价格自动重算并回写 `models.json`），其余五维（效果/速度/稳定性/生态/隐私）为人工初评、未接实测基准，`benchmarks` 为空（待人工补）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、模型库、场景权重说明），Hero 与底部导航均有入口。
+> **当前阶段：排名页面已上线，首批真实数据已接入。** `fetch_models.py` 从 3 家官方定价页抓取真实 API 价格与上下文：DeepSeek 2 个、Moonshot Kimi K3 系列 4 个、Google Gemini 6 个，共 12 个模型（2026-12-28 首次抓取）；六维分中 `cost` 由 API 价格公式派生（`price_index`，每周随价格自动重算并回写 `models.json`），其余五维（效果/速度/稳定性/生态/隐私）为人工初评、未接实测基准，`benchmarks` 为空（待人工补）；因此 12 个模型 `confidence` 均为 `medium`、`status` 均为 `pending`（页面卡片徽章与榜单置信度均按此显示）。`ranking.py` 读取 `scenarios.json` 全量场景（10 个使用场景 + cost 场景）复算排名，`--verify` 可独立校验 `rankings.json` 自洽；`build_site.py` 校验 models / sources / rankings 三份数据、调 ranking，并把 11 条榜单渲染进 `index.html` 与 `archive/YYYY-MM-DD.html`（含榜单/模型置信度、pending 状态与 MOCK 来源标注）；同时生成二级页 `guide.html`（选型建议、API 价格对比按固定汇率折 CNY、模型库、场景权重说明），Hero 与底部导航均有入口。
 
 ## 目录
 
@@ -166,7 +166,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 
 用途：`build_site.py` 每次都会从 `models.json` + `scenarios.json` 重算并覆盖 `rankings.json`，所以直接手改已提交的 `rankings.json`（改 `total`、`weights`、`weights_hash`、`raw`、`weighted` 等）而没同步改对应字段时，光靠 build 会被静默覆盖、CI 反而通过。`.github/workflows/weekly.yml` 在 `Build site` 的**前一步**执行 `python scripts/ranking.py --verify`，这类不一致会直接拦住 CI。
 
-范围说明：`--verify` 是自洽性校验（`weights_hash` 与 `weights` 对得上、计分能从 `raw × weights` 复算），不是防篡改签名；它只读 `rankings.json`，不校验 `raw.cost` 是否等于 `price_cost()` 复算值（`build_site.py` 每次重算会覆盖），也不检查 `rank` 顺序、`excluded`、`model_sources` 是否与 `models.json` / `scenarios.json` 一致，这些由 `build_site.py` 完整重算保证。
+范围说明：`--verify` 是自洽性校验（`weights_hash` 与 `weights` 对得上、计分能从 `raw × weights` 复算），不是防篡改签名；它只读 `rankings.json`，不校验 `raw.cost` 是否等于 `price_cost()` 复算值（`build_site.py` 每次重算会覆盖），也不检查 `rank` 顺序、`excluded`、`model_sources` 是否与 `models.json` / `scenarios.json` 一致，这些由 `build_site.py` 完整重算保证。这是有意取舍（价格公式改动频繁，且 `sync_cost_scores()` 已在每次 `generate()` 时回写 `models.json`），通过时 `--verify` 会多打印一行 `verify 范围：只读 rankings.json，不复算 raw.cost（price_index 由 build_site.py 重算覆盖）`。
 
 ### 排除与降权（policy）
 
@@ -181,7 +181,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 
 - **排除**：`exclude.status` 写 `verified` / `pending`，`exclude.confidence` 写 `high` / `medium` / `low`。模型命中任一条件即不进任何榜：不参与 `scores`/`rank`、不计入榜单的 `model_sources` 与 `confidence`，并在每条榜单自带的 `excluded` 数组里记一条 `{id, reason, status}`。`reason` 如 `"confidence=low"`、`"status=pending"`，同时命中多项写作 `"status=pending, confidence=low"`；`status` 取模型自身状态。
 - **降权**：`downweight.status` / `downweight.confidence` 是「取值 → 系数」映射，系数范围 `(0, 1]`（>1、≤0、非数字都报错退出 1）。命中条件的模型把**总分**乘系数：`total = round(round(Σ weighted, 1) × 系数, 1)`，`raw`/`weighted` 保持原值；同时命中 status 与 confidence 时系数相乘。被降权且系数 < 1 时，该模型 `scores` 条目会多一个 `downweight` 字段（等于该系数）；系数 = 1 时不出该字段。
-- 默认配置下不排除也不降权：当前 3 条 mock 模型全部上榜（每条榜 3 个模型、`excluded: []`）。因为 Kimi K2.5 的 `confidence = low` 在榜，每条榜单的榜单级 `confidence`（未排除模型最低档）为 `low`。榜单 JSON 里不保留单模型 confidence 字段，单模型置信度看 `data/models.json` 的 `confidence`（页面上的模型卡片会直接显示）。
+- 默认配置下不排除也不降权：当前 12 个真实模型全部上榜（每条榜 12 个模型、`excluded: []`）。12 个模型 `confidence` 均为 `medium`、`status` 均为 `pending`（价格/上下文来自官方页、cost 由价格公式派生，其余五维人工初评待校准、benchmarks 待补，故不给 high/verified），因此每条榜单的榜单级 `confidence`（未排除模型最低档）均为 `medium`、括号显示「不含低置信模型」。榜单 JSON 里不保留单模型 confidence 字段，单模型置信度看 `data/models.json` 的 `confidence`（页面上的模型卡片会直接显示）。
 - 若全部模型都被排除，`ranking.py` 报错退出 1、不写文件。
 
 配置示例（需要时改 `scenarios.json` 即可，默认不要动）：
@@ -220,7 +220,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
         "https://example.com/mock/deepseek-v4/pricing",
         "https://example.com/mock/kimi-k2-5/membership"
       ],
-      "confidence": "low",
+      "confidence": "medium",
       "excluded": [],
       "scores": {
         "deepseek-v4": {
@@ -244,7 +244,7 @@ python scripts/fetch_models.py             # 真实抓取 3 家官方定价页 �
 - `weights_hash` / `algorithm_version` / `tie_breaker` / `dimension_scale` / `cost_method`：每条榜单自带（见上方「算法与可复现性字段」），权重不同则 hash 不同
 - `sources`：输入文件路径（溯源到具体网页看 `model_sources`）
 - `model_sources`：未排除模型在 `data/models.json` 里 `sources[].url` 的并集，去重、保持出现顺序；空数组表示没有来源链接
-- `confidence`：榜单整体置信度 `high` | `medium` | `low`，取未排除模型 `confidence` 的**最低档**（默认不排除时 3 个模型全在，含 low 的 Kimi，故 11 条榜均为 `low`）
+- `confidence`：榜单整体置信度 `high` | `medium` | `low`，取未排除模型 `confidence` 的**最低档**（当前 12 个模型均为 `medium`、无 `low`，故 11 条榜均为 `medium`）
 - `excluded`：被 policy 排除、未进入该榜的模型数组，每项 `{ id, reason, status }`；默认不排除时为空数组 `[]`，`id` 不重复；当前 policy 是全局的，所以各榜 `excluded` 相同
 - `scores` 键按名次顺序排列；每个模型含 `raw` 原始分、`weighted` 加权分、`total` 总分，若命中降权且系数 <1 还含 `downweight` 系数
 - `rank`：模型 id → 名次（从 1 连续编号），键顺序与 `scores` 相同
@@ -286,8 +286,8 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 | `benchmarks` | object | `{基准名: 分数\|null}`，分数范围 **0-100**（schema 有 minimum/maximum），可为空对象 `{}` |
 | `sources` | array | `[{url, title?, type?, fetched_at?, confidence?}]`：`url` 必填且为 http(s)；`title`、`type`、`fetched_at`、`confidence` 可选 |
 | `fetched_at` | date-time \| null | 抓取时间，ISO 8601 带时区 |
-| `confidence` | `high` \| `medium` \| `low` | 置信度 |
-| `status` | `verified` \| `pending` | `pending` = 存在待核实字段（对应「待核实」） |
+| `confidence` | `high` \| `medium` \| `low` | 整体数据置信度（覆盖价格/上下文 + 六维评分依据）：`high` = 关键字段来自官方页且六维评分有实测基准；`medium` = 价格/上下文来自官方页、其余五维为人工初评未接实测基准；`low` = 评分为占位值或来源不可核/字段缺失。当前 12 个模型均为 `medium` |
+| `status` | `verified` \| `pending` | `pending` = 存在待核实字段（评分待校准 / benchmarks 待补，对应「待核实」）；`verified` = 关键字段均已人工核实。当前 12 个模型均为 `pending` |
 | `notes` | string（可选） | 备注 |
 
 `sources[]` 每项的可选字段：`type` ∈ `official` / `pricing` / `docs` / `benchmark` / `news` / `other`；`fetched_at` 为 ISO 8601 带时区或 `null`；`confidence` ∈ `high` / `medium` / `low`（均可不写）。
@@ -318,8 +318,8 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 页面由 `build_site.py` 用 `models.json` + `rankings.json` 静态渲染，`index.html` 与 `archive/YYYY-MM-DD.html` 内容同源：
 
-- **榜单头部**：固定文案 `榜单置信度：<level>（含 N 个低置信模型）`。`level` 取榜单的 `confidence`（上榜模型最低档，保守口径）；`N` 是该榜 `scores` 里模型自身 `confidence = low` 的个数（被排除的模型不算）。N 为 0 时括号写「不含低置信模型」。下一行小字点名是哪几个模型把榜单压到 low，并提示去看卡片上的模型置信度徽章。当前 12 个模型 confidence 均为 high，11 条榜均不含低置信模型。
-- **模型卡片**：每张卡片单独显示 `<模型名> · 模型置信度：high|medium|low` 徽章（取 `models.json` 该模型自己的 `confidence`，不随榜单变）和状态徽章：`pending` 显示 `status=pending · 待核实`，`verified` 显示 `status=verified`。当前 12 个模型均为 `high` / `verified`（价格与上下文都从官方页取到）。
+- **榜单头部**：固定文案 `榜单置信度：<level>（含 N 个低置信模型）`。`level` 取榜单的 `confidence`（上榜模型最低档，保守口径）；`N` 是该榜 `scores` 里模型自身 `confidence = low` 的个数（被排除的模型不算）。N 为 0 时括号写「不含低置信模型」。下一行小字点名是哪几个模型把榜单压到 low，并提示去看卡片上的模型置信度徽章。当前 12 个模型 confidence 均为 medium、无 low，11 条榜均为「榜单置信度：medium（不含低置信模型）」。
+- **模型卡片**：每张卡片单独显示 `<模型名> · 模型置信度：high|medium|low` 徽章（取 `models.json` 该模型自己的 `confidence`，不随榜单变）和状态徽章：`pending` 显示 `status=pending · 待核实`，`verified` 显示 `status=verified`。当前 12 个模型均为 `medium` / `pending`（价格与上下文来自官方页，但其余五维人工初评待校准、benchmarks 待补，不足以标 high / verified）；notes 统一附「价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补」。
 - **来源 MOCK 占位**：`build_site.py` 的 `is_mock_url()` 判定——URL host 为 `example.com` 或 `*.example.com`，或路径含 `/mock/`。命中的来源行加「MOCK 占位」徽章，所在模型卡片再加「来源：MOCK 占位」徽章（原 Hero 区「MOCK 数据」标签已随真实数据接入移除）；真实抓取把 `sources[].url` 换成真实网址后，这些标注自动消失，无需改模板。当前 12 个模型来源均为真实 URL，页面已无 MOCK 徽章。
 - **顶部 sticky bar**：版本号（`v{rankings.json 的 schema_version}`，当前 `v0.4.0`，悬停提示含算法版本）、最后成功更新时间（`<time id="last-updated">`，取 `rankings.json` 的 `updated_at`，不是 build 时间）、搜索框（按模型名 / 厂商过滤**当前场景**卡片，忽略大小写与首尾空格）、国家/地区筛选（全部 / 国内 `country=CN` / 国外 = 其余）。筛选状态在切换场景 tab 后保留并作用于新场景；无匹配时显示「当前筛选下没有匹配的模型」。
 - **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
@@ -367,7 +367,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 | moonshot-pricing | platform.moonshot.cn/docs/pricing/chat | K3 系列 4 个：kimi-k3.2-flash / kimi-k3.1-pro / kimi-k3.1-pro-highspeed / kimi-k3 | 标准输入/输出价（CNY）；K2 系列官方公告 2026 年底下线，不纳入；context 1,048,576 |
 | gemini-pricing | ai.google.dev/gemini-api/docs/pricing?hl=en | Gemini Carbon / Neon / Helium / Hydrogen / 3.8 Flash / 3.5 Flash-Lite | Standard · Paid Tier 价（USD）；context 另抓各模型 docs 页（1,048,576） |
 
-- 合并规则：同 id 只更新价格 / 上下文 / 来源 / `fetched_at` / `confidence` / `status` / `notes`；`scores` 等人工字段不动（`scores.cost` 随后由 `ranking.py` 按 `price_index` 重算并回写）；抓取页出现的新模型六维先以 50 占位并置 `pending`（待人工评分，`cost` 同次会被公式覆盖）。
+- 合并规则：同 id 只更新价格 / 上下文 / 来源 / `fetched_at` / `notes`（notes = 价格口径说明 + 固定尾注「价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补」）；`confidence` / `status` 由人工维护，抓取不改动已有模型的这两项，仅在价格或上下文缺失时把 `status` 置 `pending`；`scores` 等人工字段不动（`scores.cost` 随后由 `ranking.py` 按 `price_index` 重算并回写）；抓取页出现的新模型六维先以 50 占位、`confidence=low`、`status=pending`（待人工评分，`cost` 同次会被公式覆盖）。
 - 缺失写 `null` + `pending`，不估算；单个源失败保留旧数据；全部源失败退出 1 且不写文件；写回前校验 `models.schema.json` 与 `sources.schema.json`。
 - 促销价按抓取当日页面价记：Gemini 3.8 Flash 当前为 $0.75 / $3.75（截至 2026-12-31，2027-01-01 起 $1.50 / $7.50）。
 

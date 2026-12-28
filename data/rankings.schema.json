@@ -216,7 +216,7 @@
         },
         "confidence": {
           "enum": ["high", "medium", "low"],
-          "description": "榜单整体置信度：未排除模型 confidence 的最低档（保守口径）"
+          "description": "榜单整体置信度：未排除模型 confidence 的最低档（保守口径）；模型 confidence 为整体数据置信度（价格/上下文 + 评分依据）"
         },
         "excluded": {
           "type": "array",

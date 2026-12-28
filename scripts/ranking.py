@@ -566,6 +566,9 @@ def main(argv: list[str] | None = None) -> int:
             f"[ranking] verify 通过：{ranking_count} 条榜单 / {checked} 条模型计分，"
             "weights_hash 与 weighted/total 全部一致"
         )
+        print(
+            "[ranking] verify 范围：只读 rankings.json，不复算 raw.cost（price_index 由 build_site.py 重算覆盖）"
+        )
         return 0
 
     only = None

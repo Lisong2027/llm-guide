@@ -1,4 +1,6 @@
 {
+  "schema_version": "0.2.0",
+  "updated_at": "2026-12-28T10:44:32+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -21,7 +23,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:39:39+08:00",
+      "computed_at": "2026-12-28T10:44:32+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -97,7 +99,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "manual_score",
-      "computed_at": "2026-12-28T10:39:39+08:00",
+      "computed_at": "2026-12-28T10:44:32+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"

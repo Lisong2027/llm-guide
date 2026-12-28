@@ -1,11 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "大模型使用指南 · data/rankings.json",
-  "description": "榜单数据的契约，由 scripts/ranking.py 产出：rankings = 各场景综合榜，cost_board = 顶层性价比榜（rankings 里不再出现 scenario=cost），excluded = 因 confidence=low 被排除出所有榜的模型。schema 只校验结构、取值范围与嵌套；跨字段一致性（weights 合计=1、weights_hash 与 weights 匹配、rank 严格按 tie_breaker 链排序且键集合与 scores 相同并从 1 连续、total 与 weighted 求和一致、cost_board 按 cost 原始分排序且 total=cost×1.0、excluded 恰为 confidence=low 的模型）以及 model_sources/confidence 是否与 models.json 一致，均由 ranking.py 保证。",
+  "description": "榜单数据的契约，由 scripts/ranking.py 产出：顶层 schema_version/updated_at 为文档信封，rankings = 各场景综合榜，cost_board = 顶层性价比榜（rankings 里不再出现 scenario=cost），excluded = 因 confidence=low 被排除出所有榜的模型。schema 只校验结构、取值范围与嵌套；跨字段一致性（updated_at 等于各榜单 computed_at、schema_version 等于 ranking.py 的 RANKINGS_SCHEMA_VERSION、weights 合计=1、weights_hash 与 weights 匹配、rank 严格按 tie_breaker 链排序且键集合与 scores 相同并从 1 连续、total 与 weighted 求和一致、cost_board 按 cost 原始分排序且 total=cost×1.0、excluded 恰为 confidence=low 的模型）以及 model_sources/confidence 是否与 models.json 一致，均由 ranking.py 保证。",
   "type": "object",
-  "required": ["rankings", "cost_board", "excluded"],
+  "required": ["schema_version", "updated_at", "rankings", "cost_board", "excluded"],
   "additionalProperties": false,
   "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "rankings.json 数据契约版本，遵循 semver（当前 0.2.0；与 models.json 的 schema_version 各自独立演进）"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/datetime",
+      "description": "整份榜单数据的生成时间（北京时间 ISO 8601，带时区），与本次生成各榜单的 computed_at 相同"
+    },
     "rankings": {
       "type": "array",
       "items": { "$ref": "#/$defs/ranking" },

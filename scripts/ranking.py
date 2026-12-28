@@ -2,7 +2,7 @@
 """按场景权重复算综合分，输出 data/rankings.json。
 
 读取：data/models.json（每条含六维 scores）、data/scenarios.json（每场景可覆盖权重）
-输出：data/rankings.json（rankings = 各场景综合榜；cost_board = 顶层性价比榜；excluded = 因 confidence=low 未上榜的模型）
+输出：data/rankings.json（schema_version/updated_at + rankings = 各场景综合榜；cost_board = 顶层性价比榜；excluded = 因 confidence=low 未上榜的模型）
 
 用法：
   python scripts/ranking.py                  # 全部：所有场景综合榜 + cost_board
@@ -36,6 +36,7 @@ DEFAULT_WEIGHTS = {
 }
 COST_RANKING_ID = "cost"  # 保留名：性价比榜顶层块 cost_board；场景 id 不能取 cost
 SOURCES = ["data/models.json", "data/scenarios.json"]
+RANKINGS_SCHEMA_VERSION = "0.2.0"  # rankings.json 数据契约版本（与 models.json 的 schema_version 各自独立）
 ALGORITHM_VERSION = "1.1.0"  # 加权/取整/并列规则有变时递增（1.1.0：并列改为 tie_breaker 链）
 TIE_BREAKER = ["total:desc", "cost:desc", "effect:desc", "id:asc"]  # 并列时按此链逐级比较
 DIMENSION_SCALE = "0-100"  # 原始分/加权分/总分的取值标尺
@@ -267,6 +268,8 @@ def generate(only: list[str] | None = None) -> dict:
         rankings.append(compute_ranking(eligible, s["id"], s.get("name", s["id"]), weights, computed_at))
 
     doc = {
+        "schema_version": RANKINGS_SCHEMA_VERSION,
+        "updated_at": computed_at,
         "rankings": rankings,
         "cost_board": compute_cost_board(eligible, computed_at),
         "excluded": excluded,

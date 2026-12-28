@@ -82,6 +82,8 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 
 ```json
 {
+  "schema_version": "0.2.0",
+  "updated_at": "2026-12-28T10:02:07+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -122,8 +124,10 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 }
 ```
 
-顶层是 `{ rankings: [...], cost_board: {...}, excluded: [...] }` 三个必填键。
+顶层是 `{ schema_version, updated_at, rankings, cost_board, excluded }` 五个必填键。
 
+- `schema_version`：`rankings.json` 数据契约版本（semver，当前 `0.2.0`，`ranking.py` 的 `RANKINGS_SCHEMA_VERSION`）；与 `models.json` 的 `schema_version` 各自独立演进，字段或结构有变时递增
+- `updated_at`：整份榜单数据的生成时间（北京时间 ISO 8601，带时区），与本次生成所有榜单的 `computed_at` 相同
 - `rankings[]` 顺序：`scenarios.json` 中的场景（保持原顺序）；**不再包含性价比榜**（已移到顶层 `cost_board`）
 - `scores` 键按当前榜单名次顺序排列；每个模型含 `raw` 原始分、`weighted` 加权分、`total` 总分
 - `weights` 始终输出完整六维（`cost_board` 没有 `weights` 字段，固定 `cost: 1.0`）
@@ -135,10 +139,11 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 - `cost_board`：顶层性价比榜，`rank` 为模型 id → 名次，`scores` 为模型 id → `{cost, total}`（`cost` 原始分，`total = round(cost × 1.0, 1)`），键均按名次顺序；只有 `rank`、`scores` 两个键
 - `excluded`：未上榜模型数组，每项 `{ id, reason, status }`——`id` 为模型 slug，`reason` 如 `"confidence=low"`，`status` 为模型自身状态（`verified` / `pending`）；无排除时为空数组，`id` 不重复
 
-完整定义见 `data/rankings.schema.json`（`additionalProperties: false`；顶层 `rankings` + `cost_board` + `excluded` 均必填、`rankings` 与 `excluded` 可为空数组（`--only cost` / 无 low 模型）；`rankings[]` 每条榜单 14 个字段全部必填：`weights` 六维齐全且 0-1，`scores.<id>` 含 `raw`/`weighted`/`total` 均 0-100，`rank.<id>` 为 ≥1 整数，`weights_hash` 匹配 `^sha256:[0-9a-f]{64}$`，`algorithm_version` 为 semver，`tie_breaker` 为非空去重数组且每项匹配 `^(total|effect|cost|speed|stability|ecosystem|privacy|id):(asc|desc)$`，`dimension_scale` 固定 `"0-100"`，`cost_method` 为 `manual_score`，`computed_at` 为带时区的 ISO 8601，`scenario` 与模型 id 均为 slug `^[a-z0-9]+(-[a-z0-9]+)*$` 且 `scenario ≠ "cost"`，`model_sources` 为去重的 http(s) URL 数组，`confidence` 为 high/medium/low；`cost_board` 的 `rank`/`scores` 均非空，`scores.<id>` 只有 `cost`、`total` 且 0-100；`excluded[]` 每项 `id` 为 slug、`reason` 非空、`status` 为 verified/pending，全部必填）。
+完整定义见 `data/rankings.schema.json`（`additionalProperties: false`；顶层 `schema_version` + `updated_at` + `rankings` + `cost_board` + `excluded` 均必填：`schema_version` 为 semver，`updated_at` 为带时区的 ISO 8601，`rankings` 与 `excluded` 可为空数组（`--only cost` / 无 low 模型）；`rankings[]` 每条榜单 14 个字段全部必填：`weights` 六维齐全且 0-1，`scores.<id>` 含 `raw`/`weighted`/`total` 均 0-100，`rank.<id>` 为 ≥1 整数，`weights_hash` 匹配 `^sha256:[0-9a-f]{64}$`，`algorithm_version` 为 semver，`tie_breaker` 为非空去重数组且每项匹配 `^(total|effect|cost|speed|stability|ecosystem|privacy|id):(asc|desc)$`，`dimension_scale` 固定 `"0-100"`，`cost_method` 为 `manual_score`，`computed_at` 为带时区的 ISO 8601，`scenario` 与模型 id 均为 slug `^[a-z0-9]+(-[a-z0-9]+)*$` 且 `scenario ≠ "cost"`，`model_sources` 为去重的 http(s) URL 数组，`confidence` 为 high/medium/low；`cost_board` 的 `rank`/`scores` 均非空，`scores.<id>` 只有 `cost`、`total` 且 0-100；`excluded[]` 每项 `id` 为 slug、`reason` 非空、`status` 为 verified/pending，全部必填）。
 
 schema 表达不了、由 `ranking.py` 保证的一致性（schema 只校验单条记录的结构与取值）：
 
+- `updated_at` 等于本次生成所有榜单的 `computed_at`；`schema_version` 等于 `ranking.py` 的 `RANKINGS_SCHEMA_VERSION`
 - `weights` 六维之和 = 1（容差 0.0001）
 - `weights_hash` 与 `weights` 实际匹配
 - `rank` 的键集合与 `scores` 相同，名次从 1 连续编号，且严格按 `tie_breaker` 链排序：`total` 降序 → `cost` 原始分降序 → `effect` 原始分降序 → `id` 升序

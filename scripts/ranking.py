@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime, timedelta, timezone
@@ -35,6 +36,7 @@ DEFAULT_WEIGHTS = {
 }
 COST_RANKING_ID = "cost"  # 保留名：性价比榜（按 cost 原始分排序）
 SOURCES = ["data/models.json", "data/scenarios.json"]
+ALGORITHM_VERSION = "1.0.0"  # 加权/取整/并列规则有变时递增
 
 Q_WEIGHTED = Decimal("0.0001")
 Q_TOTAL = Decimal("0.1")
@@ -78,6 +80,16 @@ def read_scores(model: dict) -> dict[str, float]:
     return out
 
 
+def weights_hash(weights: dict[str, float]) -> str:
+    """权重指纹：展开为六维固定顺序 → 紧凑 JSON（无空格、键排序）→ UTF-8 → sha256。
+
+    只取决于权重数值，与场景名、模型、时间无关；同样的权重必得同样的 hash。
+    """
+    canonical = {d: float(weights.get(d, 0)) for d in DIMS}
+    payload = json.dumps(canonical, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def compute_ranking(
     models: list[dict],
     scenario: str,
@@ -110,6 +122,8 @@ def compute_ranking(
         "scenario": scenario,
         "name": name,
         "weights": w,
+        "weights_hash": weights_hash(w),
+        "algorithm_version": ALGORITHM_VERSION,
         "computed_at": computed_at,
         "sources": list(SOURCES),
         "scores": scores_out,

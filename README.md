@@ -52,6 +52,17 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 3. 排名：按 `total` 降序；并列按模型 `id` 字典序；`rank` 从 1 连续编号
 4. `computed_at`：本次计算时刻（北京时间 ISO 8601）
 
+**可复现性字段**（每条榜单自带）：
+
+- `algorithm_version`：算法版本，`scripts/ranking.py` 的 `ALGORITHM_VERSION`（当前 `1.0.0`）。加权、取整、并列或排名规则有任何变化时递增。
+- `weights_hash`：权重指纹 `sha256:<hex>`，只取决于权重数值本身（与场景名、模型、时间无关），用于核对两条榜是否用了同一套权重、以及历史榜单权重是否被改过。算法：
+
+  1. 取该榜完整六维权重对象（缺失维度按 0 补），键按字典序、紧凑 JSON（无空格）、ASCII 输出
+  2. 对 UTF-8 字节取 SHA-256，加前缀 `sha256:`
+  3. 例（general 默认权重）待哈希串为 `{"cost":0.3,"ecosystem":0.06,"effect":0.45,"privacy":0.03,"speed":0.08,"stability":0.08}`
+
+  核对：`python -c "import hashlib,json;w=json.load(open('data/rankings.json',encoding='utf-8'))['rankings'][0]['weights'];print('sha256:'+hashlib.sha256(json.dumps(w,sort_keys=True,separators=(',',':')).encode()).hexdigest())"`
+
 **场景权重覆盖**：`data/scenarios.json` 里场景的 `weights` 只写要覆盖的维度，未写的维度用默认权重补齐；合并后六维之和必须等于 1（容差 0.0001），否则报错、不写文件。未知维度、负权重同样报错。
 
 **性价比榜**：等价于权重 `{cost: 1.0}`（其余维度 0）的加权榜，按 `cost` 原始分排序。`scenario = "cost"` 是保留名，场景 id 不能取 `cost`。
@@ -69,6 +80,8 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
       "scenario": "general",
       "name": "综合",
       "weights": { "effect": 0.45, "cost": 0.3, "speed": 0.08, "stability": 0.08, "ecosystem": 0.06, "privacy": 0.03 },
+      "weights_hash": "sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7",
+      "algorithm_version": "1.0.0",
       "computed_at": "2026-12-28T10:02:07+08:00",
       "sources": ["data/models.json", "data/scenarios.json"],
       "scores": {
@@ -87,6 +100,7 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 - `rankings[]` 顺序：`scenarios.json` 中的场景（保持原顺序），最后是 `cost` 性价比榜
 - `scores` 键按当前榜单名次顺序排列；每个模型含 `raw` 原始分、`weighted` 加权分、`total` 总分
 - `weights` 始终输出完整六维（性价比榜为 `cost: 1.0`、其余 `0.0`）
+- `weights_hash` / `algorithm_version` 每条榜单自带（见上方「可复现性字段」），权重不同则 hash 不同（general / coding / cost 各不相同）
 - `sources` 为输入文件路径（溯源到具体网页看 `models.json` 各模型的 `sources`）
 
 ## data/models.json 字段契约

@@ -11,7 +11,9 @@
         "ecosystem": 0.06,
         "privacy": 0.03
       },
-      "computed_at": "2026-12-28T10:02:40+08:00",
+      "weights_hash": "sha256:39f446e0f3ae72004b1933c43e0788721006f6ab002df2fcc61870dcd66ab5f7",
+      "algorithm_version": "1.0.0",
+      "computed_at": "2026-12-28T10:11:08+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -92,7 +94,9 @@
         "ecosystem": 0.06,
         "privacy": 0.03
       },
-      "computed_at": "2026-12-28T10:02:40+08:00",
+      "weights_hash": "sha256:72ec135c81d0370e1641d932c2e3a6335ddca002b2fcb4f062e2a39968f29c7a",
+      "algorithm_version": "1.0.0",
+      "computed_at": "2026-12-28T10:11:08+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -173,7 +177,9 @@
         "ecosystem": 0.0,
         "privacy": 0.0
       },
-      "computed_at": "2026-12-28T10:02:40+08:00",
+      "weights_hash": "sha256:322ffd49c25b43ad88116eee0792d9314c469b2b9f1bcc87a5b32aad52c86261",
+      "algorithm_version": "1.0.0",
+      "computed_at": "2026-12-28T10:11:08+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"

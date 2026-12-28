@@ -2,7 +2,7 @@
   "policy": {
     "exclude": {
       "status": [],
-      "confidence": ["low"]
+      "confidence": []
     },
     "downweight": {
       "status": {},
@@ -34,7 +34,7 @@
         "effect": 0.48,
         "cost": 0.22,
         "speed": 0.08,
-        "stability": 0.10,
+        "stability": 0.1,
         "ecosystem": 0.08,
         "privacy": 0.04
       }
@@ -46,7 +46,7 @@
       "weights": {
         "effect": 0.52,
         "cost": 0.24,
-        "speed": 0.10,
+        "speed": 0.1,
         "stability": 0.07,
         "ecosystem": 0.05,
         "privacy": 0.02
@@ -57,7 +57,7 @@
       "name": "视频",
       "description": "视频生成：效果与成本优先。",
       "weights": {
-        "effect": 0.50,
+        "effect": 0.5,
         "cost": 0.28,
         "speed": 0.09,
         "stability": 0.06,
@@ -72,7 +72,7 @@
       "weights": {
         "effect": 0.35,
         "cost": 0.25,
-        "speed": 0.10,
+        "speed": 0.1,
         "stability": 0.15,
         "ecosystem": 0.12,
         "privacy": 0.03
@@ -83,10 +83,10 @@
       "name": "学习",
       "description": "学习/答疑：效果、稳定性与隐私并重。",
       "weights": {
-        "effect": 0.40,
-        "cost": 0.30,
+        "effect": 0.4,
+        "cost": 0.3,
         "speed": 0.06,
-        "stability": 0.10,
+        "stability": 0.1,
         "ecosystem": 0.08,
         "privacy": 0.06
       }
@@ -97,7 +97,7 @@
       "description": "搜索/检索问答：速度优先。只写 3 个维度，合并默认权重后合计 1.25，会被归一化。",
       "weights": {
         "effect": 0.55,
-        "cost": 0.40,
+        "cost": 0.4,
         "speed": 0.13
       }
     },
@@ -108,8 +108,8 @@
       "weights": {
         "effect": 0.42,
         "cost": 0.24,
-        "speed": 0.10,
-        "stability": 0.10,
+        "speed": 0.1,
+        "stability": 0.1,
         "ecosystem": 0.11,
         "privacy": 0.03
       }

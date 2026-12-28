@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3.0",
-  "updated_at": "2026-12-28T18:40:20+08:00",
+  "updated_at": "2026-12-28T20:39:49+08:00",
   "models": [
     {
       "id": "deepseek-flash",
@@ -514,14 +514,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 95,
         "cost": 74.7,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 74,
+        "stability": 84,
+        "ecosystem": 85,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -534,9 +534,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "qwen3.8-max",
@@ -552,14 +552,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 93,
         "cost": 69.7,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 76,
+        "stability": 83,
+        "ecosystem": 85,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -572,9 +572,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "qwen-max",
@@ -590,14 +590,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 32000,
       "scores": {
-        "effect": 50,
+        "effect": 86,
         "cost": 69.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 78,
+        "stability": 80,
+        "ecosystem": 83,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -610,9 +610,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（无阶梯计价）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（无阶梯计价）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "qwen3.7-plus",
@@ -628,14 +628,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 90,
         "cost": 93.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 82,
+        "stability": 83,
+        "ecosystem": 84,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -648,9 +648,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "qwen3.6-plus",
@@ -666,14 +666,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 88,
         "cost": 82.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 82,
+        "stability": 81,
+        "ecosystem": 83,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -686,9 +686,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "qwen-plus",
@@ -704,14 +704,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 86,
         "cost": 97.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 83,
+        "stability": 80,
+        "ecosystem": 83,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -724,9 +724,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "qwen3.8-flash",
@@ -742,14 +742,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 87,
         "cost": 100.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 88,
+        "stability": 82,
+        "ecosystem": 84,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -762,9 +762,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤1M）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "qwen3.7-flash",
@@ -780,14 +780,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 84,
         "cost": 100.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 87,
+        "stability": 81,
+        "ecosystem": 82,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -800,9 +800,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤32K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤32K）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "qwen-flash",
@@ -818,14 +818,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 81,
         "cost": 100.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 88,
+        "stability": 80,
+        "ecosystem": 82,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -838,9 +838,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；输入/输出不含缓存折扣；阶梯计费取第一档（0<Token≤256K）；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "doubao-seed-2.0-pro",
@@ -856,14 +856,14 @@
         "subscription": null
       },
       "currency": "CNY",
-      "context_window": null,
+      "context_window": 256000,
       "scores": {
-        "effect": 50,
+        "effect": 92,
         "cost": 87.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 76,
+        "stability": 84,
+        "ecosystem": 81,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -876,9 +876,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.64 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.64 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "doubao-seed-2.0-lite",
@@ -894,14 +894,14 @@
         "subscription": null
       },
       "currency": "CNY",
-      "context_window": null,
+      "context_window": 256000,
       "scores": {
-        "effect": 50,
+        "effect": 86,
         "cost": 100.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 86,
+        "stability": 83,
+        "ecosystem": 80,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -914,9 +914,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.12 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.12 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "doubao-seed-2.0-mini",
@@ -932,14 +932,14 @@
         "subscription": null
       },
       "currency": "CNY",
-      "context_window": null,
+      "context_window": 256000,
       "scores": {
-        "effect": 50,
+        "effect": 80,
         "cost": 100.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 89,
+        "stability": 82,
+        "ecosystem": 80,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -952,9 +952,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.04 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]）；缓存命中 ¥0.04 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "glm-5.3-flashx",
@@ -972,12 +972,12 @@
       "currency": "CNY",
       "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 86,
         "cost": 100.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 89,
+        "stability": 82,
+        "ecosystem": 78,
+        "privacy": 85
       },
       "benchmarks": {},
       "sources": [
@@ -990,9 +990,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.57元、缓存存储 未标注 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.57元、缓存存储 未标注 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "glm-5.4",
@@ -1010,12 +1010,12 @@
       "currency": "CNY",
       "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 91,
         "cost": 77.4,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 77,
+        "stability": 83,
+        "ecosystem": 79,
+        "privacy": 85
       },
       "benchmarks": {},
       "sources": [
@@ -1028,9 +1028,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 2元 / M、缓存存储 限时免费 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 2元 / M、缓存存储 限时免费 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "glm-5.3-flash",
@@ -1048,12 +1048,12 @@
       "currency": "CNY",
       "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 85,
         "cost": 100.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 87,
+        "stability": 82,
+        "ecosystem": 78,
+        "privacy": 85
       },
       "benchmarks": {},
       "sources": [
@@ -1066,9 +1066,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.23元 / M、缓存存储 限时免费 不混入主价；价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+      "notes": "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；缓存命中 0.23元 / M、缓存存储 限时免费 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "gpt-6.3-astra",
@@ -1084,14 +1084,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1050000,
       "scores": {
-        "effect": 50,
+        "effect": 96,
         "cost": 37.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 72,
+        "stability": 85,
+        "ecosystem": 91,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1104,9 +1104,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.4；Long context（>272K 输入）$16/输出 $60 不混入主价"
+      "notes": "OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.4；Long context（>272K 输入）$16/输出 $60 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "gpt-6.2-sol",
@@ -1122,14 +1122,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1050000,
       "scores": {
-        "effect": 50,
+        "effect": 92,
         "cost": 61.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 78,
+        "stability": 85,
+        "ecosystem": 91,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1142,9 +1142,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.1；Long context（>272K 输入）$4/输出 $15 不混入主价"
+      "notes": "OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.1；Long context（>272K 输入）$4/输出 $15 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "gpt-6.1-terra",
@@ -1160,14 +1160,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1050000,
       "scores": {
-        "effect": 50,
+        "effect": 89,
         "cost": 73.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 84,
+        "stability": 84,
+        "ecosystem": 90,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1180,9 +1180,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.05；Long context（>272K 输入）$2/输出 $7.5 不混入主价"
+      "notes": "OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.05；Long context（>272K 输入）$2/输出 $7.5 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "gpt-6-luna",
@@ -1198,14 +1198,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1050000,
       "scores": {
-        "effect": 50,
+        "effect": 84,
         "cost": 100.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 88,
+        "stability": 83,
+        "ecosystem": 90,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1218,9 +1218,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.01；Long context（>272K 输入）$0.2/输出 $0.75 不混入主价"
+      "notes": "OpenAI API Standard 档（Short context 价，USD/百万 tokens）；缓存命中 $0.01；Long context（>272K 输入）$0.2/输出 $0.75 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "claude-opus-5.6",
@@ -1236,14 +1236,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 96,
         "cost": 49.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 71,
+        "stability": 85,
+        "ecosystem": 88,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1256,9 +1256,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $5、1h 缓存写入 $8、缓存命中 $0.2 不混入主价"
+      "notes": "Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $5、1h 缓存写入 $8、缓存命中 $0.2 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "claude-opus-5.5",
@@ -1274,14 +1274,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 95,
         "cost": 49.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 72,
+        "stability": 85,
+        "ecosystem": 88,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1294,9 +1294,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $5、1h 缓存写入 $8、缓存命中 $0.2 不混入主价"
+      "notes": "Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $5、1h 缓存写入 $8、缓存命中 $0.2 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "claude-sonnet-5.6",
@@ -1312,14 +1312,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 93,
         "cost": 61.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 79,
+        "stability": 84,
+        "ecosystem": 88,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1332,9 +1332,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.1 不混入主价"
+      "notes": "Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.1 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "claude-sonnet-5.5",
@@ -1350,14 +1350,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 92,
         "cost": 61.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 79,
+        "stability": 84,
+        "ecosystem": 87,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1370,9 +1370,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.1 不混入主价"
+      "notes": "Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.1 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "claude-sonnet-5",
@@ -1388,14 +1388,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 90,
         "cost": 61.6,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 80,
+        "stability": 83,
+        "ecosystem": 87,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1408,9 +1408,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.2 不混入主价"
+      "notes": "Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $2.5、1h 缓存写入 $4、缓存命中 $0.2 不混入主价；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     },
     {
       "id": "claude-haiku-5.5",
@@ -1426,14 +1426,14 @@
         "subscription": null
       },
       "currency": "USD",
-      "context_window": null,
+      "context_window": 1000000,
       "scores": {
-        "effect": 50,
+        "effect": 84,
         "cost": 100.0,
-        "speed": 50,
-        "stability": 50,
-        "ecosystem": 50,
-        "privacy": 50
+        "speed": 88,
+        "stability": 82,
+        "ecosystem": 87,
+        "privacy": 100
       },
       "benchmarks": {},
       "sources": [
@@ -1446,9 +1446,9 @@
         }
       ],
       "fetched_at": "2026-12-28T18:39:15+08:00",
-      "confidence": "low",
+      "confidence": "medium",
       "status": "pending",
-      "notes": "scores 为占位 50，待人工评分；benchmarks 待补；Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $0.125、1h 缓存写入 $0.2、缓存命中 $0.01 不混入主价；≤100K prompts 档，>100K prompts 为 $0.50 / $2.50"
+      "notes": "Anthropic API 标准价（USD/MTok，Base input / Output）；5m 缓存写入 $0.125、1h 缓存写入 $0.2、缓存命中 $0.01 不混入主价；≤100K prompts 档，>100K prompts 为 $0.50 / $2.50；scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
     }
   ]
 }

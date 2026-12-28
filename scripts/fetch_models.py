@@ -43,6 +43,7 @@ RETRIES = 2
 MIN_GAP = 1.0  # 相邻请求最小间隔（秒）
 TZ_CN = timezone(timedelta(hours=8))
 NOTE_CAVEAT = "价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
+AI_NOTE = "scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
 
 
 def now_iso():
@@ -760,7 +761,9 @@ def apply_parsed(model, parsed, src, now):
     )
     if not complete:
         model["status"] = "pending"
-    model["notes"] = f"{parsed['notes']}；{NOTE_CAVEAT}"
+    # 已标注 AI 初评的模型保留该标注，避免每周抓取把 notes 覆盖成通用口径
+    caveat = AI_NOTE if AI_NOTE in (model.get("notes") or "") else NOTE_CAVEAT
+    model["notes"] = f"{parsed['notes']}；{caveat}"
 
 
 def new_model(parsed, src, now):

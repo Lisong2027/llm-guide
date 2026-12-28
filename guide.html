@@ -91,6 +91,8 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .muted{color:var(--faint);}
 .excluded{margin:10px 2px 0;font-size:12px;color:var(--faint);line-height:1.7;}
 .excluded b{color:var(--muted);}
+.excluded summary{cursor:pointer;color:var(--muted);}
+.excluded ul{margin:4px 0 0;padding-left:18px;}
 .footer{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;line-height:1.8;color:var(--faint);}
 .footer a{color:var(--muted);}
 .topbar{position:sticky;top:0;z-index:40;background:rgba(5,6,13,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);}
@@ -207,7 +209,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="topbar-row">
       <a class="brand-mini" href="./index.html">大模型<span class="grad">使用指南</span></a>
       <span class="ver" title="数据契约 rankings 0.4.0 · 算法 1.3.0">v0.4.0</span>
-      <span class="updated">数据更新：<time datetime="2026-12-28T18:40:20+08:00">2026-12-28 18:40</time></span>
+      <span class="updated">数据更新：<time datetime="2026-12-28T20:07:25+08:00">2026-12-28 20:07</time></span>
     </div>
   </div>
 </header>
@@ -221,17 +223,17 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <span><b>模型</b> 37</span>
     <span><b>榜单</b> 11</span>
     <span><b>订阅套餐</b> 25</span>
-    <span><b>数据更新</b> 2026-12-28 18:40</span>
+    <span><b>数据更新</b> 2026-12-28 20:07</span>
     <span><b>固定汇率</b> 1 USD = 7.2 CNY</span>
   </div>
 </header>
 
 <section class="g-sec glass" id="picks">
   <h2>选型建议</h2>
-  <p class="g-note">由当前六维评分与官方价格自动计算；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
-  <div class="rec-grid"><a class="rec-card" href="./index.html#general"><span class="rec-kicker">效果最强</span><b class="rec-name">Gemini Carbon</b><span class="rec-val">效果 97 分</span><span class="rec-link">看综合榜 →</span></a><a class="rec-card" href="./index.html#cost"><span class="rec-kicker">性价比最高</span><b class="rec-name">Qwen3.8 Flash 等 9 个</b><span class="rec-val">性价比 100 分</span><span class="rec-link">看性价比榜 →</span></a><a class="rec-card" href="#price-table"><span class="rec-kicker">输入价最低</span><b class="rec-name">Doubao-Seed-2.0-mini</b><span class="rec-val">¥0.2 / 百万 tokens</span><span class="rec-link">看价格对比 ↓</span></a><a class="rec-card" href="#models"><span class="rec-kicker">上下文最长</span><b class="rec-name">Kimi K3.2 Flash 等 10 个</b><span class="rec-val">1,048,576 tokens</span><span class="rec-link">看模型库 ↓</span></a><a class="rec-card" href="./index.html#search"><span class="rec-kicker">速度最快</span><b class="rec-name">Kimi K3.1 Pro Highspeed / Gemini 3.5 Flash-Lite</b><span class="rec-val">速度 88 分</span><span class="rec-link">看搜索榜 →</span></a><a class="rec-card" href="./index.html#writing"><span class="rec-kicker">稳定性最好</span><b class="rec-name">Gemini Carbon / Gemini Neon</b><span class="rec-val">稳定性 86 分</span><span class="rec-link">看写作榜 →</span></a><a class="rec-card" href="./index.html#agent"><span class="rec-kicker">生态最好</span><b class="rec-name">Gemini Carbon 等 5 个</b><span class="rec-val">生态 92 分</span><span class="rec-link">看智能体榜 →</span></a><a class="rec-card" href="./index.html#study"><span class="rec-kicker">隐私最佳</span><b class="rec-name">Gemini Carbon 等 6 个</b><span class="rec-val">隐私 80 分</span><span class="rec-link">看学习榜 →</span></a></div>
+  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（已排除低置信占位模型）；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
+  <div class="rec-grid"><a class="rec-card" href="./index.html#general"><span class="rec-kicker">效果最强</span><b class="rec-name">Gemini Carbon</b><span class="rec-val">效果 97 分</span><span class="rec-link">看综合榜 →</span></a><a class="rec-card" href="./index.html#cost"><span class="rec-kicker">性价比最高</span><b class="rec-name">Kimi K3.2 Flash</b><span class="rec-val">性价比 99.3 分</span><span class="rec-link">看性价比榜 →</span></a><a class="rec-card" href="#price-table"><span class="rec-kicker">输入价最低</span><b class="rec-name">Kimi K3.2 Flash</b><span class="rec-val">¥2 / 百万 tokens</span><span class="rec-link">看价格对比 ↓</span></a><a class="rec-card" href="#models"><span class="rec-kicker">上下文最长</span><b class="rec-name">Kimi K3.2 Flash 等 10 个</b><span class="rec-val">1,048,576 tokens</span><span class="rec-link">看模型库 ↓</span></a><a class="rec-card" href="./index.html#search"><span class="rec-kicker">速度最快</span><b class="rec-name">Kimi K3.1 Pro Highspeed / Gemini 3.5 Flash-Lite</b><span class="rec-val">速度 88 分</span><span class="rec-link">看搜索榜 →</span></a><a class="rec-card" href="./index.html#writing"><span class="rec-kicker">稳定性最好</span><b class="rec-name">Gemini Carbon / Gemini Neon</b><span class="rec-val">稳定性 86 分</span><span class="rec-link">看写作榜 →</span></a><a class="rec-card" href="./index.html#agent"><span class="rec-kicker">生态最好</span><b class="rec-name">Gemini Carbon 等 5 个</b><span class="rec-val">生态 92 分</span><span class="rec-link">看智能体榜 →</span></a><a class="rec-card" href="./index.html#study"><span class="rec-kicker">隐私最佳</span><b class="rec-name">Gemini Carbon 等 6 个</b><span class="rec-val">隐私 80 分</span><span class="rec-link">看学习榜 →</span></a></div>
   <h3>按场景推荐的榜首</h3>
-  <div class="table-wrap"><table class="g-table"><thead><tr><th>场景（点击看榜）</th><th>榜首模型</th><th class="num">总分</th></tr></thead><tbody><tr><td><a href="./index.html#general">综合</a><span class="td-sub">general</span></td><td>Kimi K3.2 Flash</td><td class="num">88.3</td></tr><tr><td><a href="./index.html#coding">编码</a><span class="td-sub">coding</span></td><td>Kimi K3.2 Flash</td><td class="num">87.3</td></tr><tr><td><a href="./index.html#writing">写作</a><span class="td-sub">writing</span></td><td>Kimi K3.2 Flash</td><td class="num">86.5</td></tr><tr><td><a href="./index.html#image">图像</a><span class="td-sub">image</span></td><td>Kimi K3.2 Flash</td><td class="num">88.1</td></tr><tr><td><a href="./index.html#video">视频</a><span class="td-sub">video</span></td><td>Kimi K3.2 Flash</td><td class="num">88.4</td></tr><tr><td><a href="./index.html#office">办公</a><span class="td-sub">office</span></td><td>Kimi K3.2 Flash</td><td class="num">86.3</td></tr><tr><td><a href="./index.html#study">学习</a><span class="td-sub">study</span></td><td>Kimi K3.2 Flash</td><td class="num">86.7</td></tr><tr><td><a href="./index.html#search">搜索</a><span class="td-sub">search</span></td><td>Kimi K3.2 Flash</td><td class="num">88.9</td></tr><tr><td><a href="./index.html#agent">智能体</a><span class="td-sub">agent</span></td><td>Kimi K3.2 Flash</td><td class="num">86.7</td></tr><tr><td><a href="./index.html#multimodal">多模态</a><span class="td-sub">multimodal</span></td><td>Kimi K3.2 Flash</td><td class="num">87.2</td></tr><tr><td><a href="./index.html#cost">性价比</a><span class="td-sub">cost</span></td><td>Claude Haiku 5.5</td><td class="num">100.0</td></tr></tbody></table></div>
+  <div class="table-wrap"><table class="g-table"><thead><tr><th>场景（点击看榜）</th><th>榜首模型</th><th class="num">总分</th></tr></thead><tbody><tr><td><a href="./index.html#general">综合</a><span class="td-sub">general</span></td><td>Kimi K3.2 Flash</td><td class="num">88.3</td></tr><tr><td><a href="./index.html#coding">编码</a><span class="td-sub">coding</span></td><td>Kimi K3.2 Flash</td><td class="num">87.3</td></tr><tr><td><a href="./index.html#writing">写作</a><span class="td-sub">writing</span></td><td>Kimi K3.2 Flash</td><td class="num">86.5</td></tr><tr><td><a href="./index.html#image">图像</a><span class="td-sub">image</span></td><td>Kimi K3.2 Flash</td><td class="num">88.1</td></tr><tr><td><a href="./index.html#video">视频</a><span class="td-sub">video</span></td><td>Kimi K3.2 Flash</td><td class="num">88.4</td></tr><tr><td><a href="./index.html#office">办公</a><span class="td-sub">office</span></td><td>Kimi K3.2 Flash</td><td class="num">86.3</td></tr><tr><td><a href="./index.html#study">学习</a><span class="td-sub">study</span></td><td>Kimi K3.2 Flash</td><td class="num">86.7</td></tr><tr><td><a href="./index.html#search">搜索</a><span class="td-sub">search</span></td><td>Kimi K3.2 Flash</td><td class="num">88.9</td></tr><tr><td><a href="./index.html#agent">智能体</a><span class="td-sub">agent</span></td><td>Kimi K3.2 Flash</td><td class="num">86.7</td></tr><tr><td><a href="./index.html#multimodal">多模态</a><span class="td-sub">multimodal</span></td><td>Kimi K3.2 Flash</td><td class="num">87.2</td></tr><tr><td><a href="./index.html#cost">性价比</a><span class="td-sub">cost</span></td><td>Kimi K3.2 Flash</td><td class="num">99.3</td></tr></tbody></table></div>
 </section>
 
 <section class="g-sec glass" id="price-table">
@@ -618,10 +620,10 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="sc-head"><h3>性价比 <span class="scenario-id">cost</span></h3><a class="extra-link" href="./index.html#cost">看榜 →</a></div>
   <p class="sc-desc">只看性价比维度，不掺效果、速度等因素。</p>
   <div class="weights"><span class="chip zero">效果 0%</span><span class="chip">性价比 100%</span><span class="chip zero">速度 0%</span><span class="chip zero">稳定性 0%</span><span class="chip zero">生态 0%</span><span class="chip zero">隐私 0%</span></div>
-  <p class="sc-top">当前榜首：<b>Claude Haiku 5.5</b> · 总分 100.0</p>
+  <p class="sc-top">当前榜首：<b>Kimi K3.2 Flash</b> · 总分 99.3</p>
 </article></div>
 </section>
-<footer class="footer">使用指南 · 数据更新 2026-12-28 18:40（北京时间） · <a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>
+<footer class="footer">使用指南 · 数据更新 2026-12-28 20:07（北京时间） · <a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>
 </div>
 <nav class="bottom-nav" aria-label="页面导航"><div class="bottom-nav-inner"><a href="./index.html#rankings">榜单</a><a href="./index.html#strategy">攻略</a><a href="./guide.html" aria-current="page">指南</a><a href="./archive/">归档</a><a href="./index.html#about">关于</a></div></nav>
 

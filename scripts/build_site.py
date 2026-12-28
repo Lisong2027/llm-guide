@@ -180,6 +180,8 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .muted{color:var(--faint);}
 .excluded{margin:10px 2px 0;font-size:12px;color:var(--faint);line-height:1.7;}
 .excluded b{color:var(--muted);}
+.excluded summary{cursor:pointer;color:var(--muted);}
+.excluded ul{margin:4px 0 0;padding-left:18px;}
 .footer{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;line-height:1.8;color:var(--faint);}
 .footer a{color:var(--muted);}
 .topbar{position:sticky;top:0;z-index:40;background:rgba(5,6,13,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);}
@@ -729,7 +731,13 @@ def render_panel(r: dict, model_by_id: dict, is_first: bool, base: str) -> str:
             ex_model = model_by_id.get(e.get("id")) or {}
             ex_name = ex_model.get("name") or e.get("id")
             ex_items.append(f"{esc(ex_name)}（{esc(e.get('reason'))}，status={esc(e.get('status'))}）")
-        excluded_html = f'<p class="excluded"><b>未上榜（excluded）</b>：{"；".join(ex_items)}</p>'
+        if len(excluded) > 5:
+            excluded_html = (
+                f'<details class="excluded"><summary>已排除 {len(excluded)} 个低置信模型（confidence=low，待人工评分）</summary>'
+                f'<ul><li>{"</li><li>".join(ex_items)}</li></ul></details>'
+            )
+        else:
+            excluded_html = f'<p class="excluded"><b>未上榜（excluded）</b>：{"；".join(ex_items)}</p>'
     else:
         excluded_html = '<p class="excluded"><b>未上榜（excluded）</b>：无</p>'
 
@@ -825,8 +833,13 @@ def _rec_card(kicker: str, names: list[str], val_text: str, href: str, link_labe
     )
 
 
-def render_rec_cards(models: list[dict]) -> str:
-    """选型建议卡：全部由当前六维评分 / 价格 / 上下文自动计算，并列时全部列出。"""
+def render_rec_cards(models: list[dict], ranked_ids: set[str] | None = None) -> str:
+    """选型建议卡：全部由当前六维评分 / 价格 / 上下文自动计算，并列时全部列出。
+
+    ranked_ids 为榜单上榜模型 id 集合；传入时只在榜模型里选，避免低置信占位模型霸榜。
+    """
+    if ranked_ids:
+        models = [m for m in models if m.get("id") in ranked_ids]
 
     def score(m, dim):
         return (m.get("scores") or {}).get(dim)
@@ -1092,6 +1105,8 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
     subs = (subscriptions_doc or {}).get("subscriptions") or []
     subs_vendors = sorted({s.get("vendor") for s in subs if s.get("vendor")})
     subs_updated = str((subscriptions_doc or {}).get("updated_at") or "")[:10] or "—"
+    general = next((r for r in rankings if r.get("scenario") == "general"), None)
+    ranked_ids = set((general or {}).get("scores") or {})
 
     hero = f"""
 <header class="hero">
@@ -1110,8 +1125,8 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
     picks = f"""
 <section class="g-sec glass" id="picks">
   <h2>选型建议</h2>
-  <p class="g-note">由当前六维评分与官方价格自动计算；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
-  <div class="rec-grid">{render_rec_cards(models)}</div>
+  <p class="g-note">由当前上榜模型的六维评分与官方价格自动计算（已排除低置信占位模型）；并列时全部列出。cost 为价格派生分，其余五维为人工初评（未接实测基准），仅作参考。</p>
+  <div class="rec-grid">{render_rec_cards(models, ranked_ids)}</div>
   <h3>按场景推荐的榜首</h3>
   {render_scene_table(rankings, model_by_id)}
 </section>"""
@@ -1214,7 +1229,7 @@ def render_body(*, base: str, mode: str, models_doc: dict, rankings_doc: dict, n
   <h1>大模型<span class="grad">使用指南</span></h1>
   <p class="lead">{esc(lead)}</p>
   <div class="meta-row">
-    <span><b>模型</b> {model_count}（上榜 {ranked_count} / 排除 {excluded_count}）</span>
+    <span><b>模型</b> {model_count}（上榜 {ranked_count} / <span title="占位待评模型（confidence=low）临时不进榜">排除 {excluded_count}</span>）</span>
     <span><b>榜单</b> {ranking_count}</span>
     <span><b>数据契约</b> models {esc(models_doc.get("schema_version"))} · rankings {esc(rankings_doc.get("schema_version"))}</span>
   </div>

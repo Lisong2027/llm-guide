@@ -2,7 +2,7 @@
   "policy": {
     "exclude": {
       "status": [],
-      "confidence": []
+      "confidence": ["low"]
     },
     "downweight": {
       "status": {},

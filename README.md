@@ -151,6 +151,41 @@ python scripts/fetch_models.py             # 真实抓取 8 家官方定价页 �
 
 注意：三项判分依据是公开条款的定性表述，条款更新后需人工复评（`notes` 会被 `fetch_models.py` 覆盖，所以依据写在本节，不写进 `models.json`）；免费层/未绑定计费的 AI Studio 属于 Unpaid Services，Google 会用于改进产品并可能人工审核，不适用上面的 40 分。按本口径 4 家（OpenAI / Anthropic / 阿里云 / 火山引擎）同为 100 分，`privacy` 维度区分度有限（22 个模型并列 100、智谱 3 个 85），后续可再细化档位。
 
+### effect / stability 校准依据（2026-12-28 B 步）
+
+- 原则：按模型定位（旗舰 / 中档 / 轻量）与公开档位打分，**不做「为解耦而打散」**，接受「旗舰贵、轻量便宜」的现实；只改 25 个新增模型的 `effect` 与 `stability`，`speed` / `ecosystem` / `privacy` 与 12 个既有模型分数不动；校准后仍为 AI 初评（`notes` 尾句保留，`confidence=medium`、`status=pending`）。
+- `effect` 档位：旗舰 90–95 / 中档 82–88 / 轻量 70–82（与既有 12 个模型尺度对齐：Gemini Carbon 97 仍最高）；同档内按产品定位与代际微调。
+- `stability` 拉宽到 77–90：按「厂商成熟度 + 发布时长 + 冗余设施」分档——OpenAI / Anthropic 最新旗舰 89–90、上代旗舰 88–90；阿里云旗舰 88、Plus 81–85、Flash 79–84；火山与智谱整体低一档（84 / 83 封顶）；轻量档与最年轻的 FlashX 最低（77–83）。
+- 结果：`effect` 73–95（mean 83.8，σ 5.96），`stability` 77–90（mean 84.0，σ 3.70），`effect` 与输入价相关系数 **+0.77**（旗舰贵且效果高，属预期方向）。
+
+| 模型 | 档位 | effect 旧→新 | stability 旧→新 | 依据 |
+|---|---|---|---|---|
+| Claude Opus 5.6 | 旗舰 | 96→95 | 85→89 | Opus 系顶配，最新小版本；Anthropic 成熟 API |
+| GPT-6.3 Astra | 旗舰 | 96→94 | 85→89 | OpenAI 顶配（1.05M 上下文），价格最高档 |
+| Claude Opus 5.5 | 旗舰 | 95→93 | 85→90 | 上代 Opus，发布更久、稳定性略高于 5.6 |
+| Qwen4 Max | 旗舰 | 95→92 | 84→88 | 阿里云旗舰，生态与工具链完善 |
+| GLM-5.4 | 旗舰 | 91→90 | 83→83 | 智谱旗舰，生态 79 偏弱，效果贴旗舰下沿 |
+| Claude Sonnet 5.6 | 中档 | 93→88 | 84→87 | Sonnet 中档主力最新版 |
+| GPT-6.2 Sol | 中档 | 92→87 | 85→88 | OpenAI 中档（230 元混合价），上代旗舰下放 |
+| Qwen3.8 Max | 中档 | 93→86 | 83→86 | 阿里 Max 中档，低于 Qwen4 Max 一档 |
+| Claude Sonnet 5.5 | 中档 | 92→86 | 84→88 | 上代 Sonnet，稳定性略高于 5.6 |
+| GPT-6.1 Terra | 中档 | 89→85 | 84→87 | OpenAI 中档偏下，速度 84 更快 |
+| Doubao-Seed-2.0 Pro | 中档 | 92→85 | 84→84 | 火山旗舰（生态 81 偏弱），稳定 84 封顶 |
+| Claude Sonnet 5 | 中档 | 90→84 | 83→87 | 更早的 Sonnet 代际 |
+| Qwen3.7 Plus | 中档 | 90→84 | 83→85 | 阿里 Plus 主力 |
+| Qwen3.6 Plus | 中档 | 88→83 | 81→82 | 上代 Plus，稳定性低于 3.7 |
+| Qwen Max | 中档 | 86→83 | 80→82 | 旧代 Max（上下文 32K），效果中档下沿 |
+| Qwen Plus | 中档 | 86→82 | 80→81 | Plus 基准线，混合价 28.8 元 |
+| Claude Haiku 5.5 | 轻量 | 84→82 | 82→82 | Haiku 轻量顶格（82 为轻量上限） |
+| Qwen3.8 Flash | 轻量 | 87→80 | 82→84 | 阿里 Flash 最新版，稳定性接近 Plus |
+| GPT-6 Luna | 轻量 | 84→79 | 83→83 | OpenAI 轻量档 |
+| GLM-5.3-FlashX | 轻量 | 86→78 | 82→78 | 智谱高速档，发布最新、稳定性最低档 |
+| GLM-5.3-Flash | 轻量 | 85→77 | 82→77 | 智谱轻量，生态 78 偏弱 |
+| Qwen3.7 Flash | 轻量 | 84→77 | 81→81 | 阿里上代 Flash |
+| Doubao-Seed-2.0 Lite | 轻量 | 86→76 | 83→81 | 火山轻量，生态 80 |
+| Qwen Flash | 轻量 | 81→75 | 80→79 | 阿里最老代 Flash |
+| Doubao-Seed-2.0 Mini | 轻量 | 80→73 | 82→79 | 火山 mini，最低价档（混合价 6.2 元） |
+
 ### 算法与可复现性字段
 
 每条榜单（`rankings[]` 每项）自带以下字段，保证单条快照可独立自证：
@@ -343,7 +378,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 - 顶层 `{schema_version（0.1.0）, updated_at, entries[]}`；每条 `{date（YYYY-MM-DD）, version（对应 rankings schema 版本）, type（权重 | 模型 | 分数 | 数据源）, summary（≤80 字）, detail}`。
 - 渲染：`render_changelog_block()` 按 `date` 倒序（同日保持文件顺序），每个场景面板附同一份全局日志。
-- 当前 5 条（2026-12-28 / `v0.4.0`）：①分数：cost 改 price_index 公式派生；②数据源：抓取源扩至 8 家、模型 37 个；③模型：方案 1 临时排除 25 个 low 占位；④模型：25 个模型补齐并升 medium、policy 恢复 `[]`；⑤分数：cost 公式改为 log 归一化（P_MIN=2 / P_MAX=500），消除截断并列。
+- 当前 6 条（2026-12-28 / `v0.4.0`）：①分数：cost 改 price_index 公式派生；②数据源：抓取源扩至 8 家、模型 37 个；③模型：方案 1 临时排除 25 个 low 占位；④模型：25 个模型补齐并升 medium、policy 恢复 `[]`；⑤分数：cost 公式改为 log 归一化（P_MIN=2 / P_MAX=500），消除截断并列；⑥分数：25 个模型 effect/stability 按定位重新校准。
 - 维护规则：改动 `scenarios.json`（权重）/ `models.json`（模型增删与评分）/ 公式 / 数据源时，同步追加一条；schema 或枚举不过 build 直接失败。
 
 ## 页面展示口径（置信度 / 状态 / MOCK）
@@ -357,11 +392,11 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
 - **每个场景面板的附加区**（排名与 excluded 下方，由数据渲染）：
   - `组合模型使用攻略`：读 `data/guides.json`，按当前场景渲染七类（路由分发 `routing` / 串联精修 `refine` / 并行投票 `vote` / 评审模型 `judge` / 失败降级 `fallback` / 成本控制 `budget` / 上下文压缩 `compress`），每条显示标题、模型徽章（`models.json` 里的模型名，`title` 为模型 id）、适合任务 / 用法 / 成本；头部固定 `AI 草稿 · 待复核` 徽章 + `disclaimer` 原文 + 可折叠的「成本估算假设」（`cost_assumptions`）。当前每场景 7 类共 8 条，11 场景共 88 条。
-  - `变更日志`：读 `data/changelog.json`，按 `date` 倒序（同日保持文件顺序）渲染 `date / type / version / summary / detail`；当前 5 条（price_index 口径、8 家扩展、方案 1 临时排除、恢复全量并补全 25 模型、cost log 归一化）。
+  - `变更日志`：读 `data/changelog.json`，按 `date` 倒序（同日保持文件顺序）渲染 `date / type / version / summary / detail`；当前 6 条（price_index 口径、8 家扩展、方案 1 临时排除、恢复全量并补全 25 模型、cost log 归一化、25 模型 effect/stability 重校准）。
   - `归档入口`：链接到相对路径 `./archive/`，归档页为 `../archive/`。
 - **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略块）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
 - **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
-- **单模型通吃说明（2026-12-28，cost 改 log 归一化后更新）**：`price_cost()` 改为固定上下界 log 归一化（P_MIN=2 / P_MAX=500）后，性价比榜不再有截断并列（原 9 个模型并列 100.0 消失，最高 `qwen3.7-flash` 92.5、第二名 `doubao-seed-2.0-mini` 79.5，相差 13 分）。但 **11 条榜 top1 仍为同一模型，变为 `qwen3.7-flash`**（`general` 86.9、`cost` 92.5、`coding` 87.0、`writing` 86.3、`image` 86.4、`video` 86.9、`office` 86.2、`study` 87.2、`search` 87.1、`agent` 86.3、`multimodal` 86.8）——它的混合价最低（0.03 + 3×0.13 USD → 3.02 元），cost 92.5 领先所有模型一档，而 `effect` 84 又是 flash 档最高之一；默认权重 `effect 0.45 + cost 0.30` 合计 0.75 仍主导排序。也就是说，A 步只消除了「并列 100」这一处失真，没有解决「初评 effect/稳定性未校准 + 低价模型在 cost 维拿满」导致的通吃；2026-12-28 B 步计划按模型定位重校准 25 个模型的 `effect` / `stability`。绑定「方案 1 排除低置信模型」解决的是占位分问题，同样不解决共线问题；页面「置信度与来源怎么看」面板在 11 榜 top1 全相同时仍显示「单模型通吃提示」。
+- **单模型通吃说明（2026-12-28，B 步 effect/stability 重校准后更新）**：`qwen3.7-flash` 仍为 **11/11 榜 top1**（`general` 83.8、`coding` 84.3、`writing` 82.9、`image` 82.7、`video` 83.4、`office` 83.8、`study` 84.4、`search` 84.0、`agent` 83.4、`multimodal` 83.6、`cost` 92.5）。A 步已消除 cost 榜 9 个并列 100；B 步按定位重校准后，`qwen3.7-flash` 的 `effect` 从 84 降到 77、`general` 从 86.9 降到 83.8（第 2 名 `claude-haiku-5.5` 79.2，差距从约 5.5 收窄到 4.6），但排序没变。原因：拆解 general 加权分，它比第 2 名少 effect 加权 2.3 分（34.6 vs 36.9），却多 cost 加权 7.3 分（27.8 vs 20.5）——混合价 3.02 元对应 cost 92.5，与第二名 79.5 差 13 分，在 cost 权重 0.24–0.40 下折成 3–5 分，直接盖过 effect 与稳定性的差距。换句话说：**只要 cost 权重 0.24–0.40 不变、log 归一化把低价段的模型间价差放大到十几分，最便宜那档就会持续通吃，靠重校准 effect 解决不了**。要真正缓解只有改权重或改 cost 曲线（本轮按约定都没动）。另：`price_cost()` P_MIN=2/P_MAX=500 使 37 个模型混合价全部 >2 元，无人触顶 100；`gpt-6.3-astra` 混合价 921.6 元已触底 0 分。页面「置信度与来源怎么看」面板在 11 榜 top1 全相同时仍显示「单模型通吃提示」。
 
 ## 构建流程（build_site.py）
 
@@ -492,7 +527,7 @@ python -m http.server 8000          # 在仓库根目录执行
 
 ## 下一步（待实现）
 
-1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；新增 5 家 25 个的 `effect/speed/stability/ecosystem` 为 AI 初评待人工校准；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 11/11 榜 top1 均为 `qwen3.7-flash`（`general` 86.9，`cost` 榜 92.5，已无并列 100），正是这一缺口的直接体现（见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
+1. 其余五维（效果 / 速度 / 稳定性 / 生态）仍为初评，待接实测基准（官方 benchmark 或 LMArena / Artificial Analysis 等第三方）；`benchmarks` 目前为空，待人工补；新增 5 家 25 个的 `effect/speed/stability/ecosystem` 已按定位初校准（见「effect / stability 校准依据」），仍为初评待人工复核；`privacy` 依据公开条款人工复评（见「privacy 维度评分口径」）。当前 11/11 榜 top1 均为 `qwen3.7-flash`（`general` 83.8，`cost` 榜 92.5，无并列 100），正是这一缺口的直接体现（见「页面展示口径」的单模型通吃说明），benchmarks 补齐后必须重排
 2. `fetch_models.py`：8 家 API 抓取源已接入（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱已补）；订阅价已独立为 `data/subscriptions.json`（方案 A，5 家 25 个套餐，人工核对，`guide.html` 已有「订阅对比」区）；25 个模型的 `context_window` 与 `privacy` 已补（见上节）；剩余：订阅价定期人工复核（或对稳定来源接自动抓取）、更多厂商、`benchmarks` 与四维人工校准
-3. `guides.json`（88 条，AI 草稿）与 `changelog.json`（4 条）待人工复核；`sw.js` 预缓存已上线，后续改静态资源记得递增 `CACHE_VERSION`。
-4. 单模型通吃风险（11/11 榜 top1 现为 `qwen3.7-flash`）：A 步已把 cost 公式改 log 归一化（P_MIN=2 / P_MAX=500），消除 9 个并列 100；通吃仍在。B 步计划按模型定位（旗舰/中档/轻量）重校准 25 个模型的 `effect` 与 `stability`（如实反映旗舰贵、轻量便宜，不为解耦而打散）；benchmark 接入仍待做。
+3. `guides.json`（88 条，AI 草稿）与 `changelog.json`（6 条）待人工复核；`sw.js` 预缓存已上线，后续改静态资源记得递增 `CACHE_VERSION`。
+4. 单模型通吃风险（11/11 榜 top1 为 `qwen3.7-flash`）：A 步已把 cost 公式改 log 归一化（消除 9 个并列 100），B 步已按定位重校准 25 个模型的 `effect` / `stability`（通吃未缓解，见「单模型通吃说明」的加权拆解）。剩余手段只有改 cost 权重/改 cost 曲线（如 P_MAX 调大让旗舰段也有区分度，或降低 cost 在 general 场景的 0.30 权重）/ 接 benchmark，均未动，等拍板。

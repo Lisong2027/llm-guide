@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3.0",
-  "updated_at": "2026-12-28T21:02:07+08:00",
+  "updated_at": "2026-12-28T21:08:00+08:00",
   "models": [
     {
       "id": "deepseek-flash",
@@ -516,10 +516,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 95,
+        "effect": 92,
         "cost": 27.8,
         "speed": 74,
-        "stability": 84,
+        "stability": 88,
         "ecosystem": 85,
         "privacy": 100
       },
@@ -554,10 +554,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 93,
+        "effect": 86,
         "cost": 22.5,
         "speed": 76,
-        "stability": 83,
+        "stability": 86,
         "ecosystem": 85,
         "privacy": 100
       },
@@ -592,10 +592,10 @@
       "currency": "USD",
       "context_window": 32000,
       "scores": {
-        "effect": 86,
+        "effect": 83,
         "cost": 21.8,
         "speed": 78,
-        "stability": 80,
+        "stability": 82,
         "ecosystem": 83,
         "privacy": 100
       },
@@ -630,10 +630,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 90,
+        "effect": 84,
         "cost": 46.9,
         "speed": 82,
-        "stability": 83,
+        "stability": 85,
         "ecosystem": 84,
         "privacy": 100
       },
@@ -668,10 +668,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 88,
+        "effect": 83,
         "cost": 36.0,
         "speed": 82,
-        "stability": 81,
+        "stability": 82,
         "ecosystem": 83,
         "privacy": 100
       },
@@ -706,10 +706,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 86,
+        "effect": 82,
         "cost": 51.7,
         "speed": 83,
-        "stability": 80,
+        "stability": 81,
         "ecosystem": 83,
         "privacy": 100
       },
@@ -744,10 +744,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 87,
+        "effect": 80,
         "cost": 68.7,
         "speed": 88,
-        "stability": 82,
+        "stability": 84,
         "ecosystem": 84,
         "privacy": 100
       },
@@ -782,7 +782,7 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 84,
+        "effect": 77,
         "cost": 92.5,
         "speed": 87,
         "stability": 81,
@@ -820,10 +820,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 81,
+        "effect": 75,
         "cost": 72.8,
         "speed": 88,
-        "stability": 80,
+        "stability": 79,
         "ecosystem": 82,
         "privacy": 100
       },
@@ -858,7 +858,7 @@
       "currency": "CNY",
       "context_window": 256000,
       "scores": {
-        "effect": 92,
+        "effect": 85,
         "cost": 41.3,
         "speed": 76,
         "stability": 84,
@@ -896,10 +896,10 @@
       "currency": "CNY",
       "context_window": 256000,
       "scores": {
-        "effect": 86,
+        "effect": 76,
         "cost": 68.5,
         "speed": 86,
-        "stability": 83,
+        "stability": 81,
         "ecosystem": 80,
         "privacy": 100
       },
@@ -934,10 +934,10 @@
       "currency": "CNY",
       "context_window": 256000,
       "scores": {
-        "effect": 80,
+        "effect": 73,
         "cost": 79.5,
         "speed": 89,
-        "stability": 82,
+        "stability": 79,
         "ecosystem": 80,
         "privacy": 100
       },
@@ -972,10 +972,10 @@
       "currency": "CNY",
       "context_window": 1000000,
       "scores": {
-        "effect": 86,
+        "effect": 78,
         "cost": 55.8,
         "speed": 89,
-        "stability": 82,
+        "stability": 78,
         "ecosystem": 78,
         "privacy": 85
       },
@@ -1010,7 +1010,7 @@
       "currency": "CNY",
       "context_window": 1000000,
       "scores": {
-        "effect": 91,
+        "effect": 90,
         "cost": 30.7,
         "speed": 77,
         "stability": 83,
@@ -1048,10 +1048,10 @@
       "currency": "CNY",
       "context_window": 1000000,
       "scores": {
-        "effect": 85,
+        "effect": 77,
         "cost": 72.4,
         "speed": 87,
-        "stability": 82,
+        "stability": 77,
         "ecosystem": 78,
         "privacy": 85
       },
@@ -1086,10 +1086,10 @@
       "currency": "USD",
       "context_window": 1050000,
       "scores": {
-        "effect": 96,
+        "effect": 94,
         "cost": 0.0,
         "speed": 72,
-        "stability": 85,
+        "stability": 89,
         "ecosystem": 91,
         "privacy": 100
       },
@@ -1124,10 +1124,10 @@
       "currency": "USD",
       "context_window": 1050000,
       "scores": {
-        "effect": 92,
+        "effect": 87,
         "cost": 14.0,
         "speed": 78,
-        "stability": 85,
+        "stability": 88,
         "ecosystem": 91,
         "privacy": 100
       },
@@ -1162,10 +1162,10 @@
       "currency": "USD",
       "context_window": 1050000,
       "scores": {
-        "effect": 89,
+        "effect": 85,
         "cost": 26.6,
         "speed": 84,
-        "stability": 84,
+        "stability": 87,
         "ecosystem": 90,
         "privacy": 100
       },
@@ -1200,7 +1200,7 @@
       "currency": "USD",
       "context_window": 1050000,
       "scores": {
-        "effect": 84,
+        "effect": 79,
         "cost": 68.3,
         "speed": 88,
         "stability": 83,
@@ -1238,10 +1238,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 96,
+        "effect": 95,
         "cost": 1.5,
         "speed": 71,
-        "stability": 85,
+        "stability": 89,
         "ecosystem": 88,
         "privacy": 100
       },
@@ -1276,10 +1276,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 95,
+        "effect": 93,
         "cost": 1.5,
         "speed": 72,
-        "stability": 85,
+        "stability": 90,
         "ecosystem": 88,
         "privacy": 100
       },
@@ -1314,10 +1314,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 93,
+        "effect": 88,
         "cost": 14.0,
         "speed": 79,
-        "stability": 84,
+        "stability": 87,
         "ecosystem": 88,
         "privacy": 100
       },
@@ -1352,10 +1352,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 92,
+        "effect": 86,
         "cost": 14.0,
         "speed": 79,
-        "stability": 84,
+        "stability": 88,
         "ecosystem": 87,
         "privacy": 100
       },
@@ -1390,10 +1390,10 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 90,
+        "effect": 84,
         "cost": 14.0,
         "speed": 80,
-        "stability": 83,
+        "stability": 87,
         "ecosystem": 87,
         "privacy": 100
       },
@@ -1428,7 +1428,7 @@
       "currency": "USD",
       "context_window": 1000000,
       "scores": {
-        "effect": 84,
+        "effect": 82,
         "cost": 68.3,
         "speed": 88,
         "stability": 82,

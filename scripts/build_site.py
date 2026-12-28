@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""站点构建入口（第 2 步：校验 → 排名 → 归档占位 → 更新时间戳）。
+"""站点构建入口（校验 models → 排名 → 校验 rankings → 归档占位 → 更新时间戳）。
 
 每次运行依次：
   1. 读 data/models.schema.json 校验 data/models.json，不通过直接退出 1；
   2. 调用 scripts/ranking.py 复算排名并写入 data/rankings.json；
-  3. 生成 archive/YYYY-MM-DD.html 占位快照（北京时间日期）；
-  4. 更新 index.html 的「最后成功更新」时间（<time id="last-updated">）。
+  3. 读 data/rankings.schema.json 校验刚生成的排名数据，不通过退出 1；
+  4. 生成 archive/YYYY-MM-DD.html 占位快照（北京时间日期）；
+  5. 更新 index.html 的「最后成功更新」时间（<time id="last-updated">）。
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ from string import Template
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_FILE = ROOT / "data" / "models.schema.json"
 MODELS_FILE = ROOT / "data" / "models.json"
+RANKINGS_SCHEMA_FILE = ROOT / "data" / "rankings.schema.json"
 INDEX_FILE = ROOT / "index.html"
 ARCHIVE_DIR = ROOT / "archive"
 
@@ -116,6 +118,14 @@ def main() -> int:
         return 1
     ranking_count = len(rankings_doc["rankings"])
     print(f"[build] data/rankings.json 已更新：{ranking_count} 条榜单")
+
+    messages = validate(rankings_doc, load_json(RANKINGS_SCHEMA_FILE))
+    if messages:
+        print(f"[build] data/rankings.json 未通过 schema 校验（{len(messages)} 处）：", file=sys.stderr)
+        for line in messages[:20]:
+            print("  -", line, file=sys.stderr)
+        return 1
+    print(f"[build] rankings schema 校验通过：{ranking_count} 条榜单")
 
     # 2) 归档占位
     now = ranking.now_bjt()

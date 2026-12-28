@@ -17,10 +17,11 @@ data/
   models.schema.json           模型数据契约（JSON Schema draft 2020-12）
   scenarios.json               场景 + 权重（general 默认；coding 演示覆盖）
   rankings.json                ranking.py 产出（每场景综合榜 + 性价比榜）
+  rankings.schema.json         榜单数据契约（JSON Schema draft 2020-12）
   sources.json                 抓取源清单（占位）
 scripts/
   ranking.py                   按场景权重复算综合分 → rankings.json
-  build_site.py                校验 → ranking → 归档占位 → 更新时间戳
+  build_site.py                校验 models → ranking → 校验 rankings → 归档占位 → 更新时间戳
   fetch_models.py              抓取入口（占位；文件头写明 robots.txt 等契约）
 .github/workflows/weekly.yml   每周一 04:00 UTC（北京时间 12:00）触发
 ```
@@ -103,6 +104,18 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 - `weights_hash` / `algorithm_version` 每条榜单自带（见上方「可复现性字段」），权重不同则 hash 不同（general / coding / cost 各不相同）
 - `sources` 为输入文件路径（溯源到具体网页看 `models.json` 各模型的 `sources`）
 
+完整定义见 `data/rankings.schema.json`（`additionalProperties: false`；每条榜单 9 个字段全部必填，`weights` 六维齐全且 0-1，`scores.<id>` 含 `raw`/`weighted`/`total` 均 0-100，`rank.<id>` 为 ≥1 整数，`weights_hash` 匹配 `^sha256:[0-9a-f]{64}$`，`algorithm_version` 为 semver，`computed_at` 为带时区的 ISO 8601，`scenario` 与模型 id 均为 slug `^[a-z0-9]+(-[a-z0-9]+)*$`）。
+
+schema 表达不了、由 `ranking.py` 保证的一致性（schema 只校验单条记录的结构与取值）：
+
+- `weights` 六维之和 = 1（容差 0.0001）
+- `weights_hash` 与 `weights` 实际匹配
+- `rank` 的键集合与 `scores` 相同，名次从 1 连续编号
+- `total = round(Σ weighted, 1)`，`weighted[d] = round(raw[d] × w[d], 4)`
+- `scores` 键顺序即名次顺序
+
+> 注意：`scenario` 是 slug，所以 `data/scenarios.json` 里的场景 `id` 必须用小写字母/数字/连字符（如 `general`、`coding`），不能含大写或下划线——否则 `build_site.py` 的 rankings 校验会直接拦下。
+
 ## data/models.json 字段契约
 
 完整定义见 `data/models.schema.json`（`schema_version` 现为 `0.2.0`；`additionalProperties: false`，多写未声明字段会校验失败）。
@@ -142,8 +155,9 @@ python scripts/fetch_models.py             # 占位：打印跳过，退出 0
 
 1. 读 `data/models.schema.json` 校验 `data/models.json`，不过直接退出 1（此时不写任何文件）
 2. 调用 `ranking.py` 复算并写入 `data/rankings.json`
-3. 生成 `archive/YYYY-MM-DD.html` 占位快照（北京日期；摘要含模型数、综合榜首、榜单数）
-4. 更新 `index.html` 里的 `<time id="last-updated">`（「最后成功更新」时间，北京时间）
+3. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过直接退出 1（不生成归档、不改 index 时间戳）
+4. 生成 `archive/YYYY-MM-DD.html` 占位快照（北京日期；摘要含模型数、综合榜首、榜单数）
+5. 更新 `index.html` 里的 `<time id="last-updated">`（「最后成功更新」时间，北京时间）
 
 ## 自动更新与部署
 

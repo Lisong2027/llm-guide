@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大模型使用指南 · data/rankings.json",
+  "description": "榜单数据的契约，由 scripts/ranking.py 产出。schema 只校验单条记录的结构与取值范围；跨字段一致性（weights 合计=1、weights_hash 与 weights 匹配、rank 键集合与 scores 相同且从 1 连续、total 与 weighted 求和一致）由 ranking.py 保证。",
+  "type": "object",
+  "required": ["rankings"],
+  "additionalProperties": false,
+  "properties": {
+    "rankings": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/ranking" }
+    }
+  },
+  "$defs": {
+    "datetime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO 8601 日期时间，必须带时区"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "score100": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "dims_raw": {
+      "type": "object",
+      "description": "六维原始分（0-100），取自 data/models.json 的 scores",
+      "required": ["effect", "cost", "speed", "stability", "ecosystem", "privacy"],
+      "additionalProperties": false,
+      "properties": {
+        "effect": { "$ref": "#/$defs/score100" },
+        "cost": { "$ref": "#/$defs/score100" },
+        "speed": { "$ref": "#/$defs/score100" },
+        "stability": { "$ref": "#/$defs/score100" },
+        "ecosystem": { "$ref": "#/$defs/score100" },
+        "privacy": { "$ref": "#/$defs/score100" }
+      }
+    },
+    "dims_weighted": {
+      "type": "object",
+      "description": "六维加权分 = round(raw × w, 4)，0-100",
+      "required": ["effect", "cost", "speed", "stability", "ecosystem", "privacy"],
+      "additionalProperties": false,
+      "properties": {
+        "effect": { "$ref": "#/$defs/score100" },
+        "cost": { "$ref": "#/$defs/score100" },
+        "speed": { "$ref": "#/$defs/score100" },
+        "stability": { "$ref": "#/$defs/score100" },
+        "ecosystem": { "$ref": "#/$defs/score100" },
+        "privacy": { "$ref": "#/$defs/score100" }
+      }
+    },
+    "weights": {
+      "type": "object",
+      "description": "该榜实际使用的完整六维权重，每项 0-1，六项之和须为 1（由 ranking.py 校验）",
+      "required": ["effect", "cost", "speed", "stability", "ecosystem", "privacy"],
+      "additionalProperties": false,
+      "properties": {
+        "effect": { "type": "number", "minimum": 0, "maximum": 1 },
+        "cost": { "type": "number", "minimum": 0, "maximum": 1 },
+        "speed": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stability": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ecosystem": { "type": "number", "minimum": 0, "maximum": 1 },
+        "privacy": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "model_score": {
+      "type": "object",
+      "required": ["raw", "weighted", "total"],
+      "additionalProperties": false,
+      "properties": {
+        "raw": { "$ref": "#/$defs/dims_raw" },
+        "weighted": { "$ref": "#/$defs/dims_weighted" },
+        "total": {
+          "$ref": "#/$defs/score100",
+          "description": "综合分 = round(Σ weighted, 1)"
+        }
+      }
+    },
+    "ranking": {
+      "type": "object",
+      "required": [
+        "scenario",
+        "name",
+        "weights",
+        "weights_hash",
+        "algorithm_version",
+        "computed_at",
+        "sources",
+        "scores",
+        "rank"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scenario": {
+          "$ref": "#/$defs/slug",
+          "description": "场景 id（slug）或保留名 cost（性价比榜）"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weights": { "$ref": "#/$defs/weights" },
+        "weights_hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "权重指纹：六维 weights 紧凑 JSON（键排序）的 SHA-256，小写 hex"
+        },
+        "algorithm_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "排名算法版本，semver"
+        },
+        "computed_at": { "$ref": "#/$defs/datetime" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "输入文件路径（相对仓库根），如 data/models.json"
+        },
+        "scores": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/slug" },
+          "additionalProperties": { "$ref": "#/$defs/model_score" },
+          "description": "模型 id → 分数明细；键按名次顺序排列"
+        },
+        "rank": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/slug" },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "模型 id → 名次（从 1 连续编号）；键集合须与 scores 相同"
+        }
+      }
+    }
+  }
+}

@@ -522,7 +522,7 @@ def main(argv: list[str] | None = None) -> int:
 
     excluded = doc["rankings"][0]["excluded"] if doc["rankings"] else []
     print(
-        f"[ranking] 写入 {RANKINGS_FILE.relative_to(ROOT)}：{len(doc['rankings'])} 条榜单"
+        f"[ranking] {RANKINGS_FILE.relative_to(ROOT)} 就绪（内容无变化时不重写）：{len(doc['rankings'])} 条榜单"
         f"（schema_version {doc['schema_version']}，excluded {len(excluded)} 个模型）"
     )
     for r in doc["rankings"]:

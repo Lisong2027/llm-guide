@@ -6,6 +6,11 @@
   - Moonshot Kimi 定价页  https://platform.moonshot.cn/docs/pricing/chat
   - Google Gemini 定价页  https://ai.google.dev/gemini-api/docs/pricing?hl=en
     （Gemini 的 context window 另抓 https://ai.google.dev/gemini-api/docs/models/<model>）
+  - OpenAI 定价页（文档站 .md 版）        https://developers.openai.com/api/docs/pricing
+  - Anthropic Claude 定价页（中文页 .md）  https://platform.claude.com/docs/zh-CN/about-claude/pricing
+  - 阿里云百炼模型价格页（国际/新加坡地域）  https://www.alibabacloud.com/help/zh/model-studio/model-pricing
+  - 火山方舟模型价格页（在线推理常规）      https://docs.volcengine.com/docs/82379/1544106
+  - 智谱 BigModel 价格页（页面数据接口）    https://open.bigmodel.cn/pricing
 
 规则：
   1. 只抓取公开网页；抓取前读取并遵守目标站点的 robots.txt，被禁止的路径直接跳过；
@@ -317,6 +322,321 @@ def gemini_context(slug):
     return int(m.group(1).replace(",", "")) if m else None
 
 
+def _num(text):
+    """'3.20' / '8元 / M' -> float（取第一个数字）。"""
+    m = re.search(r"(\d+(?:\.\d+)?)", text or "")
+    return float(m.group(1)) if m else None
+
+
+def _plain(fragment):
+    """HTML 片段 → 单行纯文本。"""
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", fragment))).replace("\u200b", "").strip()
+
+
+def _md_rows(text, header_key):
+    """从 markdown 文本里找含 header_key 的表格，返回数据行（每行是单元格字符串列表）。"""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("|") and header_key in line:
+            rows = []
+            for raw in lines[i + 2:]:
+                s = raw.strip()
+                if not s.startswith("|"):
+                    break
+                rows.append([c.strip() for c in s.strip("|").split("|")])
+            return rows
+    return []
+
+
+OPENAI_KEEP = {
+    "gpt-6.3-astra": "GPT-6.3 Astra",
+    "gpt-6.2-sol": "GPT-6.2 Sol",
+    "gpt-6.1-terra": "GPT-6.1 Terra",
+    "gpt-6-luna": "GPT-6 Luna",
+}
+
+
+def parse_openai(md):
+    """OpenAI 定价页 markdown（文档站 URL 后加 .md）：取 Flagship models 的 Standard 表。
+
+    只抓 4 个旗舰文本模型；Short context（≤272K 输入 tokens）为 input/output 主价，
+    Long context 价写进 notes 不混入。
+    """
+    out = []
+    for cells in _md_rows(md, "Short context input"):
+        if len(cells) < 8:
+            continue
+        mid = _plain(cells[0]).split(" ")[0]
+        if mid not in OPENAI_KEEP:
+            continue
+        vals = [money(c) for c in cells]
+        inp, out_p, cached, long_in, long_out = vals[1], vals[2], vals[3], vals[6], vals[7]
+        if inp is None or out_p is None:
+            continue
+        long_note = (
+            f"Long context（>272K 输入）${long_in:g}/输出 ${long_out:g} 不混入主价"
+            if long_in is not None and long_out is not None
+            else "Long context 价未取到"
+        )
+        cache_note = f"；缓存命中 ${cached:g}" if cached is not None else ""
+        out.append(
+            {
+                "id": mid,
+                "name": OPENAI_KEEP[mid],
+                "vendor": "OpenAI",
+                "country": "US",
+                "currency": "USD",
+                "input": inp,
+                "output": out_p,
+                "context": None,
+                "confidence": "high",
+                "notes": f"OpenAI API Standard 档（Short context 价，USD/百万 tokens）{cache_note}；{long_note}",
+            }
+        )
+    return out
+
+
+ANTHROPIC_KEEP = {
+    "Claude Opus 5.6": ("claude-opus-5.6", "Claude Opus 5.6"),
+    "Claude Opus 5.5": ("claude-opus-5.5", "Claude Opus 5.5"),
+    "Claude Sonnet 5.6": ("claude-sonnet-5.6", "Claude Sonnet 5.6"),
+    "Claude Sonnet 5.5": ("claude-sonnet-5.5", "Claude Sonnet 5.5"),
+    "Claude Sonnet 5": ("claude-sonnet-5", "Claude Sonnet 5"),
+    "Claude Haiku 5.5 (for prompts up to 100,000 tokens)": ("claude-haiku-5.5", "Claude Haiku 5.5"),
+}
+
+
+def parse_anthropic(md):
+    """Anthropic 定价页 markdown（中文页 + .md）：取「模型定价」表。
+
+    只抓在售文本模型；Base input / Output 为主价（跳过 5m/1h cache writes 与 cache hits 列）。
+    """
+    out = []
+    for cells in _md_rows(md, "Base input tokens"):
+        if len(cells) < 6:
+            continue
+        raw_name = _plain(cells[0])
+        hit = next((k for k in ANTHROPIC_KEEP if raw_name == k or raw_name.startswith(k + " ")), None)
+        if hit is None:
+            continue
+        mid, name = ANTHROPIC_KEEP[hit]
+        vals = [money(c) for c in cells]
+        inp, w5, w1, cache_hit, out_p = vals[1], vals[2], vals[3], vals[4], vals[5]
+        if inp is None or out_p is None:
+            continue
+        extra = "；≤100K prompts 档，>100K prompts 为 $0.50 / $2.50" if mid == "claude-haiku-5.5" else ""
+        out.append(
+            {
+                "id": mid,
+                "name": name,
+                "vendor": "Anthropic",
+                "country": "US",
+                "currency": "USD",
+                "input": inp,
+                "output": out_p,
+                "context": None,
+                "confidence": "high",
+                "notes": (
+                    "Anthropic API 标准价（USD/MTok，Base input / Output）；"
+                    f"5m 缓存写入 ${w5:g}、1h 缓存写入 ${w1:g}、缓存命中 ${cache_hit:g} 不混入主价{extra}"
+                ),
+            }
+        )
+    return out
+
+
+QWEN_KEEP = {
+    "qwen4-max": "Qwen4 Max",
+    "qwen3.8-max": "Qwen3.8 Max",
+    "qwen-max": "Qwen Max",
+    "qwen3.7-plus": "Qwen3.7 Plus",
+    "qwen3.6-plus": "Qwen3.6 Plus",
+    "qwen-plus": "Qwen Plus",
+    "qwen3.8-flash": "Qwen3.8 Flash",
+    "qwen3.7-flash": "Qwen3.7 Flash",
+    "qwen-flash": "Qwen Flash",
+}
+
+
+def parse_qwen(html):
+    """阿里云百炼「模型调用价格」页：只取 服务部署范围=国际（新加坡地域）的行，USD。
+
+    表列：模型 ID / 服务部署范围 / [模式] / 单次请求输入 Token 数（阶梯） / 输入单价 / 输出单价 / [免费额度]；
+    阶梯计费只取第一档，notes 写明阶梯与地域。
+    """
+    out = []
+    seen = set()
+    for table in re.findall(r"<table.*?</table>", html, re.S):
+        grid = [
+            [_plain(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
+            for tr in re.findall(r"<tr.*?</tr>", table, re.S)
+        ]
+        if not grid:
+            continue
+        hdr = grid[0]
+        if not any("服务部署范围" in h for h in hdr) or not any("输入单价" in h for h in hdr):
+            continue
+        try:
+            in_idx = next(i for i, h in enumerate(hdr) if "输入单价" in h)
+            out_idx = next(i for i, h in enumerate(hdr) if "输出单价" in h)
+        except StopIteration:
+            continue
+        tier_idx = next((i for i, h in enumerate(hdr) if "单次请求的输入Token" in h), None)
+        for row in grid[1:]:
+            if len(row) <= max(in_idx, out_idx) or len(row) < 2:
+                continue
+            mid = row[0].split(" ")[0].strip()
+            if mid not in QWEN_KEEP or mid in seen or row[1] != "国际":
+                continue
+            inp, out_p = money(row[in_idx]), money(row[out_idx])
+            if inp is None or out_p is None:
+                continue
+            tier = row[tier_idx] if tier_idx is not None and tier_idx < len(row) else ""
+            seen.add(mid)
+            out.append(
+                {
+                    "id": mid,
+                    "name": QWEN_KEEP[mid],
+                    "vendor": "阿里云",
+                    "country": "CN",
+                    "currency": "USD",
+                    "input": inp,
+                    "output": out_p,
+                    "context": None,
+                    "confidence": "high",
+                    "notes": (
+                        "阿里云百炼 国际站（新加坡/国际地域）标准价，USD/百万 tokens；"
+                        f"输入/输出不含缓存折扣；阶梯计费取第一档（{tier or '无阶梯计价'}）"
+                    ),
+                }
+            )
+    return out
+
+
+VOLC_KEEP = {
+    "Doubao-Seed-2.0-pro": ("doubao-seed-2.0-pro", "Doubao-Seed-2.0-pro"),
+    "Doubao-Seed-2.0-lite": ("doubao-seed-2.0-lite", "Doubao-Seed-2.0-lite"),
+    "Doubao-Seed-2.0-mini": ("doubao-seed-2.0-mini", "Doubao-Seed-2.0-mini"),
+}
+
+
+def parse_volcengine(html):
+    """火山方舟「模型价格」页：取「在线推理（常规）」表（该标题后第 1 个数据表）。
+
+    表列：模型名称 / 条件（K token）/ 输入非音频 / 输入音频 / 缓存命中非音频 / 缓存命中音频 / 输出 / 缓存存储；
+    分段计费只取第一档（最小输入区间），notes 写明分段。
+    """
+    pos = html.find("在线推理（常规）")
+    if pos < 0:
+        return []
+    target = None
+    for m in re.finditer(r"<table.*?</table>", html[pos:], re.S):
+        if "Doubao-Seed-2.0-pro" in m.group(0):
+            target = m.group(0)
+            break
+        if m.start() > 200000:
+            break
+    if target is None:
+        return []
+    out = []
+    seen = set()
+    for tr in re.findall(r"<tr.*?</tr>", target, re.S):
+        row = [_plain(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
+        if len(row) < 7 or not row[0]:
+            continue
+        hit = VOLC_KEEP.get(row[0])
+        if hit is None or hit[0] in seen:
+            continue
+        mid, name = hit
+        inp, out_p = _num(row[2]), _num(row[6])
+        if inp is None or out_p is None:
+            continue
+        seen.add(mid)
+        cache = _num(row[4])
+        out.append(
+            {
+                "id": mid,
+                "name": name,
+                "vendor": "火山引擎",
+                "country": "CN",
+                "currency": "CNY",
+                "input": inp,
+                "output": out_p,
+                "context": None,
+                "confidence": "high",
+                "notes": (
+                    "火山方舟 在线推理（常规）价，CNY/百万 tokens；输入为非音频文本价；"
+                    f"分段计费取第一档（{row[1]}）" + (f"；缓存命中 ¥{cache:g} 不混入主价" if cache is not None else "")
+                ),
+            }
+        )
+    return out
+
+
+ZHIPU_KEEP = {
+    "GLM-5.4": ("glm-5.4", "GLM-5.4"),
+    "GLM-5.3-Flash": ("glm-5.3-flash", "GLM-5.3-Flash"),
+    "GLM-5.3-FlashX": ("glm-5.3-flashx", "GLM-5.3-FlashX"),
+}
+
+
+def parse_zhipu(text):
+    """智谱 BigModel 价格页（open.bigmodel.cn/pricing）背后的数据接口 JSON。
+
+    ids=1160（旗舰模型：table.modelList）+ 1161（其它模型：tabs[].cards[].fieldList）；CNY 价为主，
+    缓存命中/缓存存储写 notes 不混入主价。
+    """
+    doc = json.loads(text)
+    cards = []
+    for item in doc.get("data") or []:
+        content = json.loads(item.get("content") or "{}")
+        for card in content.get("list") or []:
+            fields = {}
+            for row in (card.get("table") or {}).get("modelList") or []:
+                vals = [v.get("value") for v in row.values() if isinstance(v, dict) and "value" in v]
+                if len(vals) >= 2:
+                    fields[str(vals[0])] = str(vals[1])
+            cards.append((card.get("title") or "", fields))
+        for tab in content.get("tabs") or []:
+            for card in tab.get("cards") or []:
+                fields = {
+                    str(f.get("label")): " ".join(f.get("values") or [])
+                    for f in card.get("fieldList") or []
+                }
+                cards.append((card.get("title") or "", fields))
+    out = []
+    seen = set()
+    for title, fields in cards:
+        hit = ZHIPU_KEEP.get(title.strip())
+        if hit is None or hit[0] in seen:
+            continue
+        mid, name = hit
+        inp, out_p = _num(fields.get("输入单价", "")), _num(fields.get("输出单价", ""))
+        if inp is None or out_p is None:
+            continue
+        ctx_txt = fields.get("上下文", "").strip()
+        ctx = size_tokens(ctx_txt) if ctx_txt else None
+        seen.add(mid)
+        out.append(
+            {
+                "id": mid,
+                "name": name,
+                "vendor": "智谱",
+                "country": "CN",
+                "currency": "CNY",
+                "input": inp,
+                "output": out_p,
+                "context": ctx,
+                "confidence": "high",
+                "notes": (
+                    "智谱 BigModel 开放平台（open.bigmodel.cn/pricing）CNY/百万 tokens；"
+                    f"缓存命中 {fields.get('缓存命中') or '未标注'}、缓存存储 {fields.get('缓存存储') or '未标注'} 不混入主价"
+                ),
+            }
+        )
+    return out
+
+
 SOURCES = (
     {
         "id": "deepseek-pricing",
@@ -338,6 +658,44 @@ SOURCES = (
         "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
         "type": "pricing",
         "parser": parse_gemini,
+    },
+    {
+        "id": "openai-pricing",
+        "name": "OpenAI API 定价页",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "fetch_url": "https://developers.openai.com/api/docs/pricing.md",
+        "type": "pricing",
+        "parser": parse_openai,
+    },
+    {
+        "id": "anthropic-pricing",
+        "name": "Anthropic Claude 定价页",
+        "url": "https://platform.claude.com/docs/zh-CN/about-claude/pricing",
+        "fetch_url": "https://platform.claude.com/docs/zh-CN/about-claude/pricing.md",
+        "type": "pricing",
+        "parser": parse_anthropic,
+    },
+    {
+        "id": "qwen-pricing",
+        "name": "阿里云百炼模型价格页",
+        "url": "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "type": "pricing",
+        "parser": parse_qwen,
+    },
+    {
+        "id": "volcengine-pricing",
+        "name": "火山方舟模型价格页",
+        "url": "https://docs.volcengine.com/docs/82379/1544106",
+        "type": "pricing",
+        "parser": parse_volcengine,
+    },
+    {
+        "id": "zhipu-pricing",
+        "name": "智谱 BigModel 价格页",
+        "url": "https://open.bigmodel.cn/pricing",
+        "fetch_url": "https://open.bigmodel.cn/api/biz/operation/query?ids=1160,1161",
+        "type": "pricing",
+        "parser": parse_zhipu,
     },
 )
 GEMINI_DOCS_SOURCE = {
@@ -474,13 +832,14 @@ def main():
     added, updated = [], []
 
     for src in SOURCES:
-        if not robots_allows(src["url"]):
+        fetch_url = src.get("fetch_url") or src["url"]
+        if not robots_allows(fetch_url):
             print(f"[fetch] robots.txt 不允许或无法确认，跳过：{src['id']}")
             upsert_source(sources_doc, src, False, False, now)
             fail_sources.append(src["id"])
             continue
         try:
-            html = http_get(src["url"])
+            html = http_get(fetch_url)
             parsed = src["parser"](html)
         except Exception as e:
             print(f"[fetch] 抓取/解析失败，保留旧数据：{src['id']}（{e}）")

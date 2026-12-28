@@ -1,6 +1,6 @@
 {
   "schema_version": "0.4.0",
-  "updated_at": "2026-12-28T18:14:33+08:00",
+  "updated_at": "2026-12-28T18:38:45+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -23,7 +23,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -37,9 +37,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -269,6 +272,291 @@
             "privacy": 1.35
           },
           "total": 77.4
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 30.0,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 65.0
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 30.0,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 65.0
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 30.0,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 65.0
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 30.0,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 65.0
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 30.0,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 65.0
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 30.0,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 65.0
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 30.0,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 65.0
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 29.28,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 64.3
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.9,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 62.9
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 26.28,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 61.3
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 24.78,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 59.8
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 23.22,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 58.2
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 22.41,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 57.4
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 20.91,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 55.9
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 20.7,
+            "speed": 4.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 55.7
         }
       },
       "rank": {
@@ -283,7 +571,22 @@
         "gemini-4-neon": 9,
         "gemini-4-carbon": 10,
         "kimi-k3": 11,
-        "kimi-k3.1-pro-highspeed": 12
+        "kimi-k3.1-pro-highspeed": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -307,7 +610,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -321,9 +624,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -553,6 +859,291 @@
             "privacy": 1.35
           },
           "total": 77.1
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 27.0,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 63.5
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 27.0,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 63.5
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 27.0,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 63.5
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 27.0,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 63.5
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 27.0,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 63.5
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 27.0,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 63.5
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 27.0,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 63.5
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 26.352,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 62.9
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 25.11,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 61.6
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 23.652,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 60.2
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 22.302,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 58.8
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 20.898,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 57.4
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 20.169,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 56.7
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 18.819,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 55.3
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 19.0,
+            "cost": 18.63,
+            "speed": 9.0,
+            "stability": 4.0,
+            "ecosystem": 3.0,
+            "privacy": 1.5
+          },
+          "total": 55.1
         }
       },
       "rank": {
@@ -567,7 +1158,22 @@
         "gemini-4-neon": 9,
         "kimi-k3.1-pro-highspeed": 10,
         "gemini-4-carbon": 11,
-        "kimi-k3": 12
+        "kimi-k3": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -591,7 +1197,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -605,9 +1211,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -837,6 +1446,291 @@
             "privacy": 1.8
           },
           "total": 79.4
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 22.0,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 61.0
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 22.0,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 61.0
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 22.0,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 61.0
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 22.0,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 61.0
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 22.0,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 61.0
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 22.0,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 61.0
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 22.0,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 61.0
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 21.472,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 60.5
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 20.46,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 59.5
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 19.272,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 58.3
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 18.172,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 57.2
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 17.028,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 56.0
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 16.434,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 55.4
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 15.334,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 54.3
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 24.0,
+            "cost": 15.18,
+            "speed": 4.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 2.0
+          },
+          "total": 54.2
         }
       },
       "rank": {
@@ -851,7 +1745,22 @@
         "gemini-4-carbon": 9,
         "kimi-k3.1-pro": 10,
         "kimi-k3.1-pro-highspeed": 11,
-        "kimi-k3": 12
+        "kimi-k3": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -875,7 +1784,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -889,9 +1798,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -1121,6 +2033,291 @@
             "privacy": 0.9
           },
           "total": 80.1
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 62.0
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 62.0
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 62.0
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 62.0
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 62.0
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 62.0
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 62.0
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 23.424,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 61.4
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 22.32,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 60.3
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 21.024,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 59.0
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 19.824,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 57.8
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 18.576,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 56.6
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 17.928,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 55.9
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 16.728,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 54.7
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 26.0,
+            "cost": 16.56,
+            "speed": 5.0,
+            "stability": 3.5,
+            "ecosystem": 2.5,
+            "privacy": 1.0
+          },
+          "total": 54.6
         }
       },
       "rank": {
@@ -1135,7 +2332,22 @@
         "gemini-4-neon": 9,
         "gemini-4-carbon": 10,
         "kimi-k3.1-pro-highspeed": 11,
-        "kimi-k3": 12
+        "kimi-k3": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -1159,7 +2371,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1173,9 +2385,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -1405,6 +2620,291 @@
             "privacy": 1.35
           },
           "total": 78.6
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 28.0,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 64.0
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 28.0,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 64.0
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 28.0,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 64.0
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 28.0,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 64.0
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 28.0,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 64.0
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 28.0,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 64.0
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 28.0,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 64.0
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 27.328,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 63.3
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 26.04,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 24.528,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 60.5
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 23.128,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 59.1
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 21.672,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 57.7
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 20.916,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 56.9
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 19.516,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 55.5
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 25.0,
+            "cost": 19.32,
+            "speed": 4.5,
+            "stability": 3.0,
+            "ecosystem": 2.0,
+            "privacy": 1.5
+          },
+          "total": 55.3
         }
       },
       "rank": {
@@ -1419,7 +2919,22 @@
         "gemini-4-neon": 9,
         "gemini-4-carbon": 10,
         "kimi-k3.1-pro-highspeed": 11,
-        "kimi-k3": 12
+        "kimi-k3": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -1443,7 +2958,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1457,9 +2972,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -1689,6 +3207,291 @@
             "privacy": 1.35
           },
           "total": 77.3
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 25.0,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 62.5
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 25.0,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 62.5
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 25.0,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 62.5
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 25.0,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 62.5
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 25.0,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 62.5
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 25.0,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 62.5
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 25.0,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 62.5
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 24.4,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 61.9
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 23.25,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 60.8
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 21.9,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 59.4
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 20.65,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 58.2
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 19.35,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 56.9
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 18.675,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 56.2
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 17.425,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 54.9
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 17.5,
+            "cost": 17.25,
+            "speed": 5.0,
+            "stability": 7.5,
+            "ecosystem": 6.0,
+            "privacy": 1.5
+          },
+          "total": 54.8
         }
       },
       "rank": {
@@ -1703,7 +3506,22 @@
         "gemini-4-carbon": 9,
         "kimi-k3.1-pro": 10,
         "kimi-k3.1-pro-highspeed": 11,
-        "kimi-k3": 12
+        "kimi-k3": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -1727,7 +3545,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1741,9 +3559,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -1973,6 +3794,291 @@
             "privacy": 2.7
           },
           "total": 75.6
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 30.0,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 65.0
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 30.0,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 65.0
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 30.0,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 65.0
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 30.0,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 65.0
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 30.0,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 65.0
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 30.0,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 65.0
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 30.0,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 65.0
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 29.28,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 64.3
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 27.9,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 62.9
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 26.28,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 61.3
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 24.78,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 59.8
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 23.22,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 58.2
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 22.41,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 57.4
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 20.91,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 55.9
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 20.0,
+            "cost": 20.7,
+            "speed": 3.0,
+            "stability": 5.0,
+            "ecosystem": 4.0,
+            "privacy": 3.0
+          },
+          "total": 55.7
         }
       },
       "rank": {
@@ -1987,7 +4093,22 @@
         "gemini-4-carbon": 9,
         "kimi-k3.1-pro": 10,
         "kimi-k3": 11,
-        "kimi-k3.1-pro-highspeed": 12
+        "kimi-k3.1-pro-highspeed": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -2011,7 +4132,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2025,9 +4146,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -2257,6 +4381,291 @@
             "privacy": 1.08
           },
           "total": 77.0
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 32.0,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 66.0
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 32.0,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 66.0
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 32.0,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 66.0
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 32.0,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 66.0
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 32.0,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 66.0
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 32.0,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 66.0
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 32.0,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 66.0
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 31.232,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 65.2
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 29.76,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 63.8
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 28.032,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 62.0
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 26.432,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 60.4
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 24.768,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 58.8
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 23.904,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 57.9
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 22.304,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 56.3
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.0,
+            "cost": 22.08,
+            "speed": 5.2,
+            "stability": 3.2,
+            "ecosystem": 2.4,
+            "privacy": 1.2
+          },
+          "total": 56.1
         }
       },
       "rank": {
@@ -2271,7 +4680,22 @@
         "gemini-4-neon": 9,
         "gemini-4-carbon": 10,
         "kimi-k3": 11,
-        "kimi-k3.1-pro-highspeed": 12
+        "kimi-k3.1-pro-highspeed": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -2295,7 +4719,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2309,9 +4733,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -2541,6 +4968,291 @@
             "privacy": 1.35
           },
           "total": 78.4
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 24.0,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 62.0
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 23.424,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 61.4
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 22.32,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 60.3
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 21.024,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 59.0
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 19.824,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 57.8
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 18.576,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 56.6
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 17.928,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 55.9
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 16.728,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 54.7
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 21.0,
+            "cost": 16.56,
+            "speed": 5.0,
+            "stability": 5.0,
+            "ecosystem": 5.5,
+            "privacy": 1.5
+          },
+          "total": 54.6
         }
       },
       "rank": {
@@ -2555,7 +5267,22 @@
         "gemini-4-carbon": 9,
         "kimi-k3.1-pro": 10,
         "kimi-k3.1-pro-highspeed": 11,
-        "kimi-k3": 12
+        "kimi-k3": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -2579,7 +5306,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2593,9 +5320,12 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
         "kimi-k3.2-flash": {
@@ -2825,6 +5555,291 @@
             "privacy": 1.8
           },
           "total": 77.7
+        },
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.0,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 63.5
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.0,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 63.5
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.0,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 63.5
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.0,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 63.5
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.0,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 63.5
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.0,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 63.5
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 27.0,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 63.5
+        },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 26.352,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 62.9
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 25.11,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 61.6
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 23.652,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 60.2
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 22.302,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 58.8
+        },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 20.898,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 57.4
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 20.169,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 56.7
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 18.819,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 55.3
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 22.5,
+            "cost": 18.63,
+            "speed": 4.0,
+            "stability": 3.5,
+            "ecosystem": 4.5,
+            "privacy": 2.0
+          },
+          "total": 55.1
         }
       },
       "rank": {
@@ -2839,7 +5854,22 @@
         "gemini-4-carbon": 9,
         "kimi-k3.1-pro": 10,
         "kimi-k3.1-pro-highspeed": 11,
-        "kimi-k3": 12
+        "kimi-k3": 12,
+        "doubao-seed-2.0-lite": 13,
+        "doubao-seed-2.0-mini": 14,
+        "glm-5.3-flash": 15,
+        "glm-5.3-flashx": 16,
+        "qwen-flash": 17,
+        "qwen3.7-flash": 18,
+        "qwen3.8-flash": 19,
+        "qwen-plus": 20,
+        "qwen3.7-plus": 21,
+        "doubao-seed-2.0-pro": 22,
+        "qwen3.6-plus": 23,
+        "glm-5.4": 24,
+        "qwen4-max": 25,
+        "qwen3.8-max": 26,
+        "qwen-max": 27
       }
     },
     {
@@ -2863,7 +5893,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T18:14:33+08:00",
+      "computed_at": "2026-12-28T18:38:45+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2877,11 +5907,147 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+        "https://docs.volcengine.com/docs/82379/1544106",
+        "https://open.bigmodel.cn/pricing"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "excluded": [],
       "scores": {
+        "doubao-seed-2.0-lite": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 100.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 100.0
+        },
+        "doubao-seed-2.0-mini": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 100.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 100.0
+        },
+        "glm-5.3-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 100.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 100.0
+        },
+        "glm-5.3-flashx": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 100.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 100.0
+        },
+        "qwen-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 100.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 100.0
+        },
+        "qwen3.7-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 100.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 100.0
+        },
+        "qwen3.8-flash": {
+          "raw": {
+            "effect": 50,
+            "cost": 100.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 100.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 100.0
+        },
         "kimi-k3.2-flash": {
           "raw": {
             "effect": 88,
@@ -2920,6 +6086,63 @@
           },
           "total": 98.0
         },
+        "qwen-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 97.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 97.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 97.6
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 93.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 93.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 93.0
+        },
+        "doubao-seed-2.0-pro": {
+          "raw": {
+            "effect": 50,
+            "cost": 87.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 87.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 87.6
+        },
         "gemini-3.5-flash-lite": {
           "raw": {
             "effect": 82,
@@ -2938,6 +6161,25 @@
             "privacy": 0.0
           },
           "total": 86.0
+        },
+        "qwen3.6-plus": {
+          "raw": {
+            "effect": 50,
+            "cost": 82.6,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 82.6,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 82.6
         },
         "gemini-3.8-flash": {
           "raw": {
@@ -2958,6 +6200,25 @@
           },
           "total": 78.5
         },
+        "glm-5.4": {
+          "raw": {
+            "effect": 50,
+            "cost": 77.4,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 77.4,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 77.4
+        },
         "deepseek-v4-pro": {
           "raw": {
             "effect": 94,
@@ -2976,6 +6237,63 @@
             "privacy": 0.0
           },
           "total": 76.9
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 74.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 74.7,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 74.7
+        },
+        "qwen3.8-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.7,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 69.7,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 69.7
+        },
+        "qwen-max": {
+          "raw": {
+            "effect": 50,
+            "cost": 69.0,
+            "speed": 50,
+            "stability": 50,
+            "ecosystem": 50,
+            "privacy": 50
+          },
+          "weighted": {
+            "effect": 0.0,
+            "cost": 69.0,
+            "speed": 0.0,
+            "stability": 0.0,
+            "ecosystem": 0.0,
+            "privacy": 0.0
+          },
+          "total": 69.0
         },
         "gemini-4-hydrogen": {
           "raw": {
@@ -3112,18 +6430,33 @@
         }
       },
       "rank": {
-        "kimi-k3.2-flash": 1,
-        "deepseek-flash": 2,
-        "gemini-3.5-flash-lite": 3,
-        "gemini-3.8-flash": 4,
-        "deepseek-v4-pro": 5,
-        "gemini-4-hydrogen": 6,
-        "gemini-helium": 7,
-        "kimi-k3.1-pro": 8,
-        "kimi-k3": 9,
-        "gemini-4-neon": 10,
-        "kimi-k3.1-pro-highspeed": 11,
-        "gemini-4-carbon": 12
+        "doubao-seed-2.0-lite": 1,
+        "doubao-seed-2.0-mini": 2,
+        "glm-5.3-flash": 3,
+        "glm-5.3-flashx": 4,
+        "qwen-flash": 5,
+        "qwen3.7-flash": 6,
+        "qwen3.8-flash": 7,
+        "kimi-k3.2-flash": 8,
+        "deepseek-flash": 9,
+        "qwen-plus": 10,
+        "qwen3.7-plus": 11,
+        "doubao-seed-2.0-pro": 12,
+        "gemini-3.5-flash-lite": 13,
+        "qwen3.6-plus": 14,
+        "gemini-3.8-flash": 15,
+        "glm-5.4": 16,
+        "deepseek-v4-pro": 17,
+        "qwen4-max": 18,
+        "qwen3.8-max": 19,
+        "qwen-max": 20,
+        "gemini-4-hydrogen": 21,
+        "gemini-helium": 22,
+        "kimi-k3.1-pro": 23,
+        "kimi-k3": 24,
+        "gemini-4-neon": 25,
+        "kimi-k3.1-pro-highspeed": 26,
+        "gemini-4-carbon": 27
       }
     }
   ]

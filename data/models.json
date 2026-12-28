@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.0",
-  "updated_at": "2026-12-28T17:27:18+08:00",
+  "updated_at": "2026-12-28T17:42:28+08:00",
   "models": [
     {
       "id": "deepseek-flash",
@@ -31,11 +31,11 @@
           "url": "https://api-docs.deepseek.com/quick_start/pricing",
           "title": "DeepSeek 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价"
@@ -69,11 +69,11 @@
           "url": "https://api-docs.deepseek.com/quick_start/pricing",
           "title": "DeepSeek 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "PEAK 标准价（输入为 cache miss 价）；OFF-PEAK 时段约为半价"
@@ -107,11 +107,11 @@
           "url": "https://platform.moonshot.cn/docs/pricing/chat",
           "title": "Moonshot Kimi 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价"
@@ -145,11 +145,11 @@
           "url": "https://platform.moonshot.cn/docs/pricing/chat",
           "title": "Moonshot Kimi 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价"
@@ -183,11 +183,11 @@
           "url": "https://platform.moonshot.cn/docs/pricing/chat",
           "title": "Moonshot Kimi 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价"
@@ -221,11 +221,11 @@
           "url": "https://platform.moonshot.cn/docs/pricing/chat",
           "title": "Moonshot Kimi 官方定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Moonshot Kimi API 按量计费（无订阅）；输入/输出为缓存未命中的标准价"
@@ -259,18 +259,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）"
@@ -304,18 +304,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）"
@@ -349,18 +349,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）"
@@ -394,18 +394,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）"
@@ -439,18 +439,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）"
@@ -484,18 +484,18 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
           "title": "Google Gemini API 定价页",
           "type": "pricing",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         },
         {
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
           "title": "Gemini API 模型文档",
           "type": "docs",
-          "fetched_at": "2026-12-28T17:27:18+08:00",
+          "fetched_at": "2026-12-28T17:42:28+08:00",
           "confidence": "high"
         }
       ],
-      "fetched_at": "2026-12-28T17:27:18+08:00",
+      "fetched_at": "2026-12-28T17:42:28+08:00",
       "confidence": "high",
       "status": "verified",
       "notes": "Gemini API 标准价（Standard / Paid Tier，每百万 tokens，USD）"

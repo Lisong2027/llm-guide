@@ -1,6 +1,6 @@
 {
   "schema_version": "0.4.0",
-  "updated_at": "2026-12-29T12:22:17+08:00",
+  "updated_at": "2026-12-29T12:28:34+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -23,7 +23,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -526,7 +526,7 @@
         },
         "qwen4-max": {
           "raw": {
-            "effect": 85.4,
+            "effect": 85.2,
             "cost": 27.8,
             "speed": 74,
             "stability": 88,
@@ -534,14 +534,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 51.24,
+            "effect": 51.12,
             "cost": 4.17,
             "speed": 5.92,
             "stability": 7.04,
             "ecosystem": 5.1,
             "privacy": 3.0
           },
-          "total": 76.5
+          "total": 76.4
         },
         "claude-sonnet-5.6": {
           "raw": {
@@ -814,7 +814,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1353,25 +1353,6 @@
           },
           "total": 76.6
         },
-        "qwen4-max": {
-          "raw": {
-            "effect": 85.4,
-            "cost": 27.8,
-            "speed": 74,
-            "stability": 88,
-            "ecosystem": 85,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 43.981,
-            "cost": 3.753,
-            "speed": 13.32,
-            "stability": 7.04,
-            "ecosystem": 5.1,
-            "privacy": 3.0
-          },
-          "total": 76.2
-        },
         "claude-sonnet-5.6": {
           "raw": {
             "effect": 87.1,
@@ -1390,6 +1371,25 @@
             "privacy": 3.0
           },
           "total": 76.2
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 85.2,
+            "cost": 27.8,
+            "speed": 74,
+            "stability": 88,
+            "ecosystem": 85,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 43.878,
+            "cost": 3.753,
+            "speed": 13.32,
+            "stability": 7.04,
+            "ecosystem": 5.1,
+            "privacy": 3.0
+          },
+          "total": 76.1
         },
         "glm-5.4": {
           "raw": {
@@ -1572,8 +1572,8 @@
         "claude-sonnet-5.5": 25,
         "claude-opus-5.5": 26,
         "gpt-6.1-terra": 27,
-        "qwen4-max": 28,
-        "claude-sonnet-5.6": 29,
+        "claude-sonnet-5.6": 28,
+        "qwen4-max": 29,
         "glm-5.4": 30,
         "claude-sonnet-5": 31,
         "deepseek-v4-pro": 32,
@@ -1605,7 +1605,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2030,25 +2030,6 @@
           },
           "total": 79.0
         },
-        "qwen4-max": {
-          "raw": {
-            "effect": 85.4,
-            "cost": 27.8,
-            "speed": 74,
-            "stability": 88,
-            "ecosystem": 85,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 50.386,
-            "cost": 3.058,
-            "speed": 5.92,
-            "stability": 8.8,
-            "ecosystem": 6.8,
-            "privacy": 4.0
-          },
-          "total": 79.0
-        },
         "claude-sonnet-5.6": {
           "raw": {
             "effect": 87.1,
@@ -2067,6 +2048,25 @@
             "privacy": 4.0
           },
           "total": 79.0
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 85.2,
+            "cost": 27.8,
+            "speed": 74,
+            "stability": 88,
+            "ecosystem": 85,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 50.268,
+            "cost": 3.058,
+            "speed": 5.92,
+            "stability": 8.8,
+            "ecosystem": 6.8,
+            "privacy": 4.0
+          },
+          "total": 78.8
         },
         "gpt-6.1-terra": {
           "raw": {
@@ -2357,8 +2357,8 @@
         "qwen-plus": 19,
         "kimi-k3.1-pro-highspeed": 20,
         "qwen3.6-plus": 21,
-        "qwen4-max": 22,
-        "claude-sonnet-5.6": 23,
+        "claude-sonnet-5.6": 22,
+        "qwen4-max": 23,
         "gpt-6.1-terra": 24,
         "qwen-flash": 25,
         "doubao-seed-2.0-lite": 26,
@@ -2396,7 +2396,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2840,25 +2840,6 @@
           },
           "total": 78.2
         },
-        "qwen4-max": {
-          "raw": {
-            "effect": 85.4,
-            "cost": 27.8,
-            "speed": 74,
-            "stability": 88,
-            "ecosystem": 85,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 54.656,
-            "cost": 3.336,
-            "speed": 7.4,
-            "stability": 6.16,
-            "ecosystem": 4.25,
-            "privacy": 2.0
-          },
-          "total": 77.8
-        },
         "claude-sonnet-5.6": {
           "raw": {
             "effect": 87.1,
@@ -2877,6 +2858,25 @@
             "privacy": 2.0
           },
           "total": 77.8
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 85.2,
+            "cost": 27.8,
+            "speed": 74,
+            "stability": 88,
+            "ecosystem": 85,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 54.528,
+            "cost": 3.336,
+            "speed": 7.4,
+            "stability": 6.16,
+            "ecosystem": 4.25,
+            "privacy": 2.0
+          },
+          "total": 77.7
         },
         "qwen-flash": {
           "raw": {
@@ -3149,8 +3149,8 @@
         "claude-sonnet-5.5": 20,
         "deepseek-flash": 21,
         "qwen3.6-plus": 22,
-        "qwen4-max": 23,
-        "claude-sonnet-5.6": 24,
+        "claude-sonnet-5.6": 23,
+        "qwen4-max": 24,
         "qwen-flash": 25,
         "deepseek-v4-pro": 26,
         "doubao-seed-2.0-lite": 27,
@@ -3187,7 +3187,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -3669,25 +3669,6 @@
           },
           "total": 77.0
         },
-        "qwen4-max": {
-          "raw": {
-            "effect": 85.4,
-            "cost": 27.8,
-            "speed": 74,
-            "stability": 88,
-            "ecosystem": 85,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 54.656,
-            "cost": 3.892,
-            "speed": 6.66,
-            "stability": 5.28,
-            "ecosystem": 3.4,
-            "privacy": 3.0
-          },
-          "total": 76.9
-        },
         "doubao-seed-2.0-mini": {
           "raw": {
             "effect": 73,
@@ -3703,6 +3684,25 @@
             "speed": 8.01,
             "stability": 4.74,
             "ecosystem": 3.2,
+            "privacy": 3.0
+          },
+          "total": 76.8
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 85.2,
+            "cost": 27.8,
+            "speed": 74,
+            "stability": 88,
+            "ecosystem": 85,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 54.528,
+            "cost": 3.892,
+            "speed": 6.66,
+            "stability": 5.28,
+            "ecosystem": 3.4,
             "privacy": 3.0
           },
           "total": 76.8
@@ -3942,8 +3942,8 @@
         "claude-sonnet-5.5": 22,
         "qwen-flash": 23,
         "doubao-seed-2.0-lite": 24,
-        "qwen4-max": 25,
-        "doubao-seed-2.0-mini": 26,
+        "doubao-seed-2.0-mini": 25,
+        "qwen4-max": 26,
         "claude-sonnet-5.6": 27,
         "glm-5.3-flashx": 28,
         "glm-5.4": 29,
@@ -3978,7 +3978,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -4441,25 +4441,6 @@
           },
           "total": 77.9
         },
-        "qwen4-max": {
-          "raw": {
-            "effect": 85.4,
-            "cost": 27.8,
-            "speed": 74,
-            "stability": 88,
-            "ecosystem": 85,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 40.565,
-            "cost": 3.475,
-            "speed": 7.4,
-            "stability": 13.2,
-            "ecosystem": 10.2,
-            "privacy": 3.0
-          },
-          "total": 77.8
-        },
         "gpt-6.1-terra": {
           "raw": {
             "effect": 82.5,
@@ -4478,6 +4459,25 @@
             "privacy": 3.0
           },
           "total": 77.8
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 85.2,
+            "cost": 27.8,
+            "speed": 74,
+            "stability": 88,
+            "ecosystem": 85,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 40.47,
+            "cost": 3.475,
+            "speed": 7.4,
+            "stability": 13.2,
+            "ecosystem": 10.2,
+            "privacy": 3.0
+          },
+          "total": 77.7
         },
         "claude-sonnet-5.6": {
           "raw": {
@@ -4732,8 +4732,8 @@
         "doubao-seed-2.0-mini": 21,
         "doubao-seed-2.0-lite": 22,
         "qwen3.6-plus": 23,
-        "qwen4-max": 24,
-        "gpt-6.1-terra": 25,
+        "gpt-6.1-terra": 24,
+        "qwen4-max": 25,
         "claude-sonnet-5.6": 26,
         "kimi-k3.1-pro-highspeed": 27,
         "deepseek-flash": 28,
@@ -4769,7 +4769,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -5213,25 +5213,6 @@
           },
           "total": 77.4
         },
-        "qwen4-max": {
-          "raw": {
-            "effect": 85.4,
-            "cost": 27.8,
-            "speed": 74,
-            "stability": 88,
-            "ecosystem": 85,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 46.97,
-            "cost": 4.17,
-            "speed": 4.44,
-            "stability": 8.8,
-            "ecosystem": 6.8,
-            "privacy": 6.0
-          },
-          "total": 77.2
-        },
         "claude-sonnet-5.5": {
           "raw": {
             "effect": 88.4,
@@ -5250,6 +5231,25 @@
             "privacy": 6.0
           },
           "total": 77.2
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 85.2,
+            "cost": 27.8,
+            "speed": 74,
+            "stability": 88,
+            "ecosystem": 85,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 46.86,
+            "cost": 4.17,
+            "speed": 4.44,
+            "stability": 8.8,
+            "ecosystem": 6.8,
+            "privacy": 6.0
+          },
+          "total": 77.1
         },
         "claude-sonnet-5.6": {
           "raw": {
@@ -5522,8 +5522,8 @@
         "gemini-3.5-flash-lite": 20,
         "kimi-k3.2-flash": 21,
         "qwen3.6-plus": 22,
-        "qwen4-max": 23,
-        "claude-sonnet-5.5": 24,
+        "claude-sonnet-5.5": 23,
+        "qwen4-max": 24,
         "claude-sonnet-5.6": 25,
         "gpt-6.1-terra": 26,
         "glm-5.3-flashx": 27,
@@ -5560,7 +5560,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -6082,7 +6082,7 @@
         },
         "qwen4-max": {
           "raw": {
-            "effect": 85.4,
+            "effect": 85.2,
             "cost": 27.8,
             "speed": 74,
             "stability": 88,
@@ -6090,14 +6090,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 51.24,
+            "effect": 51.12,
             "cost": 4.448,
             "speed": 7.696,
             "stability": 5.632,
             "ecosystem": 4.08,
             "privacy": 2.4
           },
-          "total": 75.5
+          "total": 75.4
         },
         "claude-sonnet-5.6": {
           "raw": {
@@ -6351,7 +6351,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -6795,25 +6795,6 @@
           },
           "total": 78.0
         },
-        "qwen4-max": {
-          "raw": {
-            "effect": 85.4,
-            "cost": 27.8,
-            "speed": 74,
-            "stability": 88,
-            "ecosystem": 85,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 46.116,
-            "cost": 3.336,
-            "speed": 7.4,
-            "stability": 8.8,
-            "ecosystem": 9.35,
-            "privacy": 3.0
-          },
-          "total": 78.0
-        },
         "claude-sonnet-5.6": {
           "raw": {
             "effect": 87.1,
@@ -6832,6 +6813,25 @@
             "privacy": 3.0
           },
           "total": 78.0
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 85.2,
+            "cost": 27.8,
+            "speed": 74,
+            "stability": 88,
+            "ecosystem": 85,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 46.008,
+            "cost": 3.336,
+            "speed": 7.4,
+            "stability": 8.8,
+            "ecosystem": 9.35,
+            "privacy": 3.0
+          },
+          "total": 77.9
         },
         "doubao-seed-2.0-lite": {
           "raw": {
@@ -7104,8 +7104,8 @@
         "kimi-k3.1-pro-highspeed": 20,
         "qwen3.6-plus": 21,
         "qwen-flash": 22,
-        "qwen4-max": 23,
-        "claude-sonnet-5.6": 24,
+        "claude-sonnet-5.6": 23,
+        "qwen4-max": 24,
         "doubao-seed-2.0-lite": 25,
         "gpt-6.1-terra": 26,
         "doubao-seed-2.0-mini": 27,
@@ -7142,7 +7142,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -7586,25 +7586,6 @@
           },
           "total": 77.5
         },
-        "qwen4-max": {
-          "raw": {
-            "effect": 85.4,
-            "cost": 27.8,
-            "speed": 74,
-            "stability": 88,
-            "ecosystem": 85,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 49.959,
-            "cost": 3.753,
-            "speed": 5.92,
-            "stability": 6.16,
-            "ecosystem": 7.65,
-            "privacy": 4.0
-          },
-          "total": 77.4
-        },
         "doubao-seed-2.0-mini": {
           "raw": {
             "effect": 73,
@@ -7620,6 +7601,25 @@
             "speed": 7.12,
             "stability": 5.53,
             "ecosystem": 7.2,
+            "privacy": 4.0
+          },
+          "total": 77.3
+        },
+        "qwen4-max": {
+          "raw": {
+            "effect": 85.2,
+            "cost": 27.8,
+            "speed": 74,
+            "stability": 88,
+            "ecosystem": 85,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 49.842,
+            "cost": 3.753,
+            "speed": 5.92,
+            "stability": 6.16,
+            "ecosystem": 7.65,
             "privacy": 4.0
           },
           "total": 77.3
@@ -7895,8 +7895,8 @@
         "qwen3.6-plus": 20,
         "qwen-flash": 21,
         "doubao-seed-2.0-lite": 22,
-        "qwen4-max": 23,
-        "doubao-seed-2.0-mini": 24,
+        "doubao-seed-2.0-mini": 23,
+        "qwen4-max": 24,
         "kimi-k3.1-pro-highspeed": 25,
         "claude-sonnet-5.6": 26,
         "deepseek-flash": 27,
@@ -7933,7 +7933,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-29T12:22:17+08:00",
+      "computed_at": "2026-12-29T12:28:34+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -8322,7 +8322,7 @@
         },
         "qwen4-max": {
           "raw": {
-            "effect": 85.4,
+            "effect": 85.2,
             "cost": 27.8,
             "speed": 74,
             "stability": 88,

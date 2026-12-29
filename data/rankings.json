@@ -1,6 +1,6 @@
 {
   "schema_version": "0.4.0",
-  "updated_at": "2026-12-28T22:38:01+08:00",
+  "updated_at": "2026-12-29T12:22:17+08:00",
   "rankings": [
     {
       "scenario": "general",
@@ -23,7 +23,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -70,7 +70,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -78,14 +78,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 55.5,
+            "effect": 55.56,
             "cost": 4.77,
             "speed": 6.72,
             "stability": 6.8,
             "ecosystem": 5.52,
             "privacy": 2.4
           },
-          "total": 81.7
+          "total": 81.8
         },
         "qwen3.7-flash": {
           "raw": {
@@ -127,7 +127,7 @@
         },
         "qwen3.7-plus": {
           "raw": {
-            "effect": 86.3,
+            "effect": 86.4,
             "cost": 46.9,
             "speed": 82,
             "stability": 85,
@@ -135,12 +135,31 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 51.78,
+            "effect": 51.84,
             "cost": 7.035,
             "speed": 6.56,
             "stability": 6.8,
             "ecosystem": 5.04,
             "privacy": 3.0
+          },
+          "total": 80.3
+        },
+        "gemini-4-hydrogen": {
+          "raw": {
+            "effect": 93.6,
+            "cost": 19.2,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 56.16,
+            "cost": 2.88,
+            "speed": 6.4,
+            "stability": 6.8,
+            "ecosystem": 5.52,
+            "privacy": 2.4
           },
           "total": 80.2
         },
@@ -163,25 +182,6 @@
           },
           "total": 80.1
         },
-        "gemini-4-hydrogen": {
-          "raw": {
-            "effect": 93.2,
-            "cost": 19.2,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 80
-          },
-          "weighted": {
-            "effect": 55.92,
-            "cost": 2.88,
-            "speed": 6.4,
-            "stability": 6.8,
-            "ecosystem": 5.52,
-            "privacy": 2.4
-          },
-          "total": 79.9
-        },
         "claude-haiku-5.5": {
           "raw": {
             "effect": 79.4,
@@ -203,7 +203,7 @@
         },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -211,7 +211,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 55.74,
+            "effect": 55.68,
             "cost": 2.88,
             "speed": 6.4,
             "stability": 6.8,
@@ -222,7 +222,7 @@
         },
         "gemini-4-neon": {
           "raw": {
-            "effect": 96.0,
+            "effect": 96.1,
             "cost": 6.7,
             "speed": 74,
             "stability": 86,
@@ -230,37 +230,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 57.6,
+            "effect": 57.66,
             "cost": 1.005,
             "speed": 5.92,
             "stability": 6.88,
             "ecosystem": 5.52,
             "privacy": 2.4
           },
-          "total": 79.3
-        },
-        "kimi-k3.2-flash": {
-          "raw": {
-            "effect": 87.2,
-            "cost": 53.5,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 76,
-            "privacy": 45
-          },
-          "weighted": {
-            "effect": 52.32,
-            "cost": 8.025,
-            "speed": 6.56,
-            "stability": 6.4,
-            "ecosystem": 4.56,
-            "privacy": 1.35
-          },
-          "total": 79.2
+          "total": 79.4
         },
         "gemini-4-carbon": {
           "raw": {
-            "effect": 97.4,
+            "effect": 97.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 86,
@@ -268,14 +249,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 58.44,
+            "effect": 58.62,
             "cost": 0.225,
             "speed": 5.76,
             "stability": 6.88,
             "ecosystem": 5.52,
             "privacy": 2.4
           },
-          "total": 79.2
+          "total": 79.4
         },
         "gpt-6-luna": {
           "raw": {
@@ -296,9 +277,28 @@
           },
           "total": 79.1
         },
+        "kimi-k3.2-flash": {
+          "raw": {
+            "effect": 87.0,
+            "cost": 53.5,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 76,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 52.2,
+            "cost": 8.025,
+            "speed": 6.56,
+            "stability": 6.4,
+            "ecosystem": 4.56,
+            "privacy": 1.35
+          },
+          "total": 79.1
+        },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -306,14 +306,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 54.42,
+            "effect": 54.36,
             "cost": 3.375,
             "speed": 6.08,
             "stability": 6.88,
             "ecosystem": 5.1,
             "privacy": 3.0
           },
-          "total": 78.9
+          "total": 78.8
         },
         "doubao-seed-2.0-pro": {
           "raw": {
@@ -374,7 +374,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -382,14 +382,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 56.16,
+            "effect": 56.22,
             "cost": 0.225,
             "speed": 5.76,
             "stability": 7.2,
             "ecosystem": 5.28,
             "privacy": 3.0
           },
-          "total": 77.6
+          "total": 77.7
         },
         "qwen-flash": {
           "raw": {
@@ -545,7 +545,7 @@
         },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -553,7 +553,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 52.2,
+            "effect": 52.26,
             "cost": 2.1,
             "speed": 6.32,
             "stability": 6.96,
@@ -583,7 +583,7 @@
         },
         "gpt-6.1-terra": {
           "raw": {
-            "effect": 82.6,
+            "effect": 82.5,
             "cost": 26.6,
             "speed": 84,
             "stability": 87,
@@ -591,7 +591,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 49.56,
+            "effect": 49.5,
             "cost": 3.99,
             "speed": 6.72,
             "stability": 6.96,
@@ -640,7 +640,7 @@
         },
         "claude-sonnet-5": {
           "raw": {
-            "effect": 84.8,
+            "effect": 84.9,
             "cost": 14.0,
             "speed": 80,
             "stability": 87,
@@ -648,7 +648,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 50.88,
+            "effect": 50.94,
             "cost": 2.1,
             "speed": 6.4,
             "stability": 6.96,
@@ -697,7 +697,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -705,14 +705,14 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 53.46,
+            "effect": 53.4,
             "cost": 1.215,
             "speed": 6.24,
             "stability": 6.56,
             "ecosystem": 4.68,
             "privacy": 1.35
           },
-          "total": 73.5
+          "total": 73.4
         },
         "kimi-k3.1-pro": {
           "raw": {
@@ -759,14 +759,14 @@
         "qwen3.7-flash": 3,
         "gpt-6.3-astra": 4,
         "qwen3.7-plus": 5,
-        "qwen3.8-flash": 6,
-        "gemini-4-hydrogen": 7,
+        "gemini-4-hydrogen": 6,
+        "qwen3.8-flash": 7,
         "claude-haiku-5.5": 8,
         "gemini-helium": 9,
         "gemini-4-neon": 10,
-        "kimi-k3.2-flash": 11,
-        "gemini-4-carbon": 12,
-        "gpt-6-luna": 13,
+        "gemini-4-carbon": 11,
+        "gpt-6-luna": 12,
+        "kimi-k3.2-flash": 13,
         "qwen3.8-max": 14,
         "doubao-seed-2.0-pro": 15,
         "qwen-plus": 16,
@@ -814,7 +814,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -880,7 +880,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -888,7 +888,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 47.6375,
+            "effect": 47.689,
             "cost": 4.293,
             "speed": 15.12,
             "stability": 6.8,
@@ -937,7 +937,7 @@
         },
         "qwen3.7-plus": {
           "raw": {
-            "effect": 86.3,
+            "effect": 86.4,
             "cost": 46.9,
             "speed": 82,
             "stability": 85,
@@ -945,7 +945,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 44.4445,
+            "effect": 44.496,
             "cost": 6.3315,
             "speed": 14.76,
             "stability": 6.8,
@@ -975,7 +975,7 @@
         },
         "gemini-4-hydrogen": {
           "raw": {
-            "effect": 93.2,
+            "effect": 93.6,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -983,18 +983,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 47.998,
+            "effect": 48.204,
             "cost": 2.592,
             "speed": 14.4,
             "stability": 6.8,
             "ecosystem": 5.52,
             "privacy": 2.4
           },
-          "total": 79.7
+          "total": 79.9
         },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -1002,14 +1002,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 47.8435,
+            "effect": 47.792,
             "cost": 2.592,
             "speed": 14.4,
             "stability": 6.8,
             "ecosystem": 5.52,
             "privacy": 2.4
           },
-          "total": 79.6
+          "total": 79.5
         },
         "gpt-6.3-astra": {
           "raw": {
@@ -1032,7 +1032,7 @@
         },
         "kimi-k3.2-flash": {
           "raw": {
-            "effect": 87.2,
+            "effect": 87.0,
             "cost": 53.5,
             "speed": 82,
             "stability": 80,
@@ -1040,14 +1040,14 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 44.908,
+            "effect": 44.805,
             "cost": 7.2225,
             "speed": 14.76,
             "stability": 6.4,
             "ecosystem": 4.56,
             "privacy": 1.35
           },
-          "total": 79.2
+          "total": 79.1
         },
         "gemini-3.5-flash-lite": {
           "raw": {
@@ -1127,7 +1127,7 @@
         },
         "gemini-4-neon": {
           "raw": {
-            "effect": 96.0,
+            "effect": 96.1,
             "cost": 6.7,
             "speed": 74,
             "stability": 86,
@@ -1135,7 +1135,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 49.44,
+            "effect": 49.4915,
             "cost": 0.9045,
             "speed": 13.32,
             "stability": 6.88,
@@ -1146,7 +1146,7 @@
         },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -1154,7 +1154,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 46.7105,
+            "effect": 46.659,
             "cost": 3.0375,
             "speed": 13.68,
             "stability": 6.88,
@@ -1162,6 +1162,25 @@
             "privacy": 3.0
           },
           "total": 78.4
+        },
+        "gemini-4-carbon": {
+          "raw": {
+            "effect": 97.7,
+            "cost": 1.5,
+            "speed": 72,
+            "stability": 86,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 50.3155,
+            "cost": 0.2025,
+            "speed": 12.96,
+            "stability": 6.88,
+            "ecosystem": 5.52,
+            "privacy": 2.4
+          },
+          "total": 78.3
         },
         "doubao-seed-2.0-lite": {
           "raw": {
@@ -1179,25 +1198,6 @@
             "stability": 6.48,
             "ecosystem": 4.8,
             "privacy": 3.0
-          },
-          "total": 78.1
-        },
-        "gemini-4-carbon": {
-          "raw": {
-            "effect": 97.4,
-            "cost": 1.5,
-            "speed": 72,
-            "stability": 86,
-            "ecosystem": 92,
-            "privacy": 80
-          },
-          "weighted": {
-            "effect": 50.161,
-            "cost": 0.2025,
-            "speed": 12.96,
-            "stability": 6.88,
-            "ecosystem": 5.52,
-            "privacy": 2.4
           },
           "total": 78.1
         },
@@ -1317,7 +1317,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -1325,18 +1325,18 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 48.204,
+            "effect": 48.2555,
             "cost": 0.2025,
             "speed": 12.96,
             "stability": 7.2,
             "ecosystem": 5.28,
             "privacy": 3.0
           },
-          "total": 76.8
+          "total": 76.9
         },
         "gpt-6.1-terra": {
           "raw": {
-            "effect": 82.6,
+            "effect": 82.5,
             "cost": 26.6,
             "speed": 84,
             "stability": 87,
@@ -1344,7 +1344,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 42.539,
+            "effect": 42.4875,
             "cost": 3.591,
             "speed": 15.12,
             "stability": 6.96,
@@ -1374,7 +1374,7 @@
         },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -1382,7 +1382,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 44.805,
+            "effect": 44.8565,
             "cost": 1.89,
             "speed": 14.22,
             "stability": 6.96,
@@ -1410,6 +1410,25 @@
           },
           "total": 75.3
         },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 84.9,
+            "cost": 14.0,
+            "speed": 80,
+            "stability": 87,
+            "ecosystem": 87,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 43.7235,
+            "cost": 1.89,
+            "speed": 14.4,
+            "stability": 6.96,
+            "ecosystem": 5.22,
+            "privacy": 3.0
+          },
+          "total": 75.2
+        },
         "deepseek-v4-pro": {
           "raw": {
             "effect": 86.1,
@@ -1426,25 +1445,6 @@
             "stability": 6.72,
             "ecosystem": 4.92,
             "privacy": 1.35
-          },
-          "total": 75.1
-        },
-        "claude-sonnet-5": {
-          "raw": {
-            "effect": 84.8,
-            "cost": 14.0,
-            "speed": 80,
-            "stability": 87,
-            "ecosystem": 87,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 43.672,
-            "cost": 1.89,
-            "speed": 14.4,
-            "stability": 6.96,
-            "ecosystem": 5.22,
-            "privacy": 3.0
           },
           "total": 75.1
         },
@@ -1488,7 +1488,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -1496,7 +1496,7 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 45.8865,
+            "effect": 45.835,
             "cost": 1.0935,
             "speed": 14.04,
             "stability": 6.56,
@@ -1562,8 +1562,8 @@
         "qwen-flash": 15,
         "gemini-4-neon": 16,
         "qwen3.8-max": 17,
-        "doubao-seed-2.0-lite": 18,
-        "gemini-4-carbon": 19,
+        "gemini-4-carbon": 18,
+        "doubao-seed-2.0-lite": 19,
         "doubao-seed-2.0-pro": 20,
         "qwen3.6-plus": 21,
         "kimi-k3.1-pro-highspeed": 22,
@@ -1575,8 +1575,8 @@
         "qwen4-max": 28,
         "claude-sonnet-5.6": 29,
         "glm-5.4": 30,
-        "deepseek-v4-pro": 31,
-        "claude-sonnet-5": 32,
+        "claude-sonnet-5": 31,
+        "deepseek-v4-pro": 32,
         "qwen-max": 33,
         "claude-opus-5.6": 34,
         "kimi-k3": 35,
@@ -1605,7 +1605,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -1671,7 +1671,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -1679,7 +1679,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 54.575,
+            "effect": 54.634,
             "cost": 3.498,
             "speed": 6.72,
             "stability": 8.5,
@@ -1690,7 +1690,7 @@
         },
         "gemini-4-hydrogen": {
           "raw": {
-            "effect": 93.2,
+            "effect": 93.6,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -1698,18 +1698,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 54.988,
+            "effect": 55.224,
             "cost": 2.112,
             "speed": 6.4,
             "stability": 8.5,
             "ecosystem": 7.36,
             "privacy": 3.2
           },
-          "total": 82.6
+          "total": 82.8
         },
         "gemini-4-carbon": {
           "raw": {
-            "effect": 97.4,
+            "effect": 97.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 86,
@@ -1717,18 +1717,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 57.466,
+            "effect": 57.643,
             "cost": 0.165,
             "speed": 5.76,
             "stability": 8.6,
             "ecosystem": 7.36,
             "privacy": 3.2
           },
-          "total": 82.6
+          "total": 82.7
         },
         "gemini-4-neon": {
           "raw": {
-            "effect": 96.0,
+            "effect": 96.1,
             "cost": 6.7,
             "speed": 74,
             "stability": 86,
@@ -1736,7 +1736,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 56.64,
+            "effect": 56.699,
             "cost": 0.737,
             "speed": 5.92,
             "stability": 8.6,
@@ -1747,7 +1747,7 @@
         },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -1755,18 +1755,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 54.811,
+            "effect": 54.752,
             "cost": 2.112,
             "speed": 6.4,
             "stability": 8.5,
             "ecosystem": 7.36,
             "privacy": 3.2
           },
-          "total": 82.4
+          "total": 82.3
         },
         "qwen3.7-plus": {
           "raw": {
-            "effect": 86.3,
+            "effect": 86.4,
             "cost": 46.9,
             "speed": 82,
             "stability": 85,
@@ -1774,7 +1774,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 50.917,
+            "effect": 50.976,
             "cost": 5.159,
             "speed": 6.56,
             "stability": 8.5,
@@ -1785,7 +1785,7 @@
         },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -1793,14 +1793,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 53.513,
+            "effect": 53.454,
             "cost": 2.475,
             "speed": 6.08,
             "stability": 8.6,
             "ecosystem": 6.8,
             "privacy": 4.0
           },
-          "total": 81.5
+          "total": 81.4
         },
         "qwen3.7-flash": {
           "raw": {
@@ -1823,7 +1823,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -1831,7 +1831,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 55.224,
+            "effect": 55.283,
             "cost": 0.165,
             "speed": 5.76,
             "stability": 9.0,
@@ -1916,25 +1916,6 @@
           },
           "total": 80.0
         },
-        "kimi-k3.2-flash": {
-          "raw": {
-            "effect": 87.2,
-            "cost": 53.5,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 76,
-            "privacy": 45
-          },
-          "weighted": {
-            "effect": 51.448,
-            "cost": 5.885,
-            "speed": 6.56,
-            "stability": 8.0,
-            "ecosystem": 6.08,
-            "privacy": 1.8
-          },
-          "total": 79.8
-        },
         "claude-sonnet-5.5": {
           "raw": {
             "effect": 88.4,
@@ -1953,6 +1934,25 @@
             "privacy": 4.0
           },
           "total": 79.8
+        },
+        "kimi-k3.2-flash": {
+          "raw": {
+            "effect": 87.0,
+            "cost": 53.5,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 76,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 51.33,
+            "cost": 5.885,
+            "speed": 6.56,
+            "stability": 8.0,
+            "ecosystem": 6.08,
+            "privacy": 1.8
+          },
+          "total": 79.7
         },
         "gemini-3.5-flash-lite": {
           "raw": {
@@ -2051,7 +2051,7 @@
         },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -2059,18 +2059,18 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 51.33,
+            "effect": 51.389,
             "cost": 1.54,
             "speed": 6.32,
             "stability": 8.7,
             "ecosystem": 7.04,
             "privacy": 4.0
           },
-          "total": 78.9
+          "total": 79.0
         },
         "gpt-6.1-terra": {
           "raw": {
-            "effect": 82.6,
+            "effect": 82.5,
             "cost": 26.6,
             "speed": 84,
             "stability": 87,
@@ -2078,14 +2078,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 48.734,
+            "effect": 48.675,
             "cost": 2.926,
             "speed": 6.72,
             "stability": 8.7,
             "ecosystem": 7.2,
             "privacy": 4.0
           },
-          "total": 78.3
+          "total": 78.2
         },
         "qwen-flash": {
           "raw": {
@@ -2144,6 +2144,25 @@
           },
           "total": 77.8
         },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 84.9,
+            "cost": 14.0,
+            "speed": 80,
+            "stability": 87,
+            "ecosystem": 87,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 50.091,
+            "cost": 1.54,
+            "speed": 6.4,
+            "stability": 8.7,
+            "ecosystem": 6.96,
+            "privacy": 4.0
+          },
+          "total": 77.7
+        },
         "deepseek-flash": {
           "raw": {
             "effect": 83.5,
@@ -2160,25 +2179,6 @@
             "stability": 8.0,
             "ecosystem": 6.24,
             "privacy": 1.8
-          },
-          "total": 77.6
-        },
-        "claude-sonnet-5": {
-          "raw": {
-            "effect": 84.8,
-            "cost": 14.0,
-            "speed": 80,
-            "stability": 87,
-            "ecosystem": 87,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 50.032,
-            "cost": 1.54,
-            "speed": 6.4,
-            "stability": 8.7,
-            "ecosystem": 6.96,
-            "privacy": 4.0
           },
           "total": 77.6
         },
@@ -2279,7 +2279,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -2287,7 +2287,7 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 52.569,
+            "effect": 52.51,
             "cost": 0.891,
             "speed": 6.24,
             "stability": 8.2,
@@ -2351,8 +2351,8 @@
         "claude-haiku-5.5": 13,
         "doubao-seed-2.0-pro": 14,
         "gpt-6-luna": 15,
-        "kimi-k3.2-flash": 16,
-        "claude-sonnet-5.5": 17,
+        "claude-sonnet-5.5": 16,
+        "kimi-k3.2-flash": 17,
         "gemini-3.5-flash-lite": 18,
         "qwen-plus": 19,
         "kimi-k3.1-pro-highspeed": 20,
@@ -2363,8 +2363,8 @@
         "qwen-flash": 25,
         "doubao-seed-2.0-lite": 26,
         "claude-opus-5.6": 27,
-        "deepseek-flash": 28,
-        "claude-sonnet-5": 29,
+        "claude-sonnet-5": 28,
+        "deepseek-flash": 29,
         "glm-5.4": 30,
         "doubao-seed-2.0-mini": 31,
         "deepseek-v4-pro": 32,
@@ -2396,7 +2396,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -2443,7 +2443,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -2451,7 +2451,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 59.2,
+            "effect": 59.264,
             "cost": 3.816,
             "speed": 8.4,
             "stability": 5.95,
@@ -2481,7 +2481,7 @@
         },
         "gemini-4-hydrogen": {
           "raw": {
-            "effect": 93.2,
+            "effect": 93.6,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -2489,37 +2489,37 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 59.648,
+            "effect": 59.904,
             "cost": 2.304,
             "speed": 8.0,
             "stability": 5.95,
+            "ecosystem": 4.6,
+            "privacy": 1.6
+          },
+          "total": 82.4
+        },
+        "gemini-4-carbon": {
+          "raw": {
+            "effect": 97.7,
+            "cost": 1.5,
+            "speed": 72,
+            "stability": 86,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 62.528,
+            "cost": 0.18,
+            "speed": 7.2,
+            "stability": 6.02,
             "ecosystem": 4.6,
             "privacy": 1.6
           },
           "total": 82.1
         },
-        "gemini-helium": {
-          "raw": {
-            "effect": 92.9,
-            "cost": 19.2,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 80
-          },
-          "weighted": {
-            "effect": 59.456,
-            "cost": 2.304,
-            "speed": 8.0,
-            "stability": 5.95,
-            "ecosystem": 4.6,
-            "privacy": 1.6
-          },
-          "total": 81.9
-        },
         "gemini-4-neon": {
           "raw": {
-            "effect": 96.0,
+            "effect": 96.1,
             "cost": 6.7,
             "speed": 74,
             "stability": 86,
@@ -2527,7 +2527,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 61.44,
+            "effect": 61.504,
             "cost": 0.804,
             "speed": 7.4,
             "stability": 6.02,
@@ -2536,28 +2536,28 @@
           },
           "total": 81.9
         },
-        "gemini-4-carbon": {
+        "gemini-helium": {
           "raw": {
-            "effect": 97.4,
-            "cost": 1.5,
-            "speed": 72,
-            "stability": 86,
+            "effect": 92.8,
+            "cost": 19.2,
+            "speed": 80,
+            "stability": 85,
             "ecosystem": 92,
             "privacy": 80
           },
           "weighted": {
-            "effect": 62.336,
-            "cost": 0.18,
-            "speed": 7.2,
-            "stability": 6.02,
+            "effect": 59.392,
+            "cost": 2.304,
+            "speed": 8.0,
+            "stability": 5.95,
             "ecosystem": 4.6,
             "privacy": 1.6
           },
-          "total": 81.9
+          "total": 81.8
         },
         "qwen3.7-plus": {
           "raw": {
-            "effect": 86.3,
+            "effect": 86.4,
             "cost": 46.9,
             "speed": 82,
             "stability": 85,
@@ -2565,14 +2565,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 55.232,
+            "effect": 55.296,
             "cost": 5.628,
             "speed": 8.2,
             "stability": 5.95,
             "ecosystem": 4.2,
             "privacy": 2.0
           },
-          "total": 81.2
+          "total": 81.3
         },
         "qwen3.7-flash": {
           "raw": {
@@ -2595,7 +2595,7 @@
         },
         "kimi-k3.2-flash": {
           "raw": {
-            "effect": 87.2,
+            "effect": 87.0,
             "cost": 53.5,
             "speed": 82,
             "stability": 80,
@@ -2603,18 +2603,18 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 55.808,
+            "effect": 55.68,
             "cost": 6.42,
             "speed": 8.2,
             "stability": 5.6,
             "ecosystem": 3.8,
             "privacy": 0.9
           },
-          "total": 80.7
+          "total": 80.6
         },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -2622,7 +2622,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 58.048,
+            "effect": 57.984,
             "cost": 2.7,
             "speed": 7.6,
             "stability": 6.02,
@@ -2671,7 +2671,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -2679,7 +2679,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 59.904,
+            "effect": 59.968,
             "cost": 0.18,
             "speed": 7.2,
             "stability": 6.3,
@@ -2861,7 +2861,7 @@
         },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -2869,7 +2869,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 55.68,
+            "effect": 55.744,
             "cost": 1.68,
             "speed": 7.9,
             "stability": 6.09,
@@ -2937,7 +2937,7 @@
         },
         "gpt-6.1-terra": {
           "raw": {
-            "effect": 82.6,
+            "effect": 82.5,
             "cost": 26.6,
             "speed": 84,
             "stability": 87,
@@ -2945,7 +2945,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 52.864,
+            "effect": 52.8,
             "cost": 3.192,
             "speed": 8.4,
             "stability": 6.09,
@@ -3013,7 +3013,7 @@
         },
         "claude-sonnet-5": {
           "raw": {
-            "effect": 84.8,
+            "effect": 84.9,
             "cost": 14.0,
             "speed": 80,
             "stability": 87,
@@ -3021,14 +3021,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 54.272,
+            "effect": 54.336,
             "cost": 1.68,
             "speed": 8.0,
             "stability": 6.09,
             "ecosystem": 4.35,
             "privacy": 2.0
           },
-          "total": 76.4
+          "total": 76.5
         },
         "claude-opus-5.6": {
           "raw": {
@@ -3051,7 +3051,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -3059,7 +3059,7 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 57.024,
+            "effect": 56.96,
             "cost": 0.972,
             "speed": 7.8,
             "stability": 5.74,
@@ -3131,9 +3131,9 @@
         "gemini-3.8-flash": 2,
         "gpt-6.3-astra": 3,
         "gemini-4-hydrogen": 4,
-        "gemini-helium": 5,
+        "gemini-4-carbon": 5,
         "gemini-4-neon": 6,
-        "gemini-4-carbon": 7,
+        "gemini-helium": 7,
         "qwen3.7-plus": 8,
         "qwen3.7-flash": 9,
         "kimi-k3.2-flash": 10,
@@ -3187,7 +3187,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -3234,7 +3234,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -3242,14 +3242,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 59.2,
+            "effect": 59.264,
             "cost": 4.452,
             "speed": 7.56,
             "stability": 5.1,
             "ecosystem": 3.68,
             "privacy": 2.4
           },
-          "total": 82.4
+          "total": 82.5
         },
         "gpt-6.3-astra": {
           "raw": {
@@ -3291,7 +3291,7 @@
         },
         "gemini-4-hydrogen": {
           "raw": {
-            "effect": 93.2,
+            "effect": 93.6,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -3299,18 +3299,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 59.648,
+            "effect": 59.904,
             "cost": 2.688,
             "speed": 7.2,
             "stability": 5.1,
             "ecosystem": 3.68,
             "privacy": 2.4
           },
-          "total": 80.7
+          "total": 81.0
         },
         "qwen3.7-plus": {
           "raw": {
-            "effect": 86.3,
+            "effect": 86.4,
             "cost": 46.9,
             "speed": 82,
             "stability": 85,
@@ -3318,18 +3318,18 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 55.232,
+            "effect": 55.296,
             "cost": 6.566,
             "speed": 7.38,
             "stability": 5.1,
             "ecosystem": 3.36,
             "privacy": 3.0
           },
-          "total": 80.6
+          "total": 80.7
         },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -3337,7 +3337,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 59.456,
+            "effect": 59.392,
             "cost": 2.688,
             "speed": 7.2,
             "stability": 5.1,
@@ -3346,28 +3346,9 @@
           },
           "total": 80.5
         },
-        "gemini-4-neon": {
-          "raw": {
-            "effect": 96.0,
-            "cost": 6.7,
-            "speed": 74,
-            "stability": 86,
-            "ecosystem": 92,
-            "privacy": 80
-          },
-          "weighted": {
-            "effect": 61.44,
-            "cost": 0.938,
-            "speed": 6.66,
-            "stability": 5.16,
-            "ecosystem": 3.68,
-            "privacy": 2.4
-          },
-          "total": 80.3
-        },
         "gemini-4-carbon": {
           "raw": {
-            "effect": 97.4,
+            "effect": 97.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 86,
@@ -3375,9 +3356,28 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 62.336,
+            "effect": 62.528,
             "cost": 0.21,
             "speed": 6.48,
+            "stability": 5.16,
+            "ecosystem": 3.68,
+            "privacy": 2.4
+          },
+          "total": 80.5
+        },
+        "gemini-4-neon": {
+          "raw": {
+            "effect": 96.1,
+            "cost": 6.7,
+            "speed": 74,
+            "stability": 86,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 61.504,
+            "cost": 0.938,
+            "speed": 6.66,
             "stability": 5.16,
             "ecosystem": 3.68,
             "privacy": 2.4
@@ -3403,25 +3403,6 @@
           },
           "total": 80.1
         },
-        "kimi-k3.2-flash": {
-          "raw": {
-            "effect": 87.2,
-            "cost": 53.5,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 76,
-            "privacy": 45
-          },
-          "weighted": {
-            "effect": 55.808,
-            "cost": 7.49,
-            "speed": 7.38,
-            "stability": 4.8,
-            "ecosystem": 3.04,
-            "privacy": 1.35
-          },
-          "total": 79.9
-        },
         "claude-haiku-5.5": {
           "raw": {
             "effect": 79.4,
@@ -3441,9 +3422,28 @@
           },
           "total": 79.7
         },
+        "kimi-k3.2-flash": {
+          "raw": {
+            "effect": 87.0,
+            "cost": 53.5,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 76,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 55.68,
+            "cost": 7.49,
+            "speed": 7.38,
+            "stability": 4.8,
+            "ecosystem": 3.04,
+            "privacy": 1.35
+          },
+          "total": 79.7
+        },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -3451,14 +3451,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 58.048,
+            "effect": 57.984,
             "cost": 3.15,
             "speed": 6.84,
             "stability": 5.16,
             "ecosystem": 3.4,
             "privacy": 3.0
           },
-          "total": 79.6
+          "total": 79.5
         },
         "gpt-6-luna": {
           "raw": {
@@ -3500,7 +3500,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -3508,14 +3508,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 59.904,
+            "effect": 59.968,
             "cost": 0.21,
             "speed": 6.48,
             "stability": 5.4,
             "ecosystem": 3.52,
             "privacy": 3.0
           },
-          "total": 78.5
+          "total": 78.6
         },
         "qwen-plus": {
           "raw": {
@@ -3709,7 +3709,7 @@
         },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -3717,14 +3717,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 55.68,
+            "effect": 55.744,
             "cost": 1.96,
             "speed": 7.11,
             "stability": 5.22,
             "ecosystem": 3.52,
             "privacy": 3.0
           },
-          "total": 76.5
+          "total": 76.6
         },
         "glm-5.3-flashx": {
           "raw": {
@@ -3745,25 +3745,6 @@
           },
           "total": 76.1
         },
-        "gpt-6.1-terra": {
-          "raw": {
-            "effect": 82.6,
-            "cost": 26.6,
-            "speed": 84,
-            "stability": 87,
-            "ecosystem": 90,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 52.864,
-            "cost": 3.724,
-            "speed": 7.56,
-            "stability": 5.22,
-            "ecosystem": 3.6,
-            "privacy": 3.0
-          },
-          "total": 76.0
-        },
         "glm-5.4": {
           "raw": {
             "effect": 84.3,
@@ -3780,6 +3761,25 @@
             "stability": 4.98,
             "ecosystem": 3.16,
             "privacy": 2.55
+          },
+          "total": 75.9
+        },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 82.5,
+            "cost": 26.6,
+            "speed": 84,
+            "stability": 87,
+            "ecosystem": 90,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 52.8,
+            "cost": 3.724,
+            "speed": 7.56,
+            "stability": 5.22,
+            "ecosystem": 3.6,
+            "privacy": 3.0
           },
           "total": 75.9
         },
@@ -3804,7 +3804,7 @@
         },
         "claude-sonnet-5": {
           "raw": {
-            "effect": 84.8,
+            "effect": 84.9,
             "cost": 14.0,
             "speed": 80,
             "stability": 87,
@@ -3812,14 +3812,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 54.272,
+            "effect": 54.336,
             "cost": 1.96,
             "speed": 7.2,
             "stability": 5.22,
             "ecosystem": 3.48,
             "privacy": 3.0
           },
-          "total": 75.1
+          "total": 75.2
         },
         "claude-opus-5.6": {
           "raw": {
@@ -3842,7 +3842,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -3850,14 +3850,14 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 57.024,
+            "effect": 56.96,
             "cost": 1.134,
             "speed": 7.02,
             "stability": 4.92,
             "ecosystem": 3.12,
             "privacy": 1.35
           },
-          "total": 74.6
+          "total": 74.5
         },
         "qwen-max": {
           "raw": {
@@ -3925,11 +3925,11 @@
         "gemini-4-hydrogen": 5,
         "qwen3.7-plus": 6,
         "gemini-helium": 7,
-        "gemini-4-neon": 8,
-        "gemini-4-carbon": 9,
+        "gemini-4-carbon": 8,
+        "gemini-4-neon": 9,
         "qwen3.8-flash": 10,
-        "kimi-k3.2-flash": 11,
-        "claude-haiku-5.5": 12,
+        "claude-haiku-5.5": 11,
+        "kimi-k3.2-flash": 12,
         "qwen3.8-max": 13,
         "gpt-6-luna": 14,
         "doubao-seed-2.0-pro": 15,
@@ -3946,8 +3946,8 @@
         "doubao-seed-2.0-mini": 26,
         "claude-sonnet-5.6": 27,
         "glm-5.3-flashx": 28,
-        "gpt-6.1-terra": 29,
-        "glm-5.4": 30,
+        "glm-5.4": 29,
+        "gpt-6.1-terra": 30,
         "deepseek-v4-pro": 31,
         "claude-sonnet-5": 32,
         "claude-opus-5.6": 33,
@@ -3978,7 +3978,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -4025,7 +4025,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -4033,14 +4033,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 43.9375,
+            "effect": 43.985,
             "cost": 3.975,
             "speed": 8.4,
             "stability": 12.75,
             "ecosystem": 11.04,
             "privacy": 2.4
           },
-          "total": 82.5
+          "total": 82.6
         },
         "qwen3.7-flash": {
           "raw": {
@@ -4099,28 +4099,9 @@
           },
           "total": 81.1
         },
-        "qwen3.7-plus": {
-          "raw": {
-            "effect": 86.3,
-            "cost": 46.9,
-            "speed": 82,
-            "stability": 85,
-            "ecosystem": 84,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 40.9925,
-            "cost": 5.8625,
-            "speed": 8.2,
-            "stability": 12.75,
-            "ecosystem": 10.08,
-            "privacy": 3.0
-          },
-          "total": 80.9
-        },
         "gemini-4-hydrogen": {
           "raw": {
-            "effect": 93.2,
+            "effect": 93.6,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -4128,12 +4109,31 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 44.27,
+            "effect": 44.46,
             "cost": 2.4,
             "speed": 8.0,
             "stability": 12.75,
             "ecosystem": 11.04,
             "privacy": 2.4
+          },
+          "total": 81.1
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 86.4,
+            "cost": 46.9,
+            "speed": 82,
+            "stability": 85,
+            "ecosystem": 84,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 41.04,
+            "cost": 5.8625,
+            "speed": 8.2,
+            "stability": 12.75,
+            "ecosystem": 10.08,
+            "privacy": 3.0
           },
           "total": 80.9
         },
@@ -4158,7 +4158,7 @@
         },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -4166,7 +4166,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 44.1275,
+            "effect": 44.08,
             "cost": 2.4,
             "speed": 8.0,
             "stability": 12.75,
@@ -4196,7 +4196,7 @@
         },
         "gemini-4-neon": {
           "raw": {
-            "effect": 96.0,
+            "effect": 96.1,
             "cost": 6.7,
             "speed": 74,
             "stability": 86,
@@ -4204,7 +4204,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 45.6,
+            "effect": 45.6475,
             "cost": 0.8375,
             "speed": 7.4,
             "stability": 12.9,
@@ -4215,7 +4215,7 @@
         },
         "gemini-4-carbon": {
           "raw": {
-            "effect": 97.4,
+            "effect": 97.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 86,
@@ -4223,18 +4223,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 46.265,
+            "effect": 46.4075,
             "cost": 0.1875,
             "speed": 7.2,
             "stability": 12.9,
             "ecosystem": 11.04,
             "privacy": 2.4
           },
-          "total": 80.0
+          "total": 80.1
         },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -4242,14 +4242,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 43.0825,
+            "effect": 43.035,
             "cost": 2.8125,
             "speed": 7.6,
             "stability": 12.9,
             "ecosystem": 10.2,
             "privacy": 3.0
           },
-          "total": 79.6
+          "total": 79.5
         },
         "gemini-3.5-flash-lite": {
           "raw": {
@@ -4272,7 +4272,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -4280,33 +4280,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 44.46,
+            "effect": 44.5075,
             "cost": 0.1875,
             "speed": 7.2,
             "stability": 13.5,
             "ecosystem": 10.56,
             "privacy": 3.0
           },
-          "total": 78.9
-        },
-        "kimi-k3.2-flash": {
-          "raw": {
-            "effect": 87.2,
-            "cost": 53.5,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 76,
-            "privacy": 45
-          },
-          "weighted": {
-            "effect": 41.42,
-            "cost": 6.6875,
-            "speed": 8.2,
-            "stability": 12.0,
-            "ecosystem": 9.12,
-            "privacy": 1.35
-          },
-          "total": 78.8
+          "total": 79.0
         },
         "qwen-plus": {
           "raw": {
@@ -4345,6 +4326,25 @@
             "privacy": 3.0
           },
           "total": 78.8
+        },
+        "kimi-k3.2-flash": {
+          "raw": {
+            "effect": 87.0,
+            "cost": 53.5,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 76,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 41.325,
+            "cost": 6.6875,
+            "speed": 8.2,
+            "stability": 12.0,
+            "ecosystem": 9.12,
+            "privacy": 1.35
+          },
+          "total": 78.7
         },
         "claude-sonnet-5.5": {
           "raw": {
@@ -4462,7 +4462,7 @@
         },
         "gpt-6.1-terra": {
           "raw": {
-            "effect": 82.6,
+            "effect": 82.5,
             "cost": 26.6,
             "speed": 84,
             "stability": 87,
@@ -4470,7 +4470,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 39.235,
+            "effect": 39.1875,
             "cost": 3.325,
             "speed": 8.4,
             "stability": 13.05,
@@ -4481,7 +4481,7 @@
         },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -4489,7 +4489,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 41.325,
+            "effect": 41.3725,
             "cost": 1.75,
             "speed": 7.9,
             "stability": 13.05,
@@ -4536,6 +4536,25 @@
           },
           "total": 77.1
         },
+        "claude-sonnet-5": {
+          "raw": {
+            "effect": 84.9,
+            "cost": 14.0,
+            "speed": 80,
+            "stability": 87,
+            "ecosystem": 87,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 40.3275,
+            "cost": 1.75,
+            "speed": 8.0,
+            "stability": 13.05,
+            "ecosystem": 10.44,
+            "privacy": 3.0
+          },
+          "total": 76.6
+        },
         "glm-5.3-flashx": {
           "raw": {
             "effect": 78,
@@ -4552,25 +4571,6 @@
             "stability": 11.7,
             "ecosystem": 9.36,
             "privacy": 2.55
-          },
-          "total": 76.5
-        },
-        "claude-sonnet-5": {
-          "raw": {
-            "effect": 84.8,
-            "cost": 14.0,
-            "speed": 80,
-            "stability": 87,
-            "ecosystem": 87,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 40.28,
-            "cost": 1.75,
-            "speed": 8.0,
-            "stability": 13.05,
-            "ecosystem": 10.44,
-            "privacy": 3.0
           },
           "total": 76.5
         },
@@ -4690,7 +4690,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -4698,7 +4698,7 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 42.3225,
+            "effect": 42.275,
             "cost": 1.0125,
             "speed": 7.8,
             "stability": 12.3,
@@ -4714,8 +4714,8 @@
         "qwen3.7-flash": 3,
         "gpt-6.3-astra": 4,
         "qwen3.8-flash": 5,
-        "qwen3.7-plus": 6,
-        "gemini-4-hydrogen": 7,
+        "gemini-4-hydrogen": 6,
+        "qwen3.7-plus": 7,
         "claude-haiku-5.5": 8,
         "gemini-helium": 9,
         "gpt-6-luna": 10,
@@ -4724,9 +4724,9 @@
         "qwen3.8-max": 13,
         "gemini-3.5-flash-lite": 14,
         "claude-opus-5.5": 15,
-        "kimi-k3.2-flash": 16,
-        "qwen-plus": 17,
-        "doubao-seed-2.0-pro": 18,
+        "qwen-plus": 16,
+        "doubao-seed-2.0-pro": 17,
+        "kimi-k3.2-flash": 18,
         "claude-sonnet-5.5": 19,
         "qwen-flash": 20,
         "doubao-seed-2.0-mini": 21,
@@ -4737,8 +4737,8 @@
         "claude-sonnet-5.6": 26,
         "kimi-k3.1-pro-highspeed": 27,
         "deepseek-flash": 28,
-        "glm-5.3-flashx": 29,
-        "claude-sonnet-5": 30,
+        "claude-sonnet-5": 29,
+        "glm-5.3-flashx": 30,
         "glm-5.4": 31,
         "deepseek-v4-pro": 32,
         "claude-opus-5.6": 33,
@@ -4769,7 +4769,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -4835,7 +4835,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -4843,14 +4843,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 50.875,
+            "effect": 50.93,
             "cost": 4.77,
             "speed": 5.04,
             "stability": 8.5,
             "ecosystem": 7.36,
             "privacy": 4.8
           },
-          "total": 81.3
+          "total": 81.4
         },
         "qwen3.8-flash": {
           "raw": {
@@ -4866,6 +4866,25 @@
             "cost": 10.305,
             "speed": 5.28,
             "stability": 8.4,
+            "ecosystem": 6.72,
+            "privacy": 6.0
+          },
+          "total": 80.7
+        },
+        "qwen3.7-plus": {
+          "raw": {
+            "effect": 86.4,
+            "cost": 46.9,
+            "speed": 82,
+            "stability": 85,
+            "ecosystem": 84,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 47.52,
+            "cost": 7.035,
+            "speed": 4.92,
+            "stability": 8.5,
             "ecosystem": 6.72,
             "privacy": 6.0
           },
@@ -4889,25 +4908,6 @@
             "privacy": 6.0
           },
           "total": 80.7
-        },
-        "qwen3.7-plus": {
-          "raw": {
-            "effect": 86.3,
-            "cost": 46.9,
-            "speed": 82,
-            "stability": 85,
-            "ecosystem": 84,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 47.465,
-            "cost": 7.035,
-            "speed": 4.92,
-            "stability": 8.5,
-            "ecosystem": 6.72,
-            "privacy": 6.0
-          },
-          "total": 80.6
         },
         "claude-haiku-5.5": {
           "raw": {
@@ -4949,7 +4949,7 @@
         },
         "gemini-4-hydrogen": {
           "raw": {
-            "effect": 93.2,
+            "effect": 93.6,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -4957,18 +4957,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 51.26,
+            "effect": 51.48,
             "cost": 2.88,
             "speed": 4.8,
             "stability": 8.5,
             "ecosystem": 7.36,
             "privacy": 4.8
           },
-          "total": 79.6
+          "total": 79.8
         },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -4976,7 +4976,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 51.095,
+            "effect": 51.04,
             "cost": 2.88,
             "speed": 4.8,
             "stability": 8.5,
@@ -4987,7 +4987,7 @@
         },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -4995,7 +4995,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 49.885,
+            "effect": 49.83,
             "cost": 3.375,
             "speed": 4.56,
             "stability": 8.6,
@@ -5006,7 +5006,7 @@
         },
         "gemini-4-neon": {
           "raw": {
-            "effect": 96.0,
+            "effect": 96.1,
             "cost": 6.7,
             "speed": 74,
             "stability": 86,
@@ -5014,18 +5014,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 52.8,
+            "effect": 52.855,
             "cost": 1.005,
             "speed": 4.44,
             "stability": 8.6,
             "ecosystem": 7.36,
             "privacy": 4.8
           },
-          "total": 79.0
+          "total": 79.1
         },
         "gemini-4-carbon": {
           "raw": {
-            "effect": 97.4,
+            "effect": 97.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 86,
@@ -5033,14 +5033,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 53.57,
+            "effect": 53.735,
             "cost": 0.225,
             "speed": 4.32,
             "stability": 8.6,
             "ecosystem": 7.36,
             "privacy": 4.8
           },
-          "total": 78.9
+          "total": 79.0
         },
         "doubao-seed-2.0-pro": {
           "raw": {
@@ -5082,7 +5082,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -5090,7 +5090,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 51.48,
+            "effect": 51.535,
             "cost": 0.225,
             "speed": 4.32,
             "stability": 9.0,
@@ -5156,25 +5156,6 @@
           },
           "total": 77.7
         },
-        "kimi-k3.2-flash": {
-          "raw": {
-            "effect": 87.2,
-            "cost": 53.5,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 76,
-            "privacy": 45
-          },
-          "weighted": {
-            "effect": 47.96,
-            "cost": 8.025,
-            "speed": 4.92,
-            "stability": 8.0,
-            "ecosystem": 6.08,
-            "privacy": 2.7
-          },
-          "total": 77.7
-        },
         "gemini-3.5-flash-lite": {
           "raw": {
             "effect": 84.0,
@@ -5193,6 +5174,25 @@
             "privacy": 4.8
           },
           "total": 77.7
+        },
+        "kimi-k3.2-flash": {
+          "raw": {
+            "effect": 87.0,
+            "cost": 53.5,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 76,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 47.85,
+            "cost": 8.025,
+            "speed": 4.92,
+            "stability": 8.0,
+            "ecosystem": 6.08,
+            "privacy": 2.7
+          },
+          "total": 77.6
         },
         "qwen3.6-plus": {
           "raw": {
@@ -5251,28 +5251,9 @@
           },
           "total": 77.2
         },
-        "gpt-6.1-terra": {
-          "raw": {
-            "effect": 82.6,
-            "cost": 26.6,
-            "speed": 84,
-            "stability": 87,
-            "ecosystem": 90,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 45.43,
-            "cost": 3.99,
-            "speed": 5.04,
-            "stability": 8.7,
-            "ecosystem": 7.2,
-            "privacy": 6.0
-          },
-          "total": 76.4
-        },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -5280,14 +5261,33 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 47.85,
+            "effect": 47.905,
             "cost": 2.1,
             "speed": 4.74,
             "stability": 8.7,
             "ecosystem": 7.04,
             "privacy": 6.0
           },
-          "total": 76.4
+          "total": 76.5
+        },
+        "gpt-6.1-terra": {
+          "raw": {
+            "effect": 82.5,
+            "cost": 26.6,
+            "speed": 84,
+            "stability": 87,
+            "ecosystem": 90,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 45.375,
+            "cost": 3.99,
+            "speed": 5.04,
+            "stability": 8.7,
+            "ecosystem": 7.2,
+            "privacy": 6.0
+          },
+          "total": 76.3
         },
         "glm-5.3-flashx": {
           "raw": {
@@ -5348,7 +5348,7 @@
         },
         "claude-sonnet-5": {
           "raw": {
-            "effect": 84.8,
+            "effect": 84.9,
             "cost": 14.0,
             "speed": 80,
             "stability": 87,
@@ -5356,14 +5356,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 46.64,
+            "effect": 46.695,
             "cost": 2.1,
             "speed": 4.8,
             "stability": 8.7,
             "ecosystem": 6.96,
             "privacy": 6.0
           },
-          "total": 75.2
+          "total": 75.3
         },
         "kimi-k3.1-pro-highspeed": {
           "raw": {
@@ -5481,7 +5481,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -5489,7 +5489,7 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 49.005,
+            "effect": 48.95,
             "cost": 1.215,
             "speed": 4.68,
             "stability": 8.2,
@@ -5504,8 +5504,8 @@
         "qwen3.7-flash": 2,
         "gemini-3.8-flash": 3,
         "qwen3.8-flash": 4,
-        "gpt-6.3-astra": 5,
-        "qwen3.7-plus": 6,
+        "qwen3.7-plus": 5,
+        "gpt-6.3-astra": 6,
         "claude-haiku-5.5": 7,
         "gpt-6-luna": 8,
         "gemini-4-hydrogen": 9,
@@ -5519,13 +5519,13 @@
         "qwen-flash": 17,
         "doubao-seed-2.0-mini": 18,
         "doubao-seed-2.0-lite": 19,
-        "kimi-k3.2-flash": 20,
-        "gemini-3.5-flash-lite": 21,
+        "gemini-3.5-flash-lite": 20,
+        "kimi-k3.2-flash": 21,
         "qwen3.6-plus": 22,
         "qwen4-max": 23,
         "claude-sonnet-5.5": 24,
-        "gpt-6.1-terra": 25,
-        "claude-sonnet-5.6": 26,
+        "claude-sonnet-5.6": 25,
+        "gpt-6.1-terra": 26,
         "glm-5.3-flashx": 27,
         "deepseek-flash": 28,
         "glm-5.4": 29,
@@ -5560,7 +5560,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -5626,7 +5626,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -5634,14 +5634,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 55.5,
+            "effect": 55.56,
             "cost": 5.088,
             "speed": 8.736,
             "stability": 5.44,
             "ecosystem": 4.416,
             "privacy": 1.92
           },
-          "total": 81.1
+          "total": 81.2
         },
         "qwen3.8-flash": {
           "raw": {
@@ -5664,7 +5664,7 @@
         },
         "qwen3.7-plus": {
           "raw": {
-            "effect": 86.3,
+            "effect": 86.4,
             "cost": 46.9,
             "speed": 82,
             "stability": 85,
@@ -5672,7 +5672,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 51.78,
+            "effect": 51.84,
             "cost": 7.504,
             "speed": 8.528,
             "stability": 5.44,
@@ -5700,28 +5700,9 @@
           },
           "total": 79.5
         },
-        "kimi-k3.2-flash": {
-          "raw": {
-            "effect": 87.2,
-            "cost": 53.5,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 76,
-            "privacy": 45
-          },
-          "weighted": {
-            "effect": 52.32,
-            "cost": 8.56,
-            "speed": 8.528,
-            "stability": 5.12,
-            "ecosystem": 3.648,
-            "privacy": 1.08
-          },
-          "total": 79.3
-        },
         "gemini-4-hydrogen": {
           "raw": {
-            "effect": 93.2,
+            "effect": 93.6,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -5729,12 +5710,31 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 55.92,
+            "effect": 56.16,
             "cost": 3.072,
             "speed": 8.32,
             "stability": 5.44,
             "ecosystem": 4.416,
             "privacy": 1.92
+          },
+          "total": 79.3
+        },
+        "kimi-k3.2-flash": {
+          "raw": {
+            "effect": 87.0,
+            "cost": 53.5,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 76,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 52.2,
+            "cost": 8.56,
+            "speed": 8.528,
+            "stability": 5.12,
+            "ecosystem": 3.648,
+            "privacy": 1.08
           },
           "total": 79.1
         },
@@ -5778,7 +5778,7 @@
         },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -5786,18 +5786,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 55.74,
+            "effect": 55.68,
             "cost": 3.072,
             "speed": 8.32,
             "stability": 5.44,
             "ecosystem": 4.416,
             "privacy": 1.92
           },
-          "total": 78.9
+          "total": 78.8
         },
         "gemini-4-neon": {
           "raw": {
-            "effect": 96.0,
+            "effect": 96.1,
             "cost": 6.7,
             "speed": 74,
             "stability": 86,
@@ -5805,18 +5805,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 57.6,
+            "effect": 57.66,
             "cost": 1.072,
             "speed": 7.696,
             "stability": 5.504,
             "ecosystem": 4.416,
             "privacy": 1.92
           },
-          "total": 78.2
+          "total": 78.3
         },
         "gemini-4-carbon": {
           "raw": {
-            "effect": 97.4,
+            "effect": 97.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 86,
@@ -5824,18 +5824,18 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 58.44,
+            "effect": 58.62,
             "cost": 0.24,
             "speed": 7.488,
             "stability": 5.504,
             "ecosystem": 4.416,
             "privacy": 1.92
           },
-          "total": 78.0
+          "total": 78.2
         },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -5843,14 +5843,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 54.42,
+            "effect": 54.36,
             "cost": 3.6,
             "speed": 7.904,
             "stability": 5.504,
             "ecosystem": 4.08,
             "privacy": 2.4
           },
-          "total": 77.9
+          "total": 77.8
         },
         "qwen-plus": {
           "raw": {
@@ -6025,7 +6025,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -6033,7 +6033,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 56.16,
+            "effect": 56.22,
             "cost": 0.24,
             "speed": 7.488,
             "stability": 5.76,
@@ -6099,6 +6099,25 @@
           },
           "total": 75.5
         },
+        "claude-sonnet-5.6": {
+          "raw": {
+            "effect": 87.1,
+            "cost": 14.0,
+            "speed": 79,
+            "stability": 87,
+            "ecosystem": 88,
+            "privacy": 100
+          },
+          "weighted": {
+            "effect": 52.26,
+            "cost": 2.24,
+            "speed": 8.216,
+            "stability": 5.568,
+            "ecosystem": 4.224,
+            "privacy": 2.4
+          },
+          "total": 74.9
+        },
         "deepseek-v4-pro": {
           "raw": {
             "effect": 86.1,
@@ -6120,7 +6139,7 @@
         },
         "gpt-6.1-terra": {
           "raw": {
-            "effect": 82.6,
+            "effect": 82.5,
             "cost": 26.6,
             "speed": 84,
             "stability": 87,
@@ -6128,30 +6147,11 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 49.56,
+            "effect": 49.5,
             "cost": 4.256,
             "speed": 8.736,
             "stability": 5.568,
             "ecosystem": 4.32,
-            "privacy": 2.4
-          },
-          "total": 74.8
-        },
-        "claude-sonnet-5.6": {
-          "raw": {
-            "effect": 87.0,
-            "cost": 14.0,
-            "speed": 79,
-            "stability": 87,
-            "ecosystem": 88,
-            "privacy": 100
-          },
-          "weighted": {
-            "effect": 52.2,
-            "cost": 2.24,
-            "speed": 8.216,
-            "stability": 5.568,
-            "ecosystem": 4.224,
             "privacy": 2.4
           },
           "total": 74.8
@@ -6177,7 +6177,7 @@
         },
         "claude-sonnet-5": {
           "raw": {
-            "effect": 84.8,
+            "effect": 84.9,
             "cost": 14.0,
             "speed": 80,
             "stability": 87,
@@ -6185,7 +6185,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 50.88,
+            "effect": 50.94,
             "cost": 2.24,
             "speed": 8.32,
             "stability": 5.568,
@@ -6215,7 +6215,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -6223,7 +6223,7 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 53.46,
+            "effect": 53.4,
             "cost": 1.296,
             "speed": 8.112,
             "stability": 5.248,
@@ -6297,8 +6297,8 @@
         "qwen3.8-flash": 4,
         "qwen3.7-plus": 5,
         "claude-haiku-5.5": 6,
-        "kimi-k3.2-flash": 7,
-        "gemini-4-hydrogen": 8,
+        "gemini-4-hydrogen": 7,
+        "kimi-k3.2-flash": 8,
         "gpt-6.3-astra": 9,
         "gpt-6-luna": 10,
         "gemini-helium": 11,
@@ -6318,9 +6318,9 @@
         "glm-5.3-flashx": 25,
         "claude-sonnet-5.5": 26,
         "qwen4-max": 27,
-        "deepseek-v4-pro": 28,
-        "gpt-6.1-terra": 29,
-        "claude-sonnet-5.6": 30,
+        "claude-sonnet-5.6": 28,
+        "deepseek-v4-pro": 29,
+        "gpt-6.1-terra": 30,
         "glm-5.4": 31,
         "claude-sonnet-5": 32,
         "qwen-max": 33,
@@ -6351,7 +6351,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -6398,7 +6398,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -6406,7 +6406,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 49.95,
+            "effect": 50.004,
             "cost": 3.816,
             "speed": 8.4,
             "stability": 8.5,
@@ -6436,7 +6436,7 @@
         },
         "gemini-4-hydrogen": {
           "raw": {
-            "effect": 93.2,
+            "effect": 93.6,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -6444,14 +6444,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 50.328,
+            "effect": 50.544,
             "cost": 2.304,
             "speed": 8.0,
             "stability": 8.5,
             "ecosystem": 10.12,
             "privacy": 2.4
           },
-          "total": 81.7
+          "total": 81.9
         },
         "qwen3.7-flash": {
           "raw": {
@@ -6474,7 +6474,7 @@
         },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -6482,18 +6482,37 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 50.166,
+            "effect": 50.112,
             "cost": 2.304,
             "speed": 8.0,
             "stability": 8.5,
             "ecosystem": 10.12,
             "privacy": 2.4
           },
-          "total": 81.5
+          "total": 81.4
+        },
+        "gemini-4-carbon": {
+          "raw": {
+            "effect": 97.7,
+            "cost": 1.5,
+            "speed": 72,
+            "stability": 86,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 52.758,
+            "cost": 0.18,
+            "speed": 7.2,
+            "stability": 8.6,
+            "ecosystem": 10.12,
+            "privacy": 2.4
+          },
+          "total": 81.3
         },
         "qwen3.7-plus": {
           "raw": {
-            "effect": 86.3,
+            "effect": 86.4,
             "cost": 46.9,
             "speed": 82,
             "stability": 85,
@@ -6501,7 +6520,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 46.602,
+            "effect": 46.656,
             "cost": 5.628,
             "speed": 8.2,
             "stability": 8.5,
@@ -6512,7 +6531,7 @@
         },
         "gemini-4-neon": {
           "raw": {
-            "effect": 96.0,
+            "effect": 96.1,
             "cost": 6.7,
             "speed": 74,
             "stability": 86,
@@ -6520,7 +6539,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 51.84,
+            "effect": 51.894,
             "cost": 0.804,
             "speed": 7.4,
             "stability": 8.6,
@@ -6528,25 +6547,6 @@
             "privacy": 2.4
           },
           "total": 81.2
-        },
-        "gemini-4-carbon": {
-          "raw": {
-            "effect": 97.4,
-            "cost": 1.5,
-            "speed": 72,
-            "stability": 86,
-            "ecosystem": 92,
-            "privacy": 80
-          },
-          "weighted": {
-            "effect": 52.596,
-            "cost": 0.18,
-            "speed": 7.2,
-            "stability": 8.6,
-            "ecosystem": 10.12,
-            "privacy": 2.4
-          },
-          "total": 81.1
         },
         "qwen3.8-flash": {
           "raw": {
@@ -6607,7 +6607,7 @@
         },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -6615,7 +6615,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 48.978,
+            "effect": 48.924,
             "cost": 2.7,
             "speed": 7.6,
             "stability": 8.6,
@@ -6626,7 +6626,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -6634,14 +6634,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 50.544,
+            "effect": 50.598,
             "cost": 0.18,
             "speed": 7.2,
             "stability": 9.0,
             "ecosystem": 9.68,
             "privacy": 3.0
           },
-          "total": 79.6
+          "total": 79.7
         },
         "gemini-3.5-flash-lite": {
           "raw": {
@@ -6664,7 +6664,7 @@
         },
         "kimi-k3.2-flash": {
           "raw": {
-            "effect": 87.2,
+            "effect": 87.0,
             "cost": 53.5,
             "speed": 82,
             "stability": 80,
@@ -6672,14 +6672,14 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 47.088,
+            "effect": 46.98,
             "cost": 6.42,
             "speed": 8.2,
             "stability": 8.0,
             "ecosystem": 8.36,
             "privacy": 1.35
           },
-          "total": 79.4
+          "total": 79.3
         },
         "doubao-seed-2.0-pro": {
           "raw": {
@@ -6816,7 +6816,7 @@
         },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -6824,14 +6824,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 46.98,
+            "effect": 47.034,
             "cost": 1.68,
             "speed": 7.9,
             "stability": 8.7,
             "ecosystem": 9.68,
             "privacy": 3.0
           },
-          "total": 77.9
+          "total": 78.0
         },
         "doubao-seed-2.0-lite": {
           "raw": {
@@ -6854,7 +6854,7 @@
         },
         "gpt-6.1-terra": {
           "raw": {
-            "effect": 82.6,
+            "effect": 82.5,
             "cost": 26.6,
             "speed": 84,
             "stability": 87,
@@ -6862,14 +6862,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 44.604,
+            "effect": 44.55,
             "cost": 3.192,
             "speed": 8.4,
             "stability": 8.7,
             "ecosystem": 9.9,
             "privacy": 3.0
           },
-          "total": 77.8
+          "total": 77.7
         },
         "doubao-seed-2.0-mini": {
           "raw": {
@@ -6911,7 +6911,7 @@
         },
         "claude-sonnet-5": {
           "raw": {
-            "effect": 84.8,
+            "effect": 84.9,
             "cost": 14.0,
             "speed": 80,
             "stability": 87,
@@ -6919,14 +6919,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 45.792,
+            "effect": 45.846,
             "cost": 1.68,
             "speed": 8.0,
             "stability": 8.7,
             "ecosystem": 9.57,
             "privacy": 3.0
           },
-          "total": 76.7
+          "total": 76.8
         },
         "glm-5.3-flashx": {
           "raw": {
@@ -7044,7 +7044,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -7052,7 +7052,7 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 48.114,
+            "effect": 48.06,
             "cost": 0.972,
             "speed": 7.8,
             "stability": 8.2,
@@ -7088,9 +7088,9 @@
         "gemini-4-hydrogen": 4,
         "qwen3.7-flash": 5,
         "gemini-helium": 6,
-        "qwen3.7-plus": 7,
-        "gemini-4-neon": 8,
-        "gemini-4-carbon": 9,
+        "gemini-4-carbon": 7,
+        "qwen3.7-plus": 8,
+        "gemini-4-neon": 9,
         "qwen3.8-flash": 10,
         "claude-haiku-5.5": 11,
         "gpt-6-luna": 12,
@@ -7142,7 +7142,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -7189,7 +7189,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -7197,7 +7197,7 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 54.1125,
+            "effect": 54.171,
             "cost": 4.293,
             "speed": 6.72,
             "stability": 5.95,
@@ -7244,9 +7244,28 @@
           },
           "total": 81.5
         },
+        "gemini-4-hydrogen": {
+          "raw": {
+            "effect": 93.6,
+            "cost": 19.2,
+            "speed": 80,
+            "stability": 85,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 54.756,
+            "cost": 2.592,
+            "speed": 6.4,
+            "stability": 5.95,
+            "ecosystem": 8.28,
+            "privacy": 3.2
+          },
+          "total": 81.2
+        },
         "qwen3.7-plus": {
           "raw": {
-            "effect": 86.3,
+            "effect": 86.4,
             "cost": 46.9,
             "speed": 82,
             "stability": 85,
@@ -7254,7 +7273,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 50.4855,
+            "effect": 50.544,
             "cost": 6.3315,
             "speed": 6.56,
             "stability": 5.95,
@@ -7263,28 +7282,9 @@
           },
           "total": 80.9
         },
-        "gemini-4-hydrogen": {
-          "raw": {
-            "effect": 93.2,
-            "cost": 19.2,
-            "speed": 80,
-            "stability": 85,
-            "ecosystem": 92,
-            "privacy": 80
-          },
-          "weighted": {
-            "effect": 54.522,
-            "cost": 2.592,
-            "speed": 6.4,
-            "stability": 5.95,
-            "ecosystem": 8.28,
-            "privacy": 3.2
-          },
-          "total": 80.9
-        },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -7292,14 +7292,14 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 54.3465,
+            "effect": 54.288,
             "cost": 2.592,
             "speed": 6.4,
             "stability": 5.95,
             "ecosystem": 8.28,
             "privacy": 3.2
           },
-          "total": 80.8
+          "total": 80.7
         },
         "qwen3.8-flash": {
           "raw": {
@@ -7320,28 +7320,9 @@
           },
           "total": 80.6
         },
-        "gemini-4-neon": {
-          "raw": {
-            "effect": 96.0,
-            "cost": 6.7,
-            "speed": 74,
-            "stability": 86,
-            "ecosystem": 92,
-            "privacy": 80
-          },
-          "weighted": {
-            "effect": 56.16,
-            "cost": 0.9045,
-            "speed": 5.92,
-            "stability": 6.02,
-            "ecosystem": 8.28,
-            "privacy": 3.2
-          },
-          "total": 80.5
-        },
         "gemini-4-carbon": {
           "raw": {
-            "effect": 97.4,
+            "effect": 97.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 86,
@@ -7349,14 +7330,33 @@
             "privacy": 80
           },
           "weighted": {
-            "effect": 56.979,
+            "effect": 57.1545,
             "cost": 0.2025,
             "speed": 5.76,
             "stability": 6.02,
             "ecosystem": 8.28,
             "privacy": 3.2
           },
-          "total": 80.4
+          "total": 80.6
+        },
+        "gemini-4-neon": {
+          "raw": {
+            "effect": 96.1,
+            "cost": 6.7,
+            "speed": 74,
+            "stability": 86,
+            "ecosystem": 92,
+            "privacy": 80
+          },
+          "weighted": {
+            "effect": 56.2185,
+            "cost": 0.9045,
+            "speed": 5.92,
+            "stability": 6.02,
+            "ecosystem": 8.28,
+            "privacy": 3.2
+          },
+          "total": 80.5
         },
         "claude-haiku-5.5": {
           "raw": {
@@ -7379,7 +7379,7 @@
         },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -7387,7 +7387,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 53.0595,
+            "effect": 53.001,
             "cost": 3.0375,
             "speed": 6.08,
             "stability": 6.02,
@@ -7415,25 +7415,6 @@
           },
           "total": 79.7
         },
-        "kimi-k3.2-flash": {
-          "raw": {
-            "effect": 87.2,
-            "cost": 53.5,
-            "speed": 82,
-            "stability": 80,
-            "ecosystem": 76,
-            "privacy": 45
-          },
-          "weighted": {
-            "effect": 51.012,
-            "cost": 7.2225,
-            "speed": 6.56,
-            "stability": 5.6,
-            "ecosystem": 6.84,
-            "privacy": 1.8
-          },
-          "total": 79.0
-        },
         "doubao-seed-2.0-pro": {
           "raw": {
             "effect": 85.7,
@@ -7455,7 +7436,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,
@@ -7463,12 +7444,31 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 54.756,
+            "effect": 54.8145,
             "cost": 0.2025,
             "speed": 5.76,
             "stability": 6.3,
             "ecosystem": 7.92,
             "privacy": 4.0
+          },
+          "total": 79.0
+        },
+        "kimi-k3.2-flash": {
+          "raw": {
+            "effect": 87.0,
+            "cost": 53.5,
+            "speed": 82,
+            "stability": 80,
+            "ecosystem": 76,
+            "privacy": 45
+          },
+          "weighted": {
+            "effect": 50.895,
+            "cost": 7.2225,
+            "speed": 6.56,
+            "stability": 5.6,
+            "ecosystem": 6.84,
+            "privacy": 1.8
           },
           "total": 78.9
         },
@@ -7645,7 +7645,7 @@
         },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -7653,14 +7653,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 50.895,
+            "effect": 50.9535,
             "cost": 1.89,
             "speed": 6.32,
             "stability": 6.09,
             "ecosystem": 7.92,
             "privacy": 4.0
           },
-          "total": 77.1
+          "total": 77.2
         },
         "deepseek-flash": {
           "raw": {
@@ -7683,7 +7683,7 @@
         },
         "gpt-6.1-terra": {
           "raw": {
-            "effect": 82.6,
+            "effect": 82.5,
             "cost": 26.6,
             "speed": 84,
             "stability": 87,
@@ -7691,7 +7691,7 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 48.321,
+            "effect": 48.2625,
             "cost": 3.591,
             "speed": 6.72,
             "stability": 6.09,
@@ -7740,7 +7740,7 @@
         },
         "claude-sonnet-5": {
           "raw": {
-            "effect": 84.8,
+            "effect": 84.9,
             "cost": 14.0,
             "speed": 80,
             "stability": 87,
@@ -7748,14 +7748,14 @@
             "privacy": 100
           },
           "weighted": {
-            "effect": 49.608,
+            "effect": 49.6665,
             "cost": 1.89,
             "speed": 6.4,
             "stability": 6.09,
             "ecosystem": 7.83,
             "privacy": 4.0
           },
-          "total": 75.8
+          "total": 75.9
         },
         "deepseek-v4-pro": {
           "raw": {
@@ -7816,7 +7816,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -7824,7 +7824,7 @@
             "privacy": 45
           },
           "weighted": {
-            "effect": 52.1235,
+            "effect": 52.065,
             "cost": 1.0935,
             "speed": 6.24,
             "stability": 5.74,
@@ -7877,18 +7877,18 @@
         "gemini-3.8-flash": 2,
         "gpt-6.3-astra": 3,
         "qwen3.7-flash": 4,
-        "qwen3.7-plus": 5,
-        "gemini-4-hydrogen": 6,
+        "gemini-4-hydrogen": 5,
+        "qwen3.7-plus": 6,
         "gemini-helium": 7,
         "qwen3.8-flash": 8,
-        "gemini-4-neon": 9,
-        "gemini-4-carbon": 10,
+        "gemini-4-carbon": 9,
+        "gemini-4-neon": 10,
         "claude-haiku-5.5": 11,
         "qwen3.8-max": 12,
         "gpt-6-luna": 13,
-        "kimi-k3.2-flash": 14,
-        "doubao-seed-2.0-pro": 15,
-        "claude-opus-5.5": 16,
+        "doubao-seed-2.0-pro": 14,
+        "claude-opus-5.5": 15,
+        "kimi-k3.2-flash": 16,
         "qwen-plus": 17,
         "gemini-3.5-flash-lite": 18,
         "claude-sonnet-5.5": 19,
@@ -7933,7 +7933,7 @@
       ],
       "dimension_scale": "0-100",
       "cost_method": "price_index",
-      "computed_at": "2026-12-28T22:38:01+08:00",
+      "computed_at": "2026-12-29T12:22:17+08:00",
       "sources": [
         "data/models.json",
         "data/scenarios.json"
@@ -8132,7 +8132,7 @@
         },
         "kimi-k3.2-flash": {
           "raw": {
-            "effect": 87.2,
+            "effect": 87.0,
             "cost": 53.5,
             "speed": 82,
             "stability": 80,
@@ -8189,7 +8189,7 @@
         },
         "qwen3.7-plus": {
           "raw": {
-            "effect": 86.3,
+            "effect": 86.4,
             "cost": 46.9,
             "speed": 82,
             "stability": 85,
@@ -8265,7 +8265,7 @@
         },
         "gemini-3.8-flash": {
           "raw": {
-            "effect": 92.5,
+            "effect": 92.6,
             "cost": 31.8,
             "speed": 84,
             "stability": 85,
@@ -8341,7 +8341,7 @@
         },
         "gpt-6.1-terra": {
           "raw": {
-            "effect": 82.6,
+            "effect": 82.5,
             "cost": 26.6,
             "speed": 84,
             "stability": 87,
@@ -8360,7 +8360,7 @@
         },
         "qwen3.8-max": {
           "raw": {
-            "effect": 90.7,
+            "effect": 90.6,
             "cost": 22.5,
             "speed": 76,
             "stability": 86,
@@ -8398,7 +8398,7 @@
         },
         "gemini-4-hydrogen": {
           "raw": {
-            "effect": 93.2,
+            "effect": 93.6,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -8417,7 +8417,7 @@
         },
         "gemini-helium": {
           "raw": {
-            "effect": 92.9,
+            "effect": 92.8,
             "cost": 19.2,
             "speed": 80,
             "stability": 85,
@@ -8474,7 +8474,7 @@
         },
         "claude-sonnet-5.6": {
           "raw": {
-            "effect": 87.0,
+            "effect": 87.1,
             "cost": 14.0,
             "speed": 79,
             "stability": 87,
@@ -8493,7 +8493,7 @@
         },
         "claude-sonnet-5": {
           "raw": {
-            "effect": 84.8,
+            "effect": 84.9,
             "cost": 14.0,
             "speed": 80,
             "stability": 87,
@@ -8531,7 +8531,7 @@
         },
         "kimi-k3": {
           "raw": {
-            "effect": 89.1,
+            "effect": 89.0,
             "cost": 8.1,
             "speed": 78,
             "stability": 82,
@@ -8550,7 +8550,7 @@
         },
         "gemini-4-neon": {
           "raw": {
-            "effect": 96.0,
+            "effect": 96.1,
             "cost": 6.7,
             "speed": 74,
             "stability": 86,
@@ -8588,7 +8588,7 @@
         },
         "gemini-4-carbon": {
           "raw": {
-            "effect": 97.4,
+            "effect": 97.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 86,
@@ -8607,7 +8607,7 @@
         },
         "claude-opus-5.5": {
           "raw": {
-            "effect": 93.6,
+            "effect": 93.7,
             "cost": 1.5,
             "speed": 72,
             "stability": 90,

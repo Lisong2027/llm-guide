@@ -259,8 +259,8 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .model-card[hidden]{display:none;}
 .empty-filter{margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);color:var(--faint);font-size:12.5px;text-align:center;background:rgba(255,255,255,.02);}
 .empty-filter[hidden]{display:none;}
-.extras{margin-top:12px;display:grid;gap:10px;}
-.extra{padding:13px 14px;scroll-margin-top:128px;}
+.extras{margin-top:12px;display:grid;gap:10px;}.extras>*{min-width:0;}
+.extra{padding:13px 14px;scroll-margin-top:128px;overflow-wrap:anywhere;}
 .extra-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
 .extra-head h3{margin:0;font-size:14px;}
 .badge-todo{color:#c4b5fd;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4);border-style:dashed;}
@@ -295,7 +295,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .cl-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--faint);}
 .cl-type{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
 .cl-sum{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;}
-.cl-detail{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;}
+.cl-detail{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;overflow-wrap:anywhere;}
 .anchor{display:block;height:0;scroll-margin-top:128px;}
 .about{margin-top:22px;padding:14px 16px;scroll-margin-top:128px;}
 .about h2{margin:0 0 6px;font-size:14px;}
@@ -596,6 +596,7 @@ def render_main_page(*, base: str, rankings_doc: dict, models_doc: dict, guides_
         head_links=(
             f'<link rel="manifest" href="{base}manifest.json">\n'
             f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{base}favicon.ico" sizes="any">\n'
             f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png">'
         ),
         body_cls="",
@@ -1547,6 +1548,10 @@ def render_guide_topbar(*, rankings_doc: dict, now: datetime) -> str:
       <a class="brand-mini" href="./index.html">大模型<span class="grad">使用指南</span></a>
       <span class="ver" title="数据契约 rankings {esc(version)} · 算法 {esc(algo)}">v{esc(version)}</span>
       <span class="updated">数据更新：<time datetime="{esc(now.isoformat())}">{esc(now.strftime("%Y-%m-%d %H:%M"))}</time></span>
+      <div class="fmt-seg" role="group" aria-label="版式切换">
+        <button type="button" class="fmt-btn" data-fmt="m">手机版</button>
+        <button type="button" class="fmt-btn" data-fmt="d">电脑版</button>
+      </div>
     </div>
   </div>
 </header>"""
@@ -1662,6 +1667,7 @@ def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenar
     head_links = (
         f'<link rel="manifest" href="{base}manifest.json">\n'
         f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{base}favicon.ico" sizes="any">\n'
         f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png">'
     )
     return PAGE_TEMPLATE.substitute(
@@ -1704,6 +1710,7 @@ def render_section_page(*, base: str, filename: str, title: str, lead: str, body
         head_links=(
             f'<link rel="manifest" href="{base}manifest.json">\n'
             f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{base}favicon.ico" sizes="any">\n'
             f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png">'
         ),
         body_cls="has-hero",
@@ -1874,6 +1881,7 @@ def render_page(
     head_links = (
         f'<link rel="manifest" href="{base}manifest.json">\n'
         f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{base}favicon.ico" sizes="any">\n'
         f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png">'
     )
     scripts = [f"<script>\n{TABS_JS}\n</script>", FMT_JS_HTML]
@@ -1956,6 +1964,7 @@ ARCHIVE_INDEX_TEMPLATE = Template("""<!DOCTYPE html>
 $seo
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
 <style>
 $css
@@ -2223,7 +2232,7 @@ def main() -> int:
         ("ecommerce.html", "电商组合攻略", "电商业务模块分工：素材理解 / 获客客服 / 选品数据 / 出图链 / 出视频链 / 商品文案 / 合规 / 预算，每步写明调用哪个模型、跑完输出什么。",
          secs["ecommerce"]),
         ("picks.html", "选型建议", "由当前上榜模型的六维评分与官方价格自动计算的推荐卡与分场景榜首。",
-         secs["picks"].replace('href="#model-', 'href="./models.html#model-')),
+         secs["picks"].replace('href="#model-', 'href="./models.html#model-').replace('href="#price-table"', 'href="./price.html"').replace('href="#models"', 'href="./models.html"')),
         ("price.html", "API 价格对比", f"{len(models)} 个模型的 API 价格对比（每百万 tokens，USD 折算人民币）。",
          secs["price"].replace('href="#model-', 'href="./models.html#model-')),
         ("subs.html", "订阅对比", "厂商面向个人用户的包月订阅套餐对比（月付标准价，人工核对）。",

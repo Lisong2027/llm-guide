@@ -19,6 +19,7 @@
 <meta name="twitter:image" content="https://lisong2027.github.io/llm-guide/icons/icon-512.png">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <style>
 /* 主题：黑金（近黑底 + 金色主导）；--cyan 为历史强调色变量名，值是金色 */
@@ -146,8 +147,8 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .model-card[hidden]{display:none;}
 .empty-filter{margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);color:var(--faint);font-size:12.5px;text-align:center;background:rgba(255,255,255,.02);}
 .empty-filter[hidden]{display:none;}
-.extras{margin-top:12px;display:grid;gap:10px;}
-.extra{padding:13px 14px;scroll-margin-top:128px;}
+.extras{margin-top:12px;display:grid;gap:10px;}.extras>*{min-width:0;}
+.extra{padding:13px 14px;scroll-margin-top:128px;overflow-wrap:anywhere;}
 .extra-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
 .extra-head h3{margin:0;font-size:14px;}
 .badge-todo{color:#c4b5fd;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4);border-style:dashed;}
@@ -182,7 +183,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .cl-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--faint);}
 .cl-type{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
 .cl-sum{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;}
-.cl-detail{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;}
+.cl-detail{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;overflow-wrap:anywhere;}
 .anchor{display:block;height:0;scroll-margin-top:128px;}
 .about{margin-top:22px;padding:14px 16px;scroll-margin-top:128px;}
 .about h2{margin:0 0 6px;font-size:14px;}

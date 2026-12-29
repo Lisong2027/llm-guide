@@ -162,6 +162,13 @@
       "type": "模型",
       "summary": "黑金换肤 + 手机版/电脑版版式切换",
       "detail": "按用户提供的黑金 VIP 参考图全站换肤：背景 #060a14→#0a0a0d（近黑）、金色 #f2cd8b→#f5c451（含全部 rgba 派生）、标题渐变改白→金（V8 式）、背景第二光晕由靛蓝改金色、板块标题加金色竖条、底部导航改 6 列（含主页）、manifest theme/background 同步。新增版式切换：顶栏「手机版/电脑版」按钮（归档索引在顶部导航内），写入 documentElement 的 fmt-m/fmt-d 类，localStorage 键 fmt 记住选择，默认按 (max-width:719px) 自动；CSS 追加覆盖层——手机版强制 .wrap 620px 单列、电脑版强制 1180px 多列（top-cards/extras/rec-grid/lib-grid/sc-grid 双列、hub-grid 4 列），全部页面（含归档索引）接线 FMT_JS。Playwright 实测：桌面默认 fmt-d(1180px)、点手机版变 620px、刷新保持、手机默认 fmt-m、点电脑版变 1180px。sw.js CACHE_VERSION 递增 v0.4.3-2026-12-29。rankings.json 零变化。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "黑金「金榜」图标重设计 + 全站体检修复",
+      "detail": "①新图标：按黑金主题重绘应用图标——近黑圆角底 + 三根上升金柱 + 顶部星芒 + 金边，新增 scripts/make_icons.py 一键生成 icons/icon.svg、icon-192.png、icon-512.png、icon-maskable-512.png（全出血安全区版）、apple-touch-icon.png（180 全出血 RGB）与 favicon.ico（16–256 多尺寸）；manifest 的 maskable 改指独立文件、start_url 改 ./main.html（主屏图标打开直达板块导航）；各页 head 补 favicon.ico 兜底。②修复：guide.html 顶栏（render_guide_topbar）补「手机版/电脑版」切换按钮；picks.html 两条推荐卡失效锚点（#price-table / #models）改指 price.html / models.html。③手机端横向溢出修复：changelog 里一条 74 字符无空格路径把 .extras 网格顶宽（375px 下 scrollWidth 506）→ 加 .extras>*{min-width:0} 与 .extra/.cl-detail{overflow-wrap:anywhere}，index / changelog / 归档快照三页修复，14 页 375px 实测溢出 0。④sw.js 预缓存加 icon-maskable-512.png / favicon.ico 并递增 CACHE_VERSION 到 v0.4.4-2026-12-29。rankings.json 零变化。"
     }
   ]
 }

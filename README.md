@@ -389,7 +389,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - 顶层字段：`schema_version`（当前 `0.1.0`）/ `updated_at`（带时区）/ `disclaimer`（须写明「AI 草稿，待复核」，与 `guides.json` 的 disclaimer 同口径）/ `guides[]`（11 条，minItems 11 / maxItems 11）。
 - `guides[]` 每项 6 必填 + 1 可选：`scenario`（对应 `scenarios.json` 场景 id）/ `task_fit`（适合什么任务，适合与不适合都写）/ `model_pick`（怎么选模型，可引用当前榜首或维度权重逻辑，定性不写死具体分数）/ `flow[]`（推荐流程 2–5 步，每步一句话）/ `pitfalls[]`（常见坑 2–4 条）/ `vs_combo`（与组合攻略的分工：场景攻略给整体选型，组合攻略给多模型编排七类模式）/ 可选 `models[]`（1–3 个 `models.json` 里的模型 id）。
 - 覆盖约束（schema 管不了，由 `build_site.py` 的 `validate_scenario_guides_coverage()` 强制，不过退出 1）：11 场景各一条且 `scenario` 不重复；`models`（若有）每个 id 必须存在于 `models.json`。
-- 页面渲染：`render_scenario_guide_block()` 按当前面板场景取条目（无条目不渲染），结构为 h3「场景攻略」+ `AI 草稿 · 待复核` 徽章 + `disclaimer` 原文 + 适合任务 / 怎么选两行 + 推荐流程 `<ol>` + 常见坑 `<ul>` + 与组合攻略 + 模型徽章（复用 `.gd-model`，`title` 为模型 id）；`index.html` 场景面板 extras 的第一块（在组合攻略之前，顺序：场景攻略 → 组合攻略 → 变更日志 → 归档入口），anchor `id="sg-<sid>"` 只加在首个面板（`general`）。`guide.html` 场景卡的「看场景攻略 →」链接到 `./index.html#sg-<sid>`，`TABS_JS` 识别 `#sg-` 前缀：取去掉前缀的 sid，命中 tab 则先切到该场景并滚到该面板的场景攻略块。
+- 页面渲染：`render_scenario_guide_block()` 按当前面板场景取条目（无条目不渲染），结构为 h3「场景攻略」+ `AI 草稿 · 待复核` 徽章 + `disclaimer` 原文 + 适合任务 / 怎么选两行 + 推荐流程 `<ol>` + 常见坑 `<ul>` + 与组合攻略 + 模型徽章（复用 `.gd-model`，`title` 为模型 id）；`index.html` 场景面板 extras 的第一块（在组合攻略之前，顺序：场景攻略 → 组合攻略 → 变更日志 → 归档入口），每个面板都有自己的 `id="sg-<sid>"`；`#strategy` / `#archive` 只在首个面板。`guide.html` 场景卡的「看场景攻略 →」链接到 `./index.html#sg-<sid>`，`TABS_JS` 识别 `#sg-` 前缀：取去掉前缀的 sid，命中 tab 则先切到该场景并滚到该面板的场景攻略块。
 - 维护：改 `scenario_guides.json` → `python scripts/build_site.py`（不触碰 ranking）。
 
 ## data/changelog.json 与 data/changelog.schema.json（变更日志）

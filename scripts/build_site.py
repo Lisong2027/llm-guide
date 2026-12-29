@@ -899,7 +899,7 @@ def render_extras(
     scenario: str,
     model_by_id: dict,
 ) -> str:
-    sg_anchor = f'<span class="anchor" id="sg-{esc(scenario)}"></span>' if is_first else ""
+    sg_anchor = f'<span class="anchor" id="sg-{esc(scenario)}"></span>'
     strategy_anchor = '<span class="anchor" id="strategy"></span>' if is_first else ""
     archive_anchor = '<span class="anchor" id="archive"></span>' if is_first else ""
     return f"""

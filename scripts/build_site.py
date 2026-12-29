@@ -1431,7 +1431,7 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
 
     ecommerce_html = ""
     if guides_doc and any(g.get("scenario") == "ecommerce" for g in guides_doc.get("guides") or []):
-        ecommerce_html = render_strategy_block(guides_doc, "ecommerce", model_by_id, "", title="电商组合攻略")
+        ecommerce_html = render_strategy_block(guides_doc, "ecommerce", model_by_id, '<span id="ecommerce"></span>', title="电商组合攻略")
 
     scenes = f"""
 <section class="g-sec glass" id="scenarios">

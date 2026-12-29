@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>场景与权重说明 · 大模型使用指南</title>
+<meta name="description" content="11 个场景的六维权重与榜首对照。">
+<meta name="theme-color" content="#060a14">
+<link rel="canonical" href="https://lisong2027.github.io/llm-guide/weights.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="大模型使用指南">
+<meta property="og:title" content="场景与权重说明 · 大模型使用指南">
+<meta property="og:description" content="11 个场景的六维权重与榜首对照。">
+<meta property="og:url" content="https://lisong2027.github.io/llm-guide/weights.html">
+<meta property="og:image" content="https://lisong2027.github.io/llm-guide/icons/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="场景与权重说明 · 大模型使用指南">
+<meta name="twitter:description" content="11 个场景的六维权重与榜首对照。">
+<meta name="twitter:image" content="https://lisong2027.github.io/llm-guide/icons/icon-512.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<style>
+/* 主题：夜城（夜蓝底 + 暖金主导，冷霓虹点缀）；--cyan 为历史强调色变量名，值已是暖金 */
+:root{color-scheme:dark;--bg:#060a14;--text:#f2efe6;--muted:#b1ab9c;--faint:#857d6c;--line:rgba(250,240,222,.11);--glass:linear-gradient(165deg,rgba(255,244,226,.08),rgba(255,255,255,.02));--cyan:#f2cd8b;--indigo:#a5b4fc;--purple:#c084fc;--radius:18px;}
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
+body{min-height:100dvh;background-image:radial-gradient(620px 420px at 12% -6%,rgba(242,205,139,.10),transparent 62%),radial-gradient(720px 480px at 96% 0%,rgba(129,140,248,.09),transparent 62%);background-attachment:fixed;}
+a{color:var(--cyan);}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:18px 14px 92px;}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+.hero{padding:6px 2px 2px;}
+body.has-hero .hero{position:relative;overflow:hidden;margin-top:12px;padding:18px 16px;border-radius:var(--radius);border:1px solid var(--line);background-image:linear-gradient(180deg,rgba(6,10,20,.55),rgba(6,10,20,.86) 72%,rgba(6,10,20,.94)),url('./assets/hero-city.jpg');background-size:cover;background-position:center 26%;}
+body.has-hero .hero>*{position:relative;z-index:1;}
+@media (min-width:720px){body.has-hero .hero{padding:26px 22px;}}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:11.5px;line-height:1.5;color:var(--muted);letter-spacing:.02em;text-decoration:none;}
+.pill.mock{color:#f0abfc;border-color:rgba(192,132,252,.45);border-style:dashed;background:rgba(192,132,252,.08);}
+h1{margin:12px 0 8px;font-size:clamp(26px,7vw,38px);line-height:1.15;letter-spacing:-.02em;}
+h1 .grad{background:linear-gradient(92deg,#f2cd8b,#f6e7c3 46%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.lead{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75;}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;line-height:1.6;color:var(--faint);}
+.meta-row b{color:var(--muted);font-weight:600;}
+.guide{padding:14px 16px;margin-top:14px;}
+.guide h2{margin:0 0 8px;font-size:14px;letter-spacing:.01em;}
+.guide ul{margin:0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.85;}
+.guide li+li{margin-top:3px;}
+.guide b{color:var(--text);font-weight:600;}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:10px -2px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;appearance:none;cursor:pointer;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--muted);font:inherit;font-size:13px;line-height:1.4;white-space:nowrap;transition:color .15s,border-color .15s,background .15s;}
+.tab:hover{color:var(--text);}
+.tab[aria-selected="true"]{color:#201703;background:linear-gradient(92deg,#f2cd8b,#f0dfb4);border-color:transparent;font-weight:600;box-shadow:0 0 18px rgba(242,205,139,.28);}
+.tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+.panel{margin-top:6px;}
+.panel[hidden]{display:none;}
+.rank-head{padding:16px;}
+.rank-head h2{margin:0;font-size:20px;line-height:1.3;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.scenario-id{font-size:11px;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-weight:400;}
+.conf-line{margin:10px 0 0;font-size:14px;line-height:1.7;}
+.conf-note{margin:4px 0 0;font-size:12px;color:var(--faint);line-height:1.7;}
+.weights{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.chip{font-size:11px;line-height:1.5;color:var(--muted);padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);}
+.chip.zero{color:var(--faint);opacity:.75;}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;line-height:1.55;border:1px solid transparent;white-space:nowrap;vertical-align:baseline;}
+.conf-high{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35);}
+.conf-medium{color:#a5b4fc;background:rgba(129,140,248,.14);border-color:rgba(129,140,248,.38);}
+.conf-low{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.38);}
+.badge-mock{color:#f0abfc;background:rgba(192,132,252,.10);border-color:rgba(192,132,252,.45);border-style:dashed;}
+.badge-down{color:#fda4af;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.4);}
+details.tech{margin-top:10px;font-size:12px;color:var(--faint);}
+details.tech summary{cursor:pointer;color:var(--muted);font-size:12px;width:fit-content;}
+details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+.tech-grid{margin-top:8px;display:grid;gap:4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.65;word-break:break-all;}
+.tech-grid span{color:var(--faint);margin-right:6px;}
+.cards{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px;}
+.model-card{padding:14px 16px;}
+.card-top{display:flex;align-items:flex-start;gap:12px;}
+.rank-no{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#201703;background:linear-gradient(135deg,#f2cd8b,#f0dfb4);box-shadow:0 0 16px rgba(242,205,139,.25);}
+.rank-no.r2{background:linear-gradient(135deg,#a5b4fc,#c084fc);}
+.rank-no.r3{background:linear-gradient(135deg,#c084fc,#f0abfc);}
+.card-title{flex:1 1 auto;min-width:0;}
+.card-title h3{margin:0;font-size:17px;line-height:1.35;}
+.card-sub{margin:2px 0 0;font-size:12px;color:var(--faint);line-height:1.5;}
+.total{flex:0 0 auto;text-align:right;}
+.total b{display:block;font-size:24px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(92deg,#f2cd8b,#f6e7c3);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.total span{font-size:10.5px;color:var(--faint);letter-spacing:.04em;}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.dims{display:grid;gap:6px;margin-top:12px;}
+.dim{display:grid;grid-template-columns:48px 1fr minmax(92px,auto);align-items:center;gap:8px;}
+.dim-name{font-size:12px;color:var(--muted);white-space:nowrap;}
+.dim-track{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;}
+.dim-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#f2cd8b,#e9ddba 58%,#a5b4fc);opacity:.9;}
+.dim.zero .dim-fill{opacity:.22;}
+.dim-val{text-align:right;font-size:10.5px;color:var(--faint);line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.dim-val b{display:block;font-size:12.5px;color:var(--text);font-weight:600;}
+.pricing{margin:12px 0 0;padding-top:10px;border-top:1px dashed rgba(255,255,255,.09);font-size:12px;color:var(--muted);line-height:1.7;}
+.model-note{margin:6px 0 0;font-size:12px;color:#fcd34d;line-height:1.65;}
+.bench{margin:6px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.bench b{color:var(--muted);font-weight:600;}
+.sources{margin-top:9px;font-size:12px;}
+.sources-label{display:block;color:var(--faint);margin-bottom:4px;}
+.sources ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;}
+.sources li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;line-height:1.5;}
+.sources a{word-break:break-all;text-decoration:none;border-bottom:1px solid rgba(242,205,139,.3);}
+.muted{color:var(--faint);}
+.excluded{margin:10px 2px 0;font-size:12px;color:var(--faint);line-height:1.7;}
+.excluded b{color:var(--muted);}
+.excluded summary{cursor:pointer;color:var(--muted);}
+.excluded ul{margin:4px 0 0;padding-left:18px;}
+.footer{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;line-height:1.8;color:var(--faint);}
+.footer a{color:var(--muted);}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(6,10,20,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);}
+.topbar-inner{max-width:900px;margin:0 auto;padding:8px 14px;display:flex;flex-direction:column;gap:8px;}
+.topbar-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
+.brand-mini{font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--text);text-decoration:none;white-space:nowrap;}
+.brand-mini .grad{background:linear-gradient(92deg,#f2cd8b,#f6e7c3 46%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.ver{font-size:11px;line-height:1.5;padding:1px 7px;border-radius:999px;border:1px solid rgba(129,140,248,.4);color:#a5b4fc;background:rgba(129,140,248,.12);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.updated{margin-left:auto;font-size:11.5px;color:var(--faint);white-space:nowrap;}
+.updated time{color:var(--muted);font-variant-numeric:tabular-nums;}
+.search{flex:1 1 150px;min-width:0;display:block;}
+.search input{width:100%;height:34px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:13px;outline:none;}
+.search input::placeholder{color:var(--faint);}
+.search input:focus{border-color:rgba(242,205,139,.55);box-shadow:0 0 0 3px rgba(242,205,139,.12);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.seg{display:inline-flex;flex:0 0 auto;padding:2px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);}
+.seg-btn{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;line-height:1.4;padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+.seg-btn[aria-pressed="true"]{color:#201703;background:linear-gradient(92deg,#f2cd8b,#f0dfb4);font-weight:600;}
+.seg-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:1px;}
+.top-cards{display:grid;gap:10px;margin-top:14px;}
+.top-card{display:block;padding:13px 14px;text-decoration:none;color:inherit;transition:border-color .15s;}
+.top-card:hover{border-color:rgba(242,205,139,.4);}
+.top-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+.top-card-kicker{display:block;font-size:11px;line-height:1.5;color:var(--cyan);letter-spacing:.02em;font-weight:600;}
+.top-card-body{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:6px;}
+.top-card-info{min-width:0;}
+.top-card-name{display:block;font-size:18px;line-height:1.3;color:var(--text);}
+.top-card-sub{display:block;margin-top:2px;font-size:12px;color:var(--faint);line-height:1.5;}
+.top-card-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.top-card-score{flex:0 0 auto;text-align:right;}
+.top-card-score b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(92deg,#f2cd8b,#f6e7c3);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.top-card-score span{font-size:10.5px;color:var(--faint);}
+.top-card-link{display:inline-block;margin-top:9px;font-size:12px;color:var(--muted);}
+.top-card:hover .top-card-link{color:var(--cyan);}
+.rankings{scroll-margin-top:128px;}
+.model-card[hidden]{display:none;}
+.empty-filter{margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);color:var(--faint);font-size:12.5px;text-align:center;background:rgba(255,255,255,.02);}
+.empty-filter[hidden]{display:none;}
+.extras{margin-top:12px;display:grid;gap:10px;}
+.extra{padding:13px 14px;scroll-margin-top:128px;}
+.extra-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.extra-head h3{margin:0;font-size:14px;}
+.badge-todo{color:#c4b5fd;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4);border-style:dashed;}
+.extra-note{margin:6px 0 0;font-size:12px;color:var(--faint);line-height:1.7;}
+.extra-note code{color:var(--cyan);font-size:11.5px;}
+.extra-todo{margin:8px 0 0;font-size:11.5px;color:var(--muted);}
+.todo-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;}
+.todo-list li{font-size:11.5px;line-height:1.5;color:var(--muted);padding:3px 9px;border-radius:8px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);}
+.extra-link{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(242,205,139,.3);}
+.badge-ai{color:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4);}
+.gd-cats{margin-top:8px;display:grid;gap:10px;}
+.gd-cat h4{margin:0;font-size:12.5px;color:var(--cyan);letter-spacing:.02em;}
+.gd-desc{margin:2px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.gd-items{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;}
+.gd-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+.gd-title{display:block;font-size:12.5px;line-height:1.5;}
+.gd-models{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;}
+.gd-model{font-size:10.5px;line-height:1.5;padding:1px 7px;border-radius:999px;color:#a5b4fc;background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.3);}
+.gd-line{margin:5px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;}
+.gd-k{display:inline-block;margin-right:5px;font-size:10.5px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:0 4px;}
+.gd-cost{color:#fcd34d;}
+.gd-assume{margin-top:8px;font-size:11px;color:var(--faint);line-height:1.65;}
+.gd-assume summary{cursor:pointer;color:var(--muted);}
+.gd-assume ul{margin:5px 0 0;padding-left:16px;}
+.sg-line{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.sg-k{display:inline-block;margin-right:6px;font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.sg-list{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.75}
+.sg-list li+li{margin-top:3px}
+.sg-models{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cl-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;}
+.cl-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+.cl-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--faint);}
+.cl-type{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
+.cl-sum{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;}
+.cl-detail{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;}
+.anchor{display:block;height:0;scroll-margin-top:128px;}
+.about{margin-top:22px;padding:14px 16px;scroll-margin-top:128px;}
+.about h2{margin:0 0 6px;font-size:14px;}
+.about p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75;}
+.about .about-meta{margin-top:6px;color:var(--faint);font-size:11.5px;}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,10,20,.92);border-top:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom);}
+.bottom-nav-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);}
+.bottom-nav a{display:flex;align-items:center;justify-content:center;padding:12px 4px;font-size:12.5px;line-height:1.4;color:var(--muted);text-decoration:none;letter-spacing:.02em;}
+.bottom-nav a:hover{color:var(--text);}
+.bottom-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;}
+.g-sec{margin-top:16px;padding:16px;}
+.g-sec h2{margin:0 0 4px;font-size:17px;line-height:1.35;}
+.g-sec h3{margin:18px 0 8px;font-size:14px;line-height:1.4;}
+.g-note{margin:0;font-size:12px;color:var(--faint);line-height:1.7;}
+.g-sub{font-size:12px;color:var(--faint);font-weight:400;margin-left:6px;}
+.g-foot{margin:8px 0 0;font-size:11.5px;color:var(--faint);line-height:1.7;}
+.rec-grid{display:grid;gap:10px;margin-top:12px;}
+.rec-card{display:flex;flex-direction:column;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-decoration:none;color:inherit;transition:border-color .15s;}
+.rec-card:hover{border-color:rgba(242,205,139,.45);}
+.rec-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+.rec-kicker{font-size:11px;color:var(--cyan);font-weight:600;letter-spacing:.02em;}
+.rec-name{font-size:15px;line-height:1.4;}
+.rec-val{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.rec-link{margin-top:4px;font-size:12px;color:var(--faint);}
+.rec-card:hover .rec-link{color:var(--cyan);}
+.table-wrap{margin-top:10px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch;}
+.g-table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.5px;line-height:1.55;}
+.g-table th{text-align:left;font-size:11.5px;font-weight:600;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:rgba(255,255,255,.03);}
+.g-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;white-space:nowrap;}
+.g-table tbody tr:last-child td{border-bottom:0;}
+.g-table th.num,.g-table td.num{text-align:right;font-variant-numeric:tabular-nums;}
+.g-table td b{font-weight:600;}
+.g-table a{text-decoration:none;color:var(--text);}
+.g-table a:hover{color:var(--cyan);}
+.td-sub{display:block;font-size:11px;color:var(--faint);line-height:1.5;}
+.g-table td.wrap{white-space:normal;min-width:220px;}
+.lib-vendor{margin:16px 0 0;font-size:13.5px;}
+.lib-vendor .muted{font-weight:400;font-size:12px;margin-left:6px;}
+.lib-grid{display:grid;gap:10px;margin-top:8px;}
+.lib-card{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);scroll-margin-top:128px;}
+.lib-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.lib-head b{font-size:15px;line-height:1.4;}
+.lib-id{font-size:11px;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+.lib-sub{margin:4px 0 0;font-size:12px;color:var(--faint);line-height:1.6;}
+.lib-price{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;}
+.lib-dims{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.65;}
+.lib-note{margin:6px 0 0;font-size:11.5px;color:#fcd34d;line-height:1.6;}
+.bench{margin:6px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.bench b{color:var(--muted);font-weight:600;}
+.lib-src{margin:6px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;}
+.lib-src a{word-break:break-all;}
+.sc-grid{display:grid;gap:10px;margin-top:12px;}
+.sc-card{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+.sc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.sc-head h3{margin:0;font-size:14px;}
+.sc-head .extra-link{margin-top:0;}
+.sc-links{display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;}
+.sc-desc{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;}
+.sc-top{margin:8px 0 0;font-size:12px;color:var(--faint);line-height:1.6;}
+.sc-top b{color:var(--text);}
+@media (min-width:720px){.wrap{padding:26px 20px 100px;}.rank-head{padding:18px 20px;}.model-card{padding:16px 20px;}.top-cards{grid-template-columns:1fr 1fr;}.extras{grid-template-columns:1fr 1fr;}.strategy-block{grid-column:1/-1;}.rec-grid{grid-template-columns:1fr 1fr;}.lib-grid{grid-template-columns:1fr 1fr;}.sc-grid{grid-template-columns:1fr 1fr;}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
+.skip-link{position:absolute;left:8px;top:-44px;z-index:100;padding:8px 12px;border-radius:8px;background:#141009;color:#f2cd8b;font-size:12.5px;line-height:1.4;text-decoration:none;border:1px solid rgba(242,205,139,.5);}
+.skip-link:focus{top:8px;outline:2px solid var(--cyan);outline-offset:2px;}
+</style>
+</head>
+<body class="has-hero">
+<a class="skip-link" href="#top">跳到主要内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <a class="brand-mini" href="#top">大模型<span class="grad">使用指南</span></a>
+      <span class="ver" title="数据契约 rankings 0.4.0 · 算法 1.6.0">v0.4.0</span>
+      <span class="updated">最后成功更新：<time id="last-updated" datetime="2026-12-29T12:28:34+08:00">2026-12-29 12:28</time></span>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="top">
+
+<header class="hero">
+  <div class="eyebrow"><a class="pill" href="./main.html">← 返回板块导航</a><span class="pill">板块页</span></div>
+  <h1>场景与权重说明</h1>
+  <p class="lead">11 个场景的六维权重与榜首对照。</p>
+  <div class="meta-row"><span><b>数据更新</b> 2026-12-29 12:28</span></div>
+</header>
+<section class="g-sec glass" id="scenarios">
+  <h2>场景与权重说明<span class="g-sub">11 个场景</span></h2>
+  <p class="g-note">每个榜单按该场景的六维权重加权求和；权重显示为归一化后的百分比，未列出的维度沿用默认权重补齐。</p>
+  <div class="sc-grid">
+<article class="sc-card">
+  <div class="sc-head"><h3>综合 <span class="scenario-id">general</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#general">看榜 →</a><a class="extra-link" href="./index.html#sg-general">看场景攻略 →</a></span></div>
+  <p class="sc-desc">不针对特定用途的默认榜单，完全沿用默认权重。</p>
+  <div class="weights"><span class="chip">效果 60%</span><span class="chip">性价比 15%</span><span class="chip">速度 8%</span><span class="chip">稳定性 8%</span><span class="chip">生态 6%</span><span class="chip">隐私 3%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.3</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>编码 <span class="scenario-id">coding</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#coding">看榜 →</a><a class="extra-link" href="./index.html#sg-coding">看场景攻略 →</a></span></div>
+  <p class="sc-desc">写代码、改代码：效果优先，同时比综合榜更看重响应速度。</p>
+  <div class="weights"><span class="chip">效果 51.5%</span><span class="chip">性价比 13.5%</span><span class="chip">速度 18%</span><span class="chip">稳定性 8%</span><span class="chip">生态 6%</span><span class="chip">隐私 3%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.4</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>写作 <span class="scenario-id">writing</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#writing">看榜 →</a><a class="extra-link" href="./index.html#sg-writing">看场景攻略 →</a></span></div>
+  <p class="sc-desc">长文与文案写作：效果与稳定性优先。</p>
+  <div class="weights"><span class="chip">效果 59%</span><span class="chip">性价比 11%</span><span class="chip">速度 8%</span><span class="chip">稳定性 10%</span><span class="chip">生态 8%</span><span class="chip">隐私 4%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.5</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>图像 <span class="scenario-id">image</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#image">看榜 →</a><a class="extra-link" href="./index.html#sg-image">看场景攻略 →</a></span></div>
+  <p class="sc-desc">图像生成与理解：效果权重最高，其次是性价比。</p>
+  <div class="weights"><span class="chip">效果 64%</span><span class="chip">性价比 12%</span><span class="chip">速度 10%</span><span class="chip">稳定性 7%</span><span class="chip">生态 5%</span><span class="chip">隐私 2%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 85.0</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>视频 <span class="scenario-id">video</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#video">看榜 →</a><a class="extra-link" href="./index.html#sg-video">看场景攻略 →</a></span></div>
+  <p class="sc-desc">视频生成：效果与成本优先。</p>
+  <div class="weights"><span class="chip">效果 64%</span><span class="chip">性价比 14%</span><span class="chip">速度 9%</span><span class="chip">稳定性 6%</span><span class="chip">生态 4%</span><span class="chip">隐私 3%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.9</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>办公 <span class="scenario-id">office</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#office">看榜 →</a><a class="extra-link" href="./index.html#sg-office">看场景攻略 →</a></span></div>
+  <p class="sc-desc">日常办公：稳定性与生态（文档 / 插件 / 集成）更重要。</p>
+  <div class="weights"><span class="chip">效果 47.5%</span><span class="chip">性价比 12.5%</span><span class="chip">速度 10%</span><span class="chip">稳定性 15%</span><span class="chip">生态 12%</span><span class="chip">隐私 3%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 83.2</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>学习 <span class="scenario-id">study</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#study">看榜 →</a><a class="extra-link" href="./index.html#sg-study">看场景攻略 →</a></span></div>
+  <p class="sc-desc">学习答疑：效果、性价比与隐私并重。</p>
+  <div class="weights"><span class="chip">效果 55%</span><span class="chip">性价比 15%</span><span class="chip">速度 6%</span><span class="chip">稳定性 10%</span><span class="chip">生态 8%</span><span class="chip">隐私 6%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 83.8</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>搜索 <span class="scenario-id">search</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#search">看榜 →</a><a class="extra-link" href="./index.html#sg-search">看场景攻略 →</a></span></div>
+  <p class="sc-desc">搜索 / 检索问答：速度优先（只写了 3 个维度，其余按默认补齐后再归一化，具体权重见下方百分比）。</p>
+  <div class="weights"><span class="chip">效果 60%</span><span class="chip">性价比 16%</span><span class="chip">速度 10.4%</span><span class="chip">稳定性 6.4%</span><span class="chip">生态 4.8%</span><span class="chip">隐私 2.4%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.4</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>智能体 <span class="scenario-id">agent</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#agent">看榜 →</a><a class="extra-link" href="./index.html#sg-agent">看场景攻略 →</a></span></div>
+  <p class="sc-desc">Agent / 工具调用：效果、生态与稳定性优先。</p>
+  <div class="weights"><span class="chip">效果 54%</span><span class="chip">性价比 12%</span><span class="chip">速度 10%</span><span class="chip">稳定性 10%</span><span class="chip">生态 11%</span><span class="chip">隐私 3%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.0</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>多模态 <span class="scenario-id">multimodal</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#multimodal">看榜 →</a><a class="extra-link" href="./index.html#sg-multimodal">看场景攻略 →</a></span></div>
+  <p class="sc-desc">多模态理解：效果与生态优先。</p>
+  <div class="weights"><span class="chip">效果 58.5%</span><span class="chip">性价比 13.5%</span><span class="chip">速度 8%</span><span class="chip">稳定性 7%</span><span class="chip">生态 9%</span><span class="chip">隐私 4%</span></div>
+  <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.3</p>
+</article>
+<article class="sc-card">
+  <div class="sc-head"><h3>性价比 <span class="scenario-id">cost</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#cost">看榜 →</a><a class="extra-link" href="./index.html#sg-cost">看场景攻略 →</a></span></div>
+  <p class="sc-desc">只看性价比维度，不掺效果、速度等因素。</p>
+  <div class="weights"><span class="chip zero">效果 0%</span><span class="chip">性价比 100%</span><span class="chip zero">速度 0%</span><span class="chip zero">稳定性 0%</span><span class="chip zero">生态 0%</span><span class="chip zero">隐私 0%</span></div>
+  <p class="sc-top">当前榜首：<b>Qwen3.7 Flash</b> · 总分 92.5</p>
+</article></div>
+</section><footer class="footer">场景与权重说明 · 数据更新 2026-12-29 12:28（北京时间） · <a href="./main.html">← 板块导航</a></footer>
+</div>
+<nav class="bottom-nav" aria-label="页面导航"><div class="bottom-nav-inner"><a href="./main.html">主页</a><a href="./index.html#rankings">榜单</a><a href="./index.html#strategy">攻略</a><a href="./guide.html">指南</a><a href="./archive/">归档</a><a href="./index.html#about">关于</a></div></nav>
+
+</body>
+</html>

@@ -148,6 +148,13 @@
       "type": "模型",
       "summary": "新增站点导航主页 main.html",
       "detail": "主页 = 板块导航：11 张图标卡片（排行榜单 / 场景攻略 / 组合攻略 / 电商攻略 / 选型建议 / API 价格对比 / 订阅对比 / 模型库 / 场景与权重 / 归档快照 / 变更日志）+ 11 个场景直达 chips（点击切 index 对应 tab）。render_main_page() + MAIN_CSS（复用夜城主题变量），topbar 加 mode=main（不渲染搜索框与国家筛选——主页无搜索脚本），render_bottom_nav 加 main 模式（无高亮项）；index / guide Hero 与归档索引各加「板块导航 →」pill 入口；sitemap 加 main.html（0.9，6 条）；sw.js 预缓存加 ./main.html 并递增 CACHE_VERSION 到 v0.4.1-2026-12-29。Playwright 实测：11 卡链接全部存在、点击电商卡跳转 guide.html#ecommerce 成功、桌面/手机截图合格。rankings.json 零变化。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "板块页拆分：9 个独立板块页 + 全站返回导航",
+      "detail": "按用户反馈解决「点进去没有返回按钮、板块都挤在长页面里靠滚动找」：①新增 render_section_page() 与 9 个独立板块页 sg / combo / ecommerce / picks / price / subs / models / weights / changelog.html——一页只放一个板块，hero 首位放「← 返回板块导航」pill；guide 六板块抽成 render_guide_sections() 供整页与板块页共用（price / picks 页内 #model- 锚点改指 models.html）。②main.html 11 张卡片中 9 张改指独立页（榜单与归档不变）。③底部导航全模式首项加「主页」。④sg / combo 页顶部加场景跳转 pills（11 个），combo 各块标题带场景名。⑤sitemap 9→15 条 URL（板块页 0.6），sw.js 预缓存加 9 页并递增 CACHE_VERSION 到 v0.4.2-2026-12-29。Playwright 实测：main 点电商卡 → ecommerce.html → 返回导航 → main 全链路通，combo 11 块 11 chips，移动端 390px 截图合格。rankings.json 零变化。"
     }
   ]
 }

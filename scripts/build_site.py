@@ -525,16 +525,16 @@ def render_main_page(*, base: str, rankings_doc: dict, models_doc: dict, guides_
     }
     cards = [
         ("rank", "排行榜单", f"{scenario_n} 条场景榜 · 每周一更新", "./index.html#rankings"),
-        ("sg", "场景攻略", f"{sg_n} 个场景怎么整体选模型", "./index.html#sg-general"),
-        ("combo", "组合攻略", f"{guides_items} 条多模型编排 · 7 类模式", "./index.html#strategy"),
-        ("ecom", "电商攻略", f"{ecom_n} 条模块分工 · 素材 / 选品 / 获客", "./guide.html#ecommerce"),
-        ("picks", "选型建议", "8 张自动计算的推荐卡", "./guide.html#picks"),
-        ("price", "API 价格对比", f"{len(models)} 个模型 · 折算人民币", "./guide.html#price-table"),
-        ("subs", "订阅对比", f"{subs_n} 个套餐 · 月付标准价", "./guide.html#subscriptions"),
-        ("lib", "模型库", f"{len(models)} 个模型档案与评分", "./guide.html#models"),
-        ("weights", "场景与权重", f"{scenario_n} 个场景的六维权重", "./guide.html#scenarios"),
+        ("sg", "场景攻略", f"{sg_n} 个场景怎么整体选模型", "./sg.html"),
+        ("combo", "组合攻略", f"{guides_items} 条多模型编排 · 7 类模式", "./combo.html"),
+        ("ecom", "电商攻略", f"{ecom_n} 条模块分工 · 素材 / 选品 / 获客", "./ecommerce.html"),
+        ("picks", "选型建议", "8 张自动计算的推荐卡", "./picks.html"),
+        ("price", "API 价格对比", f"{len(models)} 个模型 · 折算人民币", "./price.html"),
+        ("subs", "订阅对比", f"{subs_n} 个套餐 · 月付标准价", "./subs.html"),
+        ("lib", "模型库", f"{len(models)} 个模型档案与评分", "./models.html"),
+        ("weights", "场景与权重", f"{scenario_n} 个场景的六维权重", "./weights.html"),
         ("archive", "归档快照", f"{archive_n} 份历史版本", "./archive/"),
-        ("cl", "变更日志", f"{cl_n} 条数据与口径变更", "./index.html#about"),
+        ("cl", "变更日志", f"{cl_n} 条数据与口径变更", "./changelog.html"),
     ]
     icon["cl"] = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5V4Zm3 6h8M8 14h8M8 17h5"/></svg>'
     cards_html = "".join(
@@ -592,8 +592,9 @@ def render_main_page(*, base: str, rankings_doc: dict, models_doc: dict, guides_
 
 
 def render_bottom_nav(base: str, mode: str) -> str:
-    """底部固定导航（榜单 / 攻略 / 指南 / 归档 / 关于）。指南是指向 guide.html 的独立页；main 模式无高亮项。"""
+    """底部固定导航。首项恒为「主页」（main.html），保证任何页面一键返回导航。"""
     items_common = [
+        (f"{base}main.html", "主页", ""),
         (f"{base}index.html#rankings", "榜单", ""),
         (f"{base}index.html#strategy", "攻略", ""),
         (f"{base}guide.html", "指南", ""),
@@ -606,6 +607,7 @@ def render_bottom_nav(base: str, mode: str) -> str:
         items = items_common
     else:
         items = [
+            (f"{base}main.html", "主页", ""),
             ("#rankings", "榜单", ' data-nav="rankings"'),
             ("#strategy", "攻略", ' data-nav="strategy"'),
             (f"{base}guide.html", "指南", ""),
@@ -1502,30 +1504,16 @@ def render_guide_topbar(*, rankings_doc: dict, now: datetime) -> str:
 </header>"""
 
 
-def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, now: datetime, guides_doc: dict | None = None) -> str:
+def render_guide_sections(*, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, guides_doc: dict) -> dict[str, str]:
+    """渲染 guide.html 的六个板块（picks / price / subs / library / ecommerce / scenes），供整页与独立板块页共用。"""
     models = models_doc.get("models") or []
     rankings = rankings_doc.get("rankings") or []
     model_by_id = {m["id"]: m for m in models}
-    now_short = now.strftime("%Y-%m-%d %H:%M")
     subs = (subscriptions_doc or {}).get("subscriptions") or []
     subs_vendors = sorted({s.get("vendor") for s in subs if s.get("vendor")})
     subs_updated = str((subscriptions_doc or {}).get("updated_at") or "")[:10] or "—"
     general = next((r for r in rankings if r.get("scenario") == "general"), None)
     ranked_ids = set((general or {}).get("scores") or {})
-
-    hero = f"""
-<header class="hero">
-  <div class="eyebrow"><span class="pill">使用指南</span><a class="pill" href="./index.html">← 排行榜单</a><a class="pill" href="./main.html">板块导航 →</a></div>
-  <h1>大模型<span class="grad">选型指南</span></h1>
-  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；包月订阅套餐（ChatGPT / Claude / Coding Plan 等）单列「订阅对比」，为人工按官方页核对。六维分中 cost 由 API 价格公式派生（price_index），effect 有 LMArena 时用对齐后的 LMArena 分、缺 LMArena 有 AA 时用对齐后的 AA 分（合计 28/37）、其余四维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
-  <div class="meta-row">
-    <span><b>模型</b> {len(models)}</span>
-    <span><b>榜单</b> {len(rankings)}</span>
-    <span><b>订阅套餐</b> {len(subs)}</span>
-    <span><b>数据更新</b> {esc(now_short)}</span>
-    <span><b>固定汇率</b> 1 USD = {FX_USD_CNY:g} CNY</span>
-  </div>
-</header>"""
 
     picks = f"""
 <section class="g-sec glass" id="picks">
@@ -1541,13 +1529,13 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
   <h2>API 价格对比<span class="g-sub">每百万 tokens · 按折算后输入价升序</span></h2>
   <p class="g-note">原始价来自各厂商官方定价页；USD 按固定汇率 1 USD = {FX_USD_CNY:g} CNY 折算（写死在 build_site.py，不随行情更新），仅用于横向对比，实际结算以官方为准。</p>
   {render_price_table(models)}
-  <p class="g-foot">输出÷输入 = 输出价 ÷ 输入价，越接近 1 说明输出越便宜；点击模型名跳到下方模型库对应条目。</p>
+  <p class="g-foot">输出÷输入 = 输出价 ÷ 输入价，越接近 1 说明输出越便宜；点击模型名跳到模型库对应条目。</p>
 </section>"""
 
     subs_html = f"""
 <section class="g-sec glass" id="subscriptions">
   <h2>订阅对比<span class="g-sub">{len(subs_vendors)} 家厂商 · {len(subs)} 个套餐 · 月付标准价</span></h2>
-  <p class="g-note">厂商面向个人用户的包月订阅（对话 / 编程 / 办公套餐），与上方按量计费的 API 是两套体系：额度单位各不相同（Credits / 积分 / AFP / 用量窗口），不能换算成 token，也不参与排名。价格取官网月付标准价（人工核对，非自动抓取），促销价与年付折扣写在备注里；官方未列明固定额度的写「—」；USD 按固定汇率 1 USD = {FX_USD_CNY:g} CNY 折算，仅作横向参考，实际以官方结算页为准。</p>
+  <p class="g-note">厂商面向个人用户的包月订阅（对话 / 编程 / 办公套餐），与按量计费的 API 是两套体系：额度单位各不相同（Credits / 积分 / AFP / 用量窗口），不能换算成 token，也不参与排名。价格取官网月付标准价（人工核对，非自动抓取），促销价与年付折扣写在备注里；官方未列明固定额度的写「—」；USD 按固定汇率 1 USD = {FX_USD_CNY:g} CNY 折算，仅作横向参考，实际以官方结算页为准。</p>
   {render_subscription_table(subs)}
   <p class="g-foot">订阅价核对更新于 {esc(subs_updated)}；每条附官方定价页链接与核对时间；未核实项标 pending。</p>
 </section>"""
@@ -1570,11 +1558,35 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
   <div class="sc-grid">{render_scenario_cards(rankings, scenarios, model_by_id)}</div>
 </section>"""
 
+    return {"picks": picks, "price": price, "subs": subs_html, "library": library, "ecommerce": ecommerce_html, "scenes": scenes}
+
+
+def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, now: datetime, guides_doc: dict | None = None) -> str:
+    models = models_doc.get("models") or []
+    rankings = rankings_doc.get("rankings") or []
+    now_short = now.strftime("%Y-%m-%d %H:%M")
+    subs = (subscriptions_doc or {}).get("subscriptions") or []
+    secs = render_guide_sections(models_doc=models_doc, rankings_doc=rankings_doc, scenarios=scenarios, subscriptions_doc=subscriptions_doc, guides_doc=guides_doc or {"guides": []})
+
+    hero = f"""
+<header class="hero">
+  <div class="eyebrow"><span class="pill">使用指南</span><a class="pill" href="./index.html">← 排行榜单</a><a class="pill" href="./main.html">板块导航 →</a></div>
+  <h1>大模型<span class="grad">选型指南</span></h1>
+  <p class="lead">先看选型建议，再比价格，最后对照模型库与场景权重自己判断。价格与上下文由官方定价页自动抓取（每周一更新）；包月订阅套餐（ChatGPT / Claude / Coding Plan 等）单列「订阅对比」，为人工按官方页核对。六维分中 cost 由 API 价格公式派生（price_index），effect 有 LMArena 时用对齐后的 LMArena 分、缺 LMArena 有 AA 时用对齐后的 AA 分（合计 28/37）、其余四维为人工初评（未接实测基准）；建议由数据自动生成，不构成购买建议。</p>
+  <div class="meta-row">
+    <span><b>模型</b> {len(models)}</span>
+    <span><b>榜单</b> {len(rankings)}</span>
+    <span><b>订阅套餐</b> {len(subs)}</span>
+    <span><b>数据更新</b> {esc(now_short)}</span>
+    <span><b>固定汇率</b> 1 USD = {FX_USD_CNY:g} CNY</span>
+  </div>
+</header>"""
+
     footer = (
         f'<footer class="footer">使用指南 · 数据更新 {esc(now_short)}（北京时间） · '
         '<a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>'
     )
-    return "\n".join([hero, picks, price, subs_html, library, ecommerce_html, scenes, footer])
+    return "\n".join([hero, secs["picks"], secs["price"], secs["subs"], secs["library"], secs["ecommerce"], secs["scenes"], footer])
 
 
 def render_seo_head(*, canonical: str, og_type: str, title: str, desc: str) -> str:
@@ -1614,6 +1626,43 @@ def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenar
         topbar=render_guide_topbar(rankings_doc=rankings_doc, now=now),
         body=render_guide_body(models_doc=models_doc, rankings_doc=rankings_doc, scenarios=scenarios, subscriptions_doc=subscriptions_doc, now=now, guides_doc=guides_doc),
         bottom_nav=render_bottom_nav(base, "guide"),
+        script="",
+    )
+
+
+def render_section_page(*, base: str, filename: str, title: str, lead: str, body_html: str, now: datetime, rankings_doc: dict) -> str:
+    """独立板块页：一页只放一个板块，hero 首位放「← 返回板块导航」。供 main.html 卡片直达。"""
+    now_short = now.strftime("%Y-%m-%d %H:%M")
+    meta_desc = lead[:150]
+    hero = f"""
+<header class="hero">
+  <div class="eyebrow"><a class="pill" href="{base}main.html">← 返回板块导航</a><span class="pill">板块页</span></div>
+  <h1>{esc(title)}</h1>
+  <p class="lead">{esc(lead)}</p>
+  <div class="meta-row"><span><b>数据更新</b> {esc(now_short)}</span></div>
+</header>"""
+    footer = f'<footer class="footer">{esc(title)} · 数据更新 {esc(now_short)}（北京时间） · <a href="{base}main.html">← 板块导航</a></footer>'
+    hero_css = (
+        "body.has-hero .hero{position:relative;overflow:hidden;margin-top:12px;padding:18px 16px;border-radius:var(--radius);border:1px solid var(--line);"
+        f"background-image:linear-gradient(180deg,rgba(6,10,20,.55),rgba(6,10,20,.86) 72%,rgba(6,10,20,.94)),url('{base}assets/hero-city.jpg');"
+        "background-size:cover;background-position:center 26%;}\n"
+        "body.has-hero .hero>*{position:relative;z-index:1;}\n"
+        "@media (min-width:720px){body.has-hero .hero{padding:26px 22px;}}"
+    )
+    return PAGE_TEMPLATE.substitute(
+        title=esc(f"{title} · 大模型使用指南"),
+        meta_desc=esc(meta_desc),
+        seo=render_seo_head(canonical=SITE_URL + filename, og_type="website", title=f"{title} · 大模型使用指南", desc=meta_desc),
+        head_links=(
+            f'<link rel="manifest" href="{base}manifest.json">\n'
+            f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
+            f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png">'
+        ),
+        body_cls="has-hero",
+        css=PAGE_CSS.replace("$hero_css", hero_css),
+        topbar=render_topbar(mode="main", rankings_doc=rankings_doc, now=now),
+        body=hero + body_html + footer,
+        bottom_nav=render_bottom_nav(base, "main"),
         script="",
     )
 
@@ -1916,6 +1965,7 @@ def write_sitemap(today: str) -> tuple[Path, int]:
         (SITE_URL, today, "1.0"),
         (SITE_URL + "main.html", today, "0.9"),
         (SITE_URL + "guide.html", today, "0.8"),
+    ] + [(SITE_URL + f, today, "0.6") for f in ("sg.html", "combo.html", "ecommerce.html", "picks.html", "price.html", "subs.html", "models.html", "weights.html", "changelog.html")] + [
         (SITE_URL + "archive/", today, "0.5"),
     ]
     urls += [(f"{SITE_URL}archive/{d}.html", d, "0.4") for d in dates]
@@ -2089,6 +2139,53 @@ def main() -> int:
     )
     MAIN_FILE.write_text(main_html, encoding="utf-8", newline="\n")
     print("[build] main.html 已生成：站点板块导航（11 张板块卡 + 11 个场景直达 chips）")
+
+    # 9 个独立板块页：一页一个板块，main.html 卡片直达；hero 首位带「← 返回板块导航」
+    model_by_id = {m["id"]: m for m in models}
+    scen_order = [r["scenario"] for r in rankings_doc["rankings"] if r.get("scenario")]
+    scen_name = {r["scenario"]: (r.get("name") or r["scenario"]) for r in rankings_doc["rankings"]}
+    secs = render_guide_sections(models_doc=document, rankings_doc=rankings_doc, scenarios=scenarios_doc.get("scenarios") or [], subscriptions_doc=subscriptions_doc, guides_doc=guides_doc)
+
+    def jump_chips(pairs: list[tuple[str, str]]) -> str:
+        return '<div class="eyebrow" aria-label="本页板块跳转">' + "".join(f'<a class="pill" href="#{esc(a)}">{esc(b)}</a>' for a, b in pairs) + "</div>"
+
+    sg_blocks = "".join(
+        render_scenario_guide_block(sid, scenario_guides_doc, model_by_id, f'<span class="anchor" id="sg-{esc(sid)}"></span>')
+        for sid in scen_order
+    )
+    combo_blocks = "".join(
+        render_strategy_block(guides_doc, sid, model_by_id, f'<span class="anchor" id="combo-{esc(sid)}"></span>', title=f"组合攻略 · {scen_name[sid]}")
+        for sid in scen_order
+        if sid != "ecommerce"
+    )
+    assert secs["ecommerce"], "guides.json 缺 ecommerce 板块，无法生成 ecommerce.html"
+    section_pages = [
+        ("sg.html", "场景攻略", f"{len(scenario_guides_doc.get('guides') or [])} 个场景的整体选型打法：适合任务、怎么选、推荐流程与常见坑。",
+         jump_chips([(f"sg-{s}", scen_name[s]) for s in scen_order]) + f'<div class="extras">{sg_blocks}</div>'),
+        ("combo.html", "组合攻略", "11 个场景的多模型编排攻略（7 类模式：路由分发 / 串联精修 / 并行投票 / 评审模型 / 失败降级 / 成本控制 / 上下文压缩）。",
+         jump_chips([(f"combo-{s}", scen_name[s]) for s in scen_order if s != "ecommerce"]) + f'<div class="extras">{combo_blocks}</div>'),
+        ("ecommerce.html", "电商组合攻略", "电商业务模块分工：素材理解 / 获客客服 / 选品数据 / 出图链 / 出视频链 / 商品文案 / 合规 / 预算，每步写明调用哪个模型、跑完输出什么。",
+         secs["ecommerce"]),
+        ("picks.html", "选型建议", "由当前上榜模型的六维评分与官方价格自动计算的推荐卡与分场景榜首。",
+         secs["picks"].replace('href="#model-', 'href="./models.html#model-')),
+        ("price.html", "API 价格对比", f"{len(models)} 个模型的 API 价格对比（每百万 tokens，USD 折算人民币）。",
+         secs["price"].replace('href="#model-', 'href="./models.html#model-')),
+        ("subs.html", "订阅对比", "厂商面向个人用户的包月订阅套餐对比（月付标准价，人工核对）。",
+         secs["subs"]),
+        ("models.html", "模型库", f"{len(models)} 个模型的档案：类型 / 上下文 / 价格 / 六维评分 / 备注 / 来源。",
+         secs["library"]),
+        ("weights.html", "场景与权重说明", f"{len(scen_order)} 个场景的六维权重与榜首对照。",
+         secs["scenes"]),
+        ("changelog.html", "变更日志", "数据与口径的全部变更记录。",
+         f'<div class="extras">{render_changelog_block(changelog_doc)}</div>'),
+    ]
+    for fname, stitle, lead, body_html in section_pages:
+        (ROOT / fname).write_text(
+            render_section_page(base="./", filename=fname, title=stitle, lead=lead, body_html=body_html, now=now, rankings_doc=rankings_doc),
+            encoding="utf-8",
+            newline="\n",
+        )
+    print(f"[build] 板块页已生成：{' / '.join(f for f, *_ in section_pages)}")
 
     excluded_count = count_excluded(rankings_doc["rankings"])
     ranked_count = len(models) - excluded_count

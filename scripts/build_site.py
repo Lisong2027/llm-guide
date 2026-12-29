@@ -1056,8 +1056,10 @@ def render_strategy_block(guides_doc: dict, scenario: str, model_by_id: dict, an
 
 
 def render_changelog_block(changelog_doc: dict) -> str:
-    """读 changelog.json 渲染变更日志（date 倒序，同日保持文件顺序）。"""
-    entries = sorted(changelog_doc.get("entries") or [], key=lambda e: e.get("date") or "", reverse=True)
+    """读 changelog.json 渲染变更日志（date 倒序，同日新在前）。"""
+    indexed = list(enumerate(changelog_doc.get("entries") or []))
+    indexed.sort(key=lambda t: (t[1].get("date") or "", t[0]), reverse=True)
+    entries = [e for _, e in indexed]
     items = "".join(
         f'<li class="cl-item"><div class="cl-head"><span class="cl-date">{esc(e.get("date"))}</span>'
         f'<span class="cl-type">{esc(e.get("type"))}</span>'

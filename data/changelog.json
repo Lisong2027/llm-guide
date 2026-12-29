@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-29T23:10:00+08:00",
+  "updated_at": "2026-12-29T23:20:00+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -197,6 +197,13 @@
       "type": "模型",
       "summary": "图标文件改名 v2（?v=26 查询参数被浏览器缓存忽略）",
       "detail": "华为浏览器加到桌面的快捷方式仍显示旧图标（弹窗预览已是新图，添加后桌面回旧图）：改为物理文件名——icons/icon-v2.svg、icon-192-v2.png、icon-512-v2.png、icon-maskable-512-v2.png、apple-touch-icon-v2.png、favicon-v2.ico，去掉 ?v=26；全站 head / manifest.json / og:image / sw.js 预缓存同步改指；favicon.ico 保留作兜底。sw.js CACHE_VERSION 递增 v0.4.8-2026-12-29。rankings.json 零变化。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "变更日志同日条目改为新在前（修最新更新看不到）",
+      "detail": "render_changelog_block 原为 sorted(date, reverse=True)：同一天内保持文件顺序（旧在前），当天新增条目被压到 28 条末尾，changelog 页与各场景面板变更日志首屏看不到最新更新。改为按 (date, 原始序号) 倒序，同日最新条目排最前。sw.js CACHE_VERSION 递增 v0.4.9-2026-12-29。rankings.json 零变化。"
     }
   ]
 }

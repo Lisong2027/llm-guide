@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-29T22:50:00+08:00",
+  "updated_at": "2026-12-29T23:10:00+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -190,6 +190,13 @@
       "type": "模型",
       "summary": "图标 URL 加 ?v=26 版本参数，强制刷新桌面图标缓存",
       "detail": "华为手机桌面/浏览器快捷方式长期显示旧版图标（白底三柱无字）：图标 URL 自建站后从未变过，浏览器与系统快捷方式按 URL 强缓存。全站 head 的 icon.svg / favicon.ico / apple-touch-icon、manifest.json icons[].src、sw.js 预缓存清单统一加 ?v=26；sw.js CACHE_VERSION 递增 v0.4.7-2026-12-29。rankings.json 零变化。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "图标文件改名 v2（?v=26 查询参数被浏览器缓存忽略）",
+      "detail": "华为浏览器加到桌面的快捷方式仍显示旧图标（弹窗预览已是新图，添加后桌面回旧图）：改为物理文件名——icons/icon-v2.svg、icon-192-v2.png、icon-512-v2.png、icon-maskable-512-v2.png、apple-touch-icon-v2.png、favicon-v2.ico，去掉 ?v=26；全站 head / manifest.json / og:image / sw.js 预缓存同步改指；favicon.ico 保留作兜底。sw.js CACHE_VERSION 递增 v0.4.8-2026-12-29。rankings.json 零变化。"
     }
   ]
 }

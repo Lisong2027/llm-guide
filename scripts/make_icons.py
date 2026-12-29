@@ -1,15 +1,16 @@
 """生成站点图标（黑金「模型指南」：三根上升金柱 + 顶部星芒 + 下方「模型指南」四字；三套 SVG 同一构图，图文整体收在 maskable 80% 安全圆内）。
 
 产出：
-  icons/icon.svg              rounded 512 矢量（浏览器 favicon，带字）
-  icons/icon-512.png          rounded 512（manifest any / og:image，带字）
-  icons/icon-192.png          rounded 192（manifest any，带字）
-  icons/icon-maskable-512.png 全出血 512（manifest maskable，Android 圆形/圆角方形裁切不切字）
-  icons/apple-touch-icon.png  全出血 180 RGB（iOS 主屏，带字）
+  icons/icon-v2.svg              rounded 512 矢量（浏览器 favicon，带字）
+  icons/icon-512-v2.png          rounded 512（manifest any / og:image，带字）
+  icons/icon-192-v2.png          rounded 192（manifest any，带字）
+  icons/icon-maskable-512-v2.png 全出血 512（manifest maskable，Android 圆形/圆角方形裁切不切字）
+  icons/apple-touch-icon-v2.png  全出血 180 RGB（iOS 主屏，带字）
   favicon.ico                 16/32/48/64/128/256（Windows 快捷方式 / 旧浏览器，带字）
 
 用法：python scripts/make_icons.py（需 playwright + 本机 Chrome + Pillow）
 """
+import shutil
 from pathlib import Path
 
 from PIL import Image
@@ -106,19 +107,20 @@ def render(svg: str, size: int, out: Path, transparent: bool) -> None:
 
 
 def main() -> None:
-    (ICONS / "icon.svg").write_text(SVG_ROUNDED, encoding="utf-8", newline="\n")
-    render(SVG_ROUNDED, 512, ICONS / "icon-512.png", transparent=True)
-    render(SVG_ROUNDED, 192, ICONS / "icon-192.png", transparent=True)
-    render(SVG_BLEED, 512, ICONS / "icon-maskable-512.png", transparent=False)
-    render(SVG_BLEED, 180, ICONS / "apple-touch-icon.png", transparent=False)
-    Image.open(ICONS / "apple-touch-icon.png").convert("RGB").save(ICONS / "apple-touch-icon.png", optimize=True)
+    (ICONS / "icon-v2.svg").write_text(SVG_ROUNDED, encoding="utf-8", newline="\n")
+    render(SVG_ROUNDED, 512, ICONS / "icon-512-v2.png", transparent=True)
+    render(SVG_ROUNDED, 192, ICONS / "icon-192-v2.png", transparent=True)
+    render(SVG_BLEED, 512, ICONS / "icon-maskable-512-v2.png", transparent=False)
+    render(SVG_BLEED, 180, ICONS / "apple-touch-icon-v2.png", transparent=False)
+    Image.open(ICONS / "apple-touch-icon-v2.png").convert("RGB").save(ICONS / "apple-touch-icon-v2.png", optimize=True)
     tmp = ROOT / ".workbuddy" / "tmp" / "icon-256.png"
     tmp.parent.mkdir(parents=True, exist_ok=True)
     render(SVG_BLEED, 256, tmp, transparent=False)
     Image.open(tmp).convert("RGBA").save(
         ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
     )
-    for f in ("icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"):
+    shutil.copyfile(ROOT / "favicon.ico", ROOT / "favicon-v2.ico")
+    for f in ("icon-v2.svg", "icon-192-v2.png", "icon-512-v2.png", "icon-maskable-512-v2.png", "apple-touch-icon-v2.png"):
         print(f"[icon] icons/{f}  {(ICONS / f).stat().st_size} B")
     print(f"[icon] favicon.ico  {(ROOT / 'favicon.ico').stat().st_size} B")
 

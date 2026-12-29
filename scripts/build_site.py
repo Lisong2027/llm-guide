@@ -56,7 +56,7 @@ ARCHIVE_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # 站点绝对 URL（由 git remote 推断：https://github.com/Lisong2027/llm-guide.git），带尾斜杠。
 # 只用于 canonical / og:url / og:image / sitemap / robots；页面内资源引用仍是相对路径。
 SITE_URL = "https://lisong2027.github.io/llm-guide/"
-OG_IMAGE_URL = SITE_URL + "icons/icon-512.png"
+OG_IMAGE_URL = SITE_URL + "icons/icon-512-v2.png"
 SITEMAP_FILE = ROOT / "sitemap.xml"
 ROBOTS_FILE = ROOT / "robots.txt"
 
@@ -595,9 +595,9 @@ def render_main_page(*, base: str, rankings_doc: dict, models_doc: dict, guides_
         seo=render_seo_head(canonical=SITE_URL + "main.html", og_type="website", title="站点导航 · 大模型使用指南", desc=meta_desc),
         head_links=(
             f'<link rel="manifest" href="{base}manifest.json">\n'
-            f'<link rel="icon" href="{base}icons/icon.svg?v=26" type="image/svg+xml">\n'
-            f'<link rel="icon" href="{base}favicon.ico?v=26" sizes="any">\n'
-            f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png?v=26">'
+            f'<link rel="icon" href="{base}icons/icon-v2.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{base}favicon-v2.ico" sizes="any">\n'
+            f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon-v2.png">'
         ),
         body_cls="",
         css=PAGE_CSS.replace("$hero_css", "") + MAIN_CSS,
@@ -1666,9 +1666,9 @@ def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenar
     meta_desc = "大模型使用指南：选型建议、API 价格对比（按固定汇率折算人民币）、订阅套餐对比、模型库与场景权重说明。"
     head_links = (
         f'<link rel="manifest" href="{base}manifest.json">\n'
-        f'<link rel="icon" href="{base}icons/icon.svg?v=26" type="image/svg+xml">\n'
-            f'<link rel="icon" href="{base}favicon.ico?v=26" sizes="any">\n'
-        f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png?v=26">'
+        f'<link rel="icon" href="{base}icons/icon-v2.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{base}favicon-v2.ico" sizes="any">\n'
+        f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon-v2.png">'
     )
     return PAGE_TEMPLATE.substitute(
         title=esc(title),
@@ -1709,9 +1709,9 @@ def render_section_page(*, base: str, filename: str, title: str, lead: str, body
         seo=render_seo_head(canonical=SITE_URL + filename, og_type="website", title=f"{title} · 大模型使用指南", desc=meta_desc),
         head_links=(
             f'<link rel="manifest" href="{base}manifest.json">\n'
-            f'<link rel="icon" href="{base}icons/icon.svg?v=26" type="image/svg+xml">\n'
-            f'<link rel="icon" href="{base}favicon.ico?v=26" sizes="any">\n'
-            f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png?v=26">'
+            f'<link rel="icon" href="{base}icons/icon-v2.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{base}favicon-v2.ico" sizes="any">\n'
+            f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon-v2.png">'
         ),
         body_cls="has-hero",
         css=PAGE_CSS.replace("$hero_css", hero_css),
@@ -1880,9 +1880,9 @@ def render_page(
         canonical, og_type = SITE_URL, "website"
     head_links = (
         f'<link rel="manifest" href="{base}manifest.json">\n'
-        f'<link rel="icon" href="{base}icons/icon.svg?v=26" type="image/svg+xml">\n'
-            f'<link rel="icon" href="{base}favicon.ico?v=26" sizes="any">\n'
-        f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png?v=26">'
+        f'<link rel="icon" href="{base}icons/icon-v2.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{base}favicon-v2.ico" sizes="any">\n'
+        f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon-v2.png">'
     )
     scripts = [f"<script>\n{TABS_JS}\n</script>", FMT_JS_HTML]
     if mode == "index":
@@ -1963,9 +1963,9 @@ ARCHIVE_INDEX_TEMPLATE = Template("""<!DOCTYPE html>
 <meta name="theme-color" content="#0a0a0d">
 $seo
 <link rel="manifest" href="../manifest.json">
-<link rel="icon" href="../icons/icon.svg?v=26" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico?v=26" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png?v=26">
+<link rel="icon" href="../icons/icon-v2.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-v2.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-v2.png">
 <style>
 $css
 </style>

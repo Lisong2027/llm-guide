@@ -1,7 +1,7 @@
 // Service Worker：预缓存壳资源 + 版本化清理；HTML 网络优先（回退缓存），静态资源缓存优先。
 // 改 index/guide/manifest/图标 或发布新版时，递增 CACHE_VERSION（旧缓存会在 activate 时清掉）。
 var CACHE_PREFIX = "llm-guide-";
-var CACHE_VERSION = "v0.4.7-2026-12-29";
+var CACHE_VERSION = "v0.4.8-2026-12-29";
 var CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 // 预缓存清单：archive/ 归档快照不预缓存（按需走网络）。
@@ -20,12 +20,12 @@ var PRECACHE = [
   "./index.html",
   "./guide.html",
   "./manifest.json",
-  "./icons/icon.svg?v=26",
-  "./icons/icon-192.png?v=26",
-  "./icons/icon-512.png?v=26",
-  "./icons/icon-maskable-512.png?v=26",
-  "./favicon.ico?v=26",
-  "./icons/apple-touch-icon.png?v=26",
+  "./icons/icon-v2.svg",
+  "./icons/icon-192-v2.png",
+  "./icons/icon-512-v2.png",
+  "./icons/icon-maskable-512-v2.png",
+  "./favicon-v2.ico",
+  "./icons/apple-touch-icon-v2.png",
   "./assets/hero-city.jpg"
 ];
 

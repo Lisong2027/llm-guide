@@ -1,10 +1,10 @@
-"""生成站点图标（黑金「模型指南」：三根上升金柱 + 顶部星芒 + 底部「模型指南」四字）。
+"""生成站点图标（黑金「模型指南」：三根上升金柱 + 顶部星芒 + 下方「模型指南」四字；三套 SVG 同一构图，图文整体收在 maskable 80% 安全圆内）。
 
 产出：
   icons/icon.svg              rounded 512 矢量（浏览器 favicon，带字）
   icons/icon-512.png          rounded 512（manifest any / og:image，带字）
   icons/icon-192.png          rounded 192（manifest any，带字）
-  icons/icon-maskable-512.png 全出血 512 纯图形（manifest maskable，Android 会裁剪，不放字）
+  icons/icon-maskable-512.png 全出血 512（manifest maskable，Android 圆形/圆角方形裁切不切字）
   icons/apple-touch-icon.png  全出血 180 RGB（iOS 主屏，带字）
   favicon.ico                 16/32/48/64/128/256（Windows 快捷方式 / 旧浏览器，带字）
 
@@ -64,7 +64,7 @@ ART = """  <rect x="144" y="332" width="56" height="108" rx="28" fill="url(#b1)"
   <path d="M340 122 Q345 145 368 150 Q345 155 340 178 Q335 155 312 150 Q335 145 340 122 Z" fill="#fff3c9"/>
   <rect x="132" y="454" width="248" height="10" rx="5" fill="url(#base)"/>"""
 
-TEXT = """  <text x="258" y="460" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="84" font-weight="900" letter-spacing="8" fill="url(#txt)" stroke="#f5c451" stroke-width="1.2" paint-order="stroke">模型指南</text>"""
+TEXT = """  <text x="259" y="371" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="76" font-weight="900" letter-spacing="6" fill="url(#txt)" stroke="#f5c451" stroke-width="1.2" paint-order="stroke">模型指南</text>"""
 
 BG_ROUNDED = """  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <rect width="512" height="512" rx="112" fill="url(#glow)"/>
@@ -75,17 +75,12 @@ BG_BLEED = """  <rect width="512" height="512" fill="url(#bg)"/>
   <rect width="512" height="512" fill="url(#glow)"/>
 """
 
-# 图文上下排：图形缩到 0.8 放上半区，文字放下半区
-ART_STACK = f"""  <g transform="translate(256 80) scale(0.8) translate(-256 -122)">
+# 图文上下排：图形缩到 0.58 放上区，文字 76 号放下区；
+# 全部落点在以 (256,256) 为心、r=204.8 的 80% 安全圆内（Android maskable 裁切不切字）
+ART_STACK = f"""  <g transform="translate(256 90) scale(0.58) translate(-256 -122)">
 {ART}
   </g>
 {TEXT}
-"""
-
-# 纯图形（maskable）：居中放大到安全区
-ART_GLYPH = f"""  <g transform="translate(256 256) scale(0.8) translate(-256 -293)">
-{ART}
-  </g>
 """
 
 
@@ -97,8 +92,7 @@ def doc(bg: str, art: str) -> str:
 
 
 SVG_ROUNDED = doc(BG_ROUNDED, ART_STACK)
-SVG_BLEED_TEXT = doc(BG_BLEED, ART_STACK)
-SVG_MASKABLE = doc(BG_BLEED, ART_GLYPH)
+SVG_BLEED = doc(BG_BLEED, ART_STACK)
 
 
 def render(svg: str, size: int, out: Path, transparent: bool) -> None:
@@ -115,12 +109,12 @@ def main() -> None:
     (ICONS / "icon.svg").write_text(SVG_ROUNDED, encoding="utf-8", newline="\n")
     render(SVG_ROUNDED, 512, ICONS / "icon-512.png", transparent=True)
     render(SVG_ROUNDED, 192, ICONS / "icon-192.png", transparent=True)
-    render(SVG_MASKABLE, 512, ICONS / "icon-maskable-512.png", transparent=False)
-    render(SVG_BLEED_TEXT, 180, ICONS / "apple-touch-icon.png", transparent=False)
+    render(SVG_BLEED, 512, ICONS / "icon-maskable-512.png", transparent=False)
+    render(SVG_BLEED, 180, ICONS / "apple-touch-icon.png", transparent=False)
     Image.open(ICONS / "apple-touch-icon.png").convert("RGB").save(ICONS / "apple-touch-icon.png", optimize=True)
     tmp = ROOT / ".workbuddy" / "tmp" / "icon-256.png"
     tmp.parent.mkdir(parents=True, exist_ok=True)
-    render(SVG_BLEED_TEXT, 256, tmp, transparent=False)
+    render(SVG_BLEED, 256, tmp, transparent=False)
     Image.open(tmp).convert("RGBA").save(
         ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
     )

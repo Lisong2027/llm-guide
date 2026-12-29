@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-29T18:10:00+08:00",
+  "updated_at": "2026-12-29T22:35:00+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -175,7 +175,14 @@
       "version": "0.4.0",
       "type": "模型",
       "summary": "应用图标加「模型指南」四字",
-      "detail": "scripts/make_icons.py 重排构图：三柱+星芒缩到上半区（0.8 倍）+ 底部分割线，下半区加金色渐变粗体「模型指南」四字（84 号字 / 加宽字距）；带字版用于 icon.svg、icon-192、icon-512、apple-touch-icon（180 全出血）、favicon.ico（16–256）；icon-maskable-512 保持纯图形（Android 按圆形裁切，文字会出安全区）。sw.js CACHE_VERSION 递增 v0.4.5-2026-12-29。rankings.json 零变化。"
+      "detail": "scripts/make_icons.py 重排构图：三柱+星芒缩到上半区（0.8 倍）+ 底部分割线，下半区加金色渐变粗体「模型指南」四字（84 号字 / 加宽字距）；带字版用于 icon.svg、icon-192、icon-512、apple-touch-icon（180 全出血）、favicon.ico（16–256）；icon-maskable-512 此版仍为纯图形。sw.js CACHE_VERSION 递增 v0.4.5-2026-12-29。rankings.json 零变化。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "图标统一为安全圆内带字版（修 Android 桌面不显示字）",
+      "detail": "上版 maskable 保持纯图形，Android 安装 PWA 后用的是 maskable 图标，桌面只剩三柱、没有字且偏小。现三套 SVG 统一构图：三柱+星芒缩到 0.58、四字 76 号，图文落点全部在画布中心 r=204.8（80%）安全圆内，圆形 / 圆角方形裁切都不切字；96px 模拟桌面图标四字可读。sw.js CACHE_VERSION 递增 v0.4.6-2026-12-29。rankings.json 零变化。"
     }
   ]
 }

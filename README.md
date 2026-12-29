@@ -12,7 +12,7 @@ guide.html                     由 build_site.py 生成的使用指南二级页�
 manifest.json                  PWA 清单
 sw.js                          Service Worker（预缓存 index/guide/manifest/图标；HTML 网络优先回退缓存，静态资源缓存优先；版本化清理旧缓存）
 icons/                         icon.svg / icon-192.png / icon-512.png / apple-touch-icon.png（180×180）
-archive/                       YYYY-MM-DD.html 归档快照（与当日首页同内容，相对路径 ../）
+archive/                       YYYY-MM-DD.html 归档快照 + index.html 索引页（build 自动扫描生成）
 data/
   models.json                  模型数据（37 个真实模型 / 8 家厂商：API 价格/上下文来自官方页；scores 中 cost 由价格派生、28 个匹配模型的 effect 由 LMArena / AA 对齐分派生（LMArena 26 + AA 兜底 2），其余四维初评，其中新增 25 个为 AI 初评待人工校准；benchmark_manual 人工补录 4 个模型 7 条，不驱动 effect）
   models.schema.json           模型数据契约（JSON Schema draft 2020-12）
@@ -414,14 +414,14 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 5. 读 `data/changelog.schema.json` 校验 `data/changelog.json`，不过退出 1
 6. 调用 `ranking.py` 复算并写入 `data/rankings.json`（权重归一化日志输出到 stderr）
 7. 读 `data/rankings.schema.json` 校验刚生成的排名数据，不通过退出 1（不生成任何页面）
-8. 以 `rankings.json` 的 `updated_at` 作为构建时刻，用 `models.json` + `rankings.json` + `guides.json` + `changelog.json` 渲染 `index.html` 与 `archive/YYYY-MM-DD.html`（北京日期；原占位模板已移除）：
+8. 以 `rankings.json` 的 `updated_at` 作为构建时刻，用 `models.json` + `rankings.json` + `guides.json` + `changelog.json` 渲染 `index.html` 与 `archive/YYYY-MM-DD.html`，并扫描 `archive/` 生成 `archive/index.html` 索引页（北京日期；原占位模板已移除）：
    - 顶部 sticky bar（版本号 / 最后成功更新时间 / 搜索框 / 国内国外筛选）——时间取 `rankings.json` 的 `updated_at`
    - Hero 区：综合榜 Top1 与性价比榜 Top1 推荐卡（`general` / `cost` 第 1 名）
    - 「置信度与来源怎么看」说明面板
    - 场景 tabs + 11 个场景面板（头部文案、权重、技术字段、模型卡片、excluded、攻略/变更日志/归档三个附加区）
    - 「关于」区块与底部固定导航（榜单 / 攻略 / 指南 / 归档 / 关于）
 9. 渲染 `guide.html`（二级页，位于仓库根，`base="./"`）：选型建议、API 价格对比、订阅对比、模型库、场景与权重说明；纯静态不加 JS，`archive/` 不生成指南副本，归档页/首页的「指南」入口都指向这份当前版本
-10. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档
+10. 归档页用 `../` 相对路径且不注册 SW；首页底部链接到当日归档；第 8 步会生成 `archive/index.html`（扫描 `archive/` 下 `YYYY-MM-DD.html` 按日期倒序，最新标「最新」，无快照时显示空态，同样用 `../` 相对路径且不注册 SW）
 
 ## 使用指南页（guide.html）
 

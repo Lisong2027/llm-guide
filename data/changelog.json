@@ -155,6 +155,13 @@
       "type": "模型",
       "summary": "板块页拆分：9 个独立板块页 + 全站返回导航",
       "detail": "按用户反馈解决「点进去没有返回按钮、板块都挤在长页面里靠滚动找」：①新增 render_section_page() 与 9 个独立板块页 sg / combo / ecommerce / picks / price / subs / models / weights / changelog.html——一页只放一个板块，hero 首位放「← 返回板块导航」pill；guide 六板块抽成 render_guide_sections() 供整页与板块页共用（price / picks 页内 #model- 锚点改指 models.html）。②main.html 11 张卡片中 9 张改指独立页（榜单与归档不变）。③底部导航全模式首项加「主页」。④sg / combo 页顶部加场景跳转 pills（11 个），combo 各块标题带场景名。⑤sitemap 9→15 条 URL（板块页 0.6），sw.js 预缓存加 9 页并递增 CACHE_VERSION 到 v0.4.2-2026-12-29。Playwright 实测：main 点电商卡 → ecommerce.html → 返回导航 → main 全链路通，combo 11 块 11 chips，移动端 390px 截图合格。rankings.json 零变化。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "黑金换肤 + 手机版/电脑版版式切换",
+      "detail": "按用户提供的黑金 VIP 参考图全站换肤：背景 #060a14→#0a0a0d（近黑）、金色 #f2cd8b→#f5c451（含全部 rgba 派生）、标题渐变改白→金（V8 式）、背景第二光晕由靛蓝改金色、板块标题加金色竖条、底部导航改 6 列（含主页）、manifest theme/background 同步。新增版式切换：顶栏「手机版/电脑版」按钮（归档索引在顶部导航内），写入 documentElement 的 fmt-m/fmt-d 类，localStorage 键 fmt 记住选择，默认按 (max-width:719px) 自动；CSS 追加覆盖层——手机版强制 .wrap 620px 单列、电脑版强制 1180px 多列（top-cards/extras/rec-grid/lib-grid/sc-grid 双列、hub-grid 4 列），全部页面（含归档索引）接线 FMT_JS。Playwright 实测：桌面默认 fmt-d(1180px)、点手机版变 620px、刷新保持、手机默认 fmt-m、点电脑版变 1180px。sw.js CACHE_VERSION 递增 v0.4.3-2026-12-29。rankings.json 零变化。"
     }
   ]
 }

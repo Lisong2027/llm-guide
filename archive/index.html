@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>归档 · 大模型使用指南</title>
 <meta name="description" content="大模型使用指南归档索引：按日期查看历史快照。">
-<meta name="theme-color" content="#060a14">
+<meta name="theme-color" content="#0a0a0d">
 <link rel="canonical" href="https://lisong2027.github.io/llm-guide/archive/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="大模型使用指南">
@@ -21,35 +21,42 @@
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
 <style>
-/* 主题：夜城（夜蓝底 + 暖金主导，冷霓虹点缀）；--cyan 为历史强调色变量名，值已是暖金 */
-:root{color-scheme:dark;--bg:#060a14;--text:#f2efe6;--muted:#b1ab9c;--faint:#857d6c;--line:rgba(250,240,222,.11);--glass:linear-gradient(165deg,rgba(255,244,226,.08),rgba(255,255,255,.02));--cyan:#f2cd8b;--indigo:#a5b4fc;--purple:#c084fc;--radius:18px;}
+/* 主题：黑金（近黑底 + 金色主导）；--cyan 为历史强调色变量名，值是金色 */
+:root{color-scheme:dark;--bg:#0a0a0d;--text:#f2efe6;--muted:#b1ab9c;--faint:#857d6c;--line:rgba(250,240,222,.11);--glass:linear-gradient(165deg,rgba(255,244,226,.08),rgba(255,255,255,.02));--cyan:#f5c451;--indigo:#a5b4fc;--purple:#c084fc;--radius:18px;}
 *{box-sizing:border-box;}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
-body{min-height:100dvh;background-color:#060a14;background-image:linear-gradient(180deg,rgba(6,10,20,.62),rgba(6,10,20,.9) 62%,rgba(6,10,20,.94)),url('../assets/hero-city.jpg');background-size:cover;background-position:center top;background-attachment:fixed;}
+body{min-height:100dvh;background-color:#0a0a0d;background-image:linear-gradient(180deg,rgba(10,10,13,.62),rgba(10,10,13,.9) 62%,rgba(10,10,13,.94)),url('../assets/hero-city.jpg');background-size:cover;background-position:center top;background-attachment:fixed;}
 a{color:var(--cyan);}
 .wrap{width:100%;max-width:900px;margin:0 auto;padding:18px 14px 60px;}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
 .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 2px 2px;}
 .pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12px;line-height:1.5;color:var(--muted);text-decoration:none;letter-spacing:.02em;}
-.pill:hover{color:var(--text);border-color:rgba(242,205,139,.45);}
+.pill:hover{color:var(--text);border-color:rgba(245,196,81,.45);}
 h1{margin:16px 0 6px;font-size:clamp(24px,6vw,34px);line-height:1.2;letter-spacing:-.02em;}
-h1 .grad{background:linear-gradient(92deg,#f2cd8b,#f6e7c3 46%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+/* ---- 版式切换 ---- */
+html.fmt-m .wrap{max-width:620px;}
+html.fmt-d .wrap{max-width:1180px;}
+.fmt-seg{display:inline-flex;flex:0 0 auto;margin-left:auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;}
+.fmt-btn{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;line-height:1.5;padding:5px 11px;cursor:pointer;}
+.fmt-btn+.fmt-btn{border-left:1px solid var(--line);}
+.fmt-btn[aria-pressed="true"]{background:linear-gradient(92deg,#f5c451,#ffdd87);color:#221a06;font-weight:600;}
+h1 .grad{background:linear-gradient(100deg,#fffef2 6%,#f5c451 52%,#d9a441);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .lead{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75;}
 .list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
 .item{display:flex;align-items:center;gap:10px;padding:14px 16px;color:var(--text);text-decoration:none;transition:border-color .15s;}
-.item:hover{border-color:rgba(242,205,139,.45);}
+.item:hover{border-color:rgba(245,196,81,.45);}
 .date{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em;}
 .latest{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;line-height:1.5;color:#6ee7b7;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);}
 .go{margin-left:auto;font-size:12.5px;color:var(--cyan);}
 .empty{margin:16px 0 0;padding:22px 16px;color:var(--muted);font-size:13px;text-align:center;}
-.skip-link{position:absolute;left:8px;top:-44px;z-index:100;padding:8px 12px;border-radius:8px;background:#141009;color:#f2cd8b;font-size:12.5px;line-height:1.4;text-decoration:none;border:1px solid rgba(242,205,139,.5);}
+.skip-link{position:absolute;left:8px;top:-44px;z-index:100;padding:8px 12px;border-radius:8px;background:#141009;color:#f5c451;font-size:12.5px;line-height:1.4;text-decoration:none;border:1px solid rgba(245,196,81,.5);}
 .skip-link:focus{top:8px;outline:2px solid var(--cyan);outline-offset:2px;}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
 <main class="wrap" id="main">
-  <nav class="top"><a class="pill" href="../index.html">← 返回榜单</a><a class="pill" href="../guide.html">选型指南 →</a><a class="pill" href="../main.html">板块导航 →</a></nav>
+  <nav class="top"><a class="pill" href="../index.html">← 返回榜单</a><a class="pill" href="../main.html">板块导航 →</a><div class="fmt-seg" role="group" aria-label="版式切换"><button type="button" class="fmt-btn" data-fmt="m">手机版</button><button type="button" class="fmt-btn" data-fmt="d">电脑版</button></div></nav>
   <h1>归档 <span class="grad">archive/</span></h1>
   <p class="lead">共 2 份快照，按日期倒序排列；点日期查看当日榜单快照。</p>
   <ul class="list">
@@ -58,5 +65,29 @@ h1 .grad{background:linear-gradient(92deg,#f2cd8b,#f6e7c3 46%,#a5b4fc);-webkit-b
     <li><a class="item glass" href="2026-12-28.html"><span class="date">2026-12-28</span><span class="go">查看快照 →</span></a></li>
   </ul>
 </main>
+<script>
+(function () {
+    var KEY = "fmt";
+    function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    var cur = saved() || (window.matchMedia && window.matchMedia("(max-width:719px)").matches ? "m" : "d");
+    function apply(fmt) {
+      var r = document.documentElement;
+      r.classList.toggle("fmt-m", fmt === "m");
+      r.classList.toggle("fmt-d", fmt === "d");
+      var b = document.querySelectorAll(".fmt-btn");
+      for (var i = 0; i < b.length; i++) {
+        b[i].setAttribute("aria-pressed", b[i].getAttribute("data-fmt") === fmt ? "true" : "false");
+      }
+    }
+    apply(cur);
+    document.addEventListener("click", function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest(".fmt-btn") : null;
+      if (!t) return;
+      cur = t.getAttribute("data-fmt");
+      try { localStorage.setItem(KEY, cur); } catch (e) {}
+      apply(cur);
+    });
+  })();
+</script>
 </body>
 </html>

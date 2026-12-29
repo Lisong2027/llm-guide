@@ -64,8 +64,6 @@ h1 .grad{background:linear-gradient(92deg,#f2cd8b,#f6e7c3 46%,#a5b4fc);-webkit-b
 .conf-high{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35);}
 .conf-medium{color:#a5b4fc;background:rgba(129,140,248,.14);border-color:rgba(129,140,248,.38);}
 .conf-low{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.38);}
-.status-pending{color:#fdba74;background:rgba(251,146,60,.13);border-color:rgba(251,146,60,.4);}
-.status-verified{color:#7dd3fc;background:rgba(56,189,248,.10);border-color:rgba(56,189,248,.3);}
 .badge-mock{color:#f0abfc;background:rgba(192,132,252,.10);border-color:rgba(192,132,252,.45);border-style:dashed;}
 .badge-down{color:#fda4af;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.4);}
 details.tech{margin-top:10px;font-size:12px;color:var(--faint);}
@@ -293,7 +291,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <section class="g-sec glass" id="subscriptions">
   <h2>订阅对比<span class="g-sub">5 家厂商 · 25 个套餐 · 月付标准价</span></h2>
   <p class="g-note">厂商面向个人用户的包月订阅（对话 / 编程 / 办公套餐），与上方按量计费的 API 是两套体系：额度单位各不相同（Credits / 积分 / AFP / 用量窗口），不能换算成 token，也不参与排名。价格取官网月付标准价（人工核对，非自动抓取），促销价与年付折扣写在备注里；官方未列明固定额度的写「—」；USD 按固定汇率 1 USD = 7.2 CNY 折算，仅作横向参考，实际以官方结算页为准。</p>
-  <div class="table-wrap"><table class="g-table"><caption class="sr-only">订阅套餐对比：按清单原始顺序</caption><thead><tr><th>厂商 / 产品</th><th>套餐</th><th class="num">月费（原币）</th><th class="num">折合 ¥</th><th>额度与备注</th><th>来源与状态</th></tr></thead><tbody><tr><td><b>OpenAI</b><span class="td-sub">ChatGPT</span></td><td>Go</td><td class="num"><b>$8</b><span class="td-sub">/月</span></td><td class="num">¥57.6</td><td class="wrap">对话与工具消息额度，较 Free 更多；更长记忆；该档可能含广告<br><span class="td-sub">官网按访问地区显示当地货币（抓取时显示 SGD 11 / SAR 35）；USD 8 为官网美元档位，本机未能直读</span></td><td class="wrap"><a href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>OpenAI</b><span class="td-sub">ChatGPT</span></td><td>Plus</td><td class="num"><b>$20</b><span class="td-sub">/月</span></td><td class="num">¥144</td><td class="wrap">高级推理模型（GPT-6.3）、更多上传 / 图片 / 深度研究 / Codex 额度<br><span class="td-sub">官网按访问地区显示当地货币（抓取时显示 SGD 30 / SAR 90）；USD 20 为官网美元档位，本机未能直读</span></td><td class="wrap"><a href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>OpenAI</b><span class="td-sub">ChatGPT</span></td><td>Pro</td><td class="num"><b>$100</b><span class="td-sub">/月</span></td><td class="num">¥720</td><td class="wrap">Pro 分 100 / 200 / 500 三档；含每月 $100 / $200 / $500 API credits<br><span class="td-sub">起价 $100；三档差异为用量与 API credits（官方页地区价 SGD 138 / 300 / 690、SAR 430 / 900 / 2150）；USD 档位本机未能直读</span></td><td class="wrap"><a href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>Anthropic</b><span class="td-sub">Claude</span></td><td>Pro</td><td class="num"><b>$20</b><span class="td-sub">/月</span></td><td class="num">¥144</td><td class="wrap">5 小时 + 每周用量限额（1× 基准）；含 Claude Code / 深度研究 / Opus 模型<br><span class="td-sub">月付 $20；年付折合 $17/月（$200 一次付）</span></td><td class="wrap"><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>Anthropic</b><span class="td-sub">Claude</span></td><td>Max</td><td class="num"><b>$100</b><span class="td-sub">/月</span></td><td class="num">¥720</td><td class="wrap">5× Pro 用量；每月 $100 API credits；高峰期优先访问<br><span class="td-sub">月付 $100；更高档 Ultra 为 $200（10× Pro 每周用量、无 5 小时限制、每月 $200 API credits）</span></td><td class="wrap"><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>Anthropic</b><span class="td-sub">Claude</span></td><td>Ultra</td><td class="num"><b>$200</b><span class="td-sub">/月</span></td><td class="num">¥1440</td><td class="wrap">10× Pro 每周用量、无 5 小时限制（限验证账号）；每月 $200 API credits</td><td class="wrap"><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">百炼 Token Plan</span></td><td>Lite</td><td class="num"><b>¥39</b><span class="td-sub">/月</span></td><td class="num">¥39</td><td class="wrap">20,000 Credits/月；1–2 并发 Agent；不含 Harness 权益<br><span class="td-sub">官网月费 ¥39；新客首购首月 ¥19.50（活动截止 2026-12-31，仅首月，续费恢复月费）</span></td><td class="wrap"><a href="https://www.aliyun.com/benefit/scene/tokenplan" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">百炼 Token Plan</span></td><td>Essential</td><td class="num"><b>¥79</b><span class="td-sub">/月</span></td><td class="num">¥79</td><td class="wrap">45,000 Credits/月；2–3 并发 Agent；不含 Harness 权益<br><span class="td-sub">官网月费 ¥79；新客首购首月 ¥39.50（活动截止 2026-12-31，仅首月）</span></td><td class="wrap"><a href="https://www.aliyun.com/benefit/scene/tokenplan" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">百炼 Token Plan</span></td><td>Standard</td><td class="num"><b>¥139</b><span class="td-sub">/月</span></td><td class="num">¥139</td><td class="wrap">80,000 Credits/月；3–4 并发 Agent；含 Harness 权益（工具额度独立计量、不占 Credits）<br><span class="td-sub">不参与新客首购折扣</span></td><td class="wrap"><a href="https://www.aliyun.com/benefit/scene/tokenplan" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">百炼 Token Plan</span></td><td>Pro</td><td class="num"><b>¥312</b><span class="td-sub">/月</span></td><td class="num">¥312</td><td class="wrap">200,000 Credits/月；6–8 并发 Agent；含 Harness 权益<br><span class="td-sub">月费自 2026-11-09 起由 ¥499 降至 ¥312；不参与新客首购折扣</span></td><td class="wrap"><a href="https://www.aliyun.com/benefit/scene/tokenplan" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">千问办公</span></td><td>个人基础版</td><td class="num"><b>¥28</b><span class="td-sub">/月</span></td><td class="num">¥28</td><td class="wrap">500 积分/月（另有注册赠 300 积分、每月赠 100 积分，均为限时）<br><span class="td-sub">连续包月 8 折 ¥22/月；年付 7 折 ¥235/年</span></td><td class="wrap"><a href="https://help.aliyun.com/zh/qwenwork/personal-benefits" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">千问办公</span></td><td>个人标准版</td><td class="num"><b>¥98</b><span class="td-sub">/月</span></td><td class="num">¥98</td><td class="wrap">2,000 积分/月（另含限时月赠 100 积分）<br><span class="td-sub">连续包月 8 折 ¥78/月；年付 7 折 ¥823/年</span></td><td class="wrap"><a href="https://help.aliyun.com/zh/qwenwork/personal-benefits" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">千问办公</span></td><td>个人高级版</td><td class="num"><b>¥198</b><span class="td-sub">/月</span></td><td class="num">¥198</td><td class="wrap">4,000 积分/月（另含限时月赠 100 积分）<br><span class="td-sub">连续包月 8 折 ¥158/月；年付 7 折 ¥1663/年</span></td><td class="wrap"><a href="https://help.aliyun.com/zh/qwenwork/personal-benefits" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Agent Plan</span></td><td>Small</td><td class="num"><b>¥40</b><span class="td-sub">/月</span></td><td class="num">¥40</td><td class="wrap">月 20,000 AFP；周 7,000；5 小时 2,000；不支持视频生成<br><span class="td-sub">连续包季 9.7 折（¥116.4/季）、连续包年 9.5 折（¥456/年，活动至 2028-05-19）</span></td><td class="wrap"><a href="https://www.volcengine.com/docs/82379/2366394" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Agent Plan</span></td><td>Medium</td><td class="num"><b>¥200</b><span class="td-sub">/月</span></td><td class="num">¥200</td><td class="wrap">月 100,000 AFP；周 35,000；5 小时 10,000；日 10,000；不支持视频生成<br><span class="td-sub">连续包季 9.7 折（¥582/季）、连续包年 9.5 折（¥2,280/年）</span></td><td class="wrap"><a href="https://www.volcengine.com/docs/82379/2366394" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Agent Plan</span></td><td>Large</td><td class="num"><b>¥500</b><span class="td-sub">/月</span></td><td class="num">¥500</td><td class="wrap">月 250,000 AFP；周 87,500；5 小时 25,000；日 50,000；支持视频生成<br><span class="td-sub">连续包季 9.7 折（¥1,455/季）、连续包年 9.5 折（¥5,700/年）</span></td><td class="wrap"><a href="https://www.volcengine.com/docs/82379/2366394" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Agent Plan</span></td><td>Max</td><td class="num"><b>¥1000</b><span class="td-sub">/月</span></td><td class="num">¥1000</td><td class="wrap">月 500,000 AFP；周 175,000；5 小时 50,000；日 250,000；支持视频生成<br><span class="td-sub">连续包季 9.7 折（¥2,910/季）、连续包年 9.5 折（¥11,400/年）</span></td><td class="wrap"><a href="https://www.volcengine.com/docs/82379/2366394" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Coding Plan</span></td><td>Lite</td><td class="num"><b>¥40</b><span class="td-sub">/月</span></td><td class="num">¥40</td><td class="wrap"><span class="td-sub">刊例价 ¥40/月（3 个月 ¥120/季）；官网未列明固定积分额度；新客首购特惠（Lite ¥9.9/月、Pro ¥49.9/月）已于 2026-03-17 暂停</span></td><td class="wrap"><a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-new-user-promotion" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Coding Plan</span></td><td>Pro</td><td class="num"><b>¥200</b><span class="td-sub">/月</span></td><td class="num">¥200</td><td class="wrap"><span class="td-sub">刊例价 ¥200/月（3 个月 ¥600/季）；官网未列明固定积分额度；新客首购特惠已暂停</span></td><td class="wrap"><a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-new-user-promotion" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan</span></td><td>Lite</td><td class="num"><b>¥118</b><span class="td-sub">/月</span></td><td class="num">¥118</td><td class="wrap">每 5 小时 2,000 积分；每周 10,000 积分；可用 GLM-5.4 / 5.3 / 5.3-Flash<br><span class="td-sub">连续包月价；连包季 8 折 ¥94.4/月、连包年 7 折 ¥82.6/月</span></td><td class="wrap"><a href="https://www.bigmodel.cn/glm-coding/" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan</span></td><td>Pro</td><td class="num"><b>¥538</b><span class="td-sub">/月</span></td><td class="num">¥538</td><td class="wrap">每 5 小时 12,000 积分；每周 60,000 积分（6× Lite）<br><span class="td-sub">连续包月价；连包季 ¥430.4/月、连包年 ¥376.6/月</span></td><td class="wrap"><a href="https://www.bigmodel.cn/glm-coding/" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan</span></td><td>Max</td><td class="num"><b>¥1078</b><span class="td-sub">/月</span></td><td class="num">¥1078</td><td class="wrap">每 5 小时 28,000 积分；每周 140,000 积分（14× Lite）<br><span class="td-sub">连续包月价（页面划线价 ¥1078，连包季价显示 ¥862.4/月）；连包季 ¥862.4/月、连包年 ¥754.6/月</span></td><td class="wrap"><a href="https://www.bigmodel.cn/glm-coding/" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan（Z.AI 国际站）</span></td><td>Lite</td><td class="num"><b>$18</b><span class="td-sub">/月</span></td><td class="num">¥129.6</td><td class="wrap">每 5 小时 2,000 积分；每周 10,000 积分<br><span class="td-sub">国际站美元价；按年付 7 折 $12.6/月（$151.2/年）、季付 8 折</span></td><td class="wrap"><a href="https://z.ai/subscribe" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan（Z.AI 国际站）</span></td><td>Pro</td><td class="num"><b>$72</b><span class="td-sub">/月</span></td><td class="num">¥518.4</td><td class="wrap">每 5 小时 12,000 积分；每周 60,000 积分<br><span class="td-sub">国际站美元价；按年付 7 折 $50.4/月（$604.8/年）、季付 8 折</span></td><td class="wrap"><a href="https://z.ai/subscribe" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span> <span class="badge status-verified">status=verified</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan（Z.AI 国际站）</span></td><td>Max</td><td class="num"><b>$160</b><span class="td-sub">/月</span></td><td class="num">¥1152</td><td class="wrap">每 5 小时 28,000 积分；每周 140,000 积分<br><span class="td-sub">国际站美元价；按年付 7 折 $112/月（$1344/年）；第三方对比页存在 $168/月 口径，以官网结算页为准</span></td><td class="wrap"><a href="https://z.ai/subscribe" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span> <span class="badge status-verified">status=verified</span></span></td></tr></tbody></table></div>
+  <div class="table-wrap"><table class="g-table"><caption class="sr-only">订阅套餐对比：按清单原始顺序</caption><thead><tr><th>厂商 / 产品</th><th>套餐</th><th class="num">月费（原币）</th><th class="num">折合 ¥</th><th>额度与备注</th><th>来源与状态</th></tr></thead><tbody><tr><td><b>OpenAI</b><span class="td-sub">ChatGPT</span></td><td>Go</td><td class="num"><b>$8</b><span class="td-sub">/月</span></td><td class="num">¥57.6</td><td class="wrap">对话与工具消息额度，较 Free 更多；更长记忆；该档可能含广告<br><span class="td-sub">官网按访问地区显示当地货币（抓取时显示 SGD 11 / SAR 35）；USD 8 为官网美元档位，本机未能直读</span></td><td class="wrap"><a href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span></span></td></tr><tr><td><b>OpenAI</b><span class="td-sub">ChatGPT</span></td><td>Plus</td><td class="num"><b>$20</b><span class="td-sub">/月</span></td><td class="num">¥144</td><td class="wrap">高级推理模型（GPT-6.3）、更多上传 / 图片 / 深度研究 / Codex 额度<br><span class="td-sub">官网按访问地区显示当地货币（抓取时显示 SGD 30 / SAR 90）；USD 20 为官网美元档位，本机未能直读</span></td><td class="wrap"><a href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span></span></td></tr><tr><td><b>OpenAI</b><span class="td-sub">ChatGPT</span></td><td>Pro</td><td class="num"><b>$100</b><span class="td-sub">/月</span></td><td class="num">¥720</td><td class="wrap">Pro 分 100 / 200 / 500 三档；含每月 $100 / $200 / $500 API credits<br><span class="td-sub">起价 $100；三档差异为用量与 API credits（官方页地区价 SGD 138 / 300 / 690、SAR 430 / 900 / 2150）；USD 档位本机未能直读</span></td><td class="wrap"><a href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span></span></td></tr><tr><td><b>Anthropic</b><span class="td-sub">Claude</span></td><td>Pro</td><td class="num"><b>$20</b><span class="td-sub">/月</span></td><td class="num">¥144</td><td class="wrap">5 小时 + 每周用量限额（1× 基准）；含 Claude Code / 深度研究 / Opus 模型<br><span class="td-sub">月付 $20；年付折合 $17/月（$200 一次付）</span></td><td class="wrap"><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>Anthropic</b><span class="td-sub">Claude</span></td><td>Max</td><td class="num"><b>$100</b><span class="td-sub">/月</span></td><td class="num">¥720</td><td class="wrap">5× Pro 用量；每月 $100 API credits；高峰期优先访问<br><span class="td-sub">月付 $100；更高档 Ultra 为 $200（10× Pro 每周用量、无 5 小时限制、每月 $200 API credits）</span></td><td class="wrap"><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>Anthropic</b><span class="td-sub">Claude</span></td><td>Ultra</td><td class="num"><b>$200</b><span class="td-sub">/月</span></td><td class="num">¥1440</td><td class="wrap">10× Pro 每周用量、无 5 小时限制（限验证账号）；每月 $200 API credits</td><td class="wrap"><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">百炼 Token Plan</span></td><td>Lite</td><td class="num"><b>¥39</b><span class="td-sub">/月</span></td><td class="num">¥39</td><td class="wrap">20,000 Credits/月；1–2 并发 Agent；不含 Harness 权益<br><span class="td-sub">官网月费 ¥39；新客首购首月 ¥19.50（活动截止 2026-12-31，仅首月，续费恢复月费）</span></td><td class="wrap"><a href="https://www.aliyun.com/benefit/scene/tokenplan" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">百炼 Token Plan</span></td><td>Essential</td><td class="num"><b>¥79</b><span class="td-sub">/月</span></td><td class="num">¥79</td><td class="wrap">45,000 Credits/月；2–3 并发 Agent；不含 Harness 权益<br><span class="td-sub">官网月费 ¥79；新客首购首月 ¥39.50（活动截止 2026-12-31，仅首月）</span></td><td class="wrap"><a href="https://www.aliyun.com/benefit/scene/tokenplan" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">百炼 Token Plan</span></td><td>Standard</td><td class="num"><b>¥139</b><span class="td-sub">/月</span></td><td class="num">¥139</td><td class="wrap">80,000 Credits/月；3–4 并发 Agent；含 Harness 权益（工具额度独立计量、不占 Credits）<br><span class="td-sub">不参与新客首购折扣</span></td><td class="wrap"><a href="https://www.aliyun.com/benefit/scene/tokenplan" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">百炼 Token Plan</span></td><td>Pro</td><td class="num"><b>¥312</b><span class="td-sub">/月</span></td><td class="num">¥312</td><td class="wrap">200,000 Credits/月；6–8 并发 Agent；含 Harness 权益<br><span class="td-sub">月费自 2026-11-09 起由 ¥499 降至 ¥312；不参与新客首购折扣</span></td><td class="wrap"><a href="https://www.aliyun.com/benefit/scene/tokenplan" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">千问办公</span></td><td>个人基础版</td><td class="num"><b>¥28</b><span class="td-sub">/月</span></td><td class="num">¥28</td><td class="wrap">500 积分/月（另有注册赠 300 积分、每月赠 100 积分，均为限时）<br><span class="td-sub">连续包月 8 折 ¥22/月；年付 7 折 ¥235/年</span></td><td class="wrap"><a href="https://help.aliyun.com/zh/qwenwork/personal-benefits" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">千问办公</span></td><td>个人标准版</td><td class="num"><b>¥98</b><span class="td-sub">/月</span></td><td class="num">¥98</td><td class="wrap">2,000 积分/月（另含限时月赠 100 积分）<br><span class="td-sub">连续包月 8 折 ¥78/月；年付 7 折 ¥823/年</span></td><td class="wrap"><a href="https://help.aliyun.com/zh/qwenwork/personal-benefits" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>阿里云</b><span class="td-sub">千问办公</span></td><td>个人高级版</td><td class="num"><b>¥198</b><span class="td-sub">/月</span></td><td class="num">¥198</td><td class="wrap">4,000 积分/月（另含限时月赠 100 积分）<br><span class="td-sub">连续包月 8 折 ¥158/月；年付 7 折 ¥1663/年</span></td><td class="wrap"><a href="https://help.aliyun.com/zh/qwenwork/personal-benefits" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Agent Plan</span></td><td>Small</td><td class="num"><b>¥40</b><span class="td-sub">/月</span></td><td class="num">¥40</td><td class="wrap">月 20,000 AFP；周 7,000；5 小时 2,000；不支持视频生成<br><span class="td-sub">连续包季 9.7 折（¥116.4/季）、连续包年 9.5 折（¥456/年，活动至 2028-05-19）</span></td><td class="wrap"><a href="https://www.volcengine.com/docs/82379/2366394" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Agent Plan</span></td><td>Medium</td><td class="num"><b>¥200</b><span class="td-sub">/月</span></td><td class="num">¥200</td><td class="wrap">月 100,000 AFP；周 35,000；5 小时 10,000；日 10,000；不支持视频生成<br><span class="td-sub">连续包季 9.7 折（¥582/季）、连续包年 9.5 折（¥2,280/年）</span></td><td class="wrap"><a href="https://www.volcengine.com/docs/82379/2366394" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Agent Plan</span></td><td>Large</td><td class="num"><b>¥500</b><span class="td-sub">/月</span></td><td class="num">¥500</td><td class="wrap">月 250,000 AFP；周 87,500；5 小时 25,000；日 50,000；支持视频生成<br><span class="td-sub">连续包季 9.7 折（¥1,455/季）、连续包年 9.5 折（¥5,700/年）</span></td><td class="wrap"><a href="https://www.volcengine.com/docs/82379/2366394" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Agent Plan</span></td><td>Max</td><td class="num"><b>¥1000</b><span class="td-sub">/月</span></td><td class="num">¥1000</td><td class="wrap">月 500,000 AFP；周 175,000；5 小时 50,000；日 250,000；支持视频生成<br><span class="td-sub">连续包季 9.7 折（¥2,910/季）、连续包年 9.5 折（¥11,400/年）</span></td><td class="wrap"><a href="https://www.volcengine.com/docs/82379/2366394" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Coding Plan</span></td><td>Lite</td><td class="num"><b>¥40</b><span class="td-sub">/月</span></td><td class="num">¥40</td><td class="wrap"><span class="td-sub">刊例价 ¥40/月（3 个月 ¥120/季）；官网未列明固定积分额度；新客首购特惠（Lite ¥9.9/月、Pro ¥49.9/月）已于 2026-03-17 暂停</span></td><td class="wrap"><a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-new-user-promotion" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>火山引擎</b><span class="td-sub">方舟 Coding Plan</span></td><td>Pro</td><td class="num"><b>¥200</b><span class="td-sub">/月</span></td><td class="num">¥200</td><td class="wrap"><span class="td-sub">刊例价 ¥200/月（3 个月 ¥600/季）；官网未列明固定积分额度；新客首购特惠已暂停</span></td><td class="wrap"><a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-new-user-promotion" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan</span></td><td>Lite</td><td class="num"><b>¥118</b><span class="td-sub">/月</span></td><td class="num">¥118</td><td class="wrap">每 5 小时 2,000 积分；每周 10,000 积分；可用 GLM-5.4 / 5.3 / 5.3-Flash<br><span class="td-sub">连续包月价；连包季 8 折 ¥94.4/月、连包年 7 折 ¥82.6/月</span></td><td class="wrap"><a href="https://www.bigmodel.cn/glm-coding/" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan</span></td><td>Pro</td><td class="num"><b>¥538</b><span class="td-sub">/月</span></td><td class="num">¥538</td><td class="wrap">每 5 小时 12,000 积分；每周 60,000 积分（6× Lite）<br><span class="td-sub">连续包月价；连包季 ¥430.4/月、连包年 ¥376.6/月</span></td><td class="wrap"><a href="https://www.bigmodel.cn/glm-coding/" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan</span></td><td>Max</td><td class="num"><b>¥1078</b><span class="td-sub">/月</span></td><td class="num">¥1078</td><td class="wrap">每 5 小时 28,000 积分；每周 140,000 积分（14× Lite）<br><span class="td-sub">连续包月价（页面划线价 ¥1078，连包季价显示 ¥862.4/月）；连包季 ¥862.4/月、连包年 ¥754.6/月</span></td><td class="wrap"><a href="https://www.bigmodel.cn/glm-coding/" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-high">high</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan（Z.AI 国际站）</span></td><td>Lite</td><td class="num"><b>$18</b><span class="td-sub">/月</span></td><td class="num">¥129.6</td><td class="wrap">每 5 小时 2,000 积分；每周 10,000 积分<br><span class="td-sub">国际站美元价；按年付 7 折 $12.6/月（$151.2/年）、季付 8 折</span></td><td class="wrap"><a href="https://z.ai/subscribe" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan（Z.AI 国际站）</span></td><td>Pro</td><td class="num"><b>$72</b><span class="td-sub">/月</span></td><td class="num">¥518.4</td><td class="wrap">每 5 小时 12,000 积分；每周 60,000 积分<br><span class="td-sub">国际站美元价；按年付 7 折 $50.4/月（$604.8/年）、季付 8 折</span></td><td class="wrap"><a href="https://z.ai/subscribe" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span></span></td></tr><tr><td><b>智谱</b><span class="td-sub">GLM Coding Plan（Z.AI 国际站）</span></td><td>Max</td><td class="num"><b>$160</b><span class="td-sub">/月</span></td><td class="num">¥1152</td><td class="wrap">每 5 小时 28,000 积分；每周 140,000 积分<br><span class="td-sub">国际站美元价；按年付 7 折 $112/月（$1344/年）；第三方对比页存在 $168/月 口径，以官网结算页为准</span></td><td class="wrap"><a href="https://z.ai/subscribe" target="_blank" rel="noopener noreferrer">官方定价页</a><span class="td-sub"><span class="badge conf-medium">medium</span></span></td></tr></tbody></table></div>
   <p class="g-foot">订阅价核对更新于 2026-12-28；每条附官方定价页链接与核对时间；未核实项标 pending。</p>
 </section>
 
@@ -302,7 +300,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="g-note">六维分 0–100：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高）；effect 有 LMArena 时用线性对齐后的 LMArena 分、缺 LMArena 有 AA 时用对齐后的 AA Intelligence Index（合计匹配 28/37）、其余四维为人工初评（未接实测基准）；隐私分按「训练用途 40 + 存储地 30 + 合规合同 30」口径打分（见 README）。价格与上下文为抓取到的官方数值。</p>
   <h3 class="lib-vendor">DeepSeek<span class="muted">2 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-deepseek-flash">
-  <div class="lib-head"><b>DeepSeek-Flash</b><span class="lib-id">deepseek-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>DeepSeek-Flash</b><span class="lib-id">deepseek-flash</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">DeepSeek · CN · API · 上下文 1M</p>
   <p class="lib-price">API $0.3 / $1.2 每百万 tokens（入 / 出） · ≈ ¥2.16 / ¥8.64（固定汇率折算）</p>
   <p class="lib-dims">效果 83.5 · 性价比 52.2 · 速度 82 · 稳定性 80 · 生态 78 · 隐私 45</p>
@@ -311,7 +309,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-deepseek-v4-pro">
-  <div class="lib-head"><b>DeepSeek-V4-Pro</b><span class="lib-id">deepseek-v4-pro</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>DeepSeek-V4-Pro</b><span class="lib-id">deepseek-v4-pro</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">DeepSeek · CN · API · 上下文 1M</p>
   <p class="lib-price">API $1.32 / $3.96 每百万 tokens（入 / 出） · ≈ ¥9.5 / ¥28.51（固定汇率折算）</p>
   <p class="lib-dims">效果 86.1 · 性价比 30.1 · 速度 76 · 稳定性 84 · 生态 82 · 隐私 45</p>
@@ -320,7 +318,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article></div><h3 class="lib-vendor">月之暗面<span class="muted">4 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-kimi-k3.2-flash">
-  <div class="lib-head"><b>Kimi K3.2 Flash</b><span class="lib-id">kimi-k3.2-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Kimi K3.2 Flash</b><span class="lib-id">kimi-k3.2-flash</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥2 / ¥8 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 87 · 性价比 53.5 · 速度 82 · 稳定性 80 · 生态 76 · 隐私 45</p>
@@ -329,7 +327,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-kimi-k3.1-pro">
-  <div class="lib-head"><b>Kimi K3.1 Pro</b><span class="lib-id">kimi-k3.1-pro</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Kimi K3.1 Pro</b><span class="lib-id">kimi-k3.1-pro</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥13 / ¥68 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 86.8 · 性价比 15.1 · 速度 76 · 稳定性 84 · 生态 80 · 隐私 45</p>
@@ -338,7 +336,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-kimi-k3.1-pro-highspeed">
-  <div class="lib-head"><b>Kimi K3.1 Pro Highspeed</b><span class="lib-id">kimi-k3.1-pro-highspeed</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Kimi K3.1 Pro Highspeed</b><span class="lib-id">kimi-k3.1-pro-highspeed</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥26 / ¥136 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 94 · 性价比 2.6 · 速度 88 · 稳定性 84 · 生态 80 · 隐私 45</p>
@@ -347,7 +345,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a></p>
 </article>
 <article class="lib-card" id="model-kimi-k3">
-  <div class="lib-head"><b>Kimi K3</b><span class="lib-id">kimi-k3</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Kimi K3</b><span class="lib-id">kimi-k3</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">月之暗面 · CN · API · 上下文 1,048,576</p>
   <p class="lib-price">API ¥20 / ¥100 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 89 · 性价比 8.1 · 速度 78 · 稳定性 82 · 生态 78 · 隐私 45</p>
@@ -356,7 +354,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://platform.moonshot.cn/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Moonshot Kimi 官方定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article></div><h3 class="lib-vendor">Google<span class="muted">6 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-gemini-4-carbon">
-  <div class="lib-head"><b>Gemini Carbon</b><span class="lib-id">gemini-4-carbon</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Gemini Carbon</b><span class="lib-id">gemini-4-carbon</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $4 / $20 每百万 tokens（入 / 出） · ≈ ¥28.8 / ¥144（固定汇率折算）</p>
   <p class="lib-dims">效果 97.7 · 性价比 1.5 · 速度 72 · 稳定性 86 · 生态 92 · 隐私 80</p>
@@ -365,7 +363,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gemini-4-neon">
-  <div class="lib-head"><b>Gemini Neon</b><span class="lib-id">gemini-4-neon</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Gemini Neon</b><span class="lib-id">gemini-4-neon</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $3 / $15 每百万 tokens（入 / 出） · ≈ ¥21.6 / ¥108（固定汇率折算）</p>
   <p class="lib-dims">效果 96.1 · 性价比 6.7 · 速度 74 · 稳定性 86 · 生态 92 · 隐私 80</p>
@@ -374,7 +372,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-neon" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gemini-helium">
-  <div class="lib-head"><b>Gemini Helium</b><span class="lib-id">gemini-helium</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Gemini Helium</b><span class="lib-id">gemini-helium</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $1.5 / $7.5 每百万 tokens（入 / 出） · ≈ ¥10.8 / ¥54（固定汇率折算）</p>
   <p class="lib-dims">效果 92.8 · 性价比 19.2 · 速度 80 · 稳定性 85 · 生态 92 · 隐私 80</p>
@@ -383,7 +381,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-helium" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gemini-4-hydrogen">
-  <div class="lib-head"><b>Gemini Hydrogen</b><span class="lib-id">gemini-4-hydrogen</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Gemini Hydrogen</b><span class="lib-id">gemini-4-hydrogen</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $1.5 / $7.5 每百万 tokens（入 / 出） · ≈ ¥10.8 / ¥54（固定汇率折算）</p>
   <p class="lib-dims">效果 93.6 · 性价比 19.2 · 速度 80 · 稳定性 85 · 生态 92 · 隐私 80</p>
@@ -392,7 +390,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gemini-3.8-flash">
-  <div class="lib-head"><b>Gemini 3.8 Flash</b><span class="lib-id">gemini-3.8-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Gemini 3.8 Flash</b><span class="lib-id">gemini-3.8-flash</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $0.75 / $3.75 每百万 tokens（入 / 出） · ≈ ¥5.4 / ¥27（固定汇率折算）</p>
   <p class="lib-dims">效果 92.6 · 性价比 31.8 · 速度 84 · 稳定性 85 · 生态 92 · 隐私 80</p>
@@ -401,7 +399,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article>
 <article class="lib-card" id="model-gemini-3.5-flash-lite">
-  <div class="lib-head"><b>Gemini 3.5 Flash-Lite</b><span class="lib-id">gemini-3.5-flash-lite</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Gemini 3.5 Flash-Lite</b><span class="lib-id">gemini-3.5-flash-lite</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Google · US · API · 上下文 1,048,576</p>
   <p class="lib-price">API $0.3 / $2.5 每百万 tokens（入 / 出） · ≈ ¥2.16 / ¥18（固定汇率折算）</p>
   <p class="lib-dims">效果 84 · 性价比 39.6 · 速度 88 · 稳定性 83 · 生态 90 · 隐私 80</p>
@@ -410,7 +408,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://ai.google.dev/gemini-api/docs/pricing?hl=en" target="_blank" rel="noopener noreferrer">Google Gemini API 定价页</a>、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite" target="_blank" rel="noopener noreferrer">Gemini API 模型文档</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article></div><h3 class="lib-vendor">阿里云<span class="muted">9 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-qwen4-max">
-  <div class="lib-head"><b>Qwen4 Max</b><span class="lib-id">qwen4-max</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Qwen4 Max</b><span class="lib-id">qwen4-max</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 1M</p>
   <p class="lib-price">API $1.5 / $4.5 每百万 tokens（入 / 出） · ≈ ¥10.8 / ¥32.4（固定汇率折算）</p>
   <p class="lib-dims">效果 85.2 · 性价比 27.8 · 速度 74 · 稳定性 88 · 生态 85 · 隐私 100</p>
@@ -419,7 +417,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-qwen3.8-max">
-  <div class="lib-head"><b>Qwen3.8 Max</b><span class="lib-id">qwen3.8-max</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Qwen3.8 Max</b><span class="lib-id">qwen3.8-max</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 1M</p>
   <p class="lib-price">API $2 / $6 每百万 tokens（入 / 出） · ≈ ¥14.4 / ¥43.2（固定汇率折算）</p>
   <p class="lib-dims">效果 90.6 · 性价比 22.5 · 速度 76 · 稳定性 86 · 生态 85 · 隐私 100</p>
@@ -428,7 +426,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article>
 <article class="lib-card" id="model-qwen-max">
-  <div class="lib-head"><b>Qwen Max</b><span class="lib-id">qwen-max</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Qwen Max</b><span class="lib-id">qwen-max</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 32K</p>
   <p class="lib-price">API $1.6 / $6.4 每百万 tokens（入 / 出） · ≈ ¥11.52 / ¥46.08（固定汇率折算）</p>
   <p class="lib-dims">效果 83 · 性价比 21.8 · 速度 78 · 稳定性 82 · 生态 83 · 隐私 100</p>
@@ -436,7 +434,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a></p>
 </article>
 <article class="lib-card" id="model-qwen3.7-plus">
-  <div class="lib-head"><b>Qwen3.7 Plus</b><span class="lib-id">qwen3.7-plus</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Qwen3.7 Plus</b><span class="lib-id">qwen3.7-plus</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 1M</p>
   <p class="lib-price">API $0.4 / $1.6 每百万 tokens（入 / 出） · ≈ ¥2.88 / ¥11.52（固定汇率折算）</p>
   <p class="lib-dims">效果 86.4 · 性价比 46.9 · 速度 82 · 稳定性 85 · 生态 84 · 隐私 100</p>
@@ -445,7 +443,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article>
 <article class="lib-card" id="model-qwen3.6-plus">
-  <div class="lib-head"><b>Qwen3.6 Plus</b><span class="lib-id">qwen3.6-plus</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Qwen3.6 Plus</b><span class="lib-id">qwen3.6-plus</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 1M</p>
   <p class="lib-price">API $0.5 / $3 每百万 tokens（入 / 出） · ≈ ¥3.6 / ¥21.6（固定汇率折算）</p>
   <p class="lib-dims">效果 84.1 · 性价比 36 · 速度 82 · 稳定性 82 · 生态 83 · 隐私 100</p>
@@ -454,7 +452,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article>
 <article class="lib-card" id="model-qwen-plus">
-  <div class="lib-head"><b>Qwen Plus</b><span class="lib-id">qwen-plus</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Qwen Plus</b><span class="lib-id">qwen-plus</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 1M</p>
   <p class="lib-price">API $0.4 / $1.2 每百万 tokens（入 / 出） · ≈ ¥2.88 / ¥8.64（固定汇率折算）</p>
   <p class="lib-dims">效果 82 · 性价比 51.7 · 速度 83 · 稳定性 81 · 生态 83 · 隐私 100</p>
@@ -462,7 +460,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a></p>
 </article>
 <article class="lib-card" id="model-qwen3.8-flash">
-  <div class="lib-head"><b>Qwen3.8 Flash</b><span class="lib-id">qwen3.8-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Qwen3.8 Flash</b><span class="lib-id">qwen3.8-flash</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 1M</p>
   <p class="lib-price">API $0.15 / $0.47 每百万 tokens（入 / 出） · ≈ ¥1.08 / ¥3.38（固定汇率折算）</p>
   <p class="lib-dims">效果 80 · 性价比 68.7 · 速度 88 · 稳定性 84 · 生态 84 · 隐私 100</p>
@@ -470,7 +468,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a></p>
 </article>
 <article class="lib-card" id="model-qwen3.7-flash">
-  <div class="lib-head"><b>Qwen3.7 Flash</b><span class="lib-id">qwen3.7-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Qwen3.7 Flash</b><span class="lib-id">qwen3.7-flash</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 1M</p>
   <p class="lib-price">API $0.03 / $0.13 每百万 tokens（入 / 出） · ≈ ¥0.22 / ¥0.94（固定汇率折算）</p>
   <p class="lib-dims">效果 77 · 性价比 92.5 · 速度 87 · 稳定性 81 · 生态 82 · 隐私 100</p>
@@ -479,7 +477,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a></p>
 </article>
 <article class="lib-card" id="model-qwen-flash">
-  <div class="lib-head"><b>Qwen Flash</b><span class="lib-id">qwen-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Qwen Flash</b><span class="lib-id">qwen-flash</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">阿里云 · CN · API · 上下文 1M</p>
   <p class="lib-price">API $0.05 / $0.4 每百万 tokens（入 / 出） · ≈ ¥0.36 / ¥2.88（固定汇率折算）</p>
   <p class="lib-dims">效果 75 · 性价比 72.8 · 速度 88 · 稳定性 79 · 生态 82 · 隐私 100</p>
@@ -487,7 +485,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://www.alibabacloud.com/help/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">阿里云百炼模型价格页</a></p>
 </article></div><h3 class="lib-vendor">火山引擎<span class="muted">3 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-doubao-seed-2.0-pro">
-  <div class="lib-head"><b>Doubao-Seed-2.0-pro</b><span class="lib-id">doubao-seed-2.0-pro</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Doubao-Seed-2.0-pro</b><span class="lib-id">doubao-seed-2.0-pro</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">火山引擎 · CN · API · 上下文 256K</p>
   <p class="lib-price">API ¥3.2 / ¥16 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 85.7 · 性价比 41.3 · 速度 76 · 稳定性 84 · 生态 81 · 隐私 100</p>
@@ -496,7 +494,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://docs.volcengine.com/docs/82379/1544106" target="_blank" rel="noopener noreferrer">火山方舟模型价格页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article>
 <article class="lib-card" id="model-doubao-seed-2.0-lite">
-  <div class="lib-head"><b>Doubao-Seed-2.0-lite</b><span class="lib-id">doubao-seed-2.0-lite</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Doubao-Seed-2.0-lite</b><span class="lib-id">doubao-seed-2.0-lite</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">火山引擎 · CN · API · 上下文 256K</p>
   <p class="lib-price">API ¥0.6 / ¥3.6 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 76 · 性价比 68.5 · 速度 86 · 稳定性 81 · 生态 80 · 隐私 100</p>
@@ -505,7 +503,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://docs.volcengine.com/docs/82379/1544106" target="_blank" rel="noopener noreferrer">火山方舟模型价格页</a></p>
 </article>
 <article class="lib-card" id="model-doubao-seed-2.0-mini">
-  <div class="lib-head"><b>Doubao-Seed-2.0-mini</b><span class="lib-id">doubao-seed-2.0-mini</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Doubao-Seed-2.0-mini</b><span class="lib-id">doubao-seed-2.0-mini</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">火山引擎 · CN · API · 上下文 256K</p>
   <p class="lib-price">API ¥0.2 / ¥2 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 73 · 性价比 79.5 · 速度 89 · 稳定性 79 · 生态 80 · 隐私 100</p>
@@ -513,7 +511,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://docs.volcengine.com/docs/82379/1544106" target="_blank" rel="noopener noreferrer">火山方舟模型价格页</a></p>
 </article></div><h3 class="lib-vendor">智谱<span class="muted">3 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-glm-5.3-flashx">
-  <div class="lib-head"><b>GLM-5.3-FlashX</b><span class="lib-id">glm-5.3-flashx</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>GLM-5.3-FlashX</b><span class="lib-id">glm-5.3-flashx</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">智谱 · CN · API · 上下文 1M</p>
   <p class="lib-price">API ¥2 / ¥7 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 78 · 性价比 55.8 · 速度 89 · 稳定性 78 · 生态 78 · 隐私 85</p>
@@ -522,7 +520,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">智谱 BigModel 价格页</a></p>
 </article>
 <article class="lib-card" id="model-glm-5.4">
-  <div class="lib-head"><b>GLM-5.4</b><span class="lib-id">glm-5.4</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>GLM-5.4</b><span class="lib-id">glm-5.4</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">智谱 · CN · API · 上下文 1M</p>
   <p class="lib-price">API ¥8 / ¥28 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 84.3 · 性价比 30.7 · 速度 77 · 稳定性 83 · 生态 79 · 隐私 85</p>
@@ -531,7 +529,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">智谱 BigModel 价格页</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-glm-5.3-flash">
-  <div class="lib-head"><b>GLM-5.3-Flash</b><span class="lib-id">glm-5.3-flash</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>GLM-5.3-Flash</b><span class="lib-id">glm-5.3-flash</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">智谱 · CN · API · 上下文 1M</p>
   <p class="lib-price">API ¥0.8 / ¥2.8 每百万 tokens（入 / 出）</p>
   <p class="lib-dims">效果 88.5 · 性价比 72.4 · 速度 87 · 稳定性 77 · 生态 78 · 隐私 85</p>
@@ -540,7 +538,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">智谱 BigModel 价格页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article></div><h3 class="lib-vendor">OpenAI<span class="muted">4 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-gpt-6.3-astra">
-  <div class="lib-head"><b>GPT-6.3 Astra</b><span class="lib-id">gpt-6.3-astra</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>GPT-6.3 Astra</b><span class="lib-id">gpt-6.3-astra</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">OpenAI · US · API · 上下文 1050K</p>
   <p class="lib-price">API $8 / $40 每百万 tokens（入 / 出） · ≈ ¥57.6 / ¥288（固定汇率折算）</p>
   <p class="lib-dims">效果 98.5 · 性价比 0 · 速度 72 · 稳定性 89 · 生态 91 · 隐私 100</p>
@@ -549,7 +547,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gpt-6.2-sol">
-  <div class="lib-head"><b>GPT-6.2 Sol</b><span class="lib-id">gpt-6.2-sol</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>GPT-6.2 Sol</b><span class="lib-id">gpt-6.2-sol</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">OpenAI · US · API · 上下文 1050K</p>
   <p class="lib-price">API $2 / $10 每百万 tokens（入 / 出） · ≈ ¥14.4 / ¥72（固定汇率折算）</p>
   <p class="lib-dims">效果 81.1 · 性价比 14 · 速度 78 · 稳定性 88 · 生态 91 · 隐私 100</p>
@@ -558,7 +556,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gpt-6.1-terra">
-  <div class="lib-head"><b>GPT-6.1 Terra</b><span class="lib-id">gpt-6.1-terra</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>GPT-6.1 Terra</b><span class="lib-id">gpt-6.1-terra</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">OpenAI · US · API · 上下文 1050K</p>
   <p class="lib-price">API $1 / $5 每百万 tokens（入 / 出） · ≈ ¥7.2 / ¥36（固定汇率折算）</p>
   <p class="lib-dims">效果 82.5 · 性价比 26.6 · 速度 84 · 稳定性 87 · 生态 90 · 隐私 100</p>
@@ -567,7 +565,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-gpt-6-luna">
-  <div class="lib-head"><b>GPT-6 Luna</b><span class="lib-id">gpt-6-luna</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>GPT-6 Luna</b><span class="lib-id">gpt-6-luna</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">OpenAI · US · API · 上下文 1050K</p>
   <p class="lib-price">API $0.1 / $0.5 每百万 tokens（入 / 出） · ≈ ¥0.72 / ¥3.6（固定汇率折算）</p>
   <p class="lib-dims">效果 77.9 · 性价比 68.3 · 速度 88 · 稳定性 83 · 生态 90 · 隐私 100</p>
@@ -576,7 +574,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article></div><h3 class="lib-vendor">Anthropic<span class="muted">6 个</span></h3><div class="lib-grid">
 <article class="lib-card" id="model-claude-opus-5.6">
-  <div class="lib-head"><b>Claude Opus 5.6</b><span class="lib-id">claude-opus-5.6</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Claude Opus 5.6</b><span class="lib-id">claude-opus-5.6</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Anthropic · US · API · 上下文 1M</p>
   <p class="lib-price">API $4 / $20 每百万 tokens（入 / 出） · ≈ ¥28.8 / ¥144（固定汇率折算）</p>
   <p class="lib-dims">效果 88.2 · 性价比 1.5 · 速度 71 · 稳定性 89 · 生态 88 · 隐私 100</p>
@@ -585,7 +583,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-claude-opus-5.5">
-  <div class="lib-head"><b>Claude Opus 5.5</b><span class="lib-id">claude-opus-5.5</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Claude Opus 5.5</b><span class="lib-id">claude-opus-5.5</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Anthropic · US · API · 上下文 1M</p>
   <p class="lib-price">API $4 / $20 每百万 tokens（入 / 出） · ≈ ¥28.8 / ¥144（固定汇率折算）</p>
   <p class="lib-dims">效果 93.7 · 性价比 1.5 · 速度 72 · 稳定性 90 · 生态 88 · 隐私 100</p>
@@ -594,7 +592,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article>
 <article class="lib-card" id="model-claude-sonnet-5.6">
-  <div class="lib-head"><b>Claude Sonnet 5.6</b><span class="lib-id">claude-sonnet-5.6</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Claude Sonnet 5.6</b><span class="lib-id">claude-sonnet-5.6</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Anthropic · US · API · 上下文 1M</p>
   <p class="lib-price">API $2 / $10 每百万 tokens（入 / 出） · ≈ ¥14.4 / ¥72（固定汇率折算）</p>
   <p class="lib-dims">效果 87.1 · 性价比 14 · 速度 79 · 稳定性 87 · 生态 88 · 隐私 100</p>
@@ -603,7 +601,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a>、<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 排行榜（Intelligence Index）</a></p>
 </article>
 <article class="lib-card" id="model-claude-sonnet-5.5">
-  <div class="lib-head"><b>Claude Sonnet 5.5</b><span class="lib-id">claude-sonnet-5.5</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Claude Sonnet 5.5</b><span class="lib-id">claude-sonnet-5.5</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Anthropic · US · API · 上下文 1M</p>
   <p class="lib-price">API $2 / $10 每百万 tokens（入 / 出） · ≈ ¥14.4 / ¥72（固定汇率折算）</p>
   <p class="lib-dims">效果 88.4 · 性价比 14 · 速度 79 · 稳定性 88 · 生态 87 · 隐私 100</p>
@@ -612,7 +610,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article>
 <article class="lib-card" id="model-claude-sonnet-5">
-  <div class="lib-head"><b>Claude Sonnet 5</b><span class="lib-id">claude-sonnet-5</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Claude Sonnet 5</b><span class="lib-id">claude-sonnet-5</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Anthropic · US · API · 上下文 1M</p>
   <p class="lib-price">API $2 / $10 每百万 tokens（入 / 出） · ≈ ¥14.4 / ¥72（固定汇率折算）</p>
   <p class="lib-dims">效果 84.9 · 性价比 14 · 速度 80 · 稳定性 87 · 生态 87 · 隐私 100</p>
@@ -621,7 +619,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="lib-src">来源：<a href="https://platform.claude.com/docs/zh-CN/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 定价页</a>、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena 排行榜（HuggingFace 数据集）</a></p>
 </article>
 <article class="lib-card" id="model-claude-haiku-5.5">
-  <div class="lib-head"><b>Claude Haiku 5.5</b><span class="lib-id">claude-haiku-5.5</span><span class="badge conf-medium">模型置信度：medium</span><span class="badge status-pending">status=pending · 待核实</span></div>
+  <div class="lib-head"><b>Claude Haiku 5.5</b><span class="lib-id">claude-haiku-5.5</span><span class="badge conf-medium">模型置信度：medium</span></div>
   <p class="lib-sub">Anthropic · US · API · 上下文 1M</p>
   <p class="lib-price">API $0.1 / $0.5 每百万 tokens（入 / 出） · ≈ ¥0.72 / ¥3.6（固定汇率折算）</p>
   <p class="lib-dims">效果 79.4 · 性价比 68.3 · 速度 88 · 稳定性 82 · 生态 87 · 隐私 100</p>

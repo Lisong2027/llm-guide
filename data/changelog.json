@@ -120,6 +120,13 @@
       "type": "模型",
       "summary": "融入夜城视觉：暖金主题 + Hero 背景图",
       "detail": "全站 UI 换肤（参考用户提供的天空之城图）：夜蓝底 #060a14 + 暖金 #f2cd8b 主导 + 珍珠白正文，冷霓虹（indigo/purple）降级为点缀（rank-no 第 2/3 名、conf-medium、gd-model、ver、badge-mock/todo、dim-fill 尾端、渐变文字尾色）；:root 变量只改值不改名（--cyan 保留旧名，值为暖金，CSS 有注释说明）。首页与归档快照 Hero 用 assets/hero-city.jpg 作背景（原图裁掉底部水印后压缩 87KB，暗化渐变叠加保证可读），归档索引整页背景同图；guide.html 只换色不放图（body class has-hero 仅 index/快照）。PAGE_CSS 新增 $hero_css 占位由 render_page 按页注入；topbar/bottom-nav/theme-color/manifest 背景色同步 #060a14；sw.js 预缓存加 assets/hero-city.jpg 并递增 CACHE_VERSION 到 v0.4.0-2026-12-29。未改 ranking.py / 权重 / models / scenarios / guides / scenario_guides / SEO·OG。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "移除模型 status 徽章展示",
+      "detail": "去掉全站「status=pending · 待核实」徽章：模型卡 / Top 场景卡 / 订阅对比表 / 模型库卡不再渲染 status 徽章，说明区删除对应「模型状态」图例条目（含 pending/verified 计数）；同步删除 status_badge_html() 与 .status-pending/.status-verified CSS。models.json 的 status 字段与 README 中数据契约、exclude/downweight policy 说明保持不变，仅前端不再展示。"
     }
   ]
 }

@@ -163,8 +163,6 @@ h1 .grad{background:linear-gradient(92deg,#f2cd8b,#f6e7c3 46%,#a5b4fc);-webkit-b
 .conf-high{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35);}
 .conf-medium{color:#a5b4fc;background:rgba(129,140,248,.14);border-color:rgba(129,140,248,.38);}
 .conf-low{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.38);}
-.status-pending{color:#fdba74;background:rgba(251,146,60,.13);border-color:rgba(251,146,60,.4);}
-.status-verified{color:#7dd3fc;background:rgba(56,189,248,.10);border-color:rgba(56,189,248,.3);}
 .badge-mock{color:#f0abfc;background:rgba(192,132,252,.10);border-color:rgba(192,132,252,.45);border-style:dashed;}
 .badge-down{color:#fda4af;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.4);}
 details.tech{margin-top:10px;font-size:12px;color:var(--faint);}
@@ -568,12 +566,6 @@ def is_mock_url(url: str) -> bool:
     return host == "example.com" or host.endswith(".example.com") or "/mock/" in parsed.path
 
 
-def status_badge_html(status: str) -> str:
-    if status == "pending":
-        return '<span class="badge status-pending">status=pending · 待核实</span>'
-    return f'<span class="badge status-verified">status={esc(status)}</span>'
-
-
 def pricing_text(model: dict) -> str:
     currency = model.get("currency") or ""
     sym = CURRENCY_SYMBOLS.get(currency, (currency + " ") if currency else "")
@@ -685,11 +677,9 @@ def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights:
     country = model.get("country") or "—"
     mtype = TYPE_LABELS.get(model.get("type"), model.get("type") or "—")
     conf = model.get("confidence") if model.get("confidence") in CONF_LABELS else "low"
-    status = model.get("status") or "pending"
+    badges = [f'<span class="badge conf-{conf}">模型置信度：{conf}</span>']
     sources = [s for s in (model.get("sources") or []) if isinstance(s, dict)]
     any_mock = any(is_mock_url(str(s.get("url") or "")) for s in sources)
-
-    badges = [f'<span class="badge conf-{conf}">模型置信度：{conf}</span>', status_badge_html(status)]
     if any_mock:
         badges.append('<span class="badge badge-mock">来源：MOCK 占位</span>')
     if entry.get("downweight") is not None:
@@ -939,7 +929,6 @@ def render_top_card(rankings: list[dict], scenario: str, label: str, model_by_id
     vendor = model.get("vendor") or "—"
     country = model.get("country") or "—"
     conf = model.get("confidence") if model.get("confidence") in CONF_LABELS else "low"
-    status = model.get("status") or "pending"
     total_text = f"{float(entry.get('total', 0)):.1f}"
     return f"""
 <a class="top-card glass" href="#rankings" data-goto-scenario="{esc(scenario)}">
@@ -948,7 +937,7 @@ def render_top_card(rankings: list[dict], scenario: str, label: str, model_by_id
     <div class="top-card-info">
       <b class="top-card-name">{esc(name)}</b>
       <span class="top-card-sub">{esc(vendor)} · {esc(country)}</span>
-      <span class="top-card-badges"><span class="badge conf-{conf}">模型置信度：{conf}</span>{status_badge_html(status)}</span>
+      <span class="top-card-badges"><span class="badge conf-{conf}">模型置信度：{conf}</span></span>
     </div>
     <div class="top-card-score"><b>{esc(total_text)}</b><span>总分</span></div>
   </div>
@@ -1235,7 +1224,6 @@ def render_subscription_table(subscriptions: list[dict]) -> str:
             else '<b>待核实</b>'
         )
         conf = s.get("confidence") if s.get("confidence") in CONF_LABELS else "low"
-        status = s.get("status") or "pending"
         src = str(s.get("source_url") or "")
         src_link = (
             f'<a href="{esc(src)}" target="_blank" rel="noopener noreferrer">官方定价页</a>'
@@ -1256,7 +1244,7 @@ def render_subscription_table(subscriptions: list[dict]) -> str:
             f'<td class="num">{esc(fmt_cny(cny))}</td>'
             f'<td class="wrap">{message}</td>'
             f'<td class="wrap">{src_link}<span class="td-sub"><span class="badge conf-{conf}">{conf}</span>'
-            f' {status_badge_html(status)}</span></td></tr>'
+            f'</span></td></tr>'
         )
     return (
         '<div class="table-wrap"><table class="g-table">'
@@ -1274,7 +1262,6 @@ def render_lib_card(m: dict) -> str:
     country = m.get("country") or "—"
     mtype = TYPE_LABELS.get(m.get("type"), m.get("type") or "—")
     conf = m.get("confidence") if m.get("confidence") in CONF_LABELS else "low"
-    status = m.get("status") or "pending"
     cur = m.get("currency") or ""
     api = ((m.get("pricing") or {}).get("api")) or {}
     sub = (m.get("pricing") or {}).get("subscription")
@@ -1310,7 +1297,7 @@ def render_lib_card(m: dict) -> str:
     src_html = "、".join(src_links) if src_links else "待补充"
     return f"""
 <article class="lib-card" id="model-{esc(mid)}">
-  <div class="lib-head"><b>{esc(name)}</b><span class="lib-id">{esc(mid)}</span><span class="badge conf-{conf}">模型置信度：{conf}</span>{status_badge_html(status)}</div>
+  <div class="lib-head"><b>{esc(name)}</b><span class="lib-id">{esc(mid)}</span><span class="badge conf-{conf}">模型置信度：{conf}</span></div>
   <p class="lib-sub">{esc(vendor)} · {esc(country)} · {esc(mtype)} · 上下文 {esc(fmt_context(m.get('context_window')))}</p>
   <p class="lib-price">{esc(price_line)}</p>
   <p class="lib-dims">{dims}</p>
@@ -1557,8 +1544,6 @@ def render_body(
     conf_summary = " / ".join(
         f"{k} {conf_counts[k]} 个" for k in ("high", "medium", "low") if conf_counts.get(k)
     ) or "—"
-    pending_n = sum(1 for m in models if m.get("status") == "pending")
-    verified_n = model_count - pending_n
     top1_ids = [next(iter(r.get("rank") or {})) for r in rankings if r.get("rank")]
     if top1_ids and len(set(top1_ids)) == 1:
         only_id = top1_ids[0]
@@ -1579,7 +1564,6 @@ def render_body(
   <ul>
     <li><b>榜单置信度</b>是保守口径：取该榜上榜模型置信度的最低档。榜里只要有 1 个 low 模型，整条榜单就是 low；括号里直接写明有几个低置信模型。</li>
     <li><b>模型置信度</b>（high / medium / low）是模型自己的，标在每张模型卡片上，反映整体数据可信度：价格/上下文来自官方页、cost 可由公式复算，但 speed / stability / ecosystem / privacy 仍为人工初评且未接实测基准（benchmarks 为 LMArena / AA，28/37）时最高只到 medium；当前 {conf_summary}。</li>
-    <li><b>模型状态</b>：<span class="badge status-pending">status=pending · 待核实</span> 表示还有字段待核实（四维评分待校准 / benchmarks 为 LMArena / AA）；<span class="badge status-verified">status=verified</span> 表示关键字段均已人工核实；当前 pending {pending_n} 个 / verified {verified_n} 个。</li>
     {sweep_li}
     <li><b>来源 MOCK 占位</b>：来源 URL 指向 example.com 或 /mock/ 占位地址，不是真实网页；真实抓取替换后该标注自动消失。</li>
     <li><b>维度原始分</b>：cost 由 API 价格公式派生（price_index：混合价 = 输入价 + 3 × 输出价，折人民币后取对数，越便宜分越高，可复算）；effect 有 benchmarks.lmarena 时用线性对齐后的 LMArena 分、缺 LMArena 有 benchmarks.aa_intelligence 时用对齐后的 AA 分（合计匹配 28/37），其余模型与 speed / stability / ecosystem / privacy 为人工初评，未接实测基准。</li>

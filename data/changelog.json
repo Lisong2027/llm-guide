@@ -141,6 +141,13 @@
       "type": "模型",
       "summary": "电商板块重写为业务模块分工口径",
       "detail": "按用户反馈把 ecommerce 板块从「按任务流程」重写为「按业务模块分工」：14 条（routing 3 / refine 3 / judge 3 / vote 2 / fallback 1 / budget 1 / compress 1），标题前缀点明模块——素材理解（看图 Carbon / 看视频 Opus）、获客与客服三档分流、选品数据先摘要再判断、出图链（提示词两段优化）、出视频链（拆参考+分镜）、商品文案、标题交叉、素材合规双投票、出图出视频方案评审、直播口播裁判、选品终审、限流降级链、月度 AI 预算、评价压缩。组合攻略共 102 条。rankings.json 零变化。 how 字段随后按「调用谁 → 跑完输出什么」步骤格式改写：每一步写明调用哪个模型、输入什么、跑完输出什么，外部工具步骤（美工/图像工具/视频工具）同样标注。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "新增站点导航主页 main.html",
+      "detail": "主页 = 板块导航：11 张图标卡片（排行榜单 / 场景攻略 / 组合攻略 / 电商攻略 / 选型建议 / API 价格对比 / 订阅对比 / 模型库 / 场景与权重 / 归档快照 / 变更日志）+ 11 个场景直达 chips（点击切 index 对应 tab）。render_main_page() + MAIN_CSS（复用夜城主题变量），topbar 加 mode=main（不渲染搜索框与国家筛选——主页无搜索脚本），render_bottom_nav 加 main 模式（无高亮项）；index / guide Hero 与归档索引各加「板块导航 →」pill 入口；sitemap 加 main.html（0.9，6 条）；sw.js 预缓存加 ./main.html 并递增 CACHE_VERSION 到 v0.4.1-2026-12-29。Playwright 实测：11 卡链接全部存在、点击电商卡跳转 guide.html#ecommerce 成功、桌面/手机截图合格。rankings.json 零变化。"
     }
   ]
 }

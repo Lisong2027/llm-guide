@@ -127,6 +127,13 @@
       "type": "模型",
       "summary": "移除模型 status 徽章展示",
       "detail": "去掉全站「status=pending · 待核实」徽章：模型卡 / Top 场景卡 / 订阅对比表 / 模型库卡不再渲染 status 徽章，说明区删除对应「模型状态」图例条目（含 pending/verified 计数）；同步删除 status_badge_html() 与 .status-pending/.status-verified CSS。models.json 的 status 字段与 README 中数据契约、exclude/downweight policy 说明保持不变，仅前端不再展示。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "新增电商组合攻略板块",
+      "detail": "guides.json 新增 scenario=ecommerce 板块（11 条：routing 3 / refine 2 / vote 1 / judge 2 / fallback 1 / budget 1 / compress 1），覆盖商品文案详情页种草、直播口播短视频脚本、客服话术售后、选品市场分析、主图详情图 SKU 图（图像任务口径=强模型写提示词与构图脚本，成图交人工/图像工具执行）。仅攻略不进场景榜：validate_guides_coverage() 加攻略专属白名单放行 ecommerce，其余校验（七类 1-3 条、models 存在）照常；render_strategy_block() 加 title 参数，guide.html 在模型库与场景说明之间渲染独立「电商组合攻略」板块。rankings.json 零变化，scenario_guides.json 未动，组合攻略共 99 条。"
     }
   ]
 }

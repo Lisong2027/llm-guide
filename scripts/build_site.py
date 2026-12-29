@@ -743,7 +743,12 @@ def render_model_card(rank_no: int, mid: str, entry: dict, model: dict, weights:
 
 
 def validate_guides_coverage(guides_doc: dict, scenarios: list[dict], models: list[dict]) -> list[str]:
-    """schema 表达不了的约束：11 场景各一条、七类每类 1-3 条、models 必须存在于 models.json。"""
+    """schema 表达不了的约束：11 场景各一条、七类每类 1-3 条、models 必须存在于 models.json。
+
+    GUIDE_ONLY_SCENARIOS：只做组合攻略板块、不进场景榜的 scenario（如 ecommerce），
+    放行「不在 scenarios.json」检查，其余校验（七类 1-3 条、models 存在）照常执行。
+    """
+    guide_only = {"ecommerce"}
     problems: list[str] = []
     scenario_ids = [s.get("id") for s in scenarios]
     model_ids = {m.get("id") for m in models}
@@ -753,7 +758,7 @@ def validate_guides_coverage(guides_doc: dict, scenarios: list[dict], models: li
     seen: set = set()
     for g in guides_doc.get("guides") or []:
         sid = g.get("scenario")
-        if sid not in scenario_ids:
+        if sid not in scenario_ids and sid not in guide_only:
             problems.append(f"guides.scenario={sid} 不在 scenarios.json 中")
             continue
         if sid in seen:
@@ -827,7 +832,7 @@ def render_scenario_guide_block(scenario: str, scenario_guides_doc: dict, model_
   </section>"""
 
 
-def render_strategy_block(guides_doc: dict, scenario: str, model_by_id: dict, anchor: str) -> str:
+def render_strategy_block(guides_doc: dict, scenario: str, model_by_id: dict, anchor: str, title: str = "组合模型使用攻略") -> str:
     """读 guides.json 渲染当前场景的七类组合用法；标「AI 草稿 · 待复核」。"""
     categories = guides_doc.get("categories") or []
     guide = next((g for g in guides_doc.get("guides") or [] if g.get("scenario") == scenario), None)
@@ -868,7 +873,7 @@ def render_strategy_block(guides_doc: dict, scenario: str, model_by_id: dict, an
     )
     return f"""
   <section class="extra glass strategy-block">{anchor}
-    <div class="extra-head"><h3>组合模型使用攻略</h3><span class="badge badge-ai">AI 草稿 · 待复核</span></div>
+    <div class="extra-head"><h3>{esc(title)}</h3><span class="badge badge-ai">AI 草稿 · 待复核</span></div>
     <p class="extra-note">{esc(guides_doc.get("disclaimer"))}</p>
     <div class="gd-cats">{"".join(groups)}</div>
     {assumption_note}
@@ -1367,7 +1372,7 @@ def render_guide_topbar(*, rankings_doc: dict, now: datetime) -> str:
 </header>"""
 
 
-def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, now: datetime) -> str:
+def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, now: datetime, guides_doc: dict | None = None) -> str:
     models = models_doc.get("models") or []
     rankings = rankings_doc.get("rankings") or []
     model_by_id = {m["id"]: m for m in models}
@@ -1424,6 +1429,10 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
   {render_lib_groups(models)}
 </section>"""
 
+    ecommerce_html = ""
+    if guides_doc and any(g.get("scenario") == "ecommerce" for g in guides_doc.get("guides") or []):
+        ecommerce_html = render_strategy_block(guides_doc, "ecommerce", model_by_id, "", title="电商组合攻略")
+
     scenes = f"""
 <section class="g-sec glass" id="scenarios">
   <h2>场景与权重说明<span class="g-sub">{len(rankings)} 个场景</span></h2>
@@ -1435,7 +1444,7 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
         f'<footer class="footer">使用指南 · 数据更新 {esc(now_short)}（北京时间） · '
         '<a href="./index.html">← 返回榜单</a> · <a href="./archive/">归档</a></footer>'
     )
-    return "\n".join([hero, picks, price, subs_html, library, scenes, footer])
+    return "\n".join([hero, picks, price, subs_html, library, ecommerce_html, scenes, footer])
 
 
 def render_seo_head(*, canonical: str, og_type: str, title: str, desc: str) -> str:
@@ -1457,7 +1466,7 @@ def render_seo_head(*, canonical: str, og_type: str, title: str, desc: str) -> s
     )
 
 
-def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, now: datetime) -> str:
+def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, now: datetime, guides_doc: dict | None = None) -> str:
     title = "使用指南 · 大模型使用指南"
     meta_desc = "大模型使用指南：选型建议、API 价格对比（按固定汇率折算人民币）、订阅套餐对比、模型库与场景权重说明。"
     head_links = (
@@ -1473,7 +1482,7 @@ def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenar
         body_cls="",
         css=PAGE_CSS.replace("$hero_css", ""),
         topbar=render_guide_topbar(rankings_doc=rankings_doc, now=now),
-        body=render_guide_body(models_doc=models_doc, rankings_doc=rankings_doc, scenarios=scenarios, subscriptions_doc=subscriptions_doc, now=now),
+        body=render_guide_body(models_doc=models_doc, rankings_doc=rankings_doc, scenarios=scenarios, subscriptions_doc=subscriptions_doc, now=now, guides_doc=guides_doc),
         bottom_nav=render_bottom_nav(base, "guide"),
         script="",
     )
@@ -1932,9 +1941,10 @@ def main() -> int:
         scenarios=scenarios_doc.get("scenarios") or [],
         subscriptions_doc=subscriptions_doc,
         now=now,
+        guides_doc=guides_doc,
     )
     GUIDE_FILE.write_text(guide_html, encoding="utf-8", newline="\n")
-    print(f"[build] guide.html 已生成：{len(document['models'])} 个模型 · 选型建议 / API 价格对比 / 订阅对比 / 模型库 / 场景说明")
+    print(f"[build] guide.html 已生成：{len(document['models'])} 个模型 · 选型建议 / API 价格对比 / 订阅对比 / 模型库 / 电商攻略 / 场景说明")
 
     excluded_count = count_excluded(rankings_doc["rankings"])
     ranked_count = len(models) - excluded_count

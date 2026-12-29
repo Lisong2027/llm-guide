@@ -49,8 +49,8 @@ TIMEOUT = 30
 RETRIES = 2
 MIN_GAP = 1.0  # 相邻请求最小间隔（秒）
 TZ_CN = timezone(timedelta(hours=8))
-NOTE_CAVEAT = "价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准；benchmarks 待补"
-AI_NOTE = "scores.effect/speed/stability/ecosystem 为 AI 初评，待人工校准；benchmarks 待补"
+NOTE_CAVEAT = "价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准（effect 有 benchmark 时榜单改用对齐分，不写回）"
+AI_NOTE = "scores.effect/speed/stability/ecosystem 为 AI 初评（effect 有 benchmark 时榜单改用对齐分，不写回），待人工校准"
 
 # LMArena（HuggingFace 数据集 lmarena-ai/leaderboard-dataset，CC-BY-4.0）：只用 text 主榜 overall
 LMARENA_DATASET_URL = "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"

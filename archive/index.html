@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>归档 · 大模型使用指南</title>
 <meta name="description" content="大模型使用指南归档索引：按日期查看历史快照。">
-<meta name="theme-color" content="#05060d">
+<meta name="theme-color" content="#060a14">
 <link rel="canonical" href="https://lisong2027.github.io/llm-guide/archive/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="大模型使用指南">
@@ -21,27 +21,28 @@
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
 <style>
-:root{color-scheme:dark;--bg:#05060d;--text:#eef2ff;--muted:#9aa5c3;--faint:#6b7594;--line:rgba(255,255,255,.10);--glass:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02));--cyan:#67e8f9;--indigo:#818cf8;--purple:#c084fc;--radius:18px;}
+/* 主题：夜城（夜蓝底 + 暖金主导，冷霓虹点缀）；--cyan 为历史强调色变量名，值已是暖金 */
+:root{color-scheme:dark;--bg:#060a14;--text:#f2efe6;--muted:#b1ab9c;--faint:#857d6c;--line:rgba(250,240,222,.11);--glass:linear-gradient(165deg,rgba(255,244,226,.08),rgba(255,255,255,.02));--cyan:#f2cd8b;--indigo:#a5b4fc;--purple:#c084fc;--radius:18px;}
 *{box-sizing:border-box;}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
-body{min-height:100dvh;background-image:radial-gradient(620px 420px at 12% -6%,rgba(103,232,249,.11),transparent 62%),radial-gradient(720px 480px at 96% 0%,rgba(192,132,252,.11),transparent 62%);background-attachment:fixed;}
+body{min-height:100dvh;background-color:#060a14;background-image:linear-gradient(180deg,rgba(6,10,20,.62),rgba(6,10,20,.9) 62%,rgba(6,10,20,.94)),url('../assets/hero-city.jpg');background-size:cover;background-position:center top;background-attachment:fixed;}
 a{color:var(--cyan);}
 .wrap{width:100%;max-width:900px;margin:0 auto;padding:18px 14px 60px;}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
 .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 2px 2px;}
 .pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12px;line-height:1.5;color:var(--muted);text-decoration:none;letter-spacing:.02em;}
-.pill:hover{color:var(--text);border-color:rgba(103,232,249,.45);}
+.pill:hover{color:var(--text);border-color:rgba(242,205,139,.45);}
 h1{margin:16px 0 6px;font-size:clamp(24px,6vw,34px);line-height:1.2;letter-spacing:-.02em;}
-h1 .grad{background:linear-gradient(92deg,#67e8f9,#818cf8 46%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+h1 .grad{background:linear-gradient(92deg,#f2cd8b,#f6e7c3 46%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .lead{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75;}
 .list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
 .item{display:flex;align-items:center;gap:10px;padding:14px 16px;color:var(--text);text-decoration:none;transition:border-color .15s;}
-.item:hover{border-color:rgba(103,232,249,.45);}
+.item:hover{border-color:rgba(242,205,139,.45);}
 .date{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em;}
 .latest{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;line-height:1.5;color:#6ee7b7;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);}
 .go{margin-left:auto;font-size:12.5px;color:var(--cyan);}
 .empty{margin:16px 0 0;padding:22px 16px;color:var(--muted);font-size:13px;text-align:center;}
-.skip-link{position:absolute;left:8px;top:-44px;z-index:100;padding:8px 12px;border-radius:8px;background:#06101c;color:#67e8f9;font-size:12.5px;line-height:1.4;text-decoration:none;border:1px solid rgba(103,232,249,.45);}
+.skip-link{position:absolute;left:8px;top:-44px;z-index:100;padding:8px 12px;border-radius:8px;background:#141009;color:#f2cd8b;font-size:12.5px;line-height:1.4;text-decoration:none;border:1px solid rgba(242,205,139,.5);}
 .skip-link:focus{top:8px;outline:2px solid var(--cyan);outline-offset:2px;}
 </style>
 </head>

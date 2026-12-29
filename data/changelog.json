@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-29T23:20:00+08:00",
+  "updated_at": "2026-12-29T23:40:00+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -204,6 +204,13 @@
       "type": "模型",
       "summary": "变更日志同日条目改为新在前（修最新更新看不到）",
       "detail": "render_changelog_block 原为 sorted(date, reverse=True)：同一天内保持文件顺序（旧在前），当天新增条目被压到 28 条末尾，changelog 页与各场景面板变更日志首屏看不到最新更新。改为按 (date, 原始序号) 倒序，同日最新条目排最前。sw.js CACHE_VERSION 递增 v0.4.9-2026-12-29。rankings.json 零变化。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "新增安卓 APK（WebView 壳云端打包），桌面图标不再带浏览器白底",
+      "detail": "新增 android/ 极简 WebView 壳工程（无第三方依赖，包名 io.github.lisong2027.llmguide，启动加载 main.html，返回键回退网页历史，站外链接跳系统浏览器）+ .github/workflows/android.yml （GitHub Actions 免费云编译 assembleDebug，产物上传 artifact 并复制到 download/llm-guide.apk 随 Pages 发布，下载地址 https://lisong2027.github.io/llm-guide/download/llm-guide.apk）；启动图标由 icons/icon-maskable-512-v2.png 生成自适应图标（背景 #0a0a0d，前景 432px 居中 288px）；debug 签名仅供个人安装（华为会提示未知来源）。站点内容更新无需重装 APK。sw.js CACHE_VERSION 递增 v0.4.10-2026-12-29。rankings.json 零变化。"
     }
   ]
 }

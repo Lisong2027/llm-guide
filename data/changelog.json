@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-29T22:35:00+08:00",
+  "updated_at": "2026-12-29T22:50:00+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -183,6 +183,13 @@
       "type": "模型",
       "summary": "图标统一为安全圆内带字版（修 Android 桌面不显示字）",
       "detail": "上版 maskable 保持纯图形，Android 安装 PWA 后用的是 maskable 图标，桌面只剩三柱、没有字且偏小。现三套 SVG 统一构图：三柱+星芒缩到 0.58、四字 76 号，图文落点全部在画布中心 r=204.8（80%）安全圆内，圆形 / 圆角方形裁切都不切字；96px 模拟桌面图标四字可读。sw.js CACHE_VERSION 递增 v0.4.6-2026-12-29。rankings.json 零变化。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "图标 URL 加 ?v=26 版本参数，强制刷新桌面图标缓存",
+      "detail": "华为手机桌面/浏览器快捷方式长期显示旧版图标（白底三柱无字）：图标 URL 自建站后从未变过，浏览器与系统快捷方式按 URL 强缓存。全站 head 的 icon.svg / favicon.ico / apple-touch-icon、manifest.json icons[].src、sw.js 预缓存清单统一加 ?v=26；sw.js CACHE_VERSION 递增 v0.4.7-2026-12-29。rankings.json 零变化。"
     }
   ]
 }

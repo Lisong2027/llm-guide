@@ -28,6 +28,8 @@
   8. LMArena benchmark 只作证据层：写 benchmarks.lmarena 与 sources[]，不改 scores / confidence / status，失败保留旧值。
   9. Artificial Analysis 只作证据层（缺 LMArena 时由 ranking.py 用作 effect 兜底）：写 benchmarks.aa_intelligence 与 sources[]，
      不改 scores / confidence / status，失败保留旧值。
+ 10. benchmark_manual 为人工补录的 benchmark 证据（数组，不抓取、不改写、不参与 effect 驱动）；notes 中的
+     「SKU 说明：…」段（型号/版本与留空原因）周更时保留，不被价格抓取覆盖。
 """
 import json
 import re
@@ -124,6 +126,8 @@ AA_ALIASES = {
     "qwen4-max": "qwen4-max",
 }
 AA_NOTE_RE = re.compile(r"AA Intelligence Index [\d.]+（v[\d.]+[^）]*）")
+# 人工维护的型号/版本说明段（如 benchmark_manual 留空原因），周更时保留
+SKU_NOTE_RE = re.compile(r"SKU 说明：[^；]+")
 _AA_OBJ_START_RE = re.compile(r'\{"id":"[0-9a-f-]{36}","release":\{')
 
 
@@ -920,10 +924,12 @@ def apply_parsed(model, parsed, src, now):
     caveat = AI_NOTE if AI_NOTE in (model.get("notes") or "") else NOTE_CAVEAT
     keep_bench = LMARENA_NOTE_RE.search(model.get("notes") or "")
     keep_aa = AA_NOTE_RE.search(model.get("notes") or "")
+    keep_sku = SKU_NOTE_RE.search(model.get("notes") or "")
     model["notes"] = (
         f"{parsed['notes']}；{caveat}"
         + (f"；{keep_bench.group(0)}" if keep_bench else "")
         + (f"；{keep_aa.group(0)}" if keep_aa else "")
+        + (f"；{keep_sku.group(0)}" if keep_sku else "")
     )
 
 

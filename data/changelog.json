@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-28T22:40:00+08:00",
+  "updated_at": "2026-12-29T11:30:24+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -71,6 +71,13 @@
       "type": "数据源",
       "summary": "接入 Artificial Analysis Intelligence Index（网页抓取 17/37）并为 effect 兜底（1.6.0）",
       "detail": "fetch_models.py 新增第 10 步 fetch_aa()：抓 https://artificialanalysis.ai/leaderboards/models 页面（robots Allow；Next.js RSC 内嵌 JSON，反转义后按对象边界扫描 json.loads；页面标注 Intelligence Index v5.1.1；官方 API /api/v2/language/models 需 x-api-key，未用 key，走公开页面），按 release slug 聚合同 slug 多个 effort 变体取最高分（通常 Max），AA_ALIASES 人工核对 17 个（deepseek-flash→deepseek-v4-1-flash，价格 $0.3/$1.2 与本站一致；kimi-k3.2-flash / kimi-k3.1-pro、gemini-4-carbon / 4-neon / helium / 4-hydrogen、gpt-6.3-astra / 6.2-sol / 6.1-terra / 6-luna、claude-opus-5.6 / sonnet-5.6 / haiku-5.5、glm-5.3-flash、glm-5.4、qwen4-max）。写入 benchmarks.aa_intelligence = round(AA,1)、notes 尾句「AA Intelligence Index 65.2（v5.1.1，Max effort）」、sources[] 追加 type=benchmark；sources.json 新增 artificial-analysis（confidence=medium）。未写入 20 个：豆包 3 个（AA 无条目）、qwen-max / qwen-plus / qwen-flash、qwen3.8-max / qwen3.7-plus / qwen3.6-plus、qwen3.8-flash / qwen3.7-flash、glm-5.3-flashx、kimi-k3 / kimi-k3.1-pro-highspeed、gemini-3.8-flash / gemini-3.5-flash-lite、claude-opus-5.5 / sonnet-5.5 / sonnet-5、deepseek-v4-pro——其中 Qwen3.7 Plus、DeepSeek V4 Pro 0813、Gemini 3.5 Flash-Lite 在 AA 页面有条目但 Intelligence Index 为空（null），其余无对应条目。覆盖：LMArena 26 + AA 17，合计 28/37 有 benchmark 分；缺 LMArena 的 11 个里 AA 只补上 qwen4-max、glm-5.4 两个，剩 9 个（kimi-k3.1-pro-highspeed、qwen-max、qwen-plus、qwen3.8-flash、qwen3.7-flash、qwen-flash、doubao-seed-2.0-lite、doubao-seed-2.0-mini、glm-5.3-flashx）沿用初评。ranking.py 新增 aligned_aa_effect()：LMArena 优先，缺 LMArena 且有 aa_intelligence 时 raw.effect = round(clamp(88.8 + (aa − 46.8) × 0.464, 0, 100), 1)（17 个匹配模型标定：初评均值 88.82 / AA 均值 46.79 / 标准差比 5.51:11.88 ≈ 0.464）。结果：qwen4-max effect 92→85.4（general 第 4→26）、glm-5.4 90→84.3（16→30），10 个使用场景排名变化（cost 不变），11 榜 top1 仍 glm-5.3-flash 10 榜 + qwen3.7-flash 1 榜（cost）。index 模型卡与 guide 模型库 bench 行合并展示 LMArena · AA 两列，disclaimer 改 28/37；ALGORITHM_VERSION 1.5.0→1.6.0，scenarios 权重未动。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "数据源",
+      "summary": "补 9 个模型 benchmark_manual 证据",
+      "detail": "新增模型可选键 benchmark_manual（数组，每条 = 一个 benchmark × 一个来源，可多条；models.schema.json 补定义，schema_version 仍 0.3.0）。写入 4 个模型 7 条：glm-5.3-flashx（MMLU_Pro 87.25 / GPQA-Diamond 88.55，TokenHub-Vendor-Verifier PR #10 原厂基线 2026-12-20，vendor 自报经第三方复核）、kimi-k3.1-pro-highspeed（MMLU_Pro 90.42 / GPQA-Diamond 93.43，同来源标准版 kimi-k3.1-pro 列；Kimi 官方页声明 Highspeed 与 K3.1 Pro 同智能）、doubao-seed-2.0-lite（GPQA Diamond 88.4 Seed2.0 官方 0428 列；88.0 Epoch AI 独立复现）、qwen3.7-flash（GPQA Diamond 82 Epoch AI 独立复现）。留空 5 个：qwen-flash / qwen-max / qwen-plus 代际不匹配（官方快照分别为 qwen-flash-2025-07-28 / qwen-max-2025-01-25 / qwen-plus-2025-12-01）、qwen3.8-flash（91.7 属 Qwen3.8-Flash-Next 自报，未写入）、doubao-seed-2.0-mini（评测为 0215 版，本站为现役 260428 LTS，版本不一致），均在 notes 加「SKU 说明：…」（fetch_models.py 周更保留）。不写 benchmarks.lmarena / aa_intelligence，不改对齐公式与 effect 驱动，ranking 算法/权重与 rankings.json 零变化。页面 .bench 行新增 manual 展示（如 benchmarks：manual MMLU_Pro 87.25（TokenHub PR #10）），README 新增「benchmark_manual（补 9 个模型）」小节。"
     }
   ]
 }

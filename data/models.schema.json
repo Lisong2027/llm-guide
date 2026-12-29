@@ -163,6 +163,62 @@
           },
           "description": "基准测试得分字典，键为基准名（如 mmlu_pro / gpqa_diamond），值为 0-100 分或 null；无数据时为空对象"
         },
+        "benchmark_manual": {
+          "type": "array",
+          "description": "人工补录的 benchmark 证据（每条 = 一个 benchmark × 一个来源，可多条；只作证据展示，不写 benchmarks，不参与 effect 对齐与排名）；无数据时省略该键",
+          "items": {
+            "type": "object",
+            "required": [
+              "benchmark",
+              "score",
+              "source",
+              "url",
+              "fetched_at",
+              "source_type",
+              "vendor_self_reported",
+              "scope",
+              "confidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "benchmark": {
+                "type": "string",
+                "minLength": 1,
+                "description": "benchmark 名（保留原表写法，如 MMLU-Pro / GPQA-Diamond）"
+              },
+              "score": { "$ref": "#/$defs/score100" },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "description": "来源短名（页面 .bench 行展示用）"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "fetched_at": {
+                "$ref": "#/$defs/datetime"
+              },
+              "source_type": {
+                "enum": ["official", "third_party", "aggregator"],
+                "description": "来源类型：official=厂商官方，third_party=第三方复现/复核，aggregator=聚合站"
+              },
+              "vendor_self_reported": {
+                "type": "boolean",
+                "description": "是否厂商自报数据"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1,
+                "description": "与本站 SKU 的对应程度说明"
+              },
+              "confidence": {
+                "enum": ["high", "medium", "low"]
+              }
+            }
+          }
+        },
         "sources": {
           "type": "array",
           "description": "数据来源列表；每项至少含 url，可选 type/fetched_at/confidence；抓取时禁止编造",

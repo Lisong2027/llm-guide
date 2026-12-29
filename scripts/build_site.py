@@ -614,7 +614,7 @@ _AA_NOTE_RE = re.compile(r"AA Intelligence Index ([\d.]+)（(v[\d.]+[^）]*)）"
 
 
 def bench_html(model: dict) -> str:
-    """benchmarks 行（证据层：LMArena 归一化分 / AA Intelligence Index；无数据不渲染）。原始值取自 notes 里的溯源标注。"""
+    """benchmarks 行（证据层：LMArena 归一化分 / AA Intelligence Index / benchmark_manual 人工补录；无数据不渲染）。原始值取自 notes 里的溯源标注。"""
     benches = model.get("benchmarks") or {}
     notes = model.get("notes") or ""
     parts = []
@@ -628,6 +628,19 @@ def bench_html(model: dict) -> str:
         m = _AA_NOTE_RE.search(notes)
         raw = f"Intelligence Index {esc(m.group(2))}" if m else "Intelligence Index"
         parts.append(f"AA <b>{esc(fmt_num(aa_val))}</b>（{raw}）")
+    manual_parts = []
+    for item in model.get("benchmark_manual") or []:
+        if not isinstance(item, dict):
+            continue
+        name, score = item.get("benchmark"), item.get("score")
+        if not name or not isinstance(score, (int, float)) or isinstance(score, bool):
+            continue
+        src = item.get("source") or ""
+        suffix = f"（{esc(src)}）" if src else ""
+        manual_parts.append(f"{esc(name)} <b>{esc(fmt_num(score))}</b>{suffix}")
+    if manual_parts:
+        prefix = "manual：" if parts else "manual "
+        parts.append(prefix + " · ".join(manual_parts))
     if not parts:
         return ""
     return f'\n  <p class="bench">benchmarks：{" · ".join(parts)}</p>'

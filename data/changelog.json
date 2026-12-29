@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-29T14:15:00+08:00",
+  "updated_at": "2026-12-29T14:45:00+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -99,6 +99,13 @@
       "type": "模型",
       "summary": "新增 11 场景场景攻略（AI 草稿，scenario_guides.json）",
       "detail": "新增 data/scenario_guides.json 与 data/scenario_guides.schema.json：11 个场景各一条整体攻略（task_fit 适合任务 / model_pick 怎么选 / flow 推荐流程 2–5 步 / pitfalls 常见坑 2–4 条 / vs_combo 与组合攻略的分工 / 可选 models 1–3 个），顶层 disclaimer 与 guides.json 同口径（AI 草稿，待复核），不参与排名与评分。build_site.py 校验链在 guides.json 之后、changelog.json 之前新增 schema 校验 + validate_scenario_guides_coverage()（11 场景各一条、不重复、models 必须存在于 models.json）；index.html 场景面板 extras 第一块渲染「场景攻略」（在组合攻略之前，每个面板各自输出 id=sg-<sid>；#strategy / #archive 只在首个面板），guide.html 场景卡新增「看场景攻略 →」链接（TABS_JS 支持 #sg-<sid> 先切 tab 再滚到该块）。未改 ranking.py / 权重 / models.json / scenarios.json / guides.json。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "数据源",
+      "summary": "SEO / OG 元数据 + sitemap + robots",
+      "detail": "build_site.py 新增 SITE_URL 常量（https://lisong2027.github.io/llm-guide/，由 git remote 推断）；render_page / render_guide_page / archive 索引的 head 追加 canonical、og:type、og:site_name、og:title、og:description、og:url、og:image 与 twitter:card=summary_large_image、twitter:title、twitter:description、twitter:image（index 与 guide 为 website，归档快照为 article，归档索引为 website；og:image 暂用 icons/icon-512.png，512×512，后续可换 1200×630）；所有新增 URL 用 SITE_URL 拼绝对地址，原有资源引用保持相对路径，meta description / title 未重写。构建时生成 sitemap.xml（index / guide.html / archive/ / 全部日期快照，lastmod 取快照日期）与 robots.txt（Allow / + Sitemap 绝对地址）。未改页面内容与样式。"
     }
   ]
 }

@@ -52,6 +52,12 @@ INDEX_FILE = ROOT / "index.html"
 GUIDE_FILE = ROOT / "guide.html"
 ARCHIVE_DIR = ROOT / "archive"
 ARCHIVE_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# 站点绝对 URL（由 git remote 推断：https://github.com/Lisong2027/llm-guide.git），带尾斜杠。
+# 只用于 canonical / og:url / og:image / sitemap / robots；页面内资源引用仍是相对路径。
+SITE_URL = "https://lisong2027.github.io/llm-guide/"
+OG_IMAGE_URL = SITE_URL + "icons/icon-512.png"
+SITEMAP_FILE = ROOT / "sitemap.xml"
+ROBOTS_FILE = ROOT / "robots.txt"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ranking  # noqa: E402
@@ -94,6 +100,7 @@ PAGE_TEMPLATE = Template(
 <title>$title</title>
 <meta name="description" content="$meta_desc">
 <meta name="theme-color" content="#05060d">
+$seo
 $head_links
 <style>
 $css
@@ -1434,15 +1441,37 @@ def render_guide_body(*, models_doc: dict, rankings_doc: dict, scenarios: list[d
     return "\n".join([hero, picks, price, subs_html, library, scenes, footer])
 
 
+def render_seo_head(*, canonical: str, og_type: str, title: str, desc: str) -> str:
+    """SEO / Open Graph / Twitter Card 标签；URL 一律用 SITE_URL 拼绝对地址。title / desc 传原文，这里统一转义。"""
+    return "\n".join(
+        [
+            f'<link rel="canonical" href="{esc(canonical)}">',
+            f'<meta property="og:type" content="{esc(og_type)}">',
+            '<meta property="og:site_name" content="大模型使用指南">',
+            f'<meta property="og:title" content="{esc(title)}">',
+            f'<meta property="og:description" content="{esc(desc)}">',
+            f'<meta property="og:url" content="{esc(canonical)}">',
+            f'<meta property="og:image" content="{esc(OG_IMAGE_URL)}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{esc(title)}">',
+            f'<meta name="twitter:description" content="{esc(desc)}">',
+            f'<meta name="twitter:image" content="{esc(OG_IMAGE_URL)}">',
+        ]
+    )
+
+
 def render_guide_page(*, base: str, models_doc: dict, rankings_doc: dict, scenarios: list[dict], subscriptions_doc: dict, now: datetime) -> str:
+    title = "使用指南 · 大模型使用指南"
+    meta_desc = "大模型使用指南：选型建议、API 价格对比（按固定汇率折算人民币）、订阅套餐对比、模型库与场景权重说明。"
     head_links = (
         f'<link rel="manifest" href="{base}manifest.json">\n'
         f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
         f'<link rel="apple-touch-icon" sizes="180x180" href="{base}icons/apple-touch-icon.png">'
     )
     return PAGE_TEMPLATE.substitute(
-        title=esc("使用指南 · 大模型使用指南"),
-        meta_desc=esc("大模型使用指南：选型建议、API 价格对比（按固定汇率折算人民币）、订阅套餐对比、模型库与场景权重说明。"),
+        title=esc(title),
+        meta_desc=esc(meta_desc),
+        seo=render_seo_head(canonical=SITE_URL + "guide.html", og_type="website", title=title, desc=meta_desc),
         head_links=head_links,
         css=PAGE_CSS,
         topbar=render_guide_topbar(rankings_doc=rankings_doc, now=now),
@@ -1602,9 +1631,11 @@ def render_page(
     if mode == "archive":
         title = f"归档快照 {archive_date} · 大模型使用指南"
         meta_desc = f"大模型使用指南 {archive_date} 归档快照：场景榜单、权重与置信度标注。"
+        canonical, og_type = f"{SITE_URL}archive/{archive_date}.html", "article"
     else:
         title = "大模型使用指南"
         meta_desc = "大模型使用指南：按场景查看大模型排名、权重、置信度与来源，附 API 价格对比与选型建议。"
+        canonical, og_type = SITE_URL, "website"
     head_links = (
         f'<link rel="manifest" href="{base}manifest.json">\n'
         f'<link rel="icon" href="{base}icons/icon.svg" type="image/svg+xml">\n'
@@ -1628,6 +1659,7 @@ def render_page(
     return PAGE_TEMPLATE.substitute(
         title=esc(title),
         meta_desc=esc(meta_desc),
+        seo=render_seo_head(canonical=canonical, og_type=og_type, title=title, desc=meta_desc),
         head_links=head_links,
         css=PAGE_CSS,
         topbar=topbar,
@@ -1668,6 +1700,7 @@ ARCHIVE_INDEX_TEMPLATE = Template("""<!DOCTYPE html>
 <title>归档 · 大模型使用指南</title>
 <meta name="description" content="大模型使用指南归档索引：按日期查看历史快照。">
 <meta name="theme-color" content="#05060d">
+$seo
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
@@ -1703,7 +1736,13 @@ def render_archive_index(dates: list[str]) -> str:
     else:
         body = '  <p class="empty glass">暂无归档</p>'
         lead = "暂无归档：尚未生成任何日期快照。"
-    return ARCHIVE_INDEX_TEMPLATE.substitute(css=ARCHIVE_INDEX_CSS, lead=esc(lead), body=body)
+    seo = render_seo_head(
+        canonical=SITE_URL + "archive/",
+        og_type="website",
+        title="归档 · 大模型使用指南",
+        desc="大模型使用指南归档索引：按日期查看历史快照。",
+    )
+    return ARCHIVE_INDEX_TEMPLATE.substitute(css=ARCHIVE_INDEX_CSS, seo=seo, lead=esc(lead), body=body)
 
 
 def write_archive_index() -> tuple[Path, int]:
@@ -1715,6 +1754,38 @@ def write_archive_index() -> tuple[Path, int]:
     out = ARCHIVE_DIR / "index.html"
     out.write_text(render_archive_index(dates), encoding="utf-8", newline="\n")
     return out, len(dates)
+
+
+def write_sitemap(today: str) -> tuple[Path, int]:
+    """生成 sitemap.xml：index / guide / archive/ / 每个日期快照，URL 用 SITE_URL 拼绝对地址。"""
+    dates = sorted(
+        (p.stem for p in ARCHIVE_DIR.glob("*.html") if ARCHIVE_DATE_RE.match(p.stem)),
+        reverse=True,
+    )
+    urls = [
+        (SITE_URL, today, "1.0"),
+        (SITE_URL + "guide.html", today, "0.8"),
+        (SITE_URL + "archive/", today, "0.5"),
+    ]
+    urls += [(f"{SITE_URL}archive/{d}.html", d, "0.4") for d in dates]
+    rows = "\n".join(
+        f"  <url><loc>{esc(loc)}</loc><lastmod>{lastmod}</lastmod><priority>{prio}</priority></url>"
+        for loc, lastmod, prio in urls
+    )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{rows}\n"
+        "</urlset>\n"
+    )
+    SITEMAP_FILE.write_text(xml, encoding="utf-8", newline="\n")
+    return SITEMAP_FILE, len(urls)
+
+
+def write_robots() -> Path:
+    """生成 robots.txt；Sitemap 行用 SITE_URL 拼绝对地址。"""
+    ROBOTS_FILE.write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8", newline="\n")
+    return ROBOTS_FILE
 
 
 def main() -> int:
@@ -1834,6 +1905,10 @@ def main() -> int:
     print(f"[build] 归档快照已生成：{archive_file.relative_to(ROOT)}")
     archive_index, archive_count = write_archive_index()
     print(f"[build] 归档索引已生成：{archive_index.relative_to(ROOT)}（{archive_count} 份快照）")
+    sitemap_file, sitemap_count = write_sitemap(date_str)
+    print(f"[build] sitemap.xml 已生成：{sitemap_count} 条 URL")
+    write_robots()
+    print("[build] robots.txt 已生成：Allow / + Sitemap 指向 sitemap.xml")
 
     index_html = render_page(base="./", mode="index", **page_kwargs)
     INDEX_FILE.write_text(index_html, encoding="utf-8", newline="\n")

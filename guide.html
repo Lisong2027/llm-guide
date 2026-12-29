@@ -159,6 +159,11 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .gd-assume{margin-top:8px;font-size:11px;color:var(--faint);line-height:1.65;}
 .gd-assume summary{cursor:pointer;color:var(--muted);}
 .gd-assume ul{margin:5px 0 0;padding-left:16px;}
+.sg-line{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.sg-k{display:inline-block;margin-right:6px;font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.sg-list{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.75}
+.sg-list li+li{margin-top:3px}
+.sg-models{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .cl-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;}
 .cl-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
 .cl-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--faint);}
@@ -221,6 +226,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .sc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
 .sc-head h3{margin:0;font-size:14px;}
 .sc-head .extra-link{margin-top:0;}
+.sc-links{display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;}
 .sc-desc{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;}
 .sc-top{margin:8px 0 0;font-size:12px;color:var(--faint);line-height:1.6;}
 .sc-top b{color:var(--text);}
@@ -614,67 +620,67 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <p class="g-note">每个榜单按该场景的六维权重加权求和；权重显示为归一化后的百分比，未列出的维度沿用默认权重补齐。</p>
   <div class="sc-grid">
 <article class="sc-card">
-  <div class="sc-head"><h3>综合 <span class="scenario-id">general</span></h3><a class="extra-link" href="./index.html#general">看榜 →</a></div>
+  <div class="sc-head"><h3>综合 <span class="scenario-id">general</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#general">看榜 →</a><a class="extra-link" href="./index.html#sg-general">看场景攻略 →</a></span></div>
   <p class="sc-desc">不针对特定用途的默认榜单，完全沿用默认权重。</p>
   <div class="weights"><span class="chip">效果 60%</span><span class="chip">性价比 15%</span><span class="chip">速度 8%</span><span class="chip">稳定性 8%</span><span class="chip">生态 6%</span><span class="chip">隐私 3%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.3</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>编码 <span class="scenario-id">coding</span></h3><a class="extra-link" href="./index.html#coding">看榜 →</a></div>
+  <div class="sc-head"><h3>编码 <span class="scenario-id">coding</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#coding">看榜 →</a><a class="extra-link" href="./index.html#sg-coding">看场景攻略 →</a></span></div>
   <p class="sc-desc">写代码、改代码：效果优先，同时比综合榜更看重响应速度。</p>
   <div class="weights"><span class="chip">效果 51.5%</span><span class="chip">性价比 13.5%</span><span class="chip">速度 18%</span><span class="chip">稳定性 8%</span><span class="chip">生态 6%</span><span class="chip">隐私 3%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.4</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>写作 <span class="scenario-id">writing</span></h3><a class="extra-link" href="./index.html#writing">看榜 →</a></div>
+  <div class="sc-head"><h3>写作 <span class="scenario-id">writing</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#writing">看榜 →</a><a class="extra-link" href="./index.html#sg-writing">看场景攻略 →</a></span></div>
   <p class="sc-desc">长文与文案写作：效果与稳定性优先。</p>
   <div class="weights"><span class="chip">效果 59%</span><span class="chip">性价比 11%</span><span class="chip">速度 8%</span><span class="chip">稳定性 10%</span><span class="chip">生态 8%</span><span class="chip">隐私 4%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.5</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>图像 <span class="scenario-id">image</span></h3><a class="extra-link" href="./index.html#image">看榜 →</a></div>
+  <div class="sc-head"><h3>图像 <span class="scenario-id">image</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#image">看榜 →</a><a class="extra-link" href="./index.html#sg-image">看场景攻略 →</a></span></div>
   <p class="sc-desc">图像生成与理解：效果权重最高，其次是性价比。</p>
   <div class="weights"><span class="chip">效果 64%</span><span class="chip">性价比 12%</span><span class="chip">速度 10%</span><span class="chip">稳定性 7%</span><span class="chip">生态 5%</span><span class="chip">隐私 2%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 85.0</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>视频 <span class="scenario-id">video</span></h3><a class="extra-link" href="./index.html#video">看榜 →</a></div>
+  <div class="sc-head"><h3>视频 <span class="scenario-id">video</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#video">看榜 →</a><a class="extra-link" href="./index.html#sg-video">看场景攻略 →</a></span></div>
   <p class="sc-desc">视频生成：效果与成本优先。</p>
   <div class="weights"><span class="chip">效果 64%</span><span class="chip">性价比 14%</span><span class="chip">速度 9%</span><span class="chip">稳定性 6%</span><span class="chip">生态 4%</span><span class="chip">隐私 3%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.9</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>办公 <span class="scenario-id">office</span></h3><a class="extra-link" href="./index.html#office">看榜 →</a></div>
+  <div class="sc-head"><h3>办公 <span class="scenario-id">office</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#office">看榜 →</a><a class="extra-link" href="./index.html#sg-office">看场景攻略 →</a></span></div>
   <p class="sc-desc">日常办公：稳定性与生态（文档 / 插件 / 集成）更重要。</p>
   <div class="weights"><span class="chip">效果 47.5%</span><span class="chip">性价比 12.5%</span><span class="chip">速度 10%</span><span class="chip">稳定性 15%</span><span class="chip">生态 12%</span><span class="chip">隐私 3%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 83.2</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>学习 <span class="scenario-id">study</span></h3><a class="extra-link" href="./index.html#study">看榜 →</a></div>
+  <div class="sc-head"><h3>学习 <span class="scenario-id">study</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#study">看榜 →</a><a class="extra-link" href="./index.html#sg-study">看场景攻略 →</a></span></div>
   <p class="sc-desc">学习答疑：效果、性价比与隐私并重。</p>
   <div class="weights"><span class="chip">效果 55%</span><span class="chip">性价比 15%</span><span class="chip">速度 6%</span><span class="chip">稳定性 10%</span><span class="chip">生态 8%</span><span class="chip">隐私 6%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 83.8</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>搜索 <span class="scenario-id">search</span></h3><a class="extra-link" href="./index.html#search">看榜 →</a></div>
+  <div class="sc-head"><h3>搜索 <span class="scenario-id">search</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#search">看榜 →</a><a class="extra-link" href="./index.html#sg-search">看场景攻略 →</a></span></div>
   <p class="sc-desc">搜索 / 检索问答：速度优先（只写了 3 个维度，其余按默认补齐后再归一化，具体权重见下方百分比）。</p>
   <div class="weights"><span class="chip">效果 60%</span><span class="chip">性价比 16%</span><span class="chip">速度 10.4%</span><span class="chip">稳定性 6.4%</span><span class="chip">生态 4.8%</span><span class="chip">隐私 2.4%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.4</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>智能体 <span class="scenario-id">agent</span></h3><a class="extra-link" href="./index.html#agent">看榜 →</a></div>
+  <div class="sc-head"><h3>智能体 <span class="scenario-id">agent</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#agent">看榜 →</a><a class="extra-link" href="./index.html#sg-agent">看场景攻略 →</a></span></div>
   <p class="sc-desc">Agent / 工具调用：效果、生态与稳定性优先。</p>
   <div class="weights"><span class="chip">效果 54%</span><span class="chip">性价比 12%</span><span class="chip">速度 10%</span><span class="chip">稳定性 10%</span><span class="chip">生态 11%</span><span class="chip">隐私 3%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.0</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>多模态 <span class="scenario-id">multimodal</span></h3><a class="extra-link" href="./index.html#multimodal">看榜 →</a></div>
+  <div class="sc-head"><h3>多模态 <span class="scenario-id">multimodal</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#multimodal">看榜 →</a><a class="extra-link" href="./index.html#sg-multimodal">看场景攻略 →</a></span></div>
   <p class="sc-desc">多模态理解：效果与生态优先。</p>
   <div class="weights"><span class="chip">效果 58.5%</span><span class="chip">性价比 13.5%</span><span class="chip">速度 8%</span><span class="chip">稳定性 7%</span><span class="chip">生态 9%</span><span class="chip">隐私 4%</span></div>
   <p class="sc-top">当前榜首：<b>GLM-5.3-Flash</b> · 总分 84.3</p>
 </article>
 <article class="sc-card">
-  <div class="sc-head"><h3>性价比 <span class="scenario-id">cost</span></h3><a class="extra-link" href="./index.html#cost">看榜 →</a></div>
+  <div class="sc-head"><h3>性价比 <span class="scenario-id">cost</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#cost">看榜 →</a><a class="extra-link" href="./index.html#sg-cost">看场景攻略 →</a></span></div>
   <p class="sc-desc">只看性价比维度，不掺效果、速度等因素。</p>
   <div class="weights"><span class="chip zero">效果 0%</span><span class="chip">性价比 100%</span><span class="chip zero">速度 0%</span><span class="chip zero">稳定性 0%</span><span class="chip zero">生态 0%</span><span class="chip zero">隐私 0%</span></div>
   <p class="sc-top">当前榜首：<b>Qwen3.7 Flash</b> · 总分 92.5</p>

@@ -44,6 +44,8 @@ SUBSCRIPTIONS_FILE = ROOT / "data" / "subscriptions.json"
 RANKINGS_SCHEMA_FILE = ROOT / "data" / "rankings.schema.json"
 GUIDES_SCHEMA_FILE = ROOT / "data" / "guides.schema.json"
 GUIDES_FILE = ROOT / "data" / "guides.json"
+SCENARIO_GUIDES_SCHEMA_FILE = ROOT / "data" / "scenario_guides.schema.json"
+SCENARIO_GUIDES_FILE = ROOT / "data" / "scenario_guides.json"
 CHANGELOG_SCHEMA_FILE = ROOT / "data" / "changelog.schema.json"
 CHANGELOG_FILE = ROOT / "data" / "changelog.json"
 INDEX_FILE = ROOT / "index.html"
@@ -259,6 +261,11 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .gd-assume{margin-top:8px;font-size:11px;color:var(--faint);line-height:1.65;}
 .gd-assume summary{cursor:pointer;color:var(--muted);}
 .gd-assume ul{margin:5px 0 0;padding-left:16px;}
+.sg-line{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.sg-k{display:inline-block;margin-right:6px;font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.sg-list{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.75}
+.sg-list li+li{margin-top:3px}
+.sg-models{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .cl-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;}
 .cl-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
 .cl-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--faint);}
@@ -321,6 +328,7 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .sc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
 .sc-head h3{margin:0;font-size:14px;}
 .sc-head .extra-link{margin-top:0;}
+.sc-links{display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;}
 .sc-desc{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;}
 .sc-top{margin:8px 0 0;font-size:12px;color:var(--faint);line-height:1.6;}
 .sc-top b{color:var(--text);}
@@ -434,9 +442,15 @@ TABS_JS = """
   });
 
   var hash = (location.hash || '').slice(1);
+  var sgFromHash = hash.indexOf('sg-') === 0;
+  if (sgFromHash) hash = hash.slice(3);
   var matched = tabs.some(function (t) { return t.getAttribute('data-scenario') === hash; });
   if (hash && matched) activate(hash);
   else applyFilter();
+  if (sgFromHash && matched) {
+    var sgAnchor = document.getElementById('sg-' + hash) || (visiblePanel() && visiblePanel().querySelector('.scenario-guide-block'));
+    if (sgAnchor && sgAnchor.scrollIntoView) sgAnchor.scrollIntoView({ block: 'start' });
+  }
 })();
 """.strip()
 
@@ -760,6 +774,55 @@ def validate_guides_coverage(guides_doc: dict, scenarios: list[dict], models: li
     return problems
 
 
+def validate_scenario_guides_coverage(guides_doc: dict, scenarios: list[dict], models: list[dict]) -> list[str]:
+    """schema 表达不了的约束：11 场景各一条、scenario 不重复、models 必须存在于 models.json。"""
+    problems: list[str] = []
+    scenario_ids = [s.get("id") for s in scenarios]
+    model_ids = {m.get("id") for m in models}
+    seen: set = set()
+    for g in guides_doc.get("guides") or []:
+        sid = g.get("scenario")
+        if sid not in scenario_ids:
+            problems.append(f"scenario_guides.scenario={sid} 不在 scenarios.json 中")
+            continue
+        if sid in seen:
+            problems.append(f"scenario_guides.scenario={sid} 重复出现")
+        seen.add(sid)
+        for mid in g.get("models") or []:
+            if mid not in model_ids:
+                problems.append(f"{sid}: 模型 id 不存在于 models.json：{mid}")
+    for sid in scenario_ids:
+        if sid not in seen:
+            problems.append(f"缺少场景 {sid} 的场景攻略")
+    return problems
+
+
+def render_scenario_guide_block(scenario: str, scenario_guides_doc: dict, model_by_id: dict, anchor: str) -> str:
+    """读 scenario_guides.json 渲染当前场景的整体攻略；标「AI 草稿 · 待复核」。无条目返回空串。"""
+    guide = next((g for g in scenario_guides_doc.get("guides") or [] if g.get("scenario") == scenario), None)
+    if not guide:
+        return ""
+    flow = "".join(f"<li>{esc(x)}</li>" for x in guide.get("flow") or [])
+    pitfalls = "".join(f"<li>{esc(x)}</li>" for x in guide.get("pitfalls") or [])
+    model_badges = []
+    for mid in guide.get("models") or []:
+        m = model_by_id.get(mid) or {}
+        model_badges.append(f'<span class="gd-model" title="{esc(mid)}">{esc(m.get("name") or mid)}</span>')
+    models_html = f'\n    <div class="sg-models">{"".join(model_badges)}</div>' if model_badges else ""
+    return f"""
+  <section class="extra glass scenario-guide-block">{anchor}
+    <div class="extra-head"><h3>场景攻略</h3><span class="badge badge-ai">AI 草稿 · 待复核</span></div>
+    <p class="extra-note">{esc(scenario_guides_doc.get("disclaimer"))}</p>
+    <p class="sg-line"><span class="sg-k">适合任务</span>{esc(guide.get("task_fit"))}</p>
+    <p class="sg-line"><span class="sg-k">怎么选</span>{esc(guide.get("model_pick"))}</p>
+    <p class="sg-line"><span class="sg-k">推荐流程</span></p>
+    <ol class="sg-list">{flow}</ol>
+    <p class="sg-line"><span class="sg-k">常见坑</span></p>
+    <ul class="sg-list">{pitfalls}</ul>
+    <p class="sg-line"><span class="sg-k">与组合攻略</span>{esc(guide.get("vs_combo"))}</p>{models_html}
+  </section>"""
+
+
 def render_strategy_block(guides_doc: dict, scenario: str, model_by_id: dict, anchor: str) -> str:
     """读 guides.json 渲染当前场景的七类组合用法；标「AI 草稿 · 待复核」。"""
     categories = guides_doc.get("categories") or []
@@ -830,15 +893,17 @@ def render_extras(
     is_first: bool,
     base: str,
     *,
+    scenario_guides_doc: dict,
     guides_doc: dict,
     changelog_doc: dict,
     scenario: str,
     model_by_id: dict,
 ) -> str:
+    sg_anchor = f'<span class="anchor" id="sg-{esc(scenario)}"></span>' if is_first else ""
     strategy_anchor = '<span class="anchor" id="strategy"></span>' if is_first else ""
     archive_anchor = '<span class="anchor" id="archive"></span>' if is_first else ""
     return f"""
-<div class="extras">{render_strategy_block(guides_doc, scenario, model_by_id, strategy_anchor)}{render_changelog_block(changelog_doc)}
+<div class="extras">{render_scenario_guide_block(scenario, scenario_guides_doc, model_by_id, sg_anchor)}{render_strategy_block(guides_doc, scenario, model_by_id, strategy_anchor)}{render_changelog_block(changelog_doc)}
   <section class="extra glass archive-block">{archive_anchor}
     <div class="extra-head"><h3>归档入口</h3><span class="badge badge-todo">占位</span></div>
     <p class="extra-note">每个版本归档到 <code>archive/YYYY-MM-DD.html</code>。</p>
@@ -883,6 +948,7 @@ def render_panel(
     is_first: bool,
     base: str,
     *,
+    scenario_guides_doc: dict,
     guides_doc: dict,
     changelog_doc: dict,
 ) -> str:
@@ -952,7 +1018,7 @@ def render_panel(
   </ol>
   <p class="empty-filter" hidden>当前筛选下没有匹配的模型</p>
   {excluded_html}
-  {render_extras(is_first, base, guides_doc=guides_doc, changelog_doc=changelog_doc, scenario=sid, model_by_id=model_by_id)}
+  {render_extras(is_first, base, scenario_guides_doc=scenario_guides_doc, guides_doc=guides_doc, changelog_doc=changelog_doc, scenario=sid, model_by_id=model_by_id)}
 </section>"""
 
 
@@ -1273,7 +1339,7 @@ def render_scenario_cards(rankings: list[dict], scenarios: list[dict], model_by_
         cards.append(
             f"""
 <article class="sc-card">
-  <div class="sc-head"><h3>{esc(sname)} <span class="scenario-id">{esc(sid)}</span></h3><a class="extra-link" href="./index.html#{esc(sid)}">看榜 →</a></div>
+  <div class="sc-head"><h3>{esc(sname)} <span class="scenario-id">{esc(sid)}</span></h3><span class="sc-links"><a class="extra-link" href="./index.html#{esc(sid)}">看榜 →</a><a class="extra-link" href="./index.html#sg-{esc(sid)}">看场景攻略 →</a></span></div>
   <p class="sc-desc">{esc(desc)}</p>
   <div class="weights">{chips}</div>
   {top_html}
@@ -1394,6 +1460,7 @@ def render_body(
     rankings_doc: dict,
     now: datetime,
     archive_date: str,
+    scenario_guides_doc: dict,
     guides_doc: dict,
     changelog_doc: dict,
 ) -> str:
@@ -1492,7 +1559,7 @@ def render_body(
     tabs_html = f'<nav class="tabs" role="tablist" aria-label="场景榜单">{"".join(tab_buttons)}</nav>'
 
     panels_html = "".join(
-        render_panel(r, model_by_id, i == 0, base, guides_doc=guides_doc, changelog_doc=changelog_doc)
+        render_panel(r, model_by_id, i == 0, base, scenario_guides_doc=scenario_guides_doc, guides_doc=guides_doc, changelog_doc=changelog_doc)
         for i, r in enumerate(rankings)
     )
     rankings_html = f'<div class="rankings" id="rankings">{tabs_html}<main>{panels_html}</main></div>'
@@ -1528,6 +1595,7 @@ def render_page(
     rankings_doc: dict,
     now: datetime,
     archive_date: str,
+    scenario_guides_doc: dict,
     guides_doc: dict,
     changelog_doc: dict,
 ) -> str:
@@ -1553,6 +1621,7 @@ def render_page(
         rankings_doc=rankings_doc,
         now=now,
         archive_date=archive_date,
+        scenario_guides_doc=scenario_guides_doc,
         guides_doc=guides_doc,
         changelog_doc=changelog_doc,
     )
@@ -1698,6 +1767,21 @@ def main() -> int:
         f"共 {sum(len(g['items']) for g in guides_doc['guides'])} 条用法"
     )
 
+    scenario_guides_doc = load_json(SCENARIO_GUIDES_FILE)
+    messages = validate(scenario_guides_doc, load_json(SCENARIO_GUIDES_SCHEMA_FILE))
+    if messages:
+        print(f"[build] data/scenario_guides.json 未通过 schema 校验（{len(messages)} 处）：", file=sys.stderr)
+        for line in messages[:20]:
+            print("  -", line, file=sys.stderr)
+        return 1
+    problems = validate_scenario_guides_coverage(scenario_guides_doc, scenarios_doc.get("scenarios") or [], models)
+    if problems:
+        print(f"[build] data/scenario_guides.json 未通过覆盖校验（{len(problems)} 处）：", file=sys.stderr)
+        for line in problems[:20]:
+            print("  -", line, file=sys.stderr)
+        return 1
+    print(f"[build] scenario_guides schema 校验通过：{len(scenario_guides_doc['guides'])} 个场景")
+
     changelog_doc = load_json(CHANGELOG_FILE)
     messages = validate(changelog_doc, load_json(CHANGELOG_SCHEMA_FILE))
     if messages:
@@ -1738,6 +1822,7 @@ def main() -> int:
         rankings_doc=rankings_doc,
         now=now,
         archive_date=date_str,
+        scenario_guides_doc=scenario_guides_doc,
         guides_doc=guides_doc,
         changelog_doc=changelog_doc,
     )

@@ -14,7 +14,8 @@
   - LMArena 排行榜（HuggingFace 数据集 text overall 主榜，仅写 benchmarks.lmarena，不改评分与排名）
     https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
   - Artificial Analysis 官方 API（优先；x-api-key 取环境变量 AA_API_KEY，不落代码/日志；写 Intelligence Index 到 benchmarks.aa_intelligence，作缺 LMArena 时的 effect 兜底）
-    https://artificialanalysis.ai/api/v2/language/models
+    https://artificialanalysis.ai/api/v2/language/models/free
+    （Free 层端点：官方文档写明接受任意有效 key（Free / Pro / Commercial）；免费 key 调 /api/v2/language/models 会 403）
   - Artificial Analysis 排行榜页（无 AA_API_KEY 或 API 失败时回退：页面内嵌模型数据，同写 benchmarks.aa_intelligence）
     https://artificialanalysis.ai/leaderboards/models
 
@@ -102,7 +103,8 @@ LMARENA_ALIASES = {
 LMARENA_NOTE_RE = re.compile(r"LMArena Elo [\d.]+ → 归一化 [\d.]+")
 
 # Artificial Analysis（优先官方 REST API，无 key / API 失败回退排行榜页）：Intelligence Index 0-100，只写 benchmarks.aa_intelligence
-AA_API_URL = "https://artificialanalysis.ai/api/v2/language/models"
+# Free 层端点：官方文档写明接受任意有效 key（Free / Pro / Commercial）；免费 key 调 /api/v2/language/models 返回 403（tier 不覆盖）
+AA_API_URL = "https://artificialanalysis.ai/api/v2/language/models/free"
 AA_API_MAX_PAGES = 20
 AA_LEADERBOARD_URL = "https://artificialanalysis.ai/leaderboards/models"
 AA_SOURCE = {
@@ -231,7 +233,7 @@ def _aa_effort(name):
 
 
 def fetch_aa_api(key):
-    """官方 REST API（GET /api/v2/language/models，x-api-key）→ ({slug: {"score", "effort", "api"}}, 指数版本)。
+    """官方 REST API（GET /api/v2/language/models/free，x-api-key）→ ({slug: {"score", "effort", "api"}}, 指数版本)。
 
     响应结构与网页不同：外层 {tier, intelligence_index_version, pagination, data[]}，
     每项取 slug / name / evaluations.artificial_analysis_intelligence_index；

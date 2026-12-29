@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-29T14:45:00+08:00",
+  "updated_at": "2026-12-29T15:05:00+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -106,6 +106,13 @@
       "type": "数据源",
       "summary": "SEO / OG 元数据 + sitemap + robots",
       "detail": "build_site.py 新增 SITE_URL 常量（https://lisong2027.github.io/llm-guide/，由 git remote 推断）；render_page / render_guide_page / archive 索引的 head 追加 canonical、og:type、og:site_name、og:title、og:description、og:url、og:image 与 twitter:card=summary_large_image、twitter:title、twitter:description、twitter:image（index 与 guide 为 website，归档快照为 article，归档索引为 website；og:image 暂用 icons/icon-512.png，512×512，后续可换 1200×630）；所有新增 URL 用 SITE_URL 拼绝对地址，原有资源引用保持相对路径，meta description / title 未重写。构建时生成 sitemap.xml（index / guide.html / archive/ / 全部日期快照，lastmod 取快照日期）与 robots.txt（Allow / + Sitemap 绝对地址）。未改页面内容与样式。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "模型",
+      "summary": "无障碍：skip link / aria-live 筛选计数 / table caption",
+      "detail": "三项无障碍改造，不改现有视觉与正文：① skip link——PAGE_TEMPLATE 的 <body> 后第一行加 <a class=\"skip-link\" href=\"#top\">跳到主要内容</a>（index / guide / 归档快照自动覆盖），ARCHIVE_INDEX_TEMPLATE 加 href=\"#main\" 且 <main> 补 id=\"main\"；PAGE_CSS 与 ARCHIVE_INDEX_CSS 各追加 .skip-link / .skip-link:focus 两条规则（只加不删，focus 时 top 由 -44px 落到 8px 并出 2px 青色 outline）。② aria-live 筛选计数——render_body 在 .rankings 内、tabs 之前加 <p id=\"filter-count\" class=\"sr-only\" aria-live=\"polite\"></p>；TABS_JS 的 applyFilter() 计算完 shown 后写入「当前场景显示 N 个模型」/「当前筛选下没有匹配的模型」，tab 切换（activate 调 applyFilter）与搜索/地区筛选都会同步更新。③ table caption——render_price_table / render_subscription_table / render_scene_table 的 <table class=\"g-table\"> 后各加 <caption class=\"sr-only\">（API 价格对比：按折算后输入价升序 / 订阅套餐对比：按清单原始顺序 / 按场景推荐的榜首），复用已有 .sr-only。未改 ranking.py / 权重 / models.json / scenarios.json / guides.json / scenario_guides.json / SEO·OG。"
     }
   ]
 }

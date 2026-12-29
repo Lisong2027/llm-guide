@@ -41,10 +41,13 @@ h1 .grad{background:linear-gradient(92deg,#67e8f9,#818cf8 46%,#c084fc);-webkit-b
 .latest{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;line-height:1.5;color:#6ee7b7;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);}
 .go{margin-left:auto;font-size:12.5px;color:var(--cyan);}
 .empty{margin:16px 0 0;padding:22px 16px;color:var(--muted);font-size:13px;text-align:center;}
+.skip-link{position:absolute;left:8px;top:-44px;z-index:100;padding:8px 12px;border-radius:8px;background:#06101c;color:#67e8f9;font-size:12.5px;line-height:1.4;text-decoration:none;border:1px solid rgba(103,232,249,.45);}
+.skip-link:focus{top:8px;outline:2px solid var(--cyan);outline-offset:2px;}
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<main class="wrap" id="main">
   <nav class="top"><a class="pill" href="../index.html">← 返回榜单</a><a class="pill" href="../guide.html">选型指南 →</a></nav>
   <h1>归档 <span class="grad">archive/</span></h1>
   <p class="lead">共 2 份快照，按日期倒序排列；点日期查看当日榜单快照。</p>

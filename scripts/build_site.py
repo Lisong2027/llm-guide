@@ -107,6 +107,7 @@ $css
 </style>
 </head>
 <body>
+<a class="skip-link" href="#top">跳到主要内容</a>
 $topbar
 <div class="wrap" id="top">
 $body
@@ -341,6 +342,8 @@ details.tech summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .sc-top b{color:var(--text);}
 @media (min-width:720px){.wrap{padding:26px 20px 100px;}.rank-head{padding:18px 20px;}.model-card{padding:16px 20px;}.top-cards{grid-template-columns:1fr 1fr;}.extras{grid-template-columns:1fr 1fr;}.strategy-block{grid-column:1/-1;}.rec-grid{grid-template-columns:1fr 1fr;}.lib-grid{grid-template-columns:1fr 1fr;}.sc-grid{grid-template-columns:1fr 1fr;}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
+.skip-link{position:absolute;left:8px;top:-44px;z-index:100;padding:8px 12px;border-radius:8px;background:#06101c;color:#67e8f9;font-size:12.5px;line-height:1.4;text-decoration:none;border:1px solid rgba(103,232,249,.45);}
+.skip-link:focus{top:8px;outline:2px solid var(--cyan);outline-offset:2px;}
 """.strip()
 
 TABS_JS = """
@@ -377,6 +380,8 @@ TABS_JS = """
     });
     var empty = panel.querySelector('.empty-filter');
     if (empty) empty.hidden = shown !== 0;
+    var fc = document.getElementById('filter-count');
+    if (fc) fc.textContent = shown === 0 ? '当前筛选下没有匹配的模型' : ('当前场景显示 ' + shown + ' 个模型');
   }
 
   function activate(id) {
@@ -1158,6 +1163,7 @@ def render_scene_table(rankings: list[dict], model_by_id: dict) -> str:
         )
     return (
         '<div class="table-wrap"><table class="g-table">'
+        '<caption class="sr-only">按场景推荐的榜首</caption>'
         '<thead><tr><th>场景（点击看榜）</th><th>榜首模型</th><th class="num">总分</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>'
     )
@@ -1193,6 +1199,7 @@ def render_price_table(models: list[dict]) -> str:
         )
     return (
         '<div class="table-wrap"><table class="g-table">'
+        '<caption class="sr-only">API 价格对比：按折算后输入价升序</caption>'
         '<thead><tr><th>模型</th><th class="num">输入价（¥/百万 tokens）</th><th class="num">输出价（¥/百万 tokens）</th>'
         '<th class="num">输出÷输入</th><th class="num">上下文</th><th>置信度</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>'
@@ -1251,6 +1258,7 @@ def render_subscription_table(subscriptions: list[dict]) -> str:
         )
     return (
         '<div class="table-wrap"><table class="g-table">'
+        '<caption class="sr-only">订阅套餐对比：按清单原始顺序</caption>'
         '<thead><tr><th>厂商 / 产品</th><th>套餐</th><th class="num">月费（原币）</th><th class="num">折合 ¥</th>'
         '<th>额度与备注</th><th>来源与状态</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>'
@@ -1591,7 +1599,11 @@ def render_body(
         render_panel(r, model_by_id, i == 0, base, scenario_guides_doc=scenario_guides_doc, guides_doc=guides_doc, changelog_doc=changelog_doc)
         for i, r in enumerate(rankings)
     )
-    rankings_html = f'<div class="rankings" id="rankings">{tabs_html}<main>{panels_html}</main></div>'
+    rankings_html = (
+        f'<div class="rankings" id="rankings">'
+        f'<p id="filter-count" class="sr-only" aria-live="polite"></p>'
+        f'{tabs_html}<main>{panels_html}</main></div>'
+    )
 
     about = f"""
 <section class="about glass" id="about">
@@ -1690,6 +1702,8 @@ h1 .grad{background:linear-gradient(92deg,#67e8f9,#818cf8 46%,#c084fc);-webkit-b
 .latest{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;line-height:1.5;color:#6ee7b7;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);}
 .go{margin-left:auto;font-size:12.5px;color:var(--cyan);}
 .empty{margin:16px 0 0;padding:22px 16px;color:var(--muted);font-size:13px;text-align:center;}
+.skip-link{position:absolute;left:8px;top:-44px;z-index:100;padding:8px 12px;border-radius:8px;background:#06101c;color:#67e8f9;font-size:12.5px;line-height:1.4;text-decoration:none;border:1px solid rgba(103,232,249,.45);}
+.skip-link:focus{top:8px;outline:2px solid var(--cyan);outline-offset:2px;}
 """.strip()
 
 ARCHIVE_INDEX_TEMPLATE = Template("""<!DOCTYPE html>
@@ -1709,7 +1723,8 @@ $css
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<main class="wrap" id="main">
   <nav class="top"><a class="pill" href="../index.html">← 返回榜单</a><a class="pill" href="../guide.html">选型指南 →</a></nav>
   <h1>归档 <span class="grad">archive/</span></h1>
   <p class="lead">$lead</p>

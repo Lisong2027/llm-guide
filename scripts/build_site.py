@@ -9,7 +9,8 @@
      并校验攻略覆盖（11 场景 × 7 类、每类 1-3 条、模型 id 必须存在于 models.json），不过退出 1；
   5. 调用 scripts/ranking.py 复算排名并写入 data/rankings.json；
   6. 读 data/rankings.schema.json 校验刚生成的排名数据，不通过退出 1；
-  7. 用 models.json + rankings.json 渲染 index.html 与 archive/YYYY-MM-DD.html（北京时间日期）：
+  7. 用 models.json + rankings.json 渲染 index.html 与 archive/YYYY-MM-DD.html（北京时间日期），
+     并扫描 archive/ 里的 YYYY-MM-DD.html 生成 archive/index.html 索引页（日期倒序、最新标「最新」）：
      - 顶部 sticky bar：版本号、最后成功更新时间（取 rankings.json 的 updated_at）、搜索框、国内/国外筛选；
      - Hero 区：综合榜 Top1 与性价比榜 Top1 推荐卡（取 general / cost 场景第 1 名）；
      - 榜单头部写明「榜单置信度：low（含 N 个低置信模型）」并解释保守口径；
@@ -48,6 +49,7 @@ CHANGELOG_FILE = ROOT / "data" / "changelog.json"
 INDEX_FILE = ROOT / "index.html"
 GUIDE_FILE = ROOT / "guide.html"
 ARCHIVE_DIR = ROOT / "archive"
+ARCHIVE_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ranking  # noqa: E402
@@ -1566,6 +1568,86 @@ def render_page(
     )
 
 
+ARCHIVE_INDEX_CSS = """
+:root{color-scheme:dark;--bg:#05060d;--text:#eef2ff;--muted:#9aa5c3;--faint:#6b7594;--line:rgba(255,255,255,.10);--glass:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02));--cyan:#67e8f9;--indigo:#818cf8;--purple:#c084fc;--radius:18px;}
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
+body{min-height:100dvh;background-image:radial-gradient(620px 420px at 12% -6%,rgba(103,232,249,.11),transparent 62%),radial-gradient(720px 480px at 96% 0%,rgba(192,132,252,.11),transparent 62%);background-attachment:fixed;}
+a{color:var(--cyan);}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:18px 14px 60px;}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 2px 2px;}
+.pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12px;line-height:1.5;color:var(--muted);text-decoration:none;letter-spacing:.02em;}
+.pill:hover{color:var(--text);border-color:rgba(103,232,249,.45);}
+h1{margin:16px 0 6px;font-size:clamp(24px,6vw,34px);line-height:1.2;letter-spacing:-.02em;}
+h1 .grad{background:linear-gradient(92deg,#67e8f9,#818cf8 46%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.lead{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75;}
+.list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.item{display:flex;align-items:center;gap:10px;padding:14px 16px;color:var(--text);text-decoration:none;transition:border-color .15s;}
+.item:hover{border-color:rgba(103,232,249,.45);}
+.date{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+.latest{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;line-height:1.5;color:#6ee7b7;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);}
+.go{margin-left:auto;font-size:12.5px;color:var(--cyan);}
+.empty{margin:16px 0 0;padding:22px 16px;color:var(--muted);font-size:13px;text-align:center;}
+""".strip()
+
+ARCHIVE_INDEX_TEMPLATE = Template("""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>归档 · 大模型使用指南</title>
+<meta name="description" content="大模型使用指南归档索引：按日期查看历史快照。">
+<meta name="theme-color" content="#05060d">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+<style>
+$css
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="top"><a class="pill" href="../index.html">← 返回榜单</a><a class="pill" href="../guide.html">选型指南 →</a></nav>
+  <h1>归档 <span class="grad">archive/</span></h1>
+  <p class="lead">$lead</p>
+$body
+</main>
+</body>
+</html>
+""")
+
+
+def render_archive_index(dates: list[str]) -> str:
+    """archive/ 索引页（纯静态，相对路径，不注册 SW）。dates 已按日期倒序排好。"""
+    if dates:
+        items = []
+        for i, d in enumerate(dates):
+            badge = '\n      <span class="latest">最新</span>' if i == 0 else ""
+            items.append(
+                f'    <li><a class="item glass" href="{esc(d)}.html">'
+                f'<span class="date">{esc(d)}</span>{badge}'
+                f'<span class="go">查看快照 →</span></a></li>'
+            )
+        body = '  <ul class="list">\n' + "\n".join(items) + "\n  </ul>"
+        lead = f"共 {len(dates)} 份快照，按日期倒序排列；点日期查看当日榜单快照。"
+    else:
+        body = '  <p class="empty glass">暂无归档</p>'
+        lead = "暂无归档：尚未生成任何日期快照。"
+    return ARCHIVE_INDEX_TEMPLATE.substitute(css=ARCHIVE_INDEX_CSS, lead=esc(lead), body=body)
+
+
+def write_archive_index() -> tuple[Path, int]:
+    """扫描 archive/ 里的 YYYY-MM-DD.html 生成 archive/index.html，返回 (路径, 快照数)。"""
+    dates = sorted(
+        (p.stem for p in ARCHIVE_DIR.glob("*.html") if ARCHIVE_DATE_RE.match(p.stem)),
+        reverse=True,
+    )
+    out = ARCHIVE_DIR / "index.html"
+    out.write_text(render_archive_index(dates), encoding="utf-8", newline="\n")
+    return out, len(dates)
+
+
 def main() -> int:
     schema = load_json(SCHEMA_FILE)
     document = load_json(MODELS_FILE)
@@ -1665,6 +1747,8 @@ def main() -> int:
     archive_html = render_page(base="../", mode="archive", **page_kwargs)
     archive_file.write_text(archive_html, encoding="utf-8", newline="\n")
     print(f"[build] 归档快照已生成：{archive_file.relative_to(ROOT)}")
+    archive_index, archive_count = write_archive_index()
+    print(f"[build] 归档索引已生成：{archive_index.relative_to(ROOT)}（{archive_count} 份快照）")
 
     index_html = render_page(base="./", mode="index", **page_kwargs)
     INDEX_FILE.write_text(index_html, encoding="utf-8", newline="\n")

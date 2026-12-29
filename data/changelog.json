@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-29T12:01:50+08:00",
+  "updated_at": "2026-12-29T12:30:53+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -85,6 +85,13 @@
       "type": "数据源",
       "summary": "AA 接入官方 API（有 key 优先，无 key 回退网页）",
       "detail": "AA 源改为优先官方 REST API（GET https://artificialanalysis.ai/api/v2/language/models，header x-api-key，Free tier 100 req/日）；无 AA_API_KEY 或 API 失败回退原网页抓取（fetch_aa_webpage，解析逻辑不变）。key 只读环境变量 AA_API_KEY（为空视为无 key；GitHub Actions 由 secrets.AA_API_KEY 注入），不写代码/数据/日志，失败日志只打状态码或简短原因并对异常文本中的 key 脱敏。API 响应结构与网页不同，新增 fetch_aa_api()：外层 {tier, intelligence_index_version, pagination, data[]}，按 pagination.has_more 用 ?page=N 翻页（上限 20 页），取 slug / name / evaluations.artificial_analysis_intelligence_index，按 slug 聚合（AA_ALIASES 17 个不变）；name 末尾 (max)/(xhigh)/(high)/(medium)/(low) 记 effort 并取最高分，notes 尾句写「AA Intelligence Index X（v5.1，Max effort）」（API 版本只到 major.minor）；无 effort 后缀的单一聚合分写「AA Intelligence Index X（API）」；slug 全部匹配不上 AA_ALIASES 时视为 API 失败回退网页。两种方式写回字段一致：benchmarks.aa_intelligence、sources[]（type=benchmark，url 仍记排行榜页）、notes 尾句；不改 scores/confidence/status，不改 ranking 算法/权重/对齐公式/schema，rankings.json 零变化。build_site.py 的 _AA_NOTE_RE 放宽以渲染「（API）」尾注；weekly.yml 的抓取步骤注入 env AA_API_KEY；sources.json 的 artificial-analysis url 保持排行榜页、robots_ok 保留 true（官方 API 不适用 robots，仅回退网页抓取时查，README 已说明）；README AA 节与下一步同步。当前无真实 key：API 路径用 mock 验证（多页 / 多 effort 取最高 / 单一分 / null 跳过 / 401 回退 / slug 不匹配回退 / key 脱敏）；无 key 路径用已保存 AA 排行榜页回归，17 个值与 models.json 一致；真实 key 实测待 key 到位后进行。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "数据源",
+      "summary": "AA API 改用免费层端点并完成真实 key 实测",
+      "detail": "免费层 AA key 调 GET https://artificialanalysis.ai/api/v2/language/models 返回 403（官方文档：403 = 当前套餐不覆盖该端点），按官方文档改用 /api/v2/language/models/free（接受任意有效 key：Free / Pro / Commercial，Pro 也返回 Free 形状，字段足够），解析逻辑不变。GitHub Actions weekly 实跑两次：run 5 用 /models 得到「API 不可用，回退网页抓取：HTTP 403」→ 回退网页、17 个模型照常写回；run 6 用 /free 得到「官方 API 可用（118 个 slug），不回退网页」「Intelligence Index v5.1（官方 API），匹配 17 个模型」，10 个源全成功。secret 注入正常（日志 AA_API_KEY: ***，未泄露）。API 与网页差异：API 的 artificial_analysis_intelligence_index 是整数（取整），网页 intelligenceIndex 是 1 位小数，17/17 有差、≤0.4（61.5→61、55.3→55、39.4→39）；notes 尾句从（v5.1.1，Max effort）变为（v5.1，Max effort），API 条目名无 effort 后缀的（qwen4-max、claude-opus-5.6 等）记（API）。影响：仅 qwen4-max effect 85.4→85.2（general 仍第 26），glm-5.4 仍 84.3；8 个榜各 2 个名次 ±1 互换，11 榜 top1 不变。未改 ranking 算法/权重/对齐公式/schema，ranking --verify 通过（11 榜 / 407 计分）；sources.json 的 artificial-analysis last_fetched_at 刷新，url/robots_ok/confidence 未动。"
     }
   ]
 }

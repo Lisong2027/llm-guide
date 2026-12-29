@@ -355,7 +355,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 ## data/sources.json 与 data/sources.schema.json
 
-抓取源清单，由 `fetch_models.py` 读写。当前登记 11 个源：8 个定价抓取源（`deepseek-pricing`、`moonshot-pricing`、`gemini-pricing`、`openai-pricing`、`anthropic-pricing`、`qwen-pricing`、`volcengine-pricing`、`zhipu-pricing`，type=pricing）、`gemini-models-docs`（type=docs，补 Gemini 的 context window）、`lmarena-leaderboard`（type=benchmark，LMArena HuggingFace 数据集，`confidence=medium`）与 `artificial-analysis`（type=benchmark，AA 排行榜页 Intelligence Index，`confidence=medium`）。
+抓取源清单，由 `fetch_models.py` 读写。当前登记 11 个源：8 个定价抓取源（`deepseek-pricing`、`moonshot-pricing`、`gemini-pricing`、`openai-pricing`、`anthropic-pricing`、`qwen-pricing`、`volcengine-pricing`、`zhipu-pricing`，type=pricing）、`gemini-models-docs`（type=docs，补 Gemini 的 context window）、`lmarena-leaderboard`（type=benchmark，LMArena HuggingFace 数据集，`confidence=medium`）与 `artificial-analysis`（type=benchmark，AA Intelligence Index（官方 API 优先 / 排行榜页回退），`confidence=medium`）。
 
 完整定义见 `data/sources.schema.json`（`additionalProperties: false`；顶层 `sources` + `updated_at` 必填）。`sources[]` 每项 7 个字段全部必填：
 
@@ -385,7 +385,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 - 顶层 `{schema_version（0.1.0）, updated_at, entries[]}`；每条 `{date（YYYY-MM-DD）, version（对应 rankings schema 版本）, type（权重 | 模型 | 分数 | 数据源）, summary（≤80 字）, detail}`。
 - 渲染：`render_changelog_block()` 按 `date` 倒序（同日保持文件顺序），每个场景面板附同一份全局日志。
-- 当前 11 条（2026-12-28 ~ 2026-12-29 / `v0.4.0`）：①分数：cost 改 price_index 公式派生；②数据源：抓取源扩至 8 家、模型 37 个；③模型：方案 1 临时排除 25 个 low 占位；④模型：25 个模型补齐并升 medium、policy 恢复 `[]`；⑤分数：cost 公式改为 log 归一化（P_MIN=2 / P_MAX=500），消除截断并列；⑥分数：25 个模型 effect/stability 按定位重新校准；⑦权重：10 个使用场景 cost 权重减半、份额并入 effect（路线 a）；⑧数据源：接入 LMArena benchmark（证据层，26/37）；⑨分数：effect 对匹配 LMArena 的 26 个模型改用线性对齐后的 benchmark 分（`ALGORITHM_VERSION` 1.5.0）；⑩数据源：接入 Artificial Analysis Intelligence Index（网页抓取，17/37），缺 LMArena 的 2 个模型（qwen4-max、glm-5.4）用 AA 对齐分兜底 effect（`ALGORITHM_VERSION` 1.6.0，合计 28/37）；⑪数据源：补 9 个模型 `benchmark_manual` 证据（4 个模型 7 条，不驱动 effect；5 个留空并在 notes 加 `SKU 说明`）。
+- 当前 12 条（2026-12-28 ~ 2026-12-29 / `v0.4.0`）：①分数：cost 改 price_index 公式派生；②数据源：抓取源扩至 8 家、模型 37 个；③模型：方案 1 临时排除 25 个 low 占位；④模型：25 个模型补齐并升 medium、policy 恢复 `[]`；⑤分数：cost 公式改为 log 归一化（P_MIN=2 / P_MAX=500），消除截断并列；⑥分数：25 个模型 effect/stability 按定位重新校准；⑦权重：10 个使用场景 cost 权重减半、份额并入 effect（路线 a）；⑧数据源：接入 LMArena benchmark（证据层，26/37）；⑨分数：effect 对匹配 LMArena 的 26 个模型改用线性对齐后的 benchmark 分（`ALGORITHM_VERSION` 1.5.0）；⑩数据源：接入 Artificial Analysis Intelligence Index（网页抓取，17/37），缺 LMArena 的 2 个模型（qwen4-max、glm-5.4）用 AA 对齐分兜底 effect（`ALGORITHM_VERSION` 1.6.0，合计 28/37）；⑪数据源：补 9 个模型 `benchmark_manual` 证据（4 个模型 7 条，不驱动 effect；5 个留空并在 notes 加 `SKU 说明`）；⑫数据源：AA 接入官方 API（有 key 优先，无 key 或 API 失败回退网页）。
 - 维护规则：改动 `scenarios.json`（权重）/ `models.json`（模型增删与评分）/ 公式 / 数据源时，同步追加一条；schema 或枚举不过 build 直接失败。
 
 ## 页面展示口径（置信度 / 状态 / MOCK）
@@ -399,7 +399,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - **Hero 区**：综合榜 Top1 与性价比榜 Top1 两张推荐卡，分别取 `rankings.json` 里 `general` 和 `cost` 场景 `rank` 第 1 名，显示模型名、厂商、总分、模型置信度 / 状态徽章；点击卡片会切到对应场景 tab 并滚到榜单区。
 - **每个场景面板的附加区**（排名与 excluded 下方，由数据渲染）：
   - `组合模型使用攻略`：读 `data/guides.json`，按当前场景渲染七类（路由分发 `routing` / 串联精修 `refine` / 并行投票 `vote` / 评审模型 `judge` / 失败降级 `fallback` / 成本控制 `budget` / 上下文压缩 `compress`），每条显示标题、模型徽章（`models.json` 里的模型名，`title` 为模型 id）、适合任务 / 用法 / 成本；头部固定 `AI 草稿 · 待复核` 徽章 + `disclaimer` 原文 + 可折叠的「成本估算假设」（`cost_assumptions`）。当前每场景 7 类共 8 条，11 场景共 88 条。
-  - `变更日志`：读 `data/changelog.json`，按 `date` 倒序（同日保持文件顺序）渲染 `date / type / version / summary / detail`；当前 11 条（price_index 口径、8 家扩展、方案 1 临时排除、恢复全量并补全 25 模型、cost log 归一化、25 模型 effect/stability 重校准、cost 权重减半、接入 LMArena benchmark 证据层、effect 改为 LMArena 对齐分驱动、接入 Artificial Analysis Intelligence Index 并兜底 effect、补 9 个模型 benchmark_manual 证据）。
+  - `变更日志`：读 `data/changelog.json`，按 `date` 倒序（同日保持文件顺序）渲染 `date / type / version / summary / detail`；当前 12 条（price_index 口径、8 家扩展、方案 1 临时排除、恢复全量并补全 25 模型、cost log 归一化、25 模型 effect/stability 重校准、cost 权重减半、接入 LMArena benchmark 证据层、effect 改为 LMArena 对齐分驱动、接入 Artificial Analysis Intelligence Index 并兜底 effect、补 9 个模型 benchmark_manual 证据、AA 接入官方 API（有 key 优先，无 key 回退网页））。
   - `归档入口`：链接到相对路径 `./archive/`，归档页为 `../archive/`。
 - **底部固定导航**：榜单（`#rankings`）/ 攻略（当前面板的攻略块）/ 指南（`./guide.html`，归档页为 `../guide.html`）/ 归档（当前面板的归档入口）/ 关于（`#about`）；攻略/归档由 JS 滚到当前激活面板的对应块，无 JS 时退回 `#strategy` / `#archive` 锚点（落在综合榜面板）。
 - **其他**：11 个场景 tab（`#general` / `#cost` 等 hash 可直达，左右方向键切换）、六维条形图（条长=原始分，右侧=加权分 + `原始 x · 权重 y%`）、价格与上下文、备注、可折叠技术字段；移动优先，深空黑 + 青蓝紫霓虹 + 玻璃拟态，`prefers-reduced-motion` 下禁用过渡动画。
@@ -441,7 +441,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 ## 抓取流程（fetch_models.py）
 
-8 家官方定价页 / 文档站 + LMArena / AA benchmark（零第三方依赖，仅写回校验用 jsonschema）；每次请求前查 robots.txt，遵守才抓；固定 UA、同源请求间隔 ≥1s、失败重试 2 次：
+8 家官方定价页 / 文档站 + LMArena / AA benchmark（零第三方依赖，仅写回校验用 jsonschema）；网页抓取每次请求前查 robots.txt，遵守才抓（AA 官方 API 不适用 robots，仅无 key / API 失败回退网页时查）；固定 UA、同源请求间隔 ≥1s、失败重试 2 次：
 
 | 源 id | 页面 | 抓到的模型 | 口径 |
 | --- | --- | --- | --- |
@@ -454,9 +454,9 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 | volcengine-pricing | docs.volcengine.com/docs/82379/1544106（跳 docs.ark/model-pricing） | doubao-seed-2.0-pro / 2.0-lite / 2.0-mini | 在线推理（常规）表，CNY/百万 tokens，输入为非音频文本价；分段计费取第一档（输入长度 [0, 32]K，写 notes）；缓存命中不混入主价；页面已无 Doubao-Seed-1.8 / 1.6-flash，不抓；context 写 null |
 | zhipu-pricing | open.bigmodel.cn/pricing（抓页面数据接口 `/api/biz/operation/query?ids=1160,1161`） | glm-5.4 / glm-5.3-flash / glm-5.3-flashx | 智谱 BigModel 开放平台 CNY/百万 tokens；缓存命中/缓存存储写 notes 不混入主价；context 取页面「1M」= 1,000,000；docs.z.ai 的 USD 价仅交叉参考不混用 |
 
-- 合并规则：同 id 只更新价格 / 上下文 / 来源 / `fetched_at` / `notes`（notes = 价格口径说明 + 尾注：已标 AI 初评的 25 个模型保留「scores.effect/speed/stability/ecosystem 为 AI 初评（effect 有 benchmark 时榜单改用对齐分，不写回），待人工校准」，其余用固定尾注「价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准（effect 有 benchmark 时榜单改用对齐分，不写回）」；已有的 `LMArena Elo … → 归一化 …` 与 `AA Intelligence Index …（v…，… effort）` 尾注保留，不被价格抓取覆盖；人工写在 notes 里的 `SKU 说明：…` 段（`SKU_NOTE_RE`）同样保留）；`confidence` / `status` 由人工维护，抓取不改动已有模型的这两项，仅在价格或上下文缺失时把 `status` 置 `pending`；`scores` 等人工字段及 `benchmark_manual` 不动（`scores.cost` 随后由 `ranking.py` 按 `price_index` 重算并回写）；抓取页出现的新模型六维先以 50 占位、`confidence=low`、`status=pending`（待人工评分，`cost` 同次会被公式覆盖）。
+- 合并规则：同 id 只更新价格 / 上下文 / 来源 / `fetched_at` / `notes`（notes = 价格口径说明 + 尾注：已标 AI 初评的 25 个模型保留「scores.effect/speed/stability/ecosystem 为 AI 初评（effect 有 benchmark 时榜单改用对齐分，不写回），待人工校准」，其余用固定尾注「价格/上下文来自官方页，cost 由价格公式派生；其余五维人工初评待校准（effect 有 benchmark 时榜单改用对齐分，不写回）」；已有的 `LMArena Elo … → 归一化 …` 与 `AA Intelligence Index …（v…，… effort）`（或 API 单一分的 `（API）`）尾注保留，不被价格抓取覆盖；人工写在 notes 里的 `SKU 说明：…` 段（`SKU_NOTE_RE`）同样保留）；`confidence` / `status` 由人工维护，抓取不改动已有模型的这两项，仅在价格或上下文缺失时把 `status` 置 `pending`；`scores` 等人工字段及 `benchmark_manual` 不动（`scores.cost` 随后由 `ranking.py` 按 `price_index` 重算并回写）；抓取页出现的新模型六维先以 50 占位、`confidence=low`、`status=pending`（待人工评分，`cost` 同次会被公式覆盖）。
 - 第 9 步 LMArena benchmark（`lmarena-leaderboard`）：在 8 家定价源之后执行，与定价互不影响；只写 `benchmarks.lmarena`、`sources[]`（type=benchmark）与 `notes` 尾句 `LMArena Elo 1547.5 → 归一化 68.4`，不改 `scores` / `confidence` / `status`；未匹配模型不写；抓取失败保留旧值。详见「benchmarks（LMArena / AA 证据与 effect 对齐）」。
-- 第 10 步 Artificial Analysis（`artificial-analysis`）：在第 9 步之后执行；只写 `benchmarks.aa_intelligence`、`sources[]`（type=benchmark）与 `notes` 尾句 `AA Intelligence Index 65.2（v5.1.1，Max effort）`，不改 `scores` / `confidence` / `status`；未匹配模型不写；抓取失败保留旧值。详见「benchmarks（LMArena / AA 证据与 effect 对齐）」。
+- 第 10 步 Artificial Analysis（`artificial-analysis`）：在第 9 步之后执行；**优先官方 REST API**（环境变量 `AA_API_KEY`，GitHub secret 同名；未配置或 API 失败自动回退网页抓取）；两种方式写回字段相同：只写 `benchmarks.aa_intelligence`、`sources[]`（type=benchmark）与 `notes` 尾句 `AA Intelligence Index 65.2（v5.1.1，Max effort）`（API 只返回单一聚合分时为 `AA Intelligence Index 65.2（API）`），不改 `scores` / `confidence` / `status`；未匹配模型不写；API 与网页都失败保留旧值。详见「benchmarks（LMArena / AA 证据与 effect 对齐）」。
 - 抓取入口：OpenAI / Anthropic 抓文档站的 markdown 版（页面 URL 加 `.md`）；智谱抓 `open.bigmodel.cn/pricing` 背后的数据接口（页面为 SPA）。OpenAI / Anthropic 在部分国内网络出口不可达（本机实测：`developers.openai.com` TLS 握手失败、`platform.claude.com` 重定向到区域不可用页），此时按「单源失败保留旧数据」处理，并在 `sources.json` 记 `robots_ok` / `last_fetched_at` 状态；GitHub Actions 上 8 个源实测均可抓（2026-12-28，`openai-pricing` / `anthropic-pricing` 均 `robots_ok=true`）。
 - 缺失写 `null` + `pending`，不估算；单个源失败保留旧数据；全部源失败退出 1 且不写文件；写回前校验 `models.schema.json` 与 `sources.schema.json`。
 - 新增 25 个模型（OpenAI 4 / Anthropic 6 / 阿里云 9 / 火山 3 / 智谱 3）已于 2026-12-28 补齐：`context_window` 按官方模型文档手填（OpenAI 1,050,000 / Anthropic 1,000,000 / 阿里云 1,000,000（`qwen-max` 32,000）/ 火山 256,000 / 智谱 1,000,000），`privacy` 按公开条款打分（见「privacy 维度评分口径」），`effect/speed/stability/ecosystem` 为 AI 初评待人工校准（notes 带 `AI_NOTE` 尾句，`fetch_models.py` 周更时保留），`confidence` 升 `medium`、`status` 仍 `pending`。新增文档页仅作人工核对来源，未另加抓取源。
@@ -472,17 +472,20 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 - **覆盖度（2026-12-28，37 个模型）**：匹配 **26** 个 / 未匹配 **11** 个。未匹配清单：`kimi-k3.1-pro-highspeed`、`qwen4-max`、`qwen-max`、`qwen-plus`、`qwen3.8-flash`、`qwen3.7-flash`、`qwen-flash`、`doubao-seed-2.0-lite`、`doubao-seed-2.0-mini`、`glm-5.4`、`glm-5.3-flashx`（榜单无对应条目；`qwen-max` / `qwen-plus` 榜单只有带日期后缀的旧快照 `Qwen-Max (0919)` / `Qwen-Plus (0125)`，不能确认即当前别名，按未匹配处理）。未匹配 LMArena 的模型不写 `lmarena` 键、不补 null（第二轮 AA 接入后，其中 `qwen4-max`、`glm-5.4` 有 `benchmarks.aa_intelligence`，其余保持 `{}`）。
 - **effect 驱动口径（`ALGORITHM_VERSION` 1.5.0 起）**：匹配 LMArena 的模型不再用 `scores.effect` 的 AI 初评参与排名，`raw.effect = round(clamp(87.9 + (lmarena − 58.2) × 1.036, 0, 100), 1)`（`ranking.py` 的 `aligned_effect()`；缺 LMArena 时 1.6.0 起走 AA 兜底，都没有才走 `scores.effect`；统一入口 `effective_effect()`）。对齐常量由当前 26 个匹配模型标定：初评均值 87.9（实算 87.92）、benchmark 均值 58.2、斜率 = 初评标准差 5.20 / benchmark 标准差 5.02 ≈ 1.036；**先对齐量纲再替换**，否则未匹配的 11 个模型会因 benchmark（48.5–68.4）与初评（73–97）差约 30 分而自带优势、通吃 11 榜（实跑：qwen3.7-flash 8 榜 + qwen4-max 3 榜）。`models.json` 的 `scores.effect` 保留 AI 初评不覆盖（例：`gpt-6.3-astra` 存 94，`benchmarks.lmarena` 68.4 → 榜单 `raw.effect` 98.5；`glm-5.3-flash` 存 77，58.8 → 88.5），可回溯、可改常量重算；派生值只进 `rankings.json`，页面模型卡 / 选型建议 / 模型库的「效果」分同样用 `effective_effect()` 展示；`benchmarks：LMArena …` 那一行照旧渲染。**结果**：11 榜 top1 变为 `glm-5.3-flash` 10 榜 + `qwen3.7-flash` 1 榜（`cost`），详见「页面展示口径」的单模型通吃说明。
 - **失败策略**：robots 不允许、请求失败或榜单为空时跳过，保留旧 `benchmarks` 不清空；单个定价源失败不影响 benchmark，反之亦然；写回前仍过 `models.schema.json` / `sources.schema.json` 校验。
-- **来源登记**：`sources.json` 已有 `lmarena-leaderboard`（type=benchmark，url 为数据集地址，`confidence=medium`）；第二轮新增 `artificial-analysis`（type=benchmark，url 为排行榜页，`confidence=medium`）。
+- **来源登记**：`sources.json` 已有 `lmarena-leaderboard`（type=benchmark，url 为数据集地址，`confidence=medium`）；`artificial-analysis`（type=benchmark，url 保持排行榜页（API 优先 / 网页回退同记此地址），`confidence=medium`，`robots_ok=true` 保留网页抓取记录）。
 
 ### Artificial Analysis（Intelligence Index，第 10 步 / effect 兜底）
 
-- **数据源**：Artificial Analysis 排行榜页 <https://artificialanalysis.ai/leaderboards/models>（页面标注 Intelligence Index v5.1.1；robots.txt 为 `Allow: /`）。官方 API `GET /api/v2/language/models`（`x-api-key`，免费层即可）本轮没有可用 key（试过但 401），改为抓公开页面：Next.js RSC 流把模型对象转义成 JSON，`fetch_aa()` 反转义后按 `{"id":"<uuid>","release":{` 起点做括号平衡截取并 `json.loads`，再按 `release.slug` 聚合。
-- **取值口径**：`benchmarks.aa_intelligence = round(Intelligence Index, 1)`（AA 原值 0–100，不归一化）；同一 slug 有多个 effort 变体（Max / Xhigh / High / Medium / Low 等）时**取最高分**，`notes` 尾句 `AA Intelligence Index 65.2（v5.1.1，Max effort）` 记录实际取到的 effort；数据集页面 URL 以 `type=benchmark` 追加到模型 `sources[]`（`confidence=medium`）。
+- **数据源**：优先官方 REST API（`GET /api/v2/language/models`，`x-api-key`，Free tier 100 req/日）；无 key 或 API 失败回退网页抓取 <https://artificialanalysis.ai/leaderboards/models>（页面标注 Intelligence Index v5.1.1；robots.txt 为 `Allow: /`）。key 只走环境变量 `AA_API_KEY`（本地）或 GitHub Actions secret `AA_API_KEY`（weekly workflow 的 env 注入），不写进代码 / 数据 / 日志，也不进 git；API 失败日志只打印状态码或简短原因（异常文本若含 key 会脱敏为 `***`）。
+- **API 响应与重新解析（`fetch_aa_api()`）**：API 结构与网页不同，返回 `{tier, intelligence_index_version, pagination, data[]}`，逐项取 `slug`、`name`、`evaluations.artificial_analysis_intelligence_index`；按 `pagination.has_more` 用 `?page=N` 翻完所有页（上限 20 页），再按 `slug` 聚合（`AA_ALIASES` 17 个映射不变）。`name` 末尾的 effort 后缀 `(max)/(xhigh)/(high)/(medium)/(low)` 作为 effort 标签，同一 slug 多 effort 变体**取最高分**，`notes` 尾句 `AA Intelligence Index X（v5.1，Max effort）`（API 的 `intelligence_index_version` 只到 major.minor）；若 API 只返回单一聚合分（无 effort 后缀），尾句改为 `AA Intelligence Index X（API）`。API 返回的 slug 一个都匹配不上 `AA_ALIASES` 时视为 API 失败并回退网页；API 与网页任一成功写入的字段完全一致（`benchmarks.aa_intelligence`、`sources[]`、notes 尾句）。
+- **网页回退（`fetch_aa_webpage()`，逻辑不变）**：无 key 或 API 失败时抓排行榜页；Next.js RSC 流把模型对象转义成 JSON，反转义后按 `{"id":"<uuid>","release":{` 起点做括号平衡截取并 `json.loads`，按 `release.slug` 聚合；回退前照旧查 robots.txt。
+- **robots / sources 口径**：官方 REST API 不适用 robots.txt，走 API 时不查 robots；回退网页抓取时才查 robots.txt（不允许则按失败跳过）。`sources.json` 的 `artificial-analysis` 仍保留 `robots_ok=true` 记录（源自网页抓取通过）、`url` 保持排行榜页、`confidence` 仍 `medium`，`last_fetched_at` 按实际抓取刷新。
+- **取值口径**：`benchmarks.aa_intelligence = round(Intelligence Index, 1)`（AA 原值 0–100，不归一化）；同一 slug 有多个 effort 变体（Max / Xhigh / High / Medium / Low 等）时**取最高分**，`notes` 尾句记录实际取到的 effort（网页 `AA Intelligence Index 65.2（v5.1.1，Max effort）`；API 多 effort `（v5.1，Max effort）`；API 单一分 `（API）`）；排行榜页 URL（`AA_LEADERBOARD_URL`，API 与网页两种方式统一记这个 url）以 `type=benchmark` 追加到模型 `sources[]`（`confidence=medium`）。
 - **别名映射**：`fetch_models.py` 的 `AA_ALIASES` 人工逐个核对 17 个（不做模糊匹配）：`deepseek-flash → deepseek-v4-1-flash`（榜单名 DeepSeek V4.1 Flash 1214，输入/输出 $0.3 / $1.2 与本站一致）、`kimi-k3.2-flash → kimi-k3-2-flash`、`kimi-k3.1-pro → kimi-k3-1-pro`、`gemini-4-carbon / 4-neon / helium / 4-hydrogen`、`glm-5.3-flash → glm-5-3-flash`、`glm-5.4 → glm-5-4`、`gpt-6.3-astra / 6.2-sol / 6.1-terra / 6-luna`、`claude-opus-5.6 / sonnet-5.6 / haiku-5.5`、`qwen4-max`。
 - **覆盖度（2026-12-28，37 个模型）**：AA 有分 **17** 个（均与已匹配 LMArena 的 15 个重叠 + 缺 LMArena 的 `qwen4-max`、`glm-5.4`），未写入 20 个。AA 页面有条目但 Intelligence Index 为空（null）：`Qwen3.7 Plus`、`DeepSeek V4 Pro 0813`、`Gemini 3.5 Flash-Lite` 等；其余（豆包 3 个、`qwen-max` / `qwen-plus` / `qwen-flash`、`qwen3.8-max` / `qwen3.8-flash` / `qwen3.7-flash`、`glm-5.3-flashx`、`kimi-k3` / `kimi-k3.1-pro-highspeed`、`gemini-3.8-flash`、`claude-opus-5.5` / `sonnet-5.5` / `sonnet-5` 等）AA 无对应条目或无可确认条目。与 LMArena 合并后：**28/37** 个模型有 benchmark 分；缺 LMArena 的 11 个里 AA 只补上 2 个（`qwen4-max`、`glm-5.4`），剩下 9 个（`kimi-k3.1-pro-highspeed`、`qwen-max`、`qwen-plus`、`qwen3.8-flash`、`qwen3.7-flash`、`qwen-flash`、`doubao-seed-2.0-lite`、`doubao-seed-2.0-mini`、`glm-5.3-flashx`）仍沿用 AI 初评。
 - **effect 驱动口径（`ALGORITHM_VERSION` 1.6.0 起）**：`effective_effect()` 优先级 = `benchmarks.lmarena` 对齐分 → 缺 LMArena 时 `benchmarks.aa_intelligence` 对齐分 → `scores.effect`。AA 对齐公式：`raw.effect = round(clamp(88.8 + (aa − 46.8) × 0.464, 0, 100), 1)`（`aligned_aa_effect()`）；常量由匹配 AA 的 17 个模型标定：初评均值 88.8（实算 88.82）、AA 均值 46.8（实算 46.79）、斜率 = 初评标准差 5.51 / AA 标准差 11.88 ≈ 0.464。结果：`qwen4-max` effect 92 → 85.4（`general` 第 4 → 26）、`glm-5.4` 90 → 84.3（16 → 30）；10 个使用场景排名随之变化、`cost` 榜不变，11 榜 top1 仍 `glm-5.3-flash` 10 榜 + `qwen3.7-flash` 1 榜。
 - **跨源一致性（2026-12-29 复核）**：15 个 LMArena / AA 双覆盖模型按各自公式对齐后分差均值 +1.3、标准差 5.3、范围 −9.4（`glm-5.3-flash` 88.5 vs 79.1）到 +10.9（`gpt-6.2-sol` 81.1 vs 92.0）、相关系数仅 0.61，两套基准不可互换；因此维持 LMArena 优先、AA 只对缺 LMArena 的 2 个模型（`qwen4-max`、`glm-5.4`）兜底，其 effect 约 ±5 不确定度；`glm-5.3-flash` 的 10 榜第一依赖 LMArena 这把尺。
-- **已知限制**：网页抓取依赖 AA 页面内嵌 JSON 的结构（改版即可能解析为空 → 按失败策略保留旧值）；AA 的 effort 变体与 LMArena 别名所取 effort 不一定一致（例：`claude-opus-5.6` LMArena 取 Medium、AA 取 Max），交叉对照时注意；若以后拿到 AA API key，可把 `fetch_aa()` 换成 `GET /api/v2/language/models`（备用 `aa_intelligence` key 命名沿用）。
+- **已知限制**：官方 API 路径已接入但尚未用真实 key 实测（当前环境无可用 key，无 key 时走网页回退，行为与接入前一致；API 响应字段已按官方文档 `data[].slug` / `name` effort 后缀 / `evaluations.artificial_analysis_intelligence_index` / `pagination` 实现并在本地用 mock 验证）；拿到 key 后若 API 报 401/403 或字段结构不符会自动回退网页并保留可用数据，key 过期需轮换 secret。网页抓取依赖 AA 页面内嵌 JSON 的结构（改版即可能解析为空 → 按失败策略保留旧值）；AA 的 effort 变体与 LMArena 别名所取 effort 不一定一致（例：`claude-opus-5.6` LMArena 取 Medium、AA 取 Max），交叉对照时注意。
 
 ## benchmark_manual（补 9 个模型）
 
@@ -547,7 +550,7 @@ schema 表达不了、由 `ranking.py` 保证的一致性：
 
 ## 自动更新与部署
 
-`.github/workflows/weekly.yml`：`cron: 0 4 * * 1` + 手动触发 → 装 `jsonschema` → `fetch_models.py`（真实抓取 8 家官方定价页 + LMArena / AA benchmark）→ **`ranking.py --verify`（校验已提交 rankings.json 自洽，不一致直接失败）** → `build_site.py`（校验/重算/校验/渲染 index 与归档）→ **显式判断暂存区 diff**，有变更才 `git commit` + `git push`（`permissions: contents: write`，bot 身份已 git config）。
+`.github/workflows/weekly.yml`：`cron: 0 4 * * 1` + 手动触发 → 装 `jsonschema` → `fetch_models.py`（真实抓取 8 家官方定价页 + LMArena / AA benchmark；AA 注入 secret `AA_API_KEY`，有 key 走官方 API、未配置或失败回退网页）→ **`ranking.py --verify`（校验已提交 rankings.json 自洽，不一致直接失败）** → `build_site.py`（校验/重算/校验/渲染 index 与归档）→ **显式判断暂存区 diff**，有变更才 `git commit` + `git push`（`permissions: contents: write`，bot 身份已 git config）。
 
 部署方式是 **GitHub Pages 的 branch 部署**（仓库 `Settings → Pages → Deploy from a branch: main / (root)`）：push 后 Pages 自动发布。workflow 只 commit/push，不做 deploy，不调用 `actions/deploy-pages`。
 
@@ -579,7 +582,7 @@ python -m http.server 8000          # 在仓库根目录执行
 
 ### 自动更新
 
-- 每周一北京时间 12:00（UTC `cron: 0 4 * * 1`）由 GitHub Actions 自动运行：`fetch_models.py`（真实抓取 8 家官方定价页 + LMArena / AA benchmark）→ `ranking.py --verify` → `build_site.py` → 有 diff 才 commit / push。
+- 每周一北京时间 12:00（UTC `cron: 0 4 * * 1`）由 GitHub Actions 自动运行：`fetch_models.py`（真实抓取 8 家官方定价页 + LMArena / AA benchmark；`AA_API_KEY` 有则走官方 API、无则回退网页）→ `ranking.py --verify` → `build_site.py` → 有 diff 才 commit / push。
 - 手动触发：GitHub 仓库 Actions 页 → weekly →「Run workflow」（`workflow_dispatch`）。
 - 每次更新都会生成当日快照 `archive/YYYY-MM-DD.html`，首页底部有入口。
 - `sw.js` 已开预缓存：`CACHE_VERSION = "v0.4.0-2026-12-28"`，预缓存 `./`、`./index.html`、`./guide.html`、`./manifest.json` 与 4 个图标（`archive/` 不预缓存）；activate 时删除同前缀旧缓存。HTML 导航网络优先、失败回退缓存（再回退 `./index.html`）；静态资源缓存优先。首页注册处监听 `controllerchange`，检测到新版本时弹出「有新版本，点此刷新」按钮（不自动刷新）。
@@ -588,7 +591,7 @@ python -m http.server 8000          # 在仓库根目录执行
 
 ## 下一步（待实现）
 
-1. 其余四维（速度 / 稳定性 / 生态 / 隐私）仍为初评，待接实测基准；`effect` 已由 benchmark 对齐分驱动 28/37 模型（LMArena 26 + AA 兜底 2），剩 9 个（`kimi-k3.1-pro-highspeed`、`qwen-max`、`qwen-plus`、`qwen3.8-flash`、`qwen3.7-flash`、`qwen-flash`、`doubao-seed-2.0-lite`、`doubao-seed-2.0-mini`、`glm-5.3-flashx`）沿用初评。Artificial Analysis 已用网页抓取接入（17/37；AA 页面无豆包、qwen 泛称／3.7-flash／3.8-flash 等条目，覆盖到顶了），豆包系仍缺 benchmark；两套对齐常量（LMArena 87.9 / 58.2 / 1.036；AA 88.8 / 46.8 / 0.464）都由匹配模型一次性标定，覆盖变化或 benchmark 更新后应复核。
-2. `fetch_models.py`：8 家 API 抓取源已接入（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱已补）；订阅价已独立为 `data/subscriptions.json`（方案 A，5 家 25 个套餐，人工核对，`guide.html` 已有「订阅对比」区）；25 个模型的 `context_window` 与 `privacy` 已补（见上节）；剩余：订阅价定期人工复核（或对稳定来源接自动抓取）、更多厂商、四维人工校准、AA API key（拿到后可把网页抓取换官方接口）
+1. 其余四维（速度 / 稳定性 / 生态 / 隐私）仍为初评，待接实测基准；`effect` 已由 benchmark 对齐分驱动 28/37 模型（LMArena 26 + AA 兜底 2），剩 9 个（`kimi-k3.1-pro-highspeed`、`qwen-max`、`qwen-plus`、`qwen3.8-flash`、`qwen3.7-flash`、`qwen-flash`、`doubao-seed-2.0-lite`、`doubao-seed-2.0-mini`、`glm-5.3-flashx`）沿用初评。Artificial Analysis 已接入（官方 API 优先 / 网页回退，17/37；AA 页面无豆包、qwen 泛称／3.7-flash／3.8-flash 等条目，覆盖到顶了），豆包系仍缺 benchmark；两套对齐常量（LMArena 87.9 / 58.2 / 1.036；AA 88.8 / 46.8 / 0.464）都由匹配模型一次性标定，覆盖变化或 benchmark 更新后应复核。
+2. `fetch_models.py`：8 家 API 抓取源已接入（OpenAI / Anthropic / 阿里通义 / 火山方舟 / 智谱已补）；订阅价已独立为 `data/subscriptions.json`（方案 A，5 家 25 个套餐，人工核对，`guide.html` 已有「订阅对比」区）；25 个模型的 `context_window` 与 `privacy` 已补（见上节）；剩余：订阅价定期人工复核（或对稳定来源接自动抓取）、更多厂商、四维人工校准、AA 官方 API 已接入（有 `AA_API_KEY` 时走 API、无 key / 失败回退网页；待真实 key 实测，key 到期需轮换 GitHub secret `AA_API_KEY`）
 3. `guides.json`（88 条，AI 草稿）与 `changelog.json`（10 条）待人工复核；`sw.js` 预缓存已上线，后续改静态资源记得递增 `CACHE_VERSION`。
 4. 单模型通吃风险：路线 a（10 场景 cost 权重减半）曾把 11 榜 top1 分散到 4 个模型，effect 换 LMArena 对齐后变为 `glm-5.3-flash` 10 榜 + `qwen3.7-flash` 1 榜（cost），`glm-5.3-flash` 对齐 effect 88.5 + cost 72.4 双高。AA 兜底后 top1 格局未变。剩余可选：复核对齐常量，或调 `COST_PRICE_MAX_CNY` 让旗舰段在 cost 维也有区分度。

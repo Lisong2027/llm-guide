@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "updated_at": "2026-12-29T11:30:24+08:00",
+  "updated_at": "2026-12-29T12:01:50+08:00",
   "entries": [
     {
       "date": "2026-12-28",
@@ -78,6 +78,13 @@
       "type": "数据源",
       "summary": "补 9 个模型 benchmark_manual 证据",
       "detail": "新增模型可选键 benchmark_manual（数组，每条 = 一个 benchmark × 一个来源，可多条；models.schema.json 补定义，schema_version 仍 0.3.0）。写入 4 个模型 7 条：glm-5.3-flashx（MMLU_Pro 87.25 / GPQA-Diamond 88.55，TokenHub-Vendor-Verifier PR #10 原厂基线 2026-12-20，vendor 自报经第三方复核）、kimi-k3.1-pro-highspeed（MMLU_Pro 90.42 / GPQA-Diamond 93.43，同来源标准版 kimi-k3.1-pro 列；Kimi 官方页声明 Highspeed 与 K3.1 Pro 同智能）、doubao-seed-2.0-lite（GPQA Diamond 88.4 Seed2.0 官方 0428 列；88.0 Epoch AI 独立复现）、qwen3.7-flash（GPQA Diamond 82 Epoch AI 独立复现）。留空 5 个：qwen-flash / qwen-max / qwen-plus 代际不匹配（官方快照分别为 qwen-flash-2025-07-28 / qwen-max-2025-01-25 / qwen-plus-2025-12-01）、qwen3.8-flash（91.7 属 Qwen3.8-Flash-Next 自报，未写入）、doubao-seed-2.0-mini（评测为 0215 版，本站为现役 260428 LTS，版本不一致），均在 notes 加「SKU 说明：…」（fetch_models.py 周更保留）。不写 benchmarks.lmarena / aa_intelligence，不改对齐公式与 effect 驱动，ranking 算法/权重与 rankings.json 零变化。页面 .bench 行新增 manual 展示（如 benchmarks：manual MMLU_Pro 87.25（TokenHub PR #10）），README 新增「benchmark_manual（补 9 个模型）」小节。"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.4.0",
+      "type": "数据源",
+      "summary": "AA 接入官方 API（有 key 优先，无 key 回退网页）",
+      "detail": "AA 源改为优先官方 REST API（GET https://artificialanalysis.ai/api/v2/language/models，header x-api-key，Free tier 100 req/日）；无 AA_API_KEY 或 API 失败回退原网页抓取（fetch_aa_webpage，解析逻辑不变）。key 只读环境变量 AA_API_KEY（为空视为无 key；GitHub Actions 由 secrets.AA_API_KEY 注入），不写代码/数据/日志，失败日志只打状态码或简短原因并对异常文本中的 key 脱敏。API 响应结构与网页不同，新增 fetch_aa_api()：外层 {tier, intelligence_index_version, pagination, data[]}，按 pagination.has_more 用 ?page=N 翻页（上限 20 页），取 slug / name / evaluations.artificial_analysis_intelligence_index，按 slug 聚合（AA_ALIASES 17 个不变）；name 末尾 (max)/(xhigh)/(high)/(medium)/(low) 记 effort 并取最高分，notes 尾句写「AA Intelligence Index X（v5.1，Max effort）」（API 版本只到 major.minor）；无 effort 后缀的单一聚合分写「AA Intelligence Index X（API）」；slug 全部匹配不上 AA_ALIASES 时视为 API 失败回退网页。两种方式写回字段一致：benchmarks.aa_intelligence、sources[]（type=benchmark，url 仍记排行榜页）、notes 尾句；不改 scores/confidence/status，不改 ranking 算法/权重/对齐公式/schema，rankings.json 零变化。build_site.py 的 _AA_NOTE_RE 放宽以渲染「（API）」尾注；weekly.yml 的抓取步骤注入 env AA_API_KEY；sources.json 的 artificial-analysis url 保持排行榜页、robots_ok 保留 true（官方 API 不适用 robots，仅回退网页抓取时查，README 已说明）；README AA 节与下一步同步。当前无真实 key：API 路径用 mock 验证（多页 / 多 effort 取最高 / 单一分 / null 跳过 / 401 回退 / slug 不匹配回退 / key 脱敏）；无 key 路径用已保存 AA 排行榜页回归，17 个值与 models.json 一致；真实 key 实测待 key 到位后进行。"
     }
   ]
 }

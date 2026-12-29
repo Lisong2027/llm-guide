@@ -35,7 +35,9 @@ jobs:
       - name: Install deps
         run: pip install jsonschema
 
-      - name: Fetch models (DeepSeek / Moonshot / Gemini pricing pages)
+      - name: Fetch models (8 pricing pages + LMArena + AA API/网页回退)
+        env:
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
         run: python scripts/fetch_models.py
 
       # build 前先校验已提交的 rankings.json 自洽（weights_hash / weighted / total 与 weights、raw 对得上），手改 JSON 不一致直接拦住

@@ -610,7 +610,7 @@ def render_tech_details(r: dict) -> str:
 
 
 _LMARENA_NOTE_RE = re.compile(r"LMArena Elo ([\d.]+) → 归一化 ([\d.]+)")
-_AA_NOTE_RE = re.compile(r"AA Intelligence Index ([\d.]+)（(v[\d.]+[^）]*)）")
+_AA_NOTE_RE = re.compile(r"AA Intelligence Index ([\d.]+)（([^）]+)）")
 
 
 def bench_html(model: dict) -> str:
@@ -626,7 +626,10 @@ def bench_html(model: dict) -> str:
     aa_val = benches.get("aa_intelligence")
     if isinstance(aa_val, (int, float)) and not isinstance(aa_val, bool):
         m = _AA_NOTE_RE.search(notes)
-        raw = f"Intelligence Index {esc(m.group(2))}" if m else "Intelligence Index"
+        if m:
+            raw = f"Intelligence Index {esc(m.group(2))}" if m.group(2).startswith("v") else esc(m.group(2))
+        else:
+            raw = "Intelligence Index"
         parts.append(f"AA <b>{esc(fmt_num(aa_val))}</b>（{raw}）")
     manual_parts = []
     for item in model.get("benchmark_manual") or []:

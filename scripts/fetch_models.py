@@ -13,7 +13,9 @@
   - 智谱 BigModel 价格页（页面数据接口）    https://open.bigmodel.cn/pricing
   - LMArena 排行榜（HuggingFace 数据集 text overall 主榜，仅写 benchmarks.lmarena，不改评分与排名）
     https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
-  - Artificial Analysis 排行榜（页面内嵌模型数据，取 Intelligence Index 写 benchmarks.aa_intelligence，作缺 LMArena 时的 effect 兜底）
+  - Artificial Analysis 官方 API（优先；x-api-key 取环境变量 AA_API_KEY，不落代码/日志；写 Intelligence Index 到 benchmarks.aa_intelligence，作缺 LMArena 时的 effect 兜底）
+    https://artificialanalysis.ai/api/v2/language/models
+  - Artificial Analysis 排行榜页（无 AA_API_KEY 或 API 失败时回退：页面内嵌模型数据，同写 benchmarks.aa_intelligence）
     https://artificialanalysis.ai/leaderboards/models
 
 规则：
@@ -26,12 +28,14 @@
   6. scores 六维是人工评分，不由本脚本生成：已有模型保留原值，新模型以 50 占位并置 pending（confidence=low）；
   7. 订阅价清单 data/subscriptions.json 为人工维护（官方页人工核对），本脚本只做 schema 校验入口，不抓取也不改写；
   8. LMArena benchmark 只作证据层：写 benchmarks.lmarena 与 sources[]，不改 scores / confidence / status，失败保留旧值。
-  9. Artificial Analysis 只作证据层（缺 LMArena 时由 ranking.py 用作 effect 兜底）：写 benchmarks.aa_intelligence 与 sources[]，
+  9. Artificial Analysis 只作证据层（缺 LMArena 时由 ranking.py 用作 effect 兜底）：优先官方 REST API（环境变量 AA_API_KEY，
+     不落代码/数据/日志），无 key 或 API 失败回退网页抓取；写 benchmarks.aa_intelligence 与 sources[]，
      不改 scores / confidence / status，失败保留旧值。
  10. benchmark_manual 为人工补录的 benchmark 证据（数组，不抓取、不改写、不参与 effect 驱动）；notes 中的
      「SKU 说明：…」段（型号/版本与留空原因）周更时保留，不被价格抓取覆盖。
 """
 import json
+import os
 import re
 import sys
 import time
@@ -97,7 +101,9 @@ LMARENA_ALIASES = {
 }
 LMARENA_NOTE_RE = re.compile(r"LMArena Elo [\d.]+ → 归一化 [\d.]+")
 
-# Artificial Analysis（排行榜页内嵌数据，指数版本记在 notes）：Intelligence Index 0-100，只写 benchmarks.aa_intelligence
+# Artificial Analysis（优先官方 REST API，无 key / API 失败回退排行榜页）：Intelligence Index 0-100，只写 benchmarks.aa_intelligence
+AA_API_URL = "https://artificialanalysis.ai/api/v2/language/models"
+AA_API_MAX_PAGES = 20
 AA_LEADERBOARD_URL = "https://artificialanalysis.ai/leaderboards/models"
 AA_SOURCE = {
     "id": "artificial-analysis",
@@ -125,10 +131,12 @@ AA_ALIASES = {
     "claude-haiku-5.5": "claude-haiku-5-5",
     "qwen4-max": "qwen4-max",
 }
-AA_NOTE_RE = re.compile(r"AA Intelligence Index [\d.]+（v[\d.]+[^）]*）")
+AA_NOTE_RE = re.compile(r"AA Intelligence Index [\d.]+（(?:v[\d.]+[^）]*|API)）")
 # 人工维护的型号/版本说明段（如 benchmark_manual 留空原因），周更时保留
 SKU_NOTE_RE = re.compile(r"SKU 说明：[^；]+")
 _AA_OBJ_START_RE = re.compile(r'\{"id":"[0-9a-f-]{36}","release":\{')
+_AA_EFFORT_MAP = {"max": "Max", "xhigh": "Xhigh", "high": "High", "medium": "Medium", "low": "Low"}
+_AA_EFFORT_RE = re.compile(r"\((max|xhigh|high|medium|low)\)\s*$", re.I)
 
 
 def now_iso():
@@ -138,18 +146,19 @@ def now_iso():
 _last_request = 0.0
 
 
-def http_get(url, *, retries=RETRIES):
-    """带 UA / 限速 / 重试的 GET，返回 UTF-8 文本。4xx 直接抛 HTTPError。"""
+def http_get(url, *, retries=RETRIES, headers=None):
+    """带 UA / 限速 / 重试的 GET，返回 UTF-8 文本。4xx 直接抛 HTTPError。headers 用于追加请求头（如 API 的 x-api-key，不打印）。"""
     global _last_request
     gap = MIN_GAP - (time.time() - _last_request)
     if gap > 0:
         time.sleep(gap)
+    hdr = {"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"}
+    if headers:
+        hdr.update(headers)
     err = None
     for attempt in range(retries + 1):
         try:
-            req = urllib.request.Request(
-                url, headers={"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"}
-            )
+            req = urllib.request.Request(url, headers=hdr)
             with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
                 body = resp.read()
             _last_request = time.time()
@@ -204,12 +213,75 @@ def fetch_lmarena():
             return rows
 
 
-def fetch_aa():
+class AARobotsDenied(Exception):
+    """回退网页抓取时 robots.txt 不允许或无法确认。"""
+
+
+def _aa_err_reason(e):
+    """失败原因短文本：HTTP 只留状态码，其他用异常类型 + 消息（不含请求头 / key）。"""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    return f"{type(e).__name__}: {e}"
+
+
+def _aa_effort(name):
+    """从 API 模型名末尾的 effort 后缀（如 "Claude Opus 5.5 (max)"）取 effort 标签；无后缀返回空串。"""
+    m = _AA_EFFORT_RE.search(name or "")
+    return _AA_EFFORT_MAP[m.group(1).lower()] if m else ""
+
+
+def fetch_aa_api(key):
+    """官方 REST API（GET /api/v2/language/models，x-api-key）→ ({slug: {"score", "effort", "api"}}, 指数版本)。
+
+    响应结构与网页不同：外层 {tier, intelligence_index_version, pagination, data[]}，
+    每项取 slug / name / evaluations.artificial_analysis_intelligence_index；
+    按 pagination.has_more 用 ?page=N 翻页，同 slug 多 effort 变体取最高分；无 effort 后缀则记为单一聚合分。
+    """
+    rows, version, page = {}, "", 1
+    while page <= AA_API_MAX_PAGES:
+        url = AA_API_URL if page == 1 else f"{AA_API_URL}?page={page}"
+        payload = json.loads(
+            http_get(url, headers={"Accept": "application/json", "x-api-key": key})
+        )
+        if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+            raise ValueError("响应结构不符（缺少 data 数组）")
+        ver = payload.get("intelligence_index_version")
+        if not version and isinstance(ver, (int, float)) and not isinstance(ver, bool):
+            version = str(ver)
+        data = payload["data"]
+        for item in data:
+            if not isinstance(item, dict):
+                continue
+            evals = item.get("evaluations")
+            ii = evals.get("artificial_analysis_intelligence_index") if isinstance(evals, dict) else None
+            slug = item.get("slug")
+            if not isinstance(slug, str) or not slug or isinstance(ii, bool) or not isinstance(ii, (int, float)):
+                continue
+            effort = _aa_effort(item.get("name"))
+            cur = rows.get(slug)
+            if cur is None or ii > cur["score"]:
+                rows[slug] = {"score": float(ii), "effort": effort, "api": True}
+        pagination = payload.get("pagination") if isinstance(payload.get("pagination"), dict) else {}
+        has_more = pagination.get("has_more")
+        if has_more is None:
+            total_pages = pagination.get("total_pages")
+            has_more = isinstance(total_pages, int) and page < total_pages
+        if not has_more or not data:
+            break
+        page += 1
+    if not rows:
+        raise ValueError("响应中无可用分数")
+    return rows, version
+
+
+def fetch_aa_webpage():
     """抓排行榜页内嵌的模型数据，返回 ({slug: {"score": float, "effort": str}}, 指数版本)。
 
     页面是 Next.js RSC 流，模型对象被转义成 JSON 字符串；反转义后按起点做括号平衡截取，
     每个 slug 取 intelligenceIndex 最高的 effort 变体（通常为 Max）。
     """
+    if not robots_allows(AA_LEADERBOARD_URL):
+        raise AARobotsDenied("robots.txt 不允许或无法确认")
     html = http_get(AA_LEADERBOARD_URL)
     m = re.search(r"Intelligence Index v([\d.]+)", html)
     version = m.group(1) if m else ""
@@ -251,6 +323,27 @@ def fetch_aa():
                 "effort": (obj.get("suffix") or "").split(",")[0].strip(),
             }
     return rows, version
+
+
+def fetch_aa():
+    """优先官方 API（环境变量 AA_API_KEY 非空）；无 key 或 API 失败回退网页抓取。
+
+    返回 (rows, version, method)，method ∈ {"api", "webpage"}；两种方式 rows 结构一致（score / effort），
+    API 行额外带 api=True 供 notes 尾句区分「（API）」。
+    """
+    key = os.environ.get("AA_API_KEY", "").strip()
+    if key:
+        try:
+            rows, version = fetch_aa_api(key)
+            if not any(slug in AA_ALIASES.values() for slug in rows):
+                raise ValueError(f"返回 {len(rows)} 个 slug，未匹配任何 AA_ALIASES")
+            print(f"[fetch] artificial-analysis：官方 API 可用（{len(rows)} 个 slug），不回退网页")
+            return rows, version, "api"
+        except Exception as e:
+            reason = _aa_err_reason(e).replace(key, "***")
+            print(f"[fetch] artificial-analysis API 不可用，回退网页抓取：{reason}")
+    rows, version = fetch_aa_webpage()
+    return rows, version, "webpage"
 
 
 def money(text):
@@ -1104,20 +1197,22 @@ def main():
             if bench_unmatched:
                 print(f"[fetch] LMArena 未匹配（不写 benchmarks.lmarena）：{', '.join(bench_unmatched)}")
 
-    # 第十步：Artificial Analysis（Intelligence Index；写 benchmarks.aa_intelligence / sources[] / notes 溯源，失败保留旧值）
-    if not robots_allows(AA_LEADERBOARD_URL):
+    # 第十步：Artificial Analysis（优先官方 API；无 key 或 API 失败回退网页；写 benchmarks.aa_intelligence / sources[] / notes 溯源，失败保留旧值）
+    try:
+        aa_rows, aa_ver, aa_method = fetch_aa()
+    except AARobotsDenied:
         print("[fetch] robots.txt 不允许或无法确认，跳过：artificial-analysis")
         upsert_source(sources_doc, AA_SOURCE, False, False, now)
         fail_sources.append(AA_SOURCE["id"])
+        aa_rows = None
+    except Exception as e:
+        print(f"[fetch] Artificial Analysis 抓取失败，保留旧 benchmarks：{_aa_err_reason(e)}")
+        upsert_source(sources_doc, AA_SOURCE, True, False, now)
+        fail_sources.append(AA_SOURCE["id"])
+        aa_rows = None
     else:
-        try:
-            aa_rows, aa_ver = fetch_aa()
-        except Exception as e:
-            print(f"[fetch] Artificial Analysis 抓取失败，保留旧 benchmarks：{e}")
-            aa_rows = None
         if not aa_rows:
-            if aa_rows is not None:
-                print("[fetch] Artificial Analysis 数据为空，保留旧 benchmarks：artificial-analysis")
+            print("[fetch] Artificial Analysis 数据为空，保留旧 benchmarks：artificial-analysis")
             upsert_source(sources_doc, AA_SOURCE, True, False, now)
             fail_sources.append(AA_SOURCE["id"])
         else:
@@ -1130,9 +1225,12 @@ def main():
                     continue
                 val = round(row["score"], 1)
                 model.setdefault("benchmarks", {})["aa_intelligence"] = val
-                token = f"AA Intelligence Index {val}（v{aa_ver}" + (
-                    f"，{row['effort']} effort" if row["effort"] else ""
-                ) + "）"
+                if row.get("api") and not row.get("effort"):
+                    token = f"AA Intelligence Index {val}（API）"
+                else:
+                    token = f"AA Intelligence Index {val}（v{aa_ver}" + (
+                        f"，{row['effort']} effort" if row.get("effort") else ""
+                    ) + "）"
                 notes = model.get("notes") or ""
                 if AA_NOTE_RE.search(notes):
                     model["notes"] = AA_NOTE_RE.sub(token, notes, count=1)
@@ -1153,7 +1251,8 @@ def main():
                 aa_written += 1
             upsert_source(sources_doc, AA_SOURCE, True, True, now, "medium")
             ok_sources.append(AA_SOURCE["id"])
-            print(f"[fetch] artificial-analysis：Intelligence Index v{aa_ver}，匹配 {aa_written} 个模型，未匹配 {len(aa_unmatched)} 个")
+            mode_label = "官方 API" if aa_method == "api" else "网页抓取"
+            print(f"[fetch] artificial-analysis：Intelligence Index v{aa_ver}（{mode_label}），匹配 {aa_written} 个模型，未匹配 {len(aa_unmatched)} 个")
             if aa_unmatched:
                 print(f"[fetch] AA 未匹配（不写 benchmarks.aa_intelligence）：{', '.join(aa_unmatched)}")
 
